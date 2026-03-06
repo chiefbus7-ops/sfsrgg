@@ -1,2153 +1,1353 @@
-@model Inspinia.Models.DevicesIndexVm
 @{
-    Layout = "_VerticalLayout";
-    ViewData["Title"] = "الأجهزة";
-    ViewData["Direction"] = "rtl";
+    ViewBag.Title = "الأجهزة ";
+    ViewBag.SubTitle = "";
 }
 
-@section styles {
-    <!-- jstree css -->
-    <link href="~/plugins/jstree/style.min.css" rel="stylesheet" type="text/css">
-    <!-- date range picker css -->
-    <link href="~/plugins/daterangepicker/daterangepicker.css" rel="stylesheet" type="text/css">
-    <!-- datatables css -->
-    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
-    <link href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css" rel="stylesheet">
-    <!-- datatables buttons css -->
-    <link href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap5.min.css" rel="stylesheet">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
-    
-    <!-- bootstrap-select CSS -->
+@section styles
+{
+    <!-- Inline styles for YouWholesaleCategories -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css" />
-
-    <!-- UI Polish CSS -->
-    <link href="~/css/ui-polish.css" rel="stylesheet" type="text/css">
-    
-    <!-- Voucher Modal CSS -->
-    <link href="~/css/voucher-modal.css" rel="stylesheet" type="text/css">
-    
-    <!-- Payment Distribution Principle CSS -->
-    <link href="~/css/payment-distribution-principle.css" rel="stylesheet" type="text/css">
-    
-    <!-- Tabler Icons CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@@tabler/icons-webfont@2.47.0/tabler-icons.min.css">
-    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <style>
-        body[dir="rtl"] * {
-            font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        :root {
+            --bg-page: #f4f6f9;
+            --bg-card: #ffffff;
+            --border-normal: #d0d5dd;
+            --border-focus: #2563eb;
+            --border-required: #dc2626;
+            --text-label: #374151;
+            --text-muted: #6b7280;
+            --text-input: #111827;
+            --bg-input: #ffffff;
+            --bg-input-disabled: #f3f4f6;
         }
-        
-        /* تعديل الجدول لإزالة المسافة بين الرأس والمحتوى */
-        .table-bordered thead th {
-            border-bottom-width: 1px;
+        [data-bs-theme="dark"] {
+            --bg-page: #1e293b;
+            --bg-card: #2d3748;
+            --border-normal: #4a5568;
+            --border-focus: #60a5fa;
+            --border-required: #ef4444;
+            --text-label: #aab8c5;
+            --text-muted: #93a1b6;
+            --text-input: #e2e8f0;
+            --bg-input: #2d3748;
+            --bg-input-disabled: #1f2937;
         }
-        
-        .table-bordered tbody tr:first-child td {
-            border-top: none;
-        }
-        
-        .table {
-            margin-bottom: 0;
-        }
-        
-        /* Select all checkboxes styling */
-        .form-check-input:checked {
-            background-color: #1ab394;
-            border-color: #1ab394;
-        }
-        
-        /* Alert styling for better visibility */
-        .alert-warning {
-            background-color: #fff3cd;
-            border-color: #ffeaa7;
-            color: #856404;
-        }
-        
-        .alert-danger {
-            background-color: #f8d7da;
-            border-color: #f5c6cb;
-            color: #721c24;
-        }
-        
-        /* Dark mode alert adjustments */
-        [data-bs-theme="dark"] .alert-warning {
-            background-color: #664d03;
-            border-color: #7d5f04;
-            color: #ffecb5;
-        }
-        
-        [data-bs-theme="dark"] .alert-danger {
-            background-color: #721c24;
-            border-color: #842029;
-            color: #f8d7da;
-        }
-        
-        /* Tree view container */
-        #categories-tree {
-            min-height: 400px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            padding: 10px;
-        }
-        
-        /* Table card styling */
-        .table-dark-card {
-            background: #fff;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid #e5e7eb;
-            box-shadow: 0 4px 20px rgba(0,0,0,.05);
-        }
-
-        .table-dark-card table {
-            width: 100%;
-            border-collapse: collapse;
-            color: #374151;
-            font-size: 14px;
-        }
-
-        .table-dark-card thead {
-            background: linear-gradient(180deg, #f3f4f6, #e5e7eb);
-        }
-        
-        .table-dark-card thead th {
-            padding: 12px 14px;
-            text-align: center;
-            font-weight: 600;
-            color: #111827;
-            border-bottom: 1px solid #d1d5db;
-            white-space: nowrap;
-        }
-
-        .table-dark-card tbody tr {
-            background: #fff;
-            transition: background 0.2s;
-        }
-        
-        .table-dark-card tbody tr:nth-child(even) {
-            background: #f9fafb;
-        }
-        
-        .table-dark-card tbody tr:hover {
-            background: #f3f4f6;
-        }
-        
-        .table-dark-card td {
-            padding: 12px 14px;
-            text-align: center;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        .btn-more {
-            border: 1px solid #d1d5db;
-            background: transparent;
-            color: #3b82f6;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 13px;
-            cursor: pointer;
-        }
-        
-        .btn-more:hover {
-            background: #2563eb;
-            color: #fff;
-            border-color: #2563eb;
-        }
-
-        /* Dark mode table styles */
-        [data-bs-theme="dark"] .table-dark-card {
-            background: #111827;
-            border: 1px solid #1f2937;
-            box-shadow: 0 4px 20px rgba(0,0,0,.4);
-        }
-
-        [data-bs-theme="dark"] .table-dark-card table {
-            color: #e5e7eb;
-        }
-
-        [data-bs-theme="dark"] .table-dark-card thead {
-            background: linear-gradient(180deg, #1e293b, #111827);
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card thead th {
-            color: #f9fafb;
-            border-bottom: 1px solid #374151;
-        }
-
-        [data-bs-theme="dark"] .table-dark-card tbody tr {
-            background: #111827;
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card tbody tr:nth-child(even) {
-            background: #1a2234;
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card tbody tr:hover {
-            background: #1f2937;
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card td {
-            border-bottom: 1px solid #1f2937;
-        }
-
-        [data-bs-theme="dark"] .btn-more {
-            border: 1px solid #374151;
-            color: #93c5fd;
-        }
-        
-        [data-bs-theme="dark"] .btn-more:hover {
-            background: #2563eb;
-            color: #fff;
-            border-color: #2563eb;
-        }
-
-        /* Light mode pagination */
-        .pagination-dark {
-            display: flex;
-            justify-content: center;
-            margin-top: 12px;
-            gap: 4px;
-        }
-        
-        .pagination-dark button {
-            background: #f9fafb;
-            border: 1px solid #e5e7eb;
-            color: #111827;
-            padding: 6px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-        
-        .pagination-dark button.active {
-            background: #10b981;
-            border-color: #10b981;
-            color: #fff;
-        }
-        
-        .pagination-dark button:hover:not(.active) {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: #fff;
-        }
-
-        /* Dark mode pagination */
-        [data-bs-theme="dark"] .pagination-dark button {
-            background: #1e293b;
-            border: 1px solid #374151;
-            color: #f9fafb;
-        }
-        
-        [data-bs-theme="dark"] .pagination-dark button.active {
-            background: #10b981;
-            border-color: #10b981;
-        }
-        
-        [data-bs-theme="dark"] .pagination-dark button:hover:not(.active) {
-            background: #2563eb;
-            border-color: #2563eb;
-        }
-        
-        /* Modal header styling - using project's primary color */
-        .modal-header {
-            background-color: #1ab394; /* Project's primary color */
-            color: white;
-            border-bottom: 1px solid #16987e;
-        }
-        
-        /* Modal title styling */
-        .modal-header .modal-title {
-            font-weight: 500;
-            color: white;
-        }
-        
-        /* Close button styling for modal headers */
-        .modal-header .btn-close {
-            filter: invert(1) grayscale(100%) brightness(200%);
-        }
-        
-        /* Modal footer styling - using a lighter shade */
-        .modal-footer {
-            background-color: #f0f8f8; /* Light teal background */
-            border-top: 1px solid #d1e8e8;
-        }
-        
-        /* Primary buttons in modals */
-        .modal-footer .btn-primary {
-            background-color: #1ab394;
-            border-color: #1ab394;
-        }
-        
-        .modal-footer .btn-primary:hover {
-            background-color: #16987e;
-            border-color: #16987e;
-        }
-        
-        /* Form styling */
-        .v-section {
-            background: #f8f9fa;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 20px;
-            border: 1px solid #e9ecef;
-        }
-        
-        [data-bs-theme="dark"] .v-section {
-            background: #1e1f27;
-            border-color: #293036;
-        }
-        
-        .v-cap {
-            font-weight: 600;
-            margin-bottom: 15px;
-            color: #495057;
-            font-size: 16px;
-        }
-        
-        [data-bs-theme="dark"] .v-cap {
-            color: #aab8c5;
-        }
-        
-        .v-label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: 500;
-            color: #495057;
-        }
-        
-        [data-bs-theme="dark"] .v-label {
-            color: #aab8c5;
-        }
-        
-        .v-req {
-            color: #e02d2d;
-        }
-        
-        .v-input, .v-select {
-            width: 100%;
-            padding: 8px 12px;
-            border: 1px solid #ced4da;
-            border-radius: 4px;
-            background-color: #fff;
-            color: #495057;
-        }
-        
-        [data-bs-theme="dark"] .v-input, 
-        [data-bs-theme="dark"] .v-select {
-            background-color: #272832;
-            border-color: #293036;
-            color: #aab8c5;
-        }
-        
-        .v-input:focus, .v-select:focus {
-            border-color: #1ab394;
-            outline: 0;
-            box-shadow: 0 0 0 0.2rem rgba(26, 179, 148, 0.25);
-        }
-        
-        .note-highlight {
-            background-color: #e7f4f0;
-            border-left: 3px solid #1ab394;
-            padding: 8px 12px;
-            margin-top: 5px;
-            font-size: 13px;
-            border-radius: 0 4px 4px 0;
-        }
-        
-        [data-bs-theme="dark"] .note-highlight {
-            background-color: #1e3a35;
-            border-left-color: #1ab394;
-            color: #aab8c5;
-        }
-        
-        /* Fix for bootstrap-select dropdown shaking issue */
-        .bootstrap-select .dropdown-menu {
-            transform: translate3d(0, 0, 0) !important;
-            -webkit-transform: translate3d(0, 0, 0) !important;
-            -moz-transform: translate3d(0, 0, 0) !important;
-            -ms-transform: translate3d(0, 0, 0) !important;
-            -o-transform: translate3d(0, 0, 0) !important;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-        }
-        
-        /* Bootstrap Select Dropdown z-index fix */
-        .bootstrap-select .dropdown-menu {
-            z-index: 20000;
-        }
-        
-        /* Flatpickr calendar z-index fix */
-        .flatpickr-calendar {
-            z-index: 200000 !important;
-        }
-        
-        /* Allow text wrapping in table cells to prevent horizontal scrolling */
-        #categoriesTable td {
-            white-space: normal !important;
-            word-wrap: break-word;
-        }
-        
-        #categoriesTable th {
-            white-space: normal !important;
-            word-wrap: break-word;
-        }
-        
-        /* Remove table responsive wrapper horizontal scrolling */
-        .table-responsive {
-            overflow-x: hidden;
-        }
-        
-        /* Fix for dropdown positioning - remove overflow constraints */
-        #filterSection, .card, .table-responsive {
-            overflow: visible !important;
-        }
-        
-        /* Style for readonly input fields in view modal */
-        #viewCategoryModal .form-control[readonly] {
+        /* Custom styles for YouWholesaleCategories page */
+        #filterSection {
             background-color: #f8f9fa;
-            border-color: #e9ecef;
-            color: #495057;
-            opacity: 1;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
         }
         
-        [data-bs-theme="dark"] #viewCategoryModal .form-control[readonly] {
-            background-color: #272832;
+        [data-bs-theme="dark"] #filterSection {
+            background-color: #1e293b;
+        }
+        
+        #filterSection .form-label {
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+        
+        #filterSection .form-control-sm,
+        #filterSection .selectpicker {
+            font-size: 0.8rem !important;
+            padding: 0.25rem 0.5rem !important;
+            height: 30px !important;
+            line-height: 1.2 !important;
+        }
+        
+        #filterSection .input-group-sm .form-control,
+        #filterSection .input-group-sm .input-group-text {
+            height: 30px !important;
+            line-height: 1.2 !important;
+        }
+        
+        #filterSection .btn-sm {
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.6rem !important;
+        }
+        
+        #filterSection .input-group-sm .form-control,
+        #filterSection .input-group-sm .input-group-text {
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.4rem !important;
+            height: 30px !important;
+        }
+        
+        #filterSection .btn-sm {
+            font-size: 0.7rem !important;
+            padding: 0.15rem 0.5rem !important;
+            height: 26px !important;
+        }
+        
+        /* أزرار الفلترة - أصفر ونص أسود بنفس تنسيق InternetPackages */
+        #filterSection .filter-action-btns .btn {
+            background-color: #ffc107 !important;
+            border-color: #ffc107 !important;
+            color: #000000 !important;
+            font-size: 0.95rem !important;
+            font-weight: 600 !important;
+            padding: 0.5rem 1.25rem !important;
+            min-height: 38px !important;
+        }
+        #filterSection .filter-action-btns .btn:hover {
+            background-color: #e6ac00 !important;
+            border-color: #e6ac00 !important;
+            color: #000000 !important;
+        }
+        #filterSection .filter-action-btns .btn i {
+            font-size: 1rem !important;
+        }
+        [data-bs-theme="dark"] #filterSection .filter-action-btns .btn {
+            background-color: #ffc107 !important;
+            border-color: #ffc107 !important;
+            color: #000000 !important;
+        }
+        [data-bs-theme="dark"] #filterSection .filter-action-btns .btn:hover {
+            background-color: #e6ac00 !important;
+            border-color: #e6ac00 !important;
+            color: #000000 !important;
+        }
+        
+        #filterSection .d-flex.justify-content-end.gap-2.mt-3 {
+            justify-content: flex-start !important;
+            margin-top: 0.25rem !important;
+            gap: 0.3rem !important;
+        }
+        
+        /* ترتيب الأزرار والفلاتر بشكل مضغوط */
+        #filterSection .btn i {
+            margin-inline-end: 0.2rem !important;
+        }
+        
+        /* تنسيق الخلفية للتماشي مع الثيم الداكن */
+        #filterSection {
+            border-radius: 6px;
+        }
+        
+        /* Filter account tree dropdown - match form control size */
+        #filterSection .filter-account-tree .tree-dropdown .btn {
+            font-size: 0.875rem !important;
+            padding: 0.25rem 0.5rem !important;
+            min-height: 31px !important;
+        }
+        #filterSection .filter-account-tree .dropdown-menu {
+            max-height: 320px !important;
+        }
+        
+        /* Dark mode filter section */
+        [data-bs-theme="dark"] #filterSection {
+            background-color: #1e293b !important;
+            color: #fff !important;
+        }
+        
+        /* Light mode filter section */
+        [data-bs-theme="light"] #filterSection {
+            background-color: #f8f9fa !important;
+            color: #333 !important;
+        }
+        
+        /* Form controls in dark mode */
+        [data-bs-theme="dark"] #filterSection .form-control,
+        [data-bs-theme="dark"] #filterSection .selectpicker,
+        [data-bs-theme="dark"] #filterSection .input-group-text {
+            background-color: #2d3748 !important;
+            color: #e2e8f0 !important;
+            border-color: #4a5568 !important;
+        }
+        
+        /* Form controls in light mode */
+        [data-bs-theme="light"] #filterSection .form-control,
+        [data-bs-theme="light"] #filterSection .selectpicker,
+        [data-bs-theme="light"] #filterSection .input-group-text {
+            background-color: #fff !important;
+            color: #333 !important;
+            border-color: #d1d5db !important;
+        }
+        
+        /* Icon toolbar */
+        .icon-toolbar {
+            padding: 0.5rem;
+            background-color: #f8f9fa;
+            border-radius: 0.375rem;
+            margin-bottom: 1rem;
+        }
+        
+        [data-bs-theme="dark"] .icon-toolbar {
+            background-color: #1e293b;
+        }
+        
+        /* Table header styling to match Data page */
+        .table thead.thead-sm th {
+            background-color: #f8f9fa;
+            color: #495057;
+            font-weight: 600;
+            padding: 0.5rem 0.75rem;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        [data-bs-theme="dark"] .table thead.thead-sm th {
+            background-color: #1e293b;
+            color: #e9ecef;
+            border-bottom: 2px solid #293036;
+        }
+        
+        /* طباعة: إخفاء أدوات التحكم والفلاتر */
+        @@media print {
+            .icon-toolbar,
+            #filterSection { display: none !important; }
+        }
+
+        .v-fieldset {
+            border: 1.5px dashed #4dabf7;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .v-fieldset legend {
+            background-color: transparent;
+            width: auto;
+            padding: 0 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1c7ed6;
+            border: 1px dashed #4dabf7;
+            border-radius: 6px;
+            float: right;
+        }
+        [data-bs-theme="dark"] .v-fieldset {
             border-color: #293036;
+        }
+        [data-bs-theme="dark"] .v-fieldset legend {
+            color: #aab8c5;
+            border-color: #293036;
+        }
+
+        .v-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px 16px;
+        }
+
+        .v-group label {
+            font-size: 0.75rem;
+            margin-bottom: 4px;
+            display: block;
+            color: var(--text-label);
+            font-weight: 600;
+        }
+        .v-group { position: relative; }
+        [data-bs-theme="dark"] .v-group label {
             color: #aab8c5;
         }
-        
-        /* Style for checkboxes in table */
-        .table th input[type="checkbox"],
-        .table td input[type="checkbox"] {
+
+        .v-group label span { color: var(--border-required); font-weight: 700; margin-inline-start: 2px; }
+        .v-inline { display: flex; gap: 6px; }
+
+        .v-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #495057;
+            margin-top: 10px;
+        }
+
+        /* nz-select mock styles */
+        .nz-select-mock { display: flex; align-items: center; justify-content: space-between; padding-inline: 12px; cursor: pointer; }
+
+        .nz-select-mock:hover {
+            border-color: #4096ff;
+        }
+
+        .nz-select-mock .nz-placeholder { color: var(--text-muted); }
+        .nz-select-mock.selected .nz-placeholder { color: var(--text-input); font-weight: 500; }
+
+        .nz-select-mock i {
+            font-size: 0.7rem;
+        }
+
+        [data-bs-theme="dark"] .nz-select-mock { background-color: #2d3748; border-color: #4a5568; color: #aab8c5; }
+        .voucher-modal .form-control:focus,
+        .voucher-modal .form-select:focus,
+        .nz-select-mock:focus,
+        .nz-select-mock.selected { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+        .voucher-modal .form-control:disabled,
+        .voucher-modal .form-select:disabled { background-color: var(--bg-input-disabled); color: var(--text-muted); border-color: #e5e7eb; cursor: not-allowed; }
+        .v-fieldset { border: 1.5px solid #c7d2fe; background-color: #f8fafc; }
+        .v-fieldset legend { background-color: #eef2ff; color: #1e40af; font-weight: 600; }
+
+        .nz-dropdown {
+            position: absolute;
+            width: 100%;
+            max-height: 260px;
+            background: #fff;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            margin-top: 4px;
+            z-index: 1055;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .nz-search {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #eee;
+            padding: 8px 10px;
+            font-size: 13px;
+            outline: none;
+        }
+        .nz-options {
+            list-style: none;
+            padding: 0;
             margin: 0;
-            vertical-align: middle;
+            max-height: 200px;
+            overflow-y: auto;
         }
-        
-        /* Style for select all checkbox in header */
-        #selectAll {
-            transform: scale(1.2);
-        }
-        
-        /* Bootstrap Select RTL Support */
-        .bootstrap-select .dropdown-menu {
-            text-align: right;
-        }
-        
-        /* Additional enhancements for better visibility in both modes */
-        .bootstrap-select.btn-group .dropdown-toggle .filter-option {
-            color: inherit;
-        }
-        
-        .bootstrap-select .dropdown-menu li a span.text {
-            display: block;
+        .nz-options li {
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
             overflow: hidden;
             text-overflow: ellipsis;
         }
-        
-        [data-bs-theme="dark"] .bootstrap-select .dropdown-header {
-            color: #aab8c5;
-            background-color: #1e1f27;
+        .nz-options li:hover {
+            background: #e6f4ff;
+        }
+        .nz-options li.active {
+            background: #bae0ff;
+        }
+        .nz-empty {
+            padding: 16px;
+            text-align: center;
+            font-size: 13px;
+            color: #999;
+        }
+        .voucher-modal .nz-dropdown {
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+            left: 0;
+            right: 0;
+            box-sizing: border-box;
+        }
+        .voucher-modal .v-group label {
+            font-size: 0.85rem !important;
+            font-weight: 700 !important;
+            color: #111827 !important;
+            margin-bottom: 6px;
+        }
+        [data-bs-theme="dark"] .voucher-modal .v-group label {
+            color: #f1f5f9 !important;
+        }
+        [data-bs-theme="dark"] .nz-dropdown {
+            background-color: var(--bg-card);
+            border-color: var(--border-normal);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+        }
+        [data-bs-theme="dark"] .nz-search {
+            background-color: var(--bg-input);
+            color: var(--text-input);
+            border-bottom-color: var(--border-normal);
+        }
+        [data-bs-theme="dark"] .nz-options li:hover {
+            background: #334155;
+        }
+        [data-bs-theme="dark"] .nz-empty {
+            color: var(--text-muted);
+        }
+        [data-bs-theme="dark"] .v-fieldset {
+            background-color: #1f2937;
+            border-color: var(--border-normal);
+        }
+        [data-bs-theme="dark"] .v-fieldset legend {
+            background-color: #0f172a;
+            color: var(--text-label);
         }
         
-        .bootstrap-select .dropdown-header {
-            background-color: #f8f9fa;
-            color: #495057;
-        }
-        
-        /* Fix for select arrow in dark mode */
-        [data-bs-theme="dark"] .bootstrap-select .dropdown-toggle::after {
-            border-top-color: #aab8c5;
-        }
-        
-        /* Ensure proper contrast for disabled options */
-        .bootstrap-select .dropdown-menu > .disabled > a {
-            color: #6c757d;
-            background-color: transparent;
-        }
-        
-        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu > .disabled > a {
-            color: #6c757d;
-        }
-        
-        /* Fix for select text visibility in dark mode modals */
-        [data-bs-theme="dark"] .modal-content .bootstrap-select .filter-option {
-            color: #aab8c5;
-        }
-        
-        .modal-content .bootstrap-select .filter-option {
-            color: #495057;
-        }
-        
-        /* Additional fixes for select box visibility */
-        .modal-content .selectpicker {
-            width: 100%;
-        }
-        
-        [data-bs-theme="dark"] .modal-content .selectpicker {
-            background-color: #272832;
-            border-color: #293036;
-            color: #aab8c5;
-        }
-        
-        /* View Category Modal specific styling */
-        .form-control-plaintext {
-            color: #495057;
-            border: none;
-            background-color: transparent;
-            padding: 8px 12px;
-        }
-        
-        [data-bs-theme="dark"] .form-control-plaintext {
-            color: #aab8c5;
-        }
-        
-        /* Card styling in View Category Modal */
-        .card {
+        /* ===============================
+           Fix bootstrap-select dark mode
+           =============================== */
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle {
+            background-color: #2d3748 !important;   /* نفس خلفية input */
+            color: #e5e7eb !important;              /* لون النص */
+            border: 1.5px solid #4a5568 !important; /* نفس حدود input */
             border-radius: 8px;
-            overflow: hidden;
         }
         
-        .card-header {
-            font-weight: 600;
+        /* النص placeholder */
+        [data-bs-theme="dark"] 
+        .bootstrap-select .filter-option-placeholder {
+            color: #9ca3af !important;
         }
         
-        [data-bs-theme="dark"] .card {
-            background-color: #1e1f27;
-            border-color: #293036;
+        /* عند التركيز */
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle:focus,
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle.show {
+            border-color: #60a5fa !important;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
         }
         
-        [data-bs-theme="dark"] .card-header {
-            background-color: #1e1f27;
-            border-color: #293036;
+        /* القائمة المنسدلة */
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu {
+            background-color: #1f2937;
+            color: #e5e7eb;
+            border: 1px solid #374151;
         }
         
-        /* DataTables Buttons Styling */
-        .dt-buttons .btn {
-            margin-right: 5px;
-            margin-bottom: 5px;
-        }
-        
-        .dt-button-collection {
-            background-color: #fff;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            box-shadow: 0 6px 12px rgba(0,0,0,.175);
-        }
-        
-        [data-bs-theme="dark"] .dt-button-collection {
-            background-color: #1e1f27;
-            border: 1px solid #293036;
-            box-shadow: 0 6px 12px rgba(0,0,0,.4);
-        }
-        
-        .dt-button-collection .dropdown-item {
-            padding: 8px 15px;
-        }
-        
-        [data-bs-theme="dark"] .dt-button-collection .dropdown-item {
-            color: #aab8c5;
-        }
-        
-        [data-bs-theme="dark"] .dt-button-collection .dropdown-item:hover {
-            background-color: #16987e;
-            color: #fff;
-        }
-        
-        /* Ensure buttons are visible in both modes */
-        .dt-buttons .btn-outline-secondary {
-            color: #6c757d;
-            border-color: #6c757d;
-        }
-        
-        .dt-buttons .btn-outline-secondary:hover {
-            background-color: #6c757d;
-            color: #fff;
-        }
-        
-        [data-bs-theme="dark"] .dt-buttons .btn-outline-secondary {
-            color: #aab8c5;
-            border-color: #aab8c5;
-        }
-        
-        [data-bs-theme="dark"] .dt-buttons .btn-outline-secondary:hover {
-            background-color: #16987e;
-            color: #fff;
-            border-color: #16987e;
-        }
-        
-        /* DataTables buttons container styling */
-        #datatables-buttons-container .dt-buttons {
-            display: inline-block;
-            margin-right: 5px;
-        }
-        
-        #datatables-buttons-container .btn {
-            margin-right: 5px;
-            margin-bottom: 0;
-        }
-        
-        /* Bootstrap Select Styling for Filter Section */
-        .bootstrap-select .dropdown-menu {
-            max-height: 200px;
-        }
-        
-        .bootstrap-select .dropdown-toggle {
-            padding: 0.25rem 0.5rem;
-            font-size: 0.875rem;
-        }
-        
-        [data-bs-theme="dark"] .bootstrap-select .dropdown-toggle {
-            background-color: #272832;
-            border-color: #293036;
-            color: #aab8c5;
-        }
-        
-        [data-bs-theme="dark"] .bootstrap-select .dropdown-toggle:focus {
-            border-color: #16987e;
-            box-shadow: 0 0 0 0.2rem rgba(22, 152, 126, 0.25);
-        }
-        
-        /* خلفية قسم الفلترة - الوضع النهاري */
-        #filterSection {
-            background-color: #ffffff;   /* أبيض نقاء */
-            border-radius: 10px;
-            padding: 16px;
-            border: 1px solid #e5e7eb;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
-        }
-        
-        /* حقول الإدخال - الوضع النهاري */
-        #filterSection .form-control {
-            background-color: #ffffff;   /* أبيض */
-            border: 1px solid #d1d5db;   /* حدود رمادية فاتحة */
-            color: #111827;              /* خط داكن */
-            border-radius: 6px;
-            padding: 8px 10px;
-            transition: all 0.2s ease-in-out;
-            font-weight: 500;
-        }
-        
-        /* عند التركيز - الوضع النهاري */
-        #filterSection .form-control:focus {
-            background-color: #ffffff;
-            border-color: #1ab394;       /* أخضر سماوي */
-            box-shadow: 0 0 0 0.25rem rgba(26, 179, 148, 0.2);
-            color: #111827;
-        }
-        
-        /* Placeholder - الوضع النهاري */
-        #filterSection .form-control::placeholder {
-            color: #9ca3af; /* رمادي فاتح */
-            opacity: 1;
-        }
-        
-        /* الأزرار - الوضع النهاري */
-        #filterSection .btn {
-            border-radius: 6px;
-            font-weight: 600;
-            transition: all 0.2s ease-in-out;
-            padding: 6px 12px;
-        }
-        
-        /* زر أساسي (بحث مثلاً) - الوضع النهاري */
-        #filterSection .btn-primary {
-            background-color: #1ab394; /* أخضر سماوي */
-            border: none;
-            color: #fff;
-        }
-        #filterSection .btn-primary:hover {
-            background-color: #16987e;
-        }
-        
-        /* زر ثانوي - الوضع النهاري */
-        #filterSection .btn-secondary {
-            background-color: #6b7280; /* رمادي متوسط */
-            border: none;
-            color: #fff;
-        }
-        #filterSection .btn-secondary:hover {
-            background-color: #4b5563;
-        }
-        
-        /* زر معلومات - الوضع النهاري */
-        #filterSection .btn-info {
-            background-color: #3b82f6; /* أزرق سماوي */
-            border: none;
-            color: #fff;
-        }
-        #filterSection .btn-info:hover {
-            background-color: #2563eb;
-        }
-        
-        /* زر نجاح - الوضع النهاري */
-        #filterSection .btn-success {
-            background-color: #10b981; /* أخضر سعادة */
-            border: none;
-            color: #fff;
-        }
-        #filterSection .btn-success:hover {
-            background-color: #059669;
-        }
-        
-        /* خلفية قسم الفلترة - الوضع المظلم */
-        [data-bs-theme="dark"] #filterSection {
-            background-color: #111827;   /* غامق أنعم */
-            border-radius: 10px;
-            padding: 16px;
-        }
-        
-        /* حقول الإدخال - الوضع المظلم */
-        [data-bs-theme="dark"] #filterSection .form-control {
-            background-color: #1f2937;   /* رمادي داكن ناعم */
-            border: 1px solid #374151;   /* حدود أنعم */
-            color: #f3f4f6;              /* خط فاتح */
-            border-radius: 6px;
-            padding: 8px 10px;
-            transition: all 0.2s ease-in-out;
-        }
-        
-        /* عند التركيز - الوضع المظلم */
-        [data-bs-theme="dark"] #filterSection .form-control:focus {
-            background-color: #111827;   /* يغمق قليلاً */
-            border-color: #06b6d4;       /* أزرق سماوي */
-            box-shadow: 0 0 6px rgba(6, 182, 212, 0.4);
-            color: #fff;
-        }
-        
-        /* Placeholder - الوضع المظلم */
-        [data-bs-theme="dark"] #filterSection .form-control::placeholder {
-            color: #9ca3af; /* رمادي فاتح */
-            opacity: 0.85;
-        }
-        
-        /* الأزرار - الوضع المظلم */
-        [data-bs-theme="dark"] #filterSection .btn {
-            border-radius: 6px;
-            font-weight: 500;
-            transition: all 0.2s ease-in-out;
-        }
-        
-        /* زر أساسي (بحث مثلاً) - الوضع المظلم */
-        [data-bs-theme="dark"] #filterSection .btn-primary {
-            background-color: #06b6d4; /* أزرق سماوي */
-            border: none;
-            color: #fff;
-        }
-        [data-bs-theme="dark"] #filterSection .btn-primary:hover {
-            background-color: #0891b2;
-        }
-        
-        /* زر ثانوي - الوضع المظلم */
-        [data-bs-theme="dark"] #filterSection .btn-secondary {
-            background-color: #374151; /* رمادي متوسط */
-            border: none;
+        /* عناصر القائمة */
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li a {
             color: #e5e7eb;
         }
-        [data-bs-theme="dark"] #filterSection .btn-secondary:hover {
-            background-color: #4b5563;
+        
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li a:hover,
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li.active a {
+            background-color: #334155;
+            color: #ffffff;
         }
         
-        /* Fix for DataTables column selection - remove ALL selection effects */
-        table.dataTable tbody > tr.selected,
-        table.dataTable tbody > tr > .selected,
-        table.dataTable tbody > tr.selected > td,
-        table.dataTable tbody > tr > .selected > td {
-            background-color: transparent !important;
-            outline: none !important;
-            box-shadow: none !important;
+        /* Pagination styling */
+        .pagination-compact .pagination {
+            gap: 4px;
         }
-        
-        table.dataTable.stripe tbody > tr.odd.selected,
-        table.dataTable.stripe tbody > tr.odd > .selected,
-        table.dataTable.display tbody > tr.odd.selected,
-        table.dataTable.display tbody > tr.odd > .selected,
-        table.dataTable.stripe tbody > tr.odd.selected > td,
-        table.dataTable.stripe tbody > tr.odd > .selected > td,
-        table.dataTable.display tbody > tr.odd.selected > td,
-        table.dataTable.display tbody > tr.odd > .selected > td {
-            background-color: #f9fafb !important;
+
+        .pagination-compact .page-link {
+            border-radius: 6px !important;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            color: #0d6efd;
+            background-color: transparent;
+            border: 1px solid #dee2e6;
         }
-        
-        [data-bs-theme="dark"] table.dataTable.stripe tbody > tr.odd.selected,
-        [data-bs-theme="dark"] table.dataTable.stripe tbody > tr.odd > .selected,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.odd.selected,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.odd > .selected,
-        [data-bs-theme="dark"] table.dataTable.stripe tbody > tr.odd.selected > td,
-        [data-bs-theme="dark"] table.dataTable.stripe tbody > tr.odd > .selected > td,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.odd.selected > td,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.odd > .selected > td {
-            background-color: #1a2234 !important;
+
+        .pagination-compact .page-item.active .page-link {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            color: #fff;
+            font-weight: bold;
         }
-        
-        table.dataTable tbody > tr.even.selected,
-        table.dataTable tbody > tr.even > .selected,
-        table.dataTable.display tbody > tr.even.selected,
-        table.dataTable.display tbody > tr.even > .selected,
-        table.dataTable tbody > tr.even.selected > td,
-        table.dataTable tbody > tr.even > .selected > td,
-        table.dataTable.display tbody > tr.even.selected > td,
-        table.dataTable.display tbody > tr.even > .selected > td {
-            background-color: #ffffff !important;
-        }
-        
-        [data-bs-theme="dark"] table.dataTable tbody > tr.even.selected,
-        [data-bs-theme="dark"] table.dataTable tbody > tr.even > .selected,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.even.selected,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.even > .selected,
-        [data-bs-theme="dark"] table.dataTable tbody > tr.even.selected > td,
-        [data-bs-theme="dark"] table.dataTable tbody > tr.even > .selected > td,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.even.selected > td,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.even > .selected > td {
-            background-color: #111827 !important;
-        }
-        
-        /* Remove ALL focus and hover effects on table headers */
-        table.dataTable thead th,
-        table.dataTable thead td {
-            outline: none !important;
-            box-shadow: none !important;
-        }
-        
-        table.dataTable thead th:focus,
-        table.dataTable thead td:focus,
-        table.dataTable thead th:active,
-        table.dataTable thead td:active {
-            outline: none !important;
-            box-shadow: none !important;
-            background-color: inherit !important;
-        }
-        
-        /* Remove ALL focus and hover effects on table cells */
-        table.dataTable tbody td,
-        table.dataTable tbody th {
-            outline: none !important;
-            box-shadow: none !important;
-        }
-        
-        table.dataTable tbody td:focus,
-        table.dataTable tbody th:focus,
-        table.dataTable tbody td:active,
-        table.dataTable tbody th:active {
-            outline: none !important;
-            box-shadow: none !important;
-            background-color: inherit !important;
-        }
-        
-        /* Remove column sorting arrows highlight */
-        table.dataTable thead .sorting,
-        table.dataTable thead .sorting_asc,
-        table.dataTable thead .sorting_desc,
-        table.dataTable thead .sorting_asc_disabled,
-        table.dataTable thead .sorting_desc_disabled {
-            outline: none !important;
-            box-shadow: none !important;
-        }
-        
-        /* Remove any selection background */
-        table.dataTable tbody tr:hover,
-        table.dataTable tbody tr:hover td {
-            background-color: inherit !important;
-        }
-        
-        /* Ensure our custom hover still works */
-        .table-dark-card tbody tr:hover {
-            background: #f3f4f6 !important;
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card tbody tr:hover {
-            background: #1f2937 !important;
-        }
-        
-        /* Bootstrap Select Dropdown z-index fix */
-        .bootstrap-select .dropdown-menu {
-            z-index: 20000;
-        }
-        
-        /* Flatpickr calendar z-index fix */
-        .flatpickr-calendar {
-            z-index: 200000 !important;
-        }
-        
-        /* Allow text wrapping in table cells to prevent horizontal scrolling */
-        #categoriesTable td {
-            white-space: normal !important;
-            word-wrap: break-word;
-        }
-        
-        #categoriesTable th {
-            white-space: normal !important;
-            word-wrap: break-word;
-        }
-        
-        /* Remove table responsive wrapper horizontal scrolling */
-        .table-responsive {
-            overflow-x: hidden;
-        }
-        
-        /* Fix for dropdown positioning - remove overflow constraints */
-        #filterSection, .card, .table-responsive {
-            overflow: visible !important;
-        }
-        
-        /* Style for disabled top action buttons */
-        .btn-outline-primary.disabled,
-        .btn-outline-info.disabled {
+
+        .pagination-compact .page-item.disabled .page-link {
             opacity: 0.5;
             cursor: not-allowed;
         }
-        
-        /* CKEditor validation styles */
-        .ck-editor.is-invalid .ck-editor__editable {
-            border-color: #e02d2d !important;
-            box-shadow: 0 0 0 0.2rem rgba(224, 45, 45, 0.25) !important;
+
+        .pagination-compact .page-link:hover {
+            background-color: rgba(13,110,253,.1);
         }
-    </style>
+
+        /* Dark mode */
+        [data-bs-theme="dark"] .pagination-compact .page-link {
+            color: #9ec5fe;
+            border-color: #334155;
+        }
+
+        [data-bs-theme="dark"] .pagination-compact .page-item.active .page-link {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
+        }
+
+        [data-bs-theme="dark"] .pagination-compact .page-link:hover {
+            background-color: rgba(37,99,235,.2);
+        }
+
+        /* أبعاد نافذة شركات النقل مطابقة لشركات الحوالات */
+        #addCompanyModal .modal-dialog {
+            max-width: 95%;
+            width: 1200px;
+            min-height: 580px;
+        }
+        #addCompanyModal .modal-content {
+            min-height: 580px;
+        }
+        #addCompanyModal .modal-body {
+            padding: 1.5rem 2rem;
+            min-height: 420px;
+        }
+        #addCompanyModal .modal-header {
+            padding: 1rem 1.5rem;
+            background-color: #1ab394;
+            color: #fff;
+            border-bottom: 1px solid #16987e;
+        }
+        #addCompanyModal .modal-header .modal-title {
+            color: #fff;
+        }
+        #addCompanyModal .modal-header .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+        [data-bs-theme="dark"] #addCompanyModal .modal-header {
+            border-bottom-color: rgba(255,255,255,.08);
+        }
+        #addCompanyModal .modal-footer {
+            padding: 1rem 1.5rem;
+        }
+  </style>
 }
+ 
 
-<!-- Filter toggle button -->
-<div class="mb-2">
-    <button id="toggleFilters" type="button" class="btn btn-primary">
-        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
-    </button>
-</div>
+<div class="container-fluid">
 
-<!-- Filter section -->
-<div class="card mb-3" id="filterSection" style="display: none;">
-    <div class="card-body p-2">
-        <!-- Filter fields in grid layout (side by side) -->
-        <div class="row g-2 mb-2">
-            <div class="col-md">
-                <input type="text" class="form-control form-control-sm" placeholder="الرقم" id="filter-id">
-            </div>
-            <div class="col-md">
-                <input type="text" class="form-control form-control-sm" placeholder="اسم الجهاز" id="filter-device-name">
-            </div>
-            <div class="col-md">
-                <input type="text" class="form-control form-control-sm" placeholder="رقم الجوال" id="filter-mobile-number">
-            </div>
-            <div class="col-md">
-                <select class="selectpicker form-control form-control-sm" id="filter-records" data-live-search="true" title="اختر السجلات">
-                    <option value="10">10</option>
-                    <option value="20">20</option>
-                    <option value="50">50</option>
-                    <option value="100">100</option>
-                </select>
-            </div>
-        </div>
-        
-        <!-- Unified action buttons -->
-        <div class="row g-2">
-            <div class="col">
-                <button type="button" class="btn btn-secondary btn-sm" id="resetFilters">إعادة تعيين</button>
-                <button type="button" class="btn btn-primary btn-sm" id="applyFilters">بحث</button>
-                <!-- DataTables buttons will be inserted here by JavaScript -->
-                <div class="d-inline-block" id="datatables-buttons-container"></div>
-            </div>
+    @await Html.PartialAsync("~/Views/Shared/Partials/_PageTitle.cshtml")
+
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header justify-content-between">
+                    <h4 class="card-title"></h4>
+                </div>
+
+                <!-- Filter toggle button -->
+                <div class="mb-2">
+                    <button id="toggleFilters" type="button" class="btn btn-primary">
+                        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
+                    </button>
+                </div>
+
+                <!-- قسم الفلاتر -->
+                <div class="card shadow-sm mb-3" id="filterSection" style="display: none;">
+                  <div class="card-body p-4">
+                    <form id="filtersForm" class="row g-3 align-items-center">
+                      @Html.AntiForgeryToken()
+                      <div class="col-md-2">
+                        <label for="filter-id" class="form-label mb-1">الرقم</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-id" placeholder="الرقم">
+                      </div>
+                      <div class="col-md-3">
+                        <label for="filter-deviceName" class="form-label mb-1">اسم الجهاز</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-deviceName" placeholder="اسم الجهاز">
+                      </div>
+                      <div class="col-md-3">
+                        <label for="filter-mobileNumber" class="form-label mb-1">رقم الجوال</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-mobileNumber" placeholder="77xxxxxxx">
+                      </div>
+                      <div class="col-md-4">
+                        <label for="filter-deviceNumber" class="form-label mb-1">رقم الجهاز</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-deviceNumber" placeholder="SN / IMEI">
+                      </div>
+                      <div class="col-md-3">
+                        <label for="filter-deviceType" class="form-label mb-1">النوع</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-deviceType" placeholder="نوع الجهاز">
+                      </div>
+                      <div class="col-md-2">
+                        <label for="filter-isWorking" class="form-label mb-1">يعمل</label>
+                        <select class="selectpicker form-control form-control-sm" id="filter-isWorking" title="الكل">
+                          <option value="">الكل</option>
+                          <option value="true">نعم</option>
+                          <option value="false">لا</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label class="form-label mb-1 d-block">الرصيد</label>
+                        <div class="input-group input-group-sm">
+                          <span class="input-group-text">من</span>
+                          <input type="number" step="0.01" class="form-control" id="filter-balanceMin" placeholder="0">
+                          <span class="input-group-text">إلى</span>
+                          <input type="number" step="0.01" class="form-control" id="filter-balanceMax" placeholder="∞">
+                        </div>
+                      </div>
+                      <div class="col-md-2">
+                        <label for="filter-status" class="form-label mb-1">الحالة</label>
+                        <select class="selectpicker form-control form-control-sm" id="filter-status" title="الكل">
+                          <option value="">الكل</option>
+                          <option value="1">نشط</option>
+                          <option value="0">معطل</option>
+                        </select>
+                      </div>
+                      <div class="col-md-1">
+                        <label for="filter-records" class="form-label mb-1">السجلات</label>
+                        <select class="selectpicker form-control form-control-sm" id="filter-records" title="عدد">
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                            <option value="30" selected>30</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                      </div>
+                      <div class="col-12 mt-3 pt-3 border-top border-secondary">
+                        <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 filter-action-btns">
+                          <button type="button" class="btn px-4 py-2" id="applyFilters"><i class="fa fa-search me-1"></i>بحث</button>
+                          <button type="button" class="btn px-4 py-2" id="printResults"><i class="fa fa-print me-1"></i>طباعة</button>
+                          <button type="button" class="btn px-4 py-2" id="exportExcel"><i class="fa fa-file-excel me-1"></i>تصدير إكسل</button>
+                          <button type="reset" class="btn px-4 py-2" id="resetFilters"><i class="fa fa-rotate-left me-1"></i>إعادة تعيين</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
+                <!-- شريط الأيقونات -->
+                <div class="icon-toolbar d-flex flex-wrap gap-2 p-2 border rounded bg-light shadow-sm">
+
+                  <button class="btn btn-secondary btn-sm" title="تحديد الكل"><i class="fa fa-square-check"></i></button>
+
+                  <button class="btn btn-danger btn-sm" title="حذف"><i class="fa fa-trash"></i></button>
+
+                  <button class="btn btn-success btn-sm" title="إضافة" type="button" data-bs-toggle="modal" data-bs-target="#addCompanyModal"><i class="fa fa-circle-plus"></i></button>
+
+                  <button class="btn btn-primary btn-sm" title="مشاهدة"><i class="fa fa-eye"></i></button>
+
+                  <button class="btn btn-warning btn-sm" title="تحديث"><i class="fa fa-pencil"></i></button>
+
+                </div>
+
+                <div class="card-body">
+                    <div class="table-wrapper">
+                    <table id="devicesTable" class="table table-striped align-middle mb-0 table-condensed" style="width:100%" dir="rtl">
+                        <thead class="thead-sm text-uppercase fs-xxs">
+                            <tr>
+                                <th>الرقم</th>
+                                <th>اسم الجهاز</th>
+                                <th>رقم الجوال</th>
+                                <th>رقم الجهاز</th>
+                                <th>النوع</th>
+                                <th>يعمل</th>
+                                <th>الرصيد</th>
+                                <th>الحالة</th>
+                                <th style="width: 100px; text-align: center;">المزيد</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    </div>
+                    <div class="row align-items-center mt-2 w-100 mx-0">
+                        <div class="col-md-12 text-center">
+                            <nav id="pagination" class="pagination-compact" dir="ltr"></nav>
+                        </div>
+                    </div>
+                </div> <!-- end card-body-->
+            </div> <!-- end card-->
         </div>
     </div>
+
 </div>
-
-<!-- Action buttons -->
-<div class="mb-3">
-    <div class="d-flex gap-2 flex-wrap">
-        <a href="#" class="btn btn-sm btn-outline-danger" title="حذف">
-            <i class="ti ti-trash"></i>
-        </a>
-        <a href="#" class="btn btn-sm btn-outline-success" title="إضافة" data-bs-toggle="modal" data-bs-target="#addDeviceModal">
-            <i class="ti ti-plus"></i>
-        </a>
-        <a href="#" class="btn btn-sm btn-outline-primary" title="تعديل" id="topEditButton">
-            <i class="ti ti-pencil"></i>
-        </a>
-        <a href="#" class="btn btn-sm btn-outline-info" title="مشاهدة" id="topViewButton">
-            <i class="ti ti-eye"></i>
-        </a>
-    </div>
-</div>
-
-<div class="card">
-    <div class="card-header">
-        <div class="d-flex align-items-center">
-            <h5 class="card-title mb-0 fw-bold">@ViewData["Title"]</h5>
-            <div class="me-auto">
-                <!-- Refresh button -->
-                <button type="button" class="btn btn-sm btn-outline-secondary ms-2" id="refreshBtn" title="تحديث">
-                    <i class="ti ti-refresh"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-    <div class="card-body">
-        <div class="table-responsive">
-            <table id="categoriesTable" class="table table-striped table-bordered dt-responsive nowrap w-100">
-                <thead>
-                    <tr>
-                        <th class="text-center" width="40px">
-                            <div class="form-check"><input type="checkbox" class="form-check-input" id="selectAll"></div>
-                        </th>
-                        <th>الرقم</th>
-                        <th>اسم الجهاز</th>
-                        <th>رقم الجوال</th>
-                        <th>رقم الجهاز</th>
-                        <th>النوع</th>
-                        <th>يعمل</th>
-                        <th>الرصيد</th>
-                        <th>الحالة</th>
-                        <th style="width: 100px; text-align: center;">المزيد</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var device in Model.Devices)
-                    {
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input category-checkbox" value="@device.Id"></div>
-                        </td>
-                        <td>@device.Id</td>
-                        <td>@device.DeviceName</td>
-                        <td>@device.MobileNumber</td>
-                        <td>@device.DeviceNumber</td>
-                        <td>@device.DeviceType</td>
-                        <td>@(device.IsWorking ? "نعم" : "لا")</td>
-                        <td>@device.Balance.ToString("C")</td>
-                        <td>@(device.Status == 1 ? "نشط" : "غير نشط")</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="ti ti-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="ti ti-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="ti ti-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
-
-<!-- Add Device Modal -->
-<div class="modal fade" id="addDeviceModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-scrollable">
-    <div class="modal-content" dir="rtl">
-
-      <!-- الهيدر -->
-      <div class="modal-header">
-        <h5 class="modal-title">الأجهزة</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="اغلاق"></button>
-      </div>
-
-      <!-- النموذج -->
-      <form id="addDeviceForm">
-        <div class="modal-body">
-          <div class="container-fluid">
-            <div class="row">
-              <!-- Left Column -->
-              <div class="col-md-6">
-                <!-- اسم الجهاز* -->
-                <div class="mb-3">
-                  <label for="deviceName" class="form-label fw-bold">اسم الجهاز <span class="text-danger">*</span></label>
-                  <input type="text" id="deviceName" name="deviceName" class="form-control" placeholder="اسم الجهاز" required>
-                </div>
-
-                <!-- رقم الجوال* -->
-                <div class="mb-3">
-                  <label for="mobileNumber" class="form-label fw-bold">رقم الجوال <span class="text-danger">*</span></label>
-                  <input type="text" id="mobileNumber" name="mobileNumber" class="form-control" placeholder="رقم الجوال" required>
-                </div>
-
-                <!-- رقم الجهاز* -->
-                <div class="mb-3">
-                  <label for="deviceNumber" class="form-label fw-bold">رقم الجهاز <span class="text-danger">*</span></label>
-                  <input type="text" id="deviceNumber" name="deviceNumber" class="form-control" placeholder="رقم الجهاز" required>
-                </div>
-
-                <!-- الرقم التسلسلي* -->
-                <div class="mb-3">
-                  <label for="serialNumber" class="form-label fw-bold">الرقم التسلسلي <span class="text-danger">*</span></label>
-                  <input type="text" id="serialNumber" name="serialNumber" class="form-control" placeholder="الرقم التسلسلي" required>
-                </div>
-
-                <!-- نوع الجهاز* -->
-                <div class="mb-3">
-                  <label for="deviceType" class="form-label fw-bold">نوع الجهاز <span class="text-danger">*</span></label>
-                  <input type="text" id="deviceType" name="deviceType" class="form-control" placeholder="نوع الجهاز" required>
-                </div>
-
-                <!-- الحساب* -->
-                <div class="mb-3">
-                  <label for="account" class="form-label fw-bold">الحساب <span class="text-danger">*</span></label>
-                  <input type="text" id="account" name="account" class="form-control" placeholder="الحساب" required>
-                </div>
-
-                <!-- الشبكة* -->
-                <div class="mb-3">
-                  <label for="network" class="form-label fw-bold">الشبكة <span class="text-danger">*</span></label>
-                  <input type="text" id="network" name="network" class="form-control" placeholder="الشبكة" required>
-                </div>
-
-                <!-- رمز الشريحة* -->
-                <div class="mb-3">
-                  <label for="simCode" class="form-label fw-bold">رمز الشريحة <span class="text-danger">*</span></label>
-                  <input type="text" id="simCode" name="simCode" class="form-control" placeholder="رمز الشريحة" required>
-                </div>
-              </div>
-
-              <!-- Right Column -->
-              <div class="col-md-6">
-                <!-- يعمل -->
-                <div class="mb-3">
-                  <label class="form-label fw-bold">يعمل</label>
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="isWorking" id="isWorkingYes" value="1" checked>
-                    <label class="form-check-label" for="isWorkingYes">نعم</label>
-                  </div>
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="isWorking" id="isWorkingNo" value="0">
-                    <label class="form-check-label" for="isWorkingNo">لا</label>
-                  </div>
-                </div>
-
-                <!-- مشغول -->
-                <div class="mb-3">
-                  <label class="form-label fw-bold">مشغول</label>
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="isBusy" id="isBusyYes" value="1">
-                    <label class="form-check-label" for="isBusyYes">نعم</label>
-                  </div>
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="isBusy" id="isBusyNo" value="0" checked>
-                    <label class="form-check-label" for="isBusyNo">لا</label>
-                  </div>
-                </div>
-
-                <!-- رقم الطابور -->
-                <div class="mb-3">
-                  <label for="queueNumber" class="form-label fw-bold">رقم الطابور</label>
-                  <input type="number" id="queueNumber" name="queueNumber" class="form-control" placeholder="رقم الطابور">
-                </div>
-
-                <!-- الحد الأدنى للمبلغ -->
-                <div class="mb-3">
-                  <label for="minAmount" class="form-label fw-bold">الحد الأدنى للمبلغ</label>
-                  <input type="number" id="minAmount" name="minAmount" class="form-control" placeholder="الحد الأدنى للمبلغ" step="0.01">
-                </div>
-
-                <!-- التغطية -->
-                <div class="mb-3">
-                  <label for="coverage" class="form-label fw-bold">التغطية</label>
-                  <input type="text" id="coverage" name="coverage" class="form-control" placeholder="التغطية">
-                </div>
-
-                <!-- تاريخ الشراء -->
-                <div class="mb-3">
-                  <label for="purchaseDate" class="form-label fw-bold">تاريخ الشراء</label>
-                  <input type="date" id="purchaseDate" name="purchaseDate" class="form-control">
-                </div>
-
-                <!-- تاريخ انتهاء الضمان -->
-                <div class="mb-3">
-                  <label for="warrantyExpiryDate" class="form-label fw-bold">تاريخ انتهاء الضمان</label>
-                  <input type="date" id="warrantyExpiryDate" name="warrantyExpiryDate" class="form-control">
-                </div>
-
-                <!-- الحالة -->
-                <div class="mb-3">
-                  <label class="form-label fw-bold">الحالة</label>
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="status" id="statusActive" value="1" checked>
-                    <label class="form-check-label" for="statusActive">نشط</label>
-                  </div>
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="status" id="statusInactive" value="0">
-                    <label class="form-check-label" for="statusInactive">غير نشط</label>
-                  </div>
-                </div>
-
-                <!-- ملاحظات -->
-                <div class="mb-3">
-                  <label for="notes" class="form-label fw-bold">ملاحظات</label>
-                  <textarea id="notes" name="notes" class="form-control" rows="3" placeholder="ملاحظات"></textarea>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- الفوتر -->
-        <div class="modal-footer">
-          <small class="text-muted me-auto">الحقول بعلامة <span class="v-req">*</span> مطلوبة</small>
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
-          <button type="submit" class="btn btn-primary">
-            <i class="ti ti-check me-1"></i>حفظ
-          </button>
-        </div>
-      </form>
-
-    </div>
-  </div>
-</div>
-
-<!-- Edit Device Modal -->
-<div class="modal fade" id="editDeviceModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-scrollable">
-    <div class="modal-content" dir="rtl">
-
-      <!-- الهيدر -->
-      <div class="modal-header">
-        <h5 class="modal-title">الأجهزة</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="اغلاق"></button>
-      </div>
-
-      <!-- النموذج -->
-      <form id="editDeviceForm">
-        <div class="modal-body">
-          <div class="container-fluid">
-            <div class="row">
-              <!-- Left Column -->
-              <div class="col-md-6">
-                <!-- اسم الجهاز* -->
-                <div class="mb-3">
-                  <label for="editDeviceName" class="form-label fw-bold">اسم الجهاز <span class="text-danger">*</span></label>
-                  <input type="text" id="editDeviceName" name="deviceName" class="form-control" placeholder="اسم الجهاز" required>
-                </div>
-
-                <!-- رقم الجوال* -->
-                <div class="mb-3">
-                  <label for="editMobileNumber" class="form-label fw-bold">رقم الجوال <span class="text-danger">*</span></label>
-                  <input type="text" id="editMobileNumber" name="mobileNumber" class="form-control" placeholder="رقم الجوال" required>
-                </div>
-
-                <!-- رقم الجهاز* -->
-                <div class="mb-3">
-                  <label for="editDeviceNumber" class="form-label fw-bold">رقم الجهاز <span class="text-danger">*</span></label>
-                  <input type="text" id="editDeviceNumber" name="deviceNumber" class="form-control" placeholder="رقم الجهاز" required>
-                </div>
-
-                <!-- الرقم التسلسلي* -->
-                <div class="mb-3">
-                  <label for="editSerialNumber" class="form-label fw-bold">الرقم التسلسلي <span class="text-danger">*</span></label>
-                  <input type="text" id="editSerialNumber" name="serialNumber" class="form-control" placeholder="الرقم التسلسلي" required>
-                </div>
-
-                <!-- نوع الجهاز* -->
-                <div class="mb-3">
-                  <label for="editDeviceType" class="form-label fw-bold">نوع الجهاز <span class="text-danger">*</span></label>
-                  <input type="text" id="editDeviceType" name="deviceType" class="form-control" placeholder="نوع الجهاز" required>
-                </div>
-
-                <!-- الحساب* -->
-                <div class="mb-3">
-                  <label for="editAccount" class="form-label fw-bold">الحساب <span class="text-danger">*</span></label>
-                  <input type="text" id="editAccount" name="account" class="form-control" placeholder="الحساب" required>
-                </div>
-
-                <!-- الشبكة* -->
-                <div class="mb-3">
-                  <label for="editNetwork" class="form-label fw-bold">الشبكة <span class="text-danger">*</span></label>
-                  <input type="text" id="editNetwork" name="network" class="form-control" placeholder="الشبكة" required>
-                </div>
-
-                <!-- رمز الشريحة* -->
-                <div class="mb-3">
-                  <label for="editSimCode" class="form-label fw-bold">رمز الشريحة <span class="text-danger">*</span></label>
-                  <input type="text" id="editSimCode" name="simCode" class="form-control" placeholder="رمز الشريحة" required>
-                </div>
-              </div>
-
-              <!-- Right Column -->
-              <div class="col-md-6">
-                <!-- يعمل -->
-                <div class="mb-3">
-                  <label class="form-label fw-bold">يعمل</label>
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="editIsWorking" id="editIsWorkingYes" value="1" checked>
-                    <label class="form-check-label" for="editIsWorkingYes">نعم</label>
-                  </div>
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="editIsWorking" id="editIsWorkingNo" value="0">
-                    <label class="form-check-label" for="editIsWorkingNo">لا</label>
-                  </div>
-                </div>
-
-                <!-- مشغول -->
-                <div class="mb-3">
-                  <label class="form-label fw-bold">مشغول</label>
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="editIsBusy" id="editIsBusyYes" value="1">
-                    <label class="form-check-label" for="editIsBusyYes">نعم</label>
-                  </div>
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="editIsBusy" id="editIsBusyNo" value="0" checked>
-                    <label class="form-check-label" for="editIsBusyNo">لا</label>
-                  </div>
-                </div>
-
-                <!-- رقم الطابور -->
-                <div class="mb-3">
-                  <label for="editQueueNumber" class="form-label fw-bold">رقم الطابور</label>
-                  <input type="number" id="editQueueNumber" name="queueNumber" class="form-control" placeholder="رقم الطابور">
-                </div>
-
-                <!-- الحد الأدنى للمبلغ -->
-                <div class="mb-3">
-                  <label for="editMinAmount" class="form-label fw-bold">الحد الأدنى للمبلغ</label>
-                  <input type="number" id="editMinAmount" name="minAmount" class="form-control" placeholder="الحد الأدنى للمبلغ" step="0.01">
-                </div>
-
-                <!-- التغطية -->
-                <div class="mb-3">
-                  <label for="editCoverage" class="form-label fw-bold">التغطية</label>
-                  <input type="text" id="editCoverage" name="coverage" class="form-control" placeholder="التغطية">
-                </div>
-
-                <!-- تاريخ الشراء -->
-                <div class="mb-3">
-                  <label for="editPurchaseDate" class="form-label fw-bold">تاريخ الشراء</label>
-                  <input type="date" id="editPurchaseDate" name="purchaseDate" class="form-control">
-                </div>
-
-                <!-- تاريخ انتهاء الضمان -->
-                <div class="mb-3">
-                  <label for="editWarrantyExpiryDate" class="form-label fw-bold">تاريخ انتهاء الضمان</label>
-                  <input type="date" id="editWarrantyExpiryDate" name="warrantyExpiryDate" class="form-control">
-                </div>
-
-                <!-- الحالة -->
-                <div class="mb-3">
-                  <label class="form-label fw-bold">الحالة</label>
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="editStatus" id="editStatusActive" value="1" checked>
-                    <label class="form-check-label" for="editStatusActive">نشط</label>
-                  </div>
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="editStatus" id="editStatusInactive" value="0">
-                    <label class="form-check-label" for="editStatusInactive">غير نشط</label>
-                  </div>
-                </div>
-
-                <!-- ملاحظات -->
-                <div class="mb-3">
-                  <label for="editNotes" class="form-label fw-bold">ملاحظات</label>
-                  <textarea id="editNotes" name="notes" class="form-control" rows="3" placeholder="ملاحظات"></textarea>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- الفوتر -->
-        <div class="modal-footer">
-          <small class="text-muted me-auto">الحقول بعلامة <span class="v-req">*</span> مطلوبة</small>
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
-          <button type="submit" class="btn btn-primary">
-            <i class="ti ti-check me-1"></i>حفظ
-          </button>
-        </div>
-      </form>
-
-    </div>
-  </div>
-</div>
-
 <!-- View Device Modal -->
-<div class="modal fade" id="viewDeviceModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+<div class="modal fade app-modal" id="viewDeviceModal" tabindex="-1" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
     <div class="modal-content" dir="rtl">
-
-      <!-- الهيدر -->
-      <div class="modal-header">
-        <h5 class="modal-title">الأجهزة</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="اغلاق"></button>
+      <div class="modal-header d-flex align-items-center" dir="rtl">
+        <div class="flex-grow-1 text-start">
+          <button type="button" class="btn-close custom-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="flex-grow-1 text-end">
+          <h5 class="modal-title mb-0">الإعدادات &gt; الأجهزة &gt; مشاهدة جهاز</h5>
+        </div>
       </div>
-
-      <!-- النموذج -->
-      <div class="modal-body">
-        <div class="container-fluid">
-          <div class="row">
-            <!-- Left Column -->
+      <form id="viewDeviceForm">
+        <div class="modal-body">
+          <div class="row g-3">
             <div class="col-md-6">
-              <div class="v-section">
-                <div class="v-cap">معلومات الجهاز</div>
-                <div class="row g-3">
-                  <div class="col-md-12">
-                    <label class="v-label">الرقم</label>
-                    <div class="form-control-plaintext" id="viewId"></div>
-                  </div>
-                  
-                  <div class="col-md-12">
-                    <label class="v-label">اسم الجهاز</label>
-                    <div class="form-control-plaintext" id="viewDeviceName"></div>
-                  </div>
-                  
-                  <div class="col-md-12">
-                    <label class="v-label">رقم الجوال</label>
-                    <div class="form-control-plaintext" id="viewMobileNumber"></div>
-                  </div>
-                  
-                  <div class="col-md-12">
-                    <label class="v-label">رقم الجهاز</label>
-                    <div class="form-control-plaintext" id="viewDeviceNumber"></div>
-                  </div>
-                  
-                  <div class="col-md-12">
-                    <label class="v-label">الرقم التسلسلي</label>
-                    <div class="form-control-plaintext" id="viewSerialNumber"></div>
-                  </div>
-                  
-                  <div class="col-md-12">
-                    <label class="v-label">نوع الجهاز</label>
-                    <div class="form-control-plaintext" id="viewDeviceType"></div>
-                  </div>
-                  
-                  <div class="col-md-12">
-                    <label class="v-label">يعمل</label>
-                    <div class="form-control-plaintext" id="viewIsWorking"></div>
-                  </div>
-                  
-                  <div class="col-md-12">
-                    <label class="v-label">رقم الطابور</label>
-                    <div class="form-control-plaintext" id="viewQueueNumber"></div>
-                  </div>
-                  
-                  <div class="col-md-12">
-                    <label class="v-label">الرصيد</label>
-                    <div class="form-control-plaintext" id="viewBalance"></div>
-                  </div>
-                </div>
-              </div>
+              <label for="viewDeviceName" class="form-label fw-bold">اسم الجهاز <span class="text-danger">*</span></label>
+              <input type="text" id="viewDeviceName" class="form-control" placeholder="اسم الجهاز" readonly>
             </div>
-
-            <!-- Right Column -->
             <div class="col-md-6">
-              <div class="v-section">
-                <div class="v-cap">تفاصيل إضافية</div>
-                <div class="row g-3">
-                  <div class="col-md-12">
-                    <label class="v-label">الحساب</label>
-                    <div class="form-control-plaintext" id="viewAccount"></div>
-                  </div>
-                  
-                  <div class="col-md-12">
-                    <label class="v-label">مشغول</label>
-                    <div class="form-control-plaintext" id="viewIsBusy"></div>
-                  </div>
-                  
-                  <div class="col-md-12">
-                    <label class="v-label">الشبكة</label>
-                    <div class="form-control-plaintext" id="viewNetwork"></div>
-                  </div>
-                  
-                  <div class="col-md-12">
-                    <label class="v-label">رمز الشريحة</label>
-                    <div class="form-control-plaintext" id="viewSimCode"></div>
-                  </div>
-                  
-                  <div class="col-md-12">
-                    <label class="v-label">الحد الأدنى للمبلغ</label>
-                    <div class="form-control-plaintext" id="viewMinAmount"></div>
-                  </div>
-                  
-                  <div class="col-md-12">
-                    <label class="v-label">التغطية</label>
-                    <div class="form-control-plaintext" id="viewCoverage"></div>
-                  </div>
-                  
-                  <div class="col-md-12">
-                    <label class="v-label">تاريخ الشراء</label>
-                    <div class="form-control-plaintext" id="viewPurchaseDate"></div>
-                  </div>
-                  
-                  <div class="col-md-12">
-                    <label class="v-label">تاريخ انتهاء الضمان</label>
-                    <div class="form-control-plaintext" id="viewWarrantyExpiryDate"></div>
-                  </div>
-                  
-                  <div class="col-md-12">
-                    <label class="v-label">الحالة</label>
-                    <div class="form-control-plaintext" id="viewStatus"></div>
-                  </div>
-                  
-                  <div class="col-md-12">
-                    <label class="v-label">ملاحظات</label>
-                    <div class="form-control-plaintext" id="viewNotes"></div>
-                  </div>
-                </div>
-              </div>
+              <label for="viewMobileNumber" class="form-label fw-bold">رقم الجوال <span class="text-danger">*</span></label>
+              <input type="text" id="viewMobileNumber" class="form-control" placeholder="رقم الجوال" readonly>
+            </div>
+            <div class="col-md-6">
+              <label for="viewDeviceNumber" class="form-label fw-bold">رقم الجهاز <span class="text-danger">*</span></label>
+              <input type="text" id="viewDeviceNumber" class="form-control" placeholder="رقم الجهاز" readonly>
+            </div>
+            <div class="col-md-6">
+              <label for="viewSerialNumber" class="form-label fw-bold">الرقم التسلسلي <span class="text-danger">*</span></label>
+              <input type="text" id="viewSerialNumber" class="form-control" placeholder="الرقم التسلسلي" readonly>
+            </div>
+            <div class="col-md-6">
+              <label for="viewDeviceType" class="form-label fw-bold">نوع الجهاز <span class="text-danger">*</span></label>
+              <input type="text" id="viewDeviceType" class="form-control" placeholder="نوع الجهاز" readonly>
+            </div>
+            <div class="col-md-6">
+              <label for="viewAccount" class="form-label fw-bold">الحساب <span class="text-danger">*</span></label>
+              <input type="text" id="viewAccount" class="form-control" placeholder="الحساب" readonly>
+            </div>
+            <div class="col-md-6">
+              <label for="viewNetwork" class="form-label fw-bold">الشبكة <span class="text-danger">*</span></label>
+              <input type="text" id="viewNetwork" class="form-control" placeholder="الشبكة" readonly>
+            </div>
+            <div class="col-md-6">
+              <label for="viewSimCode" class="form-label fw-bold">رمز الشريحة <span class="text-danger">*</span></label>
+              <input type="text" id="viewSimCode" class="form-control" placeholder="رمز الشريحة" readonly>
+            </div>
+            <div class="col-md-6">
+              <label for="viewIsWorking" class="form-label fw-bold">يعمل</label>
+              <input type="text" id="viewIsWorking" class="form-control" placeholder="" readonly>
+            </div>
+            <div class="col-md-6">
+              <label for="viewIsBusy" class="form-label fw-bold">مشغول</label>
+              <input type="text" id="viewIsBusy" class="form-control" placeholder="" readonly>
+            </div>
+            <div class="col-md-6">
+              <label for="viewQueueNumber" class="form-label fw-bold">رقم الطابور</label>
+              <input type="text" id="viewQueueNumber" class="form-control" placeholder="رقم الطابور" readonly>
+            </div>
+            <div class="col-md-6">
+              <label for="viewMinAmount" class="form-label fw-bold">الحد الأدنى للمبلغ</label>
+              <input type="text" id="viewMinAmount" class="form-control" placeholder="الحد الأدنى للمبلغ" readonly>
+            </div>
+            <div class="col-md-6">
+              <label for="viewCoverage" class="form-label fw-bold">التغطية</label>
+              <input type="text" id="viewCoverage" class="form-control" placeholder="التغطية" readonly>
+            </div>
+            <div class="col-md-6">
+              <label for="viewPurchaseDate" class="form-label fw-bold">تاريخ الشراء</label>
+              <input type="date" id="viewPurchaseDate" class="form-control" placeholder="يوم-شهر-سنة" readonly disabled>
+            </div>
+            <div class="col-md-6">
+              <label for="viewWarrantyExpiryDate" class="form-label fw-bold">تاريخ انتهاء الضمان</label>
+              <input type="date" id="viewWarrantyExpiryDate" class="form-control" placeholder="يوم-شهر-سنة" readonly disabled>
+            </div>
+            <div class="col-md-6">
+              <label for="viewStatus" class="form-label fw-bold">الحالة</label>
+              <input type="text" id="viewStatus" class="form-control" placeholder="الحالة" readonly>
+            </div>
+            <div class="col-12">
+              <label for="viewNotes" class="form-label fw-bold">ملاحظات</label>
+              <textarea id="viewNotes" class="form-control" rows="3" placeholder="ملاحظات" readonly></textarea>
             </div>
           </div>
         </div>
-      </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+        </div>
+      </form>
+    </div>
+  </div>
+  </div>
 
-      <!-- الفوتر -->
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
-        <button type="button" class="btn btn-primary" id="editFromViewBtn">
-          <i class="ti ti-pencil me-1"></i>تعديل
-        </button>
+
+
+<!-- Add Company Modal -->
+<div class="modal fade app-modal" id="addCompanyModal" tabindex="-1" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content" dir="rtl">
+      <div class="modal-header d-flex align-items-center" dir="rtl">
+        <div class="flex-grow-1 text-start">
+          <button type="button" class="btn-close custom-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="flex-grow-1 text-end">
+          <h5 class="modal-title mb-0">الإعدادات &gt; الأجهزة &gt; إضافة جهاز</h5>
+        </div>
       </div>
+      <form id="addCompanyForm">
+        @Html.AntiForgeryToken()
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="deviceName" class="form-label fw-bold">اسم الجهاز <span class="text-danger">*</span></label>
+              <input type="text" id="deviceName" name="deviceName" class="form-control" placeholder="اسم الجهاز" required>
+            </div>
+            <div class="col-md-6">
+              <label for="mobileNumber" class="form-label fw-bold">رقم الجوال <span class="text-danger">*</span></label>
+              <input type="text" id="mobileNumber" name="mobileNumber" class="form-control" placeholder="رقم الجوال" required>
+            </div>
+            <div class="col-md-6">
+              <label for="deviceNumber" class="form-label fw-bold">رقم الجهاز <span class="text-danger">*</span></label>
+              <input type="text" id="deviceNumber" name="deviceNumber" class="form-control" placeholder="رقم الجهاز" required>
+            </div>
+            <div class="col-md-6">
+              <label for="serialNumber" class="form-label fw-bold">الرقم التسلسلي <span class="text-danger">*</span></label>
+              <input type="text" id="serialNumber" name="serialNumber" class="form-control" placeholder="الرقم التسلسلي" required>
+            </div>
+            <div class="col-md-6">
+              <label for="deviceType" class="form-label fw-bold">نوع الجهاز <span class="text-danger">*</span></label>
+              <input type="text" id="deviceType" name="deviceType" class="form-control" placeholder="نوع الجهاز" required>
+            </div>
+            <div class="col-md-6">
+              <label for="account" class="form-label fw-bold">الحساب <span class="text-danger">*</span></label>
+              <input type="text" id="account" name="account" class="form-control" placeholder="الحساب" required>
+            </div>
+            <div class="col-md-6">
+              <label for="network" class="form-label fw-bold">الشبكة <span class="text-danger">*</span></label>
+              <input type="text" id="network" name="network" class="form-control" placeholder="الشبكة" required>
+            </div>
+            <div class="col-md-6">
+              <label for="simCode" class="form-label fw-bold">رمز الشريحة <span class="text-danger">*</span></label>
+              <input type="text" id="simCode" name="simCode" class="form-control" placeholder="رمز الشريحة" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold d-block">يعمل</label>
+              <div class="d-flex gap-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="isWorking" id="isWorkingYes" value="true" checked>
+                  <label class="form-check-label" for="isWorkingYes">نعم</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="isWorking" id="isWorkingNo" value="false">
+                  <label class="form-check-label" for="isWorkingNo">لا</label>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold d-block">مشغول</label>
+              <div class="d-flex gap-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="isBusy" id="isBusyYes" value="true">
+                  <label class="form-check-label" for="isBusyYes">نعم</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="isBusy" id="isBusyNo" value="false" checked>
+                  <label class="form-check-label" for="isBusyNo">لا</label>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label for="queueNumber" class="form-label fw-bold">رقم الطابور</label>
+              <input type="number" id="queueNumber" name="queueNumber" class="form-control" placeholder="رقم الطابور">
+            </div>
+            <div class="col-md-6">
+              <label for="minAmount" class="form-label fw-bold">الحد الأدنى للمبلغ</label>
+              <input type="number" step="0.01" id="minAmount" name="minAmount" class="form-control" placeholder="الحد الأدنى للمبلغ">
+            </div>
+            <div class="col-md-6">
+              <label for="coverage" class="form-label fw-bold">التغطية</label>
+              <input type="text" id="coverage" name="coverage" class="form-control" placeholder="التغطية">
+            </div>
+            <div class="col-md-6">
+              <label for="purchaseDate" class="form-label fw-bold">تاريخ الشراء</label>
+              <input type="date" id="purchaseDate" name="purchaseDate" class="form-control" placeholder="يوم-شهر-سنة">
+            </div>
+            <div class="col-md-6">
+              <label for="warrantyExpiryDate" class="form-label fw-bold">تاريخ انتهاء الضمان</label>
+              <input type="date" id="warrantyExpiryDate" name="warrantyExpiryDate" class="form-control" placeholder="يوم-شهر-سنة">
+            </div>
+            <div class="col-md-6">
+              <label for="status" class="form-label fw-bold">الحالة</label>
+              <select id="status" name="status" class="form-select">
+                <option value="1">نشط</option>
+                <option value="0">غير نشط</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label for="notes" class="form-label fw-bold">ملاحظات</label>
+              <textarea id="notes" name="notes" class="form-control" rows="3" placeholder="ملاحظات"></textarea>
+            </div>
+            <div class="col-12">
+              <small class="text-muted">الحقول بعلامة <span class="text-danger">*</span> مطلوبة</small>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">حفظ</button>
+        </div>
+      </form>
     </div>
   </div>
 </div>
-
-@section Scripts {
-    <!-- jstree js -->
-    <script src="~/plugins/jstree/jstree.min.js"></script>
-    <!-- date range picker js -->
-    <script src="~/plugins/daterangepicker/moment.min.js"></script>
-    <script src="~/plugins/daterangepicker/daterangepicker.js"></script>
-    <!-- DataTables Js -->
-    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
-    <script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
-    <!-- DataTables Buttons Extension -->
-    <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.bootstrap5.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.colVis.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
-    
-    <!-- bootstrap-select js -->
+<!-- Edit Device Modal -->
+<div class="modal fade app-modal" id="editDeviceModal" tabindex="-1" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content" dir="rtl">
+      <div class="modal-header d-flex align-items-center" dir="rtl">
+        <div class="flex-grow-1 text-start">
+          <button type="button" class="btn-close custom-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="flex-grow-1 text-end">
+          <h5 class="modal-title mb-0">الإعدادات &gt; الأجهزة &gt; تحديث جهاز</h5>
+        </div>
+      </div>
+      <form id="editDeviceForm">
+        @Html.AntiForgeryToken()
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label for="editDeviceName" class="form-label fw-bold">اسم الجهاز <span class="text-danger">*</span></label>
+              <input type="text" id="editDeviceName" name="deviceName" class="form-control" placeholder="اسم الجهاز" required>
+            </div>
+            <div class="col-md-6">
+              <label for="editMobileNumber" class="form-label fw-bold">رقم الجوال <span class="text-danger">*</span></label>
+              <input type="text" id="editMobileNumber" name="mobileNumber" class="form-control" placeholder="رقم الجوال" required>
+            </div>
+            <div class="col-md-6">
+              <label for="editDeviceNumber" class="form-label fw-bold">رقم الجهاز <span class="text-danger">*</span></label>
+              <input type="text" id="editDeviceNumber" name="deviceNumber" class="form-control" placeholder="رقم الجهاز" required>
+            </div>
+            <div class="col-md-6">
+              <label for="editSerialNumber" class="form-label fw-bold">الرقم التسلسلي <span class="text-danger">*</span></label>
+              <input type="text" id="editSerialNumber" name="serialNumber" class="form-control" placeholder="الرقم التسلسلي" required>
+            </div>
+            <div class="col-md-6">
+              <label for="editDeviceType" class="form-label fw-bold">نوع الجهاز <span class="text-danger">*</span></label>
+              <input type="text" id="editDeviceType" name="deviceType" class="form-control" placeholder="نوع الجهاز" required>
+            </div>
+            <div class="col-md-6">
+              <label for="editAccount" class="form-label fw-bold">الحساب <span class="text-danger">*</span></label>
+              <input type="text" id="editAccount" name="account" class="form-control" placeholder="الحساب" required>
+            </div>
+            <div class="col-md-6">
+              <label for="editNetwork" class="form-label fw-bold">الشبكة <span class="text-danger">*</span></label>
+              <input type="text" id="editNetwork" name="network" class="form-control" placeholder="الشبكة" required>
+            </div>
+            <div class="col-md-6">
+              <label for="editSimCode" class="form-label fw-bold">رمز الشريحة <span class="text-danger">*</span></label>
+              <input type="text" id="editSimCode" name="simCode" class="form-control" placeholder="رمز الشريحة" required>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold d-block">يعمل</label>
+              <div class="d-flex gap-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="isWorking" id="editIsWorkingYes" value="true">
+                  <label class="form-check-label" for="editIsWorkingYes">نعم</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="isWorking" id="editIsWorkingNo" value="false">
+                  <label class="form-check-label" for="editIsWorkingNo">لا</label>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-bold d-block">مشغول</label>
+              <div class="d-flex gap-3">
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="isBusy" id="editIsBusyYes" value="true">
+                  <label class="form-check-label" for="editIsBusyYes">نعم</label>
+                </div>
+                <div class="form-check">
+                  <input class="form-check-input" type="radio" name="isBusy" id="editIsBusyNo" value="false">
+                  <label class="form-check-label" for="editIsBusyNo">لا</label>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label for="editQueueNumber" class="form-label fw-bold">رقم الطابور</label>
+              <input type="number" id="editQueueNumber" name="queueNumber" class="form-control" placeholder="رقم الطابور">
+            </div>
+            <div class="col-md-6">
+              <label for="editMinAmount" class="form-label fw-bold">الحد الأدنى للمبلغ</label>
+              <input type="number" step="0.01" id="editMinAmount" name="minAmount" class="form-control" placeholder="الحد الأدنى للمبلغ">
+            </div>
+            <div class="col-md-6">
+              <label for="editCoverage" class="form-label fw-bold">التغطية</label>
+              <input type="text" id="editCoverage" name="coverage" class="form-control" placeholder="التغطية">
+            </div>
+            <div class="col-md-6">
+              <label for="editPurchaseDate" class="form-label fw-bold">تاريخ الشراء</label>
+              <input type="date" id="editPurchaseDate" name="purchaseDate" class="form-control" placeholder="يوم-شهر-سنة">
+            </div>
+            <div class="col-md-6">
+              <label for="editWarrantyExpiryDate" class="form-label fw-bold">تاريخ انتهاء الضمان</label>
+              <input type="date" id="editWarrantyExpiryDate" name="warrantyExpiryDate" class="form-control" placeholder="يوم-شهر-سنة">
+            </div>
+            <div class="col-md-6">
+              <label for="editStatus" class="form-label fw-bold">الحالة</label>
+              <select id="editStatus" name="status" class="form-select">
+                <option value="1">نشط</option>
+                <option value="0">غير نشط</option>
+              </select>
+            </div>
+            <div class="col-12">
+              <label for="editNotes" class="form-label fw-bold">ملاحظات</label>
+              <textarea id="editNotes" name="notes" class="form-control" rows="3" placeholder="ملاحظات"></textarea>
+            </div>
+            <div class="col-12">
+              <small class="text-muted">الحقول بعلامة <span class="text-danger">*</span> مطلوبة</small>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+@section scripts
+{
     <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
     <script>
-        $(function () {
-            console.log('Document ready function executed');
-            // Variable to track the currently selected row
-            let selectedRow = null;
-            
-            // Initialize DataTable
-            const dt = $("#categoriesTable").DataTable({
-                paging: true,
-                lengthChange: false,
-                searching: false,
-                ordering: true,
-                info: true,
-                autoWidth: false,
-                responsive: true,
-                // Define columns to match the new table structure
-                columnDefs: [
-                    { targets: 0, width: "40px", className: "text-center" }, // Checkbox column
-                    { targets: 1, width: "auto" }, // ID column
-                    { targets: 2, width: "auto" }, // Device name column
-                    { targets: 3, width: "auto" }, // Mobile number column
-                    { targets: 4, width: "auto" }, // Device number column
-                    { targets: 5, width: "auto" }, // Device type column
-                    { targets: 6, width: "auto" }, // Is working column
-                    { targets: 7, width: "auto" }, // Balance column
-                    { targets: 8, width: "auto" }, // Status column
-                    { targets: 9, width: "100px", className: "text-center" } // Actions column
-                ],
-                // Add buttons extension
-                dom: 'Bfrtip',
-                buttons: [
-                    {
-                        extend: 'print',
-                        text: 'طباعه',
-                        className: 'btn btn-outline-secondary btn-sm',
-                        exportOptions: {
-                            columns: ':visible'
-                        }
-                    },
-                    {
-                        extend: 'colvis',
-                        text: 'تحديد الحقول',
-                        className: 'btn btn-outline-secondary btn-sm',
-                        collectionLayout: 'fixed two-column',
-                        postfixButtons: ['colvisRestore']
-                    },
-                    {
-                        extend: 'excelHtml5',
-                        text: 'تصدير اكسل',
-                        className: 'btn btn-outline-secondary btn-sm',
-                        exportOptions: {
-                            columns: ':visible'
-                        }
-                    }
-                ],
-                language: {
-                    "sEmptyTable":     "لا توجد بيانات",
-                    "sInfo":           "إظهار _START_ إلى _END_ من _TOTAL_ سجل",
-                    "sInfoEmpty":      "إظهار 0 إلى 0 من 0 سجل",
-                    "sInfoFiltered":   "(مفلتر من _MAX_ سجل)",
-                    "sInfoPostFix":    "",
-                    "sInfoThousands":  ",",
-                    "sLengthMenu":     "أظهر _MENU_ سجل",
-                    "sLoadingRecords": "جارٍ التحميل...",
-                    "sProcessing":     "جارٍ التحميل...",
-                    "sSearch":         "ابحث:",
-                    "sZeroRecords":    "لم يعثر على أية سجلات",
-                    "oPaginate": {
-                        "sFirst":    "الأولى",
-                        "sLast":     "الأخيرة",
-                        "sNext":     "التالي",
-                        "sPrevious": "السابق"
-                    },
-                    "oAria": {
-                        "sSortAscending":  ": تفعيل لترتيب العمود تصاعدياً",
-                        "sSortDescending": ": تفعيل لترتيب العمود تنازلياً"
-                    },
-                    "buttons": {
-                        "colvis": 'تحديد الحقول',
-                        "print": 'طباعه',
-                        "excel": 'تصدير اكسل'
-                    }
-                }
-            });
-            
-            // Move buttons to filter section
-            dt.buttons().container().appendTo('#datatables-buttons-container');
-            
-            // Show the filter section buttons container
-            $('#datatables-buttons-container').show();
-            
-            // Toggle filter section
-            $('#toggleFilters').click(function() {
-                console.log('Toggle filter button clicked');
-                $('#filterSection').slideToggle();
-                var icon = $(this).find('i');
-                var text = $('#toggleFiltersText');
-                if (icon.hasClass('ti-filter-off')) {
-                    icon.removeClass('ti-filter-off').addClass('ti-filter');
-                    text.text('إخفاء الفلترة');
-                } else {
-                    icon.removeClass('ti-filter').addClass('ti-filter-off');
-                    text.text('إظهار الفلترة');
-                }
-            });
-            
-            // Refresh button
-            $('#refreshBtn').click(function() {
-                location.reload();
-            });
-            
-            // Initialize bootstrap select
-            $('.selectpicker').selectpicker();
-            
-            // Initialize selectpickers in modals when they are shown
-            $('#addDeviceModal, #editDeviceModal').on('shown.bs.modal', function () {
-                $('.selectpicker', this).selectpicker('render');
-            });
-            
-            // Select all functionality
-            $('#selectAll').on('change', function() {
-                $('.category-checkbox').prop('checked', $(this).prop('checked'));
-            });
-            
-            // Individual checkbox functionality
-            $('.category-checkbox').on('change', function() {
-                if (!$(this).prop('checked')) {
-                    $('#selectAll').prop('checked', false);
-                } else {
-                    if ($('.category-checkbox:checked').length === $('.category-checkbox').length) {
-                        $('#selectAll').prop('checked', true);
-                    }
-                }
-            });
-            
-            // Handle action buttons
-            $('#topEditButton').click(function(e) {
-                e.preventDefault();
-                var checkedBoxes = $('.category-checkbox:checked');
-                if (checkedBoxes.length === 0) {
-                    alert('الرجاء تحديد جهاز واحد على الأقل للتعديل');
-                    return;
-                }
-                
-                if (checkedBoxes.length > 1) {
-                    alert('الرجاء تحديد جهاز واحد فقط للتعديل');
-                    return;
-                }
-                
-                // For now, we'll just edit the first selected item
-                var firstChecked = checkedBoxes.first();
-                var row = firstChecked.closest('tr');
-                if (row.hasClass('child')) {
-                    row = row.prev();
-                }
-                
-                // Get row data
-                var deviceId = firstChecked.val();
-                var id = row.find('td:eq(1)').text();
-                var deviceName = row.find('td:eq(2)').text();
-                var mobileNumber = row.find('td:eq(3)').text();
-                var deviceNumber = row.find('td:eq(4)').text();
-                var deviceType = row.find('td:eq(5)').text();
-                var isWorking = row.find('td:eq(6)').text() === 'نعم';
-                var balance = row.find('td:eq(7)').text();
-                var status = row.find('td:eq(8)').text() === 'نشط';
-                
-                // Populate edit modal
-                $('#editDeviceName').val(deviceName);
-                $('#editMobileNumber').val(mobileNumber);
-                $('#editDeviceNumber').val(deviceNumber);
-                $('#editSerialNumber').val(''); // Not in table, would come from data
-                $('#editDeviceType').val(deviceType);
-                $('#editAccount').val(''); // Not in table, would come from data
-                $('#editNetwork').val(''); // Not in table, would come from data
-                $('#editSimCode').val(''); // Not in table, would come from data
-                $('#editIsWorkingYes').prop('checked', isWorking);
-                $('#editIsWorkingNo').prop('checked', !isWorking);
-                $('#editIsBusyYes').prop('checked', false); // Would come from data
-                $('#editIsBusyNo').prop('checked', true); // Would come from data
-                $('#editQueueNumber').val(''); // Not in table, would come from data
-                $('#editMinAmount').val(''); // Not in table, would come from data
-                $('#editCoverage').val(''); // Not in table, would come from data
-                $('#editPurchaseDate').val(''); // Not in table, would come from data
-                $('#editWarrantyExpiryDate').val(''); // Not in table, would come from data
-                $('#editStatusActive').prop('checked', status);
-                $('#editStatusInactive').prop('checked', !status);
-                $('#editNotes').val(''); // Not in table, would come from data
-                
-                // Show edit modal using Bootstrap 5 method
-                var editModalElement = document.getElementById('editDeviceModal');
-                if (editModalElement) {
-                    try {
-                        const editModal = new bootstrap.Modal(editModalElement);
-                        editModal.show();
-                    } catch (error) {
-                        console.error('Error showing edit modal:', error);
-                        // Fallback to jQuery method
-                        $('#editDeviceModal').modal('show');
-                    }
-                }
-            });
-            
-            $('#topViewButton').click(function(e) {
-                e.preventDefault();
-                var checkedBoxes = $('.category-checkbox:checked');
-                if (checkedBoxes.length === 0) {
-                    alert('الرجاء تحديد جهاز واحد على الأقل للمشاهدة');
-                    return;
-                }
-                
-                if (checkedBoxes.length > 1) {
-                    alert('الرجاء تحديد جهاز واحد فقط للمشاهدة');
-                    return;
-                }
-                
-                // For now, we'll just view the first selected item
-                var firstChecked = checkedBoxes.first();
-                var row = firstChecked.closest('tr');
-                if (row.hasClass('child')) {
-                    row = row.prev();
-                }
-                
-                // Get row data
-                var deviceId = firstChecked.val();
-                var id = row.find('td:eq(1)').text();
-                var deviceName = row.find('td:eq(2)').text();
-                var mobileNumber = row.find('td:eq(3)').text();
-                var deviceNumber = row.find('td:eq(4)').text();
-                var deviceType = row.find('td:eq(5)').text();
-                var isWorking = row.find('td:eq(6)').text() === 'نعم';
-                var balance = row.find('td:eq(7)').text();
-                var status = row.find('td:eq(8)').text();
-                var notes = ''; // In a real app, this would come from the data
-                
-                // Populate view modal
-                $('#viewId').text(id);
-                $('#viewDeviceName').text(deviceName);
-                $('#viewMobileNumber').text(mobileNumber);
-                $('#viewDeviceNumber').text(deviceNumber);
-                $('#viewSerialNumber').text(''); // Would come from data
-                $('#viewDeviceType').text(deviceType);
-                $('#viewIsWorking').text(isWorking ? 'نعم' : 'لا');
-                $('#viewQueueNumber').text(''); // Would come from data
-                $('#viewBalance').text(balance);
-                $('#viewAccount').text(''); // Would come from data
-                $('#viewIsBusy').text('لا'); // Would come from data
-                $('#viewNetwork').text(''); // Would come from data
-                $('#viewSimCode').text(''); // Would come from data
-                $('#viewMinAmount').text(''); // Would come from data
-                $('#viewCoverage').text(''); // Would come from data
-                $('#viewPurchaseDate').text(''); // Would come from data
-                $('#viewWarrantyExpiryDate').text(''); // Would come from data
-                $('#viewStatus').text(status);
-                $('#viewNotes').text(notes);
-                
-                // Show view modal using Bootstrap 5 method
-                var viewModalElement = document.getElementById('viewDeviceModal');
-                if (viewModalElement) {
-                    try {
-                        const viewModal = new bootstrap.Modal(viewModalElement);
-                        viewModal.show();
-                    } catch (error) {
-                        console.error('Error showing view modal:', error);
-                        // Fallback to jQuery method
-                        $('#viewDeviceModal').modal('show');
-                    }
-                }
-            });
-            
-            // Handle dropdown actions
-            $('#categoriesTable').on('click', '[data-action]', function(e) {
-                e.preventDefault();
-                e.stopPropagation(); // Prevent event bubbling
-                
-                var action = $(this).data('action');
-                var row = $(this).closest('tr');
-                if (row.hasClass('child')) {
-                    row = row.prev();
-                }
-                
-                // Get row data
-                var deviceId = row.find('.category-checkbox').val();
-                var id = row.find('td:eq(1)').text();
-                var deviceName = row.find('td:eq(2)').text();
-                var mobileNumber = row.find('td:eq(3)').text();
-                var deviceNumber = row.find('td:eq(4)').text();
-                var deviceType = row.find('td:eq(5)').text();
-                var isWorking = row.find('td:eq(6)').text() === 'نعم';
-                var balance = row.find('td:eq(7)').text();
-                var status = row.find('td:eq(8)').text();
-                var notes = ''; // In a real app, this would come from the data
-                
-                console.log('Action triggered:', action);
-                console.log('Device ID:', id);
-                console.log('Device Name:', deviceName);
-                
-                if (action === 'view') {
-                    // Check if modal exists
-                    var viewModalElement = document.getElementById('viewDeviceModal');
-                    if (!viewModalElement) {
-                        console.error('View modal not found!');
-                        alert('خطأ: نافذة العرض غير موجودة');
-                        return;
-                    }
-                    
-                    // Populate view modal
-                    $('#viewId').text(id);
-                    $('#viewDeviceName').text(deviceName);
-                    $('#viewMobileNumber').text(mobileNumber);
-                    $('#viewDeviceNumber').text(deviceNumber);
-                    $('#viewSerialNumber').text(''); // Would come from data
-                    $('#viewDeviceType').text(deviceType);
-                    $('#viewIsWorking').text(isWorking ? 'نعم' : 'لا');
-                    $('#viewQueueNumber').text(''); // Would come from data
-                    $('#viewBalance').text(balance);
-                    $('#viewAccount').text(''); // Would come from data
-                    $('#viewIsBusy').text('لا'); // Would come from data
-                    $('#viewNetwork').text(''); // Would come from data
-                    $('#viewSimCode').text(''); // Would come from data
-                    $('#viewMinAmount').text(''); // Would come from data
-                    $('#viewCoverage').text(''); // Would come from data
-                    $('#viewPurchaseDate').text(''); // Would come from data
-                    $('#viewWarrantyExpiryDate').text(''); // Would come from data
-                    $('#viewStatus').text(status);
-                    $('#viewNotes').text(notes);
-                    
-                    // Debug: Check if elements exist
-                    console.log('View device ID element exists:', $('#viewId').length > 0);
-                    console.log('View device name element exists:', $('#viewDeviceName').length > 0);
-                    
-                    // Show view modal using Bootstrap 5 method
-                    console.log('Showing view modal');
-                    try {
-                        const viewModal = new bootstrap.Modal(viewModalElement);
-                        viewModal.show();
-                    } catch (error) {
-                        console.error('Error showing view modal:', error);
-                        // Fallback to jQuery method
-                        $('#viewDeviceModal').modal('show');
-                    }
-                } else if (action === 'edit') {
-                    // Check if modal exists
-                    var editModalElement = document.getElementById('editDeviceModal');
-                    if (!editModalElement) {
-                        console.error('Edit modal not found!');
-                        alert('خطأ: نافذة التعديل غير موجودة');
-                        return;
-                    }
-                    
-                    console.log('Edit modal element found:', editModalElement);
-                    
-                    // Populate edit modal
-                    $('#editDeviceName').val(deviceName);
-                    $('#editMobileNumber').val(mobileNumber);
-                    $('#editDeviceNumber').val(deviceNumber);
-                    $('#editSerialNumber').val(''); // Not in table, would come from data
-                    $('#editDeviceType').val(deviceType);
-                    $('#editAccount').val(''); // Not in table, would come from data
-                    $('#editNetwork').val(''); // Not in table, would come from data
-                    $('#editSimCode').val(''); // Not in table, would come from data
-                    $('#editIsWorkingYes').prop('checked', isWorking);
-                    $('#editIsWorkingNo').prop('checked', !isWorking);
-                    $('#editIsBusyYes').prop('checked', false); // Would come from data
-                    $('#editIsBusyNo').prop('checked', true); // Would come from data
-                    $('#editQueueNumber').val(''); // Not in table, would come from data
-                    $('#editMinAmount').val(''); // Not in table, would come from data
-                    $('#editCoverage').val(''); // Not in table, would come from data
-                    $('#editPurchaseDate').val(''); // Not in table, would come from data
-                    $('#editWarrantyExpiryDate').val(''); // Not in table, would come from data
-                    $('#editStatusActive').prop('checked', status === 'نشط');
-                    $('#editStatusInactive').prop('checked', status !== 'نشط');
-                    $('#editNotes').val(''); // Not in table, would come from data
-                    
-                    // Debug: Check if elements exist
-                    console.log('Edit device name element exists:', $('#editDeviceName').length > 0);
-                    console.log('Edit mobile number element exists:', $('#editMobileNumber').length > 0);
-                    console.log('Edit device number element exists:', $('#editDeviceNumber').length > 0);
-                    
-                    // Show edit modal using Bootstrap 5 method
-                    console.log('Showing edit modal');
-                    try {
-                        const editModal = new bootstrap.Modal(editModalElement);
-                        editModal.show();
-                        console.log('Edit modal shown successfully');
-                    } catch (error) {
-                        console.error('Error showing edit modal:', error);
-                        // Fallback to jQuery method
-                        console.log('Trying jQuery method to show edit modal');
-                        $('#editDeviceModal').modal('show');
-                    }
-                } else if (action === 'delete') {
-                    // Handle delete action
-                    if (confirm('هل أنت متأكد من رغبتك في حذف الجهاز "' + deviceName + '"؟')) {
-                        console.log('Deleting device:', deviceName);
-                        alert('تم حذف الجهاز "' + deviceName + '" بنجاح!');
-                        
-                        // Remove the row from the table
-                        row.fadeOut(300, function() {
-                            $(this).remove();
-                        });
-                    }
-                }
-            });
-            
-            // Handle top action buttons
-            $('.btn-outline-danger').click(function(e) {
-                e.preventDefault();
-                var checkedBoxes = $('.category-checkbox:checked');
-                if (checkedBoxes.length === 0) {
-                    alert('الرجاء تحديد جهاز واحد على الأقل للحذف');
-                    return;
-                }
-                
-                // Get device names for confirmation message
-                var deviceNames = [];
-                checkedBoxes.each(function() {
-                    var row = $(this).closest('tr');
-                    if (row.hasClass('child')) {
-                        row = row.prev();
-                    }
-                    var deviceName = row.find('td:eq(2)').text();
-                    deviceNames.push(deviceName);
-                });
-                
-                var message = 'هل أنت متأكد من رغبتك في حذف ' + deviceNames.length + ' جهاز(أجهزة)؟\n';
-                message += deviceNames.join('\n');
-                
-                if (confirm(message)) {
-                    // In a real application, you would send an AJAX request to delete the devices
-                    console.log('Deleting devices:', deviceNames);
-                    alert('تم حذف ' + deviceNames.length + ' جهاز(أجهزة) بنجاح!');
-                    
-                    // Remove the rows from the table
-                    checkedBoxes.each(function() {
-                        var row = $(this).closest('tr');
-                        if (row.hasClass('child')) {
-                            row = row.prev();
-                        }
-                        row.fadeOut(300, function() {
-                            $(this).remove();
-                        });
-                    });
-                    
-                    // Uncheck select all checkbox
-                    $('#selectAll').prop('checked', false);
-                }
-            });
-            
-            // Handle form submissions
-            $('#addDeviceForm').on('submit', function(e) {
-                e.preventDefault();
-                
-                // Get form element
-                var form = this;
-                
-                // Check if form is valid using Bootstrap validation
-                if (!form.checkValidity()) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                }
-                
-                // Add validation classes
-                form.classList.add('was-validated');
-                
-                // If form is valid, proceed with submission
-                if (form.checkValidity()) {
-                    // In a real application, you would submit the form data via AJAX
-                    alert('تم إضافة الجهاز بنجاح!');
-                    // Hide modal using Bootstrap 5 method
-                    var addModalElement = document.getElementById('addDeviceModal');
-                    if (addModalElement) {
-                        try {
-                            const addModal = bootstrap.Modal.getInstance(addModalElement);
-                            if (addModal) {
-                                addModal.hide();
-                            } else {
-                                // Fallback to jQuery method
-                                $('#addDeviceModal').modal('hide');
-                            }
-                        } catch (error) {
-                            console.error('Error hiding add modal:', error);
-                            // Fallback to jQuery method
-                            $('#addDeviceModal').modal('hide');
-                        }
-                    }
-                    form.reset();
-                    // Remove validation classes after reset
-                    form.classList.remove('was-validated');
-                    // Refresh the selectpickers
-                    $('.selectpicker').selectpicker('refresh');
-                }
-            });
-            
-            $('#editDeviceForm').on('submit', function(e) {
-                e.preventDefault();
-                
-                // Get form element
-                var form = this;
-                
-                // Check if form is valid using Bootstrap validation
-                if (!form.checkValidity()) {
-                    e.preventDefault();
-                    e.stopPropagation();
-                }
-                
-                // Add validation classes
-                form.classList.add('was-validated');
-                
-                // If form is valid, proceed with submission
-                if (form.checkValidity()) {
-                    // In a real application, you would submit the form data via AJAX
-                    alert('تم تحديث الجهاز بنجاح!');
-                    // Hide modal using Bootstrap 5 method
-                    var editModalElement = document.getElementById('editDeviceModal');
-                    if (editModalElement) {
-                        try {
-                            const editModal = bootstrap.Modal.getInstance(editModalElement);
-                            if (editModal) {
-                                editModal.hide();
-                            } else {
-                                // Fallback to jQuery method
-                                $('#editDeviceModal').modal('hide');
-                            }
-                        } catch (error) {
-                            console.error('Error hiding edit modal:', error);
-                            // Fallback to jQuery method
-                            $('#editDeviceModal').modal('hide');
-                        }
-                    }
-                    // Remove validation classes after submission
-                    form.classList.remove('was-validated');
-                    // Refresh the selectpickers
-                    $('.selectpicker').selectpicker('refresh');
-                }
-            });
-            
-            // Handle reset filters button
-            $('#resetFilters').on('click', function() {
-                // Reset all filter input fields
-                $('#filter-id').val('');
-                $('#filter-device-name').val('');
-                $('#filter-mobile-number').val('');
-                $('#filter-records').selectpicker('val', '');
-                $('.selectpicker').selectpicker('refresh');
-                alert('تم إعادة تعيين الفلاتر');
-            });
-            
-            // Handle apply filters button
-            $('#applyFilters').on('click', function() {
-                alert('تم تطبيق الفلاتر');
-                // In a real application, you would filter the DataTable here
-            });
-            
-            // Handle edit from view button
-            $('#editFromViewBtn').on('click', function() {
-                // Hide the view modal
-                var viewModalElement = document.getElementById('viewDeviceModal');
-                if (viewModalElement) {
-                    try {
-                        const viewModal = bootstrap.Modal.getInstance(viewModalElement);
-                        if (viewModal) {
-                            viewModal.hide();
-                        } else {
-                            // Fallback to jQuery method
-                            $('#viewDeviceModal').modal('hide');
-                        }
-                    } catch (error) {
-                        console.error('Error hiding view modal:', error);
-                        // Fallback to jQuery method
-                        $('#viewDeviceModal').modal('hide');
-                    }
-                }
-                
-                // Show the edit modal
-                setTimeout(function() {
-                    var editModalElement = document.getElementById('editDeviceModal');
-                    if (editModalElement) {
-                        try {
-                            const editModal = new bootstrap.Modal(editModalElement);
-                            editModal.show();
-                        } catch (error) {
-                            console.error('Error showing edit modal:', error);
-                            // Fallback to jQuery method
-                            $('#editDeviceModal').modal('show');
-                        }
-                    }
-                }, 300);
-            });
-            
-            // Handle select all checkbox
-            $('#selectAll').on('change', function () {
-                const isChecked = $(this).prop('checked');
-                $('.category-checkbox').prop('checked', isChecked);
-            });
-            
-            // Handle individual row checkbox changes
-            $('#categoriesTable tbody').on('change', '.category-checkbox', function () {
-                // Update the main selectAll checkbox state
-                if ($('.category-checkbox:checked').length === $('.category-checkbox').length) {
-                    $('#selectAll').prop('checked', true);
-                } else {
-                    $('#selectAll').prop('checked', false);
-                }
-            });
-            
-            // Initialize bootstrap-select for category selection with enhanced options
-            function initializeSelectPicker() {
-                $('.selectpicker').selectpicker({
-                    style: 'btn-light',
-                    liveSearch: true,
-                    liveSearchPlaceholder: 'ابحث...',
-                    noneSelectedText: 'لم يتم تحديد أي شيء',
-                    noneResultsText: 'لا توجد نتائج لـ {0}',
-                    selectAllText: 'تحديد الكل',
-                    deselectAllText: 'إلغاء تحديد الكل',
-                    dropupAuto: false,   // منع السلوك التلقائي
-                    width: '100%',
-                    container: 'body'    // إخراج القائمة خارج أي كارد/مودال
-                });
+    // Ensure bootstrap namespace is available
+    if (typeof bootstrap === 'undefined') {
+        console.error('Bootstrap JavaScript library is required but not loaded');
+    }
+    
+    $(function(){
+        window.lastFilters = null;
+        window.devicesData = [];
+
+        function esc(v){ return v == null ? '' : $('<div>').text(v).html(); }
+        
+        function renderFooter(totalCount, pageSize, page) {
+            var totalPages = Math.max(1, Math.ceil((totalCount || 0) / (pageSize || 30)));
+            var html = '<ul class="pagination pagination-sm justify-content-center mb-0">';
+            html += '<li class="page-item ' + (page <= 1 ? 'disabled' : '') + '"><a class="page-link page-prev" href="#"><span aria-hidden="true">&laquo;</span><span class="d-none d-sm-inline ms-1">السابق</span></a></li>';
+            var start = Math.max(1, page - 2);
+            var end = Math.min(totalPages, page + 2);
+            for (var i = start; i <= end; i++) {
+                html += '<li class="page-item ' + (i === page ? 'active' : '') + '"><a class="page-link page-number" href="#" data-page="' + i + '">' + i + '</a></li>';
             }
-            
-            // Initialize selectpickers when document is ready
-            initializeSelectPicker();
-            
-            // Re-initialize bootstrap-select when modals are shown or hidden
-            $('.modal').on('shown.bs.modal hidden.bs.modal', function () {
-                $('.selectpicker').selectpicker('refresh');
+            html += '<li class="page-item ' + (page >= totalPages ? 'disabled' : '') + '"><a class="page-link page-next" href="#"><span class="d-none d-sm-inline me-1">التالي</span><span aria-hidden="true">&raquo;</span></a></li>';
+            html += '</ul>';
+            $('#pagination').html(html);
+        }
+        
+        function loadDevicesTable(filters){
+            var pageSize = window.pageSize || 30;
+            var page = window.currentPage || 1;
+            var params = $.extend({}, filters || {}, { page: page, pageSize: pageSize });
+            $.ajax({
+                url: '@Url.Action("List","Devices")',
+                method: 'GET',
+                data: params
+            }).done(function(resp){
+                var data = (resp && resp.items) ? resp.items : [];
+                var totalCount = (resp && resp.totalCount != null) ? resp.totalCount : data.length;
+                window.lastTotalCount = totalCount;
+                window.devicesData = data;
+                var rows = '';
+                for(var i=0;i<data.length;i++){
+                    var d = data[i] || {};
+                    rows += '<tr>'
+                        + '<td>' + esc(d.id || '') + '</td>'
+                        + '<td>' + esc(d.deviceName || '') + '</td>'
+                        + '<td>' + esc(d.mobileNumber || '') + '</td>'
+                        + '<td>' + esc(d.deviceNumber || '') + '</td>'
+                        + '<td>' + esc(d.deviceType || '') + '</td>'
+                        + '<td>' + (d.isWorking ? 'نعم' : 'لا') + '</td>'
+                        + '<td>' + esc(d.balance != null ? d.balance : '') + '</td>'
+                        + '<td>' + (d.status === 1 ? 'نشط' : 'معطل') + '</td>'
+                        + '<td class="text-center"><div class="dropdown"><button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">المزيد</button><ul class="dropdown-menu"><li><a class="dropdown-item row-action-view" href="#" data-id="'+ esc(d.id) +'">مشاهدة</a></li><li><a class="dropdown-item row-action-edit" href="#" data-id="'+ esc(d.id) +'">تحديث</a></li><li><a class="dropdown-item text-danger row-action-delete" href="#" data-id="'+ esc(d.id) +'">حذف</a></li></ul></div></td>'
+                        + '</tr>';
+                }
+                if(rows === '') rows = '<tr><td colspan="6" class="text-center text-muted py-3">لا توجد بيانات</td></tr>';
+                $('#devicesTable tbody').html(rows);
+                document.querySelectorAll('#devicesTable .dropdown .dropdown-toggle').forEach(function(toggle) {
+                    if (bootstrap.Dropdown.getInstance(toggle)) bootstrap.Dropdown.getInstance(toggle).dispose();
+                    new bootstrap.Dropdown(toggle);
+                });
+                renderFooter(totalCount, pageSize, page);
+            }).fail(function(){
+                $('#devicesTable tbody').html('<tr><td colspan="6" class="text-center text-danger py-3">فشل تحميل البيانات</td></tr>');
+            });
+        }
+        window.loadDevicesTable = loadDevicesTable;
+        loadDevicesTable();
+        
+        $('.icon-toolbar .btn-success[title="إضافة"]').on('click', function(e) {
+            e.preventDefault();
+            var addModalEl = document.getElementById('addCompanyModal');
+            if (!addModalEl) return;
+            try {
+                if (window.AppModal && typeof window.AppModal.open === 'function') {
+                    window.AppModal.open('addCompanyModal');
+                    return;
+                }
+                if (window.bootstrap && typeof bootstrap.Modal === 'function') {
+                    bootstrap.Modal.getOrCreateInstance(addModalEl, { backdrop: 'static', keyboard: false }).show();
+                    return;
+                }
+                if (typeof $(addModalEl).modal === 'function') {
+                    $(addModalEl).modal({ backdrop: 'static', keyboard: false }).modal('show');
+                    return;
+                }
+                alert('يجب تحميل مكتبة Bootstrap JavaScript لفتح النافذة المنبثقة');
+            } catch (err) {
+                alert('حدث خطأ أثناء فتح النافذة. يرجى إعادة المحاولة.');
+            }
+        });
+        
+        $('.icon-toolbar .btn-secondary[title="تحديد الكل"]').on('click', function() {
+            var checkboxes = $('#devicesTable tbody input[type="checkbox"]');
+            var allChecked = checkboxes.length === checkboxes.filter(':checked').length;
+            checkboxes.prop('checked', !allChecked);
+        });
+        
+        $('.icon-toolbar .btn-danger[title="حذف"]').on('click', function() {
+            var selectedRows = $('#devicesTable tbody input[type="checkbox"]:checked').length;
+            if (selectedRows === 0) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء تحديد سجل واحد على الأقل' });
+                return;
+            }
+            Swal.fire({ icon: 'warning', title: 'تأكيد الحذف', text: 'هل أنت متأكد من حذف السجلات المحددة؟', showCancelButton: true, confirmButtonText: 'حذف', cancelButtonText: 'إلغاء' }).then(function(result){
+                if(result && result.isConfirmed){
+                    Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم تفعيل حذف الفئات عند ربط الـ API' });
+                }
             });
         });
+        
+        $('.icon-toolbar .btn-primary[title="مشاهدة"]').on('click', function() {
+            var selectedRows = $('#devicesTable tbody input[type="checkbox"]:checked').length;
+            if (selectedRows === 0 || selectedRows > 1) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: selectedRows === 0 ? 'الرجاء تحديد سجل واحد' : 'الرجاء تحديد سجل واحد فقط' });
+                return;
+            }
+            Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم تفعيل مشاهدة الفئة عند ربط الـ API' });
+        });
+        
+        $('.icon-toolbar .btn-warning[title="تحديث"]').on('click', function() {
+            var selectedRows = $('#devicesTable tbody input[type="checkbox"]:checked').length;
+            if (selectedRows === 0 || selectedRows > 1) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: selectedRows === 0 ? 'الرجاء تحديد سجل واحد' : 'الرجاء تحديد سجل واحد فقط' });
+                return;
+            }
+            Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم تفعيل تحديث الفئة عند ربط الـ API' });
+        });
+
+        $('#devicesTable').on('click', '.row-action-view', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var id = $(this).data('id');
+            $.get('@Url.Action("Get","Devices")', { id: id })
+             .done(function(item){
+                $('#viewDeviceName').val(item.deviceName || '');
+                $('#viewMobileNumber').val(item.mobileNumber || '');
+                $('#viewDeviceNumber').val(item.deviceNumber || '');
+                $('#viewSerialNumber').val(item.serialNumber || '');
+                $('#viewDeviceType').val(item.deviceType || '');
+                $('#viewAccount').val(item.account || '');
+                $('#viewNetwork').val(item.network || '');
+                $('#viewSimCode').val(item.simCode || '');
+                $('#viewIsWorking').val(item.isWorking ? 'نعم' : 'لا');
+                $('#viewIsBusy').val(item.isBusy ? 'نعم' : 'لا');
+                $('#viewQueueNumber').val(item.queueNumber != null ? item.queueNumber : '');
+                $('#viewMinAmount').val(item.minAmount != null ? item.minAmount : '');
+                $('#viewCoverage').val(item.coverage || '');
+                $('#viewPurchaseDate').val(item.purchaseDate ? String(item.purchaseDate).substring(0,10) : '');
+                $('#viewWarrantyExpiryDate').val(item.warrantyExpiryDate ? String(item.warrantyExpiryDate).substring(0,10) : '');
+                $('#viewStatus').val((item.status === 1) ? 'نشط' : 'غير نشط');
+                $('#viewNotes').val(item.notes || '');
+                var el = document.getElementById('viewDeviceModal');
+                if(el && window.bootstrap && typeof bootstrap.Modal === 'function'){
+                    bootstrap.Modal.getOrCreateInstance(el, { backdrop: 'static', keyboard: false }).show();
+                } else if (el && window.jQuery && typeof $(el).modal === 'function'){
+                    $(el).modal({ backdrop: 'static', keyboard: false }).modal('show');
+                }
+             })
+             .fail(function(){
+                Swal.fire({ icon: 'warning', title: 'تنبيه', text: 'لم يتم العثور على بيانات الجهاز' });
+             });
+        });
+        $('#viewDeviceModal').on('hidden.bs.modal', function () {
+            var f = document.getElementById('viewDeviceForm');
+            if (f) f.reset();
+        });
+        $('#devicesTable').on('click', '.row-action-edit', function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            var id = $(this).data('id');
+            window.currentEditId = id;
+            $.get('@Url.Action("Get","Devices")', { id: id })
+             .done(function(item){
+                $('#editDeviceName').val(item.deviceName || '');
+                $('#editMobileNumber').val(item.mobileNumber || '');
+                $('#editDeviceNumber').val(item.deviceNumber || '');
+                $('#editSerialNumber').val(item.serialNumber || '');
+                $('#editDeviceType').val(item.deviceType || '');
+                $('#editAccount').val(item.account || '');
+                $('#editNetwork').val(item.network || '');
+                $('#editSimCode').val(item.simCode || '');
+                if (item.isWorking) {
+                    $('#editIsWorkingYes').prop('checked', true);
+                } else {
+                    $('#editIsWorkingNo').prop('checked', true);
+                }
+                if (item.isBusy) {
+                    $('#editIsBusyYes').prop('checked', true);
+                } else {
+                    $('#editIsBusyNo').prop('checked', true);
+                }
+                $('#editQueueNumber').val(item.queueNumber != null ? item.queueNumber : '');
+                $('#editMinAmount').val(item.minAmount != null ? item.minAmount : '');
+                $('#editCoverage').val(item.coverage || '');
+                $('#editPurchaseDate').val(item.purchaseDate ? String(item.purchaseDate).substring(0,10) : '');
+                $('#editWarrantyExpiryDate').val(item.warrantyExpiryDate ? String(item.warrantyExpiryDate).substring(0,10) : '');
+                $('#editStatus').val(item.status != null ? String(item.status) : '1');
+                $('#editNotes').val(item.notes || '');
+                var el = document.getElementById('editDeviceModal');
+                if(el && window.bootstrap && typeof bootstrap.Modal === 'function'){
+                    bootstrap.Modal.getOrCreateInstance(el, { backdrop: 'static', keyboard: false }).show();
+                } else if (el && window.jQuery && typeof $(el).modal === 'function'){
+                    $(el).modal({ backdrop: 'static', keyboard: false }).modal('show');
+                }
+             })
+             .fail(function(){
+                Swal.fire({ icon: 'warning', title: 'تنبيه', text: 'لم يتم العثور على بيانات الجهاز' });
+             });
+        });
+        $('#devicesTable').on('click', '.row-action-delete', function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            var id = $(this).data('id');
+            Swal.fire({
+                title: 'تأكيد الحذف',
+                text: 'هل تريد حذف هذا الجهاز؟',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'نعم',
+                cancelButtonText: 'لا'
+            }).then(function(result){
+                if(result.isConfirmed){
+                    $.ajax({
+                        url: '@Url.Action("Delete","Devices")' + '?id=' + encodeURIComponent(id),
+                        method: 'POST',
+                        headers: { 'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').first().val() }
+                    }).done(function(){
+                        Swal.fire({ icon: 'success', title: 'تم الحذف', timer: 1200, showConfirmButton: false });
+                        if (typeof window.loadDevicesTable === 'function') window.loadDevicesTable(window.lastFilters);
+                    }).fail(function(){
+                        Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل حذف الجهاز' });
+                    });
+                }
+            });
+        });
+    });
     </script>
-}        });
+
+    <script>
+    $(function(){
+        window.currentPage = 1;
+        window.pageSize = 30;
+        $('#toggleFilters').on('click', function(){
+            var s = $('#filterSection');
+            var t = $('#toggleFiltersText');
+            if(s.is(':visible')){
+                s.stop(true, true).css('display', 'none');
+                t.text('إظهار الفلترة');
+                $(this).html('<i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>');
+            } else {
+                s.stop(true, true).css('display', 'block');
+                t.text('إخفاء الفلترة');
+                $(this).html('<i class="ti ti-filter me-1"></i><span id="toggleFiltersText">إخفاء الفلترة</span>');
+            }
+        });
+        if ($.fn.selectpicker && $.fn.selectpicker.Constructor) {
+            $.fn.selectpicker.Constructor.BootstrapVersion = '5';
+        }
+        if ($.fn.selectpicker) {
+            $('.selectpicker').each(function(){
+                var $el = $(this);
+                $el.selectpicker({ liveSearch: true, width: '100%' });
+                $el.data('sp-init', true);
+            });
+        }
+        $('#applyFilters').on('click', function(){
+            var filters = {
+                id: $('#filter-id').val(),
+                deviceName: $('#filter-deviceName').val(),
+                mobileNumber: $('#filter-mobileNumber').val(),
+                deviceNumber: $('#filter-deviceNumber').val(),
+                deviceType: $('#filter-deviceType').val(),
+                isWorking: $('#filter-isWorking').val() ?? '',
+                balanceMin: $('#filter-balanceMin').val(),
+                balanceMax: $('#filter-balanceMax').val(),
+                status: $('#filter-status').val() ?? ''
+            };
+            var rec = $('#filter-records').val();
+            if (rec) {
+                window.pageSize = parseInt(rec, 10) || 30;
+            }
+            window.currentPage = 1;
+            window.lastFilters = filters;
+            if (typeof window.loadDevicesTable === 'function') window.loadDevicesTable(filters);
+        });
+        $('#resetFilters').on('click', function() {
+            setTimeout(function() {
+                $('#filter-id').val('');
+                $('#filter-deviceName').val('');
+                $('#filter-mobileNumber').val('');
+                $('#filter-deviceNumber').val('');
+                $('#filter-deviceType').val('');
+                $('#filter-isWorking').selectpicker('val', '');
+                $('#filter-balanceMin').val('');
+                $('#filter-balanceMax').val('');
+                $('#filter-status').selectpicker('val', '');
+                $('#filter-records').selectpicker('val', '30');
+                $('.selectpicker').selectpicker('refresh');
+                window.currentPage = 1;
+                window.lastFilters = null;
+                window.pageSize = 30;
+                if (typeof window.loadDevicesTable === 'function') window.loadDevicesTable(null);
+            }, 100);
+        });
+        $('#addCompanyForm').on('submit', function(e){
+            e.preventDefault();
+            var token = $('input[name="__RequestVerificationToken"]', this).val();
+            var formData = $(this).serialize();
+            $.ajax({
+                url: '@Url.Action("Create","Devices")',
+                method: 'POST',
+                data: formData,
+                headers: { 'RequestVerificationToken': token }
+            }).done(function(){
+                Swal.fire({ icon: 'success', title: 'تم الحفظ', timer: 1200, showConfirmButton: false });
+                $('#addCompanyModal').modal('hide');
+                if (typeof window.loadDevicesTable === 'function') window.loadDevicesTable(window.lastFilters);
+            }).fail(function(xhr){
+                var msg = (xhr && xhr.responseText) ? xhr.responseText : 'فشل حفظ البيانات';
+                Swal.fire({ icon: 'error', title: 'خطأ', text: msg });
+            });
+        });
+        $('#addCompanyModal').on('hidden.bs.modal', function () {
+            $('#addCompanyForm')[0].reset();
+        });
+        $('#editDeviceModal').on('hidden.bs.modal', function () {
+            var f = document.getElementById('editDeviceForm');
+            if (f) f.reset();
+        });
+        $('#editDeviceForm').on('submit', function(e){
+            e.preventDefault();
+            var id = $('#editDeviceForm').data('id') || window.currentEditId;
+            if(!id){ Swal.fire({icon:'warning', title:'خطأ', text:'لا يوجد معرف محدد'}); return; }
+            var formData = $(this).serializeArray();
+            var token = $('input[name="__RequestVerificationToken"]', this).val();
+            $.ajax({
+                url: '@Url.Action("Update","Devices")' + '?id=' + encodeURIComponent(id),
+                method: 'POST',
+                data: formData,
+                headers: { 'RequestVerificationToken': token }
+            }).done(function(){
+                Swal.fire({ icon: 'success', title: 'تم الحفظ', timer: 1200, showConfirmButton: false });
+                $('#editDeviceModal').modal('hide');
+                if (typeof window.loadDevicesTable === 'function') window.loadDevicesTable(window.lastFilters);
+            }).fail(function(xhr){
+                var msg = (xhr && xhr.responseText) ? xhr.responseText : 'فشل حفظ التعديلات';
+                Swal.fire({ icon: 'error', title: 'خطأ', text: msg });
+            });
+        });
+        window.bootstrapIconsList = ['alarm','archive','arrow-down','arrow-left','arrow-right','arrow-up','badge','bag','bank','bell','book','bookmark','box','briefcase','brush','building','calendar','camera','cart','chat','check','check-circle','chevron-down','chevron-left','chevron-right','chevron-up','circle','clipboard','clock','cloud','code','collection','controller','credit-card','crown','cup','cursor','database','device-hdd','device-ssd','diamond','dice-1','dice-2','dice-3','dice-4','dice-5','dice-6','display','download','emoji-smile','emoji-frown','envelope','exclamation','eye','file-earmark','film','filter','fire','flag','flower1','flower2','flower3','folder','gear','gem','gift','globe','graph-up','grid','hand-thumbs-up','heart','house','image','inbox','info-circle','key','lightning','link','list','lock','mailbox','map','mic','moon','music-note-beamed','palette','pause','pencil','people','person','phone','play','plug','plus','puzzle','question-circle','receipt','save','search','send','share','shield','shield-check','shield-lock','signpost','star','sun','tag','telephone','trash','trophy','tv','umbrella','unlock','upload','wallet','wifi','wrench','x','x-circle','award','balloon','balloon-heart','bank2','basket','basket2','basket3','battery-charging','battery-full','battery-half','battery','bluetooth','bookmark-star','bootstrap','box-seam','box2','briefcase-fill','brush-fill','bucket','bucket-fill','building-add','building-check','building-down','building-exclamation','building-fill','building-gear','building-lock','building-slash','building-up','building-x','calendar-check','calendar-event','calendar-minus','calendar-plus','calendar-week','calendar-x','camera-fill','camera-reels','camera-video','camera-video-fill','camera-video-off','camera-video-off-fill','car-front','cart-check','cart-dash','cart-plus','cart-x','cash-stack','chat-dots','chat-fill','chat-heart','chat-left-dots','chat-left-fill','chat-left-quote','chat-left-text','chat-quote','chat-right-dots','chat-right-fill','chat-square-dots','chat-square-fill','chat-square-heart','chat-square-quote','chat-square-text','chat-text','check2','check2-all','check2-circle','check2-square','check-circle-fill','check-square','chevron-bar-down','chevron-bar-left','chevron-bar-right','chevron-bar-up','chevron-double-down','chevron-double-left','chevron-double-right','chevron-double-up','circle-fill','circle-half','cloud-download','cloud-fill','cloud-upload','controller','credit-card-2-back','credit-card-2-front','credit-card-fill','cursor-fill','cursor-text','diamond-fill','dice-1-fill','dice-2-fill','dice-3-fill','dice-4-fill','dice-5-fill','dice-6-fill','display-fill','droplet','droplet-fill','droplet-half','emoji-angry','emoji-dizzy','emoji-expressionless','emoji-frown-fill','emoji-heart-eyes','emoji-kiss','emoji-laughing','emoji-neutral','emoji-smile-fill','emoji-sunglasses','emoji-wink','emoji-wink-fill','envelope-at','envelope-check','envelope-dash','envelope-exclamation','envelope-fill','envelope-heart','envelope-open','envelope-plus','envelope-slash','envelope-x','exclamation-circle','exclamation-diamond','exclamation-octagon','exclamation-triangle','eye-fill','eye-slash','eye-slash-fill','facebook','file-earmark-arrow-down','file-earmark-arrow-up','file-earmark-bar-graph','file-earmark-binary','file-earmark-break','file-earmark-check','file-earmark-code','file-earmark-diff','file-earmark-excel','file-earmark-fill','file-earmark-image','file-earmark-lock','file-earmark-medical','file-earmark-minus','file-earmark-music','file-earmark-pdf','file-earmark-person','file-earmark-play','file-earmark-plus','file-earmark-post','file-earmark-ppt','file-earmark-richtext','file-earmark-ruled','file-earmark-slides','file-earmark-spreadsheet','file-earmark-text','file-earmark-word','file-earmark-x','file-earmark-zip','film','fingerprint','flag-fill','funnel','funnel-fill','gamepad','gamepad2','geocode','github','globe-americas','globe-asia-australia','globe-central-south-asia','globe-europe-africa','globe2','google','graph-down','graph-down-arrow','graph-up-arrow','grid-1x2','grid-1x2-fill','grid-3x2','grid-3x2-gap','grid-3x2-gap-fill','grid-3x3','grid-3x3-gap','grid-3x3-gap-fill','handbag','handbag-fill','hash','headphones','headset','heart-fill','heart-half','heart-pulse','house-add','house-check','house-dash','house-door','house-door-fill','house-down','house-exclamation','house-fill','house-gear','house-heart','house-heart-fill','house-lock','house-slash','house-up','house-x','images','instagram','key-fill','layout-sidebar','layout-split','layout-text-sidebar','layout-text-sidebar-reverse','layout-three-columns','layout-wtf','lightning-charge','lightning-charge-fill','lightning-fill','link-45deg','linkedin','list-check','list-ol','list-stars','list-task','list-ul','lock-fill','magic','mailbox2','map-fill','mic-fill','mic-mute','mic-mute-fill','moon-fill','moon-stars','moon-stars-fill','music-note','music-note-beamed','music-note-list','palette-fill','palette2','pause-fill','pc-display','pc-display-horizontal','pc-horizontal','pencil-fill','pencil-square','people-fill','person-add','person-badge','person-bounding-box','person-check','person-check-fill','person-dash','person-dash-fill','person-down','person-exclamation','person-fill','person-fill-add','person-fill-check','person-fill-dash','person-fill-down','person-fill-exclamation','person-fill-gear','person-fill-lock','person-fill-slash','person-fill-up','person-fill-x','person-gear','person-heart','person-hearts','person-lines-fill','person-lock','person-plus','person-plus-fill','person-rolodex','person-slash','person-square','person-vcard','person-vcard-fill','person-video','person-video2','person-video3','person-workspace','person-x','person-x-fill','phone-fill','phone-flip','phone-landscape','phone-landscape-fill','phone-vibrate','phone-vibrate-fill','play-btn','play-btn-fill','play-circle','play-circle-fill','play-fill','plug-fill','plus-circle','plus-circle-fill','plus-square','plus-square-fill','puzzle-fill','question-circle-fill','question-diamond','question-diamond-fill','question-octagon','question-octagon-fill','question-square','question-square-fill','receipt-cutoff','robot','send-check','send-dash','send-exclamation','send-fill','send-plus','send-slash','send-x','shield-exclamation','shield-fill','shield-fill-check','shield-fill-exclamation','shield-fill-minus','shield-fill-plus','shield-fill-x','shield-lock-fill','shield-minus','shield-plus','shield-shaded','shield-slash','shield-slash-fill','shield-x','signpost-2','signpost-2-fill','signpost-fill','signpost-split','signpost-split-fill','slack','smartwatch','smartwatch-outline','snapchat','sort-alpha-down','sort-alpha-down-alt','sort-alpha-up','sort-alpha-up-alt','sort-down','sort-down-alt','sort-numeric-down','sort-numeric-down-alt','sort-numeric-up','sort-numeric-up-alt','sort-up','sort-up-alt','soundwave','spellcheck','spotify','star-fill','star-half','steam','stickies','stickies-fill','sticky','sticky-fill','stop-btn','stop-btn-fill','stop-circle','stop-circle-fill','stop-fill','stopwatch','stopwatch-fill','strava','stripe','sun-fill','sunrise','sunrise-fill','sunset','sunset-fill','tablet','tablet-fill','tag-fill','telegram','telephone-fill','telephone-forward','telephone-forward-fill','telephone-inbound','telephone-inbound-fill','telephone-minus','telephone-minus-fill','telephone-outbound','telephone-outbound-fill','telephone-plus','telephone-plus-fill','telephone-x','telephone-x-fill','trash-fill','trash2','trash2-fill','trophy-fill','twitch','twitter','tv-fill','ubuntu','vimeo','vinyl','vinyl-fill','wallet-fill','wallet2','whatsapp','wifi-1','wifi-2','wifi-off','windows','x-circle-fill','x-diamond','x-diamond-fill','x-lg','x-octagon','x-octagon-fill','x-square','x-square-fill','youtube','zoom-in','zoom-out'];
+        // cleaned: إزالة منطق اختيار الأيقونات والشبكات والقوائم القديمة
+        $('#pagination').on('click', '.page-number', function(e){
+            e.preventDefault();
+            window.currentPage = parseInt($(this).data('page'), 10);
+            if (typeof window.loadDevicesTable === 'function') window.loadDevicesTable(window.lastFilters);
+        });
+        $('#pagination').on('click', '.page-prev', function(e){
+            e.preventDefault();
+            if (window.currentPage > 1){
+                window.currentPage--;
+                if (typeof window.loadDevicesTable === 'function') window.loadDevicesTable(window.lastFilters);
+            }
+        });
+        $('#pagination').on('click', '.page-next', function(e){
+            e.preventDefault();
+            var totalCount = window.lastTotalCount || 0;
+            var pageSize = window.pageSize || 30;
+            var totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+            if (window.currentPage < totalPages){
+                window.currentPage++;
+                if (typeof window.loadDevicesTable === 'function') window.loadDevicesTable(window.lastFilters);
+            }
+        });
+        $(document).on('click', '.icon-toolbar .btn-success[title="إضافة"]', function(e){
+            e.preventDefault();
+            var addModalEl = document.getElementById('addCompanyModal');
+            if (!addModalEl) return;
+            try {
+                if (window.bootstrap && typeof bootstrap.Modal === 'function') {
+                    bootstrap.Modal.getOrCreateInstance(addModalEl, { backdrop: 'static', keyboard: false }).show();
+                    return;
+                }
+                if (window.jQuery && typeof $(addModalEl).modal === 'function') {
+                    $(addModalEl).modal({ backdrop: 'static', keyboard: false }).modal('show');
+                    return;
+                }
+            } catch (err) {}
+        });
+    });
     </script>
 }

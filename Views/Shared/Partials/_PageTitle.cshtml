@@ -1,17 +1,23 @@
 @{
-    var title = ViewBag.Title;
-    var subtitle = ViewBag.SubTitle;
+    var title = ViewBag.Title as string;
+    var subtitle = ViewBag.SubTitle as string;
+    var rootCrumb = ViewBag.RootCrumbText as string;
+    var centerBreadcrumb = (ViewBag.CenterBreadcrumb as bool?) ?? false;
+    var breadcrumbDivider = ViewBag.BreadcrumbDivider as string;
 }
 
-<div class="page-title-head d-flex align-items-center">
-    <div class="flex-grow-1">
+<div class="page-title-head @(centerBreadcrumb ? "d-flex flex-column align-items-center" : "d-flex align-items-center")">
+    <div class="@(centerBreadcrumb ? "w-100 text-center order-1" : "flex-grow-1")">
         <h4 class="fs-sm text-uppercase fw-bold m-0">@title</h4>
     </div>
 
-    <div class="text-end">
-        <ol class="breadcrumb m-0 py-0">
-            <li class="breadcrumb-item"><a href="javascript: void(0);">إنسبينيا</a></li>
-            @if (!string.IsNullOrEmpty(subtitle))
+    <div class="@(centerBreadcrumb ? "w-100 text-center order-2" : "text-end")">
+        <ol class="breadcrumb m-0 py-0 @(centerBreadcrumb ? "justify-content-center" : "")" style="@(string.IsNullOrWhiteSpace(breadcrumbDivider) ? "" : $"--ins-breadcrumb-divider: '{breadcrumbDivider}';")">
+            @if (!string.IsNullOrWhiteSpace(rootCrumb))
+            {
+                <li class="breadcrumb-item"><a href="javascript: void(0);">@rootCrumb</a></li>
+            }
+            @if (!string.IsNullOrWhiteSpace(subtitle))
             {
                 <li class="breadcrumb-item"><a href="javascript: void(0);">@subtitle</a></li>
             }

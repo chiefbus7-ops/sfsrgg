@@ -1,0 +1,295 @@
+@{
+    ViewBag.Title = "SignIn";
+    Layout = "~/Views/Shared/_BaseLayout.cshtml";
+}
+
+@section styles
+{
+    <style>
+        /* صف خيارات نوع المستخدم في سطر واحد */
+        .user-type-group {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding-bottom: .25rem;
+        }
+
+        .user-type-group .btn {
+            white-space: nowrap;
+            padding: .4rem .8rem;
+        }
+
+        .user-type-group .input-group-text {
+            flex: 0 0 auto;
+            padding: .35rem .6rem;
+            border-radius: .5rem;
+        }
+    </style>
+}
+
+<partial name="~/Views/Shared/Partials/_AuthHeader.cshtml" />
+
+<div class="auth-box classic-theme d-flex align-items-center">
+        <div class="container-xxl">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-xl-10">
+                    <div class="card rounded-4">
+                        <div class="row justify-content-between g-0">
+                            <div class="col-lg-6">
+                                <div class="card-body">
+                                    <div class="auth-brand text-center mb-4">
+                                        <a href="/" class="logo-dark">
+                                            <img src="~/images/logo-black.png" alt="dark logo" height="32">
+                                        </a>
+                                        <a href="/" class="logo-light">
+                                            <img src="~/images/logo.png" alt="logo" height="32">
+                                        </a>
+                                        <h4 class="fw-bold mt-4 text-dark">مرحباً بك في المجد ستار لتقنية المعلومات والأنظمة الذكية</h4>
+                                        <p class="text-muted w-lg-75 mx-auto">لدخول الى حسابك. أدخل بيانات الاعتماد الخاصة بك للمتابعة.</p>
+                                    </div>
+
+                                    <form asp-action="SignIn" asp-controller="Auth2" method="post">
+                                        <div class="mb-3">
+                                            <label for="userEmail" class="form-label">البريد الإلكتروني <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text bg-light"><i class="ti ti-mail text-muted fs-xl"></i></span>
+                                                <input type="email" class="form-control" id="userEmail" name="Email" placeholder="example@domain.com" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label class="form-label">نوع المستخدم <span class="text-danger">*</span></label>
+                                            <div class="user-type-group">
+                                                <span class="input-group-text bg-light"><i class="ti ti-user-circle text-muted fs-xl"></i></span>
+
+                                                <input type="radio" class="btn-check" name="UserTypeOption" id="ut-manager" value="3" autocomplete="off">
+                                                <label class="btn btn-outline-primary" for="ut-manager"><i class="ti ti-crown fs-xl me-1"></i> مدير</label>
+
+                                                <input type="radio" class="btn-check" name="UserTypeOption" id="ut-employee" value="1" autocomplete="off">
+                                                <label class="btn btn-outline-primary" for="ut-employee"><i class="ti ti-user fs-xl me-1"></i> موظف</label>
+
+                                                <input type="radio" class="btn-check" name="UserTypeOption" id="ut-agent" value="4" autocomplete="off">
+                                                <label class="btn btn-outline-primary" for="ut-agent"><i class="ti ti-user-star fs-xl me-1"></i> وكيل</label>
+
+                                                <input type="radio" class="btn-check" name="UserTypeOption" id="ut-provider" value="5" autocomplete="off">
+                                                <label class="btn btn-outline-primary" for="ut-provider"><i class="ti ti-building-store fs-xl me-1"></i> مزود</label>
+
+                                                <!-- حقل مخفي يحمل القيمة المختارة لتوافق السكربت الحالي -->
+                                                <input type="hidden" id="userType" name="UserType" />
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="userPassword" class="form-label">كلمة المرور <span class="text-danger">*</span></label>
+                                            <div class="input-group">
+                                                <span class="input-group-text bg-light"><i class="ti ti-lock-password text-muted fs-xl"></i></span>
+                                                <input type="password" class="form-control" id="userPassword" name="Password" placeholder="••••••••" required>
+                                            </div>
+                                        </div>
+
+                                        <div class="mb-3">
+                                            <label for="captchaInput" class="form-label">رمز التحقق <span class="text-danger">*</span></label>
+                                            <div class="row">
+                                                <div class="col-md-6">
+                                                    <div class="input-group">
+                                                        <span class="input-group-text bg-light"><i class="ti ti-shield-check text-muted fs-xl"></i></span>
+                                                        <input type="text" class="form-control" id="captchaInput" name="CaptchaCode" placeholder="أدخل رمز التحقق" required>
+                                                    </div>
+                                                </div>
+                                                <div class="col-md-6">
+                                                    <div class="captcha-container d-flex align-items-center">
+                                                        <img id="captchaImage" src="/Captcha/GenerateCaptcha" alt="Captcha" class="border rounded me-2" style="height: 38px;">
+                                                        <button type="button" id="refreshCaptcha" class="btn btn-outline-secondary btn-sm" title="تحديث الكود">
+                                                            <i class="ti ti-refresh"></i>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <div class="d-flex justify-content-between align-items-center mb-3">
+                                            <div class="form-check">
+                                                <input class="form-check-input form-check-input-light fs-14" type="checkbox" id="rememberMe" name="RememberMe">
+                                                <label class="form-check-label" for="rememberMe">تذكرني</label>
+                                            </div>
+                                            <a href=@Url.Action("ResetPass", "Auth2") class="text-decoration-underline link-offset-3 text-muted">نسيت كلمة المرور؟</a>
+                                        </div>
+
+                                        <div class="d-grid">
+                                            <button type="submit" class="btn btn-primary fw-semibold py-2">تسجيل الدخول</button>
+                                        </div>
+                                    </form>
+
+                                    <p class="text-muted text-center mt-4 mb-0">
+                                        جديد هنا؟ <a href=@Url.Action("SignUp", "Auth2") class="text-decoration-underline link-offset-3 fw-semibold">إنشاء حساب</a>
+                                    </p>
+
+                                    <p class="text-center text-muted mt-4 mb-0">
+                                        © 2014 -
+                                        <script>document.write(new Date().getFullYear())</script> إعداد وتصميم <span class="fw-semibold">ميتاء تك</span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="col-lg-6 d-none d-lg-block">
+                                <div class="h-100 position-relative card-side-img rounded-end-4 rounded-end rounded-0 overflow-hidden">
+                                    <img src="~/images/auth.png" alt="تسجيل الدخول" class="w-100 h-100 object-fit-cover">
+                                    <div class="p-4 card-img-overlay rounded-4 rounded-start-0 auth-overlay d-flex align-items-end justify-content-center">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+@section scripts
+{
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        // Fallback إلى النسخة المحلية إذا فشل CDN
+        if (typeof Swal === 'undefined') {
+            document.write('<script src="/plugins/sweetalert2/sweetalert2.min.js"><\\/script>');
+        }
+    </script>
+    <script>
+        $(document).ready(function() {
+            // مزامنة اختيار نوع المستخدم مع الحقل المخفي المستخدم في الإرسال
+            $('input[name="UserTypeOption"]').on('change', function () {
+                $('#userType').val($(this).val());
+            });
+
+            // تحديث صورة captcha
+            $('#refreshCaptcha').click(function() {
+                $('#captchaImage').attr('src', '/Captcha/GenerateCaptcha?' + new Date().getTime());
+            });
+
+            // التحقق من captcha عند إرسال النموذج
+            $('form').submit(function(e) {
+                e.preventDefault();
+                
+                // التحقق من اختيار نوع المستخدم
+                if (!$('#userType').val()) {
+                    if (typeof Swal !== 'undefined') {
+                        Swal.fire({ icon: 'warning', text: 'يرجى اختيار نوع المستخدم', confirmButtonText: 'حسناً' });
+                    } else {
+                        alert('يرجى اختيار نوع المستخدم');
+                    }
+                    return false;
+                }
+
+                var captchaInput = $('#captchaInput').val();
+                
+                if (!captchaInput) {
+                    if (typeof Swal !== 'undefined') {
+                        Swal.fire({ icon: 'warning', text: 'يرجى إدخال رمز التحقق', confirmButtonText: 'حسناً' });
+                    } else {
+                        alert('يرجى إدخال رمز التحقق');
+                    }
+                    return false;
+                }
+
+                // التحقق من صحة captcha
+                $.ajax({
+                    url: '/Captcha/VerifyCaptcha',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify({ CaptchaInput: captchaInput }),
+                    success: function(response) {
+                        if (response.success) {
+                            // إذا كان captcha صحيح، تابع عملية تسجيل الدخول
+                            performLogin();
+                        } else {
+                            if (typeof Swal !== 'undefined') {
+                                Swal.fire({ icon: 'error', text: response.message || 'فشل التحقق من الكود', confirmButtonText: 'حسناً' });
+                            } else {
+                                alert(response.message || 'فشل التحقق من الكود');
+                            }
+                            // تحديث صورة captcha
+                            $('#captchaImage').attr('src', '/Captcha/GenerateCaptcha?' + new Date().getTime());
+                            $('#captchaInput').val('').focus();
+                        }
+                    },
+                    error: function() {
+                        if (typeof Swal !== 'undefined') {
+                            Swal.fire({ icon: 'error', text: 'حدث خطأ في التحقق من الكود', confirmButtonText: 'حسناً' });
+                        } else {
+                            alert('حدث خطأ في التحقق من الكود');
+                        }
+                        $('#captchaImage').attr('src', '/Captcha/GenerateCaptcha?' + new Date().getTime());
+                        $('#captchaInput').val('').focus();
+                    }
+                });
+            });
+
+            // دالة تسجيل الدخول الفعلي
+            function performLogin() {
+                // Map integer values to English UserRole names to avoid encoding issues
+                var userTypeMap = {
+                    '1': 'Employee',
+                    '2': 'Client',
+                    '3': 'Admin',
+                    '4': 'Agent',
+                    '5': 'Provider'
+                };
+                
+                var loginData = {
+                    Email: $('#userEmail').val(),
+                    Password: $('#userPassword').val(),
+                    UserType: userTypeMap[$('#userType').val()],
+                    RememberMe: $('#rememberMe').is(':checked')
+                };
+
+                $.ajax({
+                     url: '/Auth2/SignInJson',
+                    type: 'POST',
+                    contentType: 'application/json',
+                    data: JSON.stringify(loginData),
+                    success: function(response) {
+                        if (response.success) {
+                            if (typeof Swal !== 'undefined') {
+                                Swal.fire({
+                                    icon: 'success',
+                                    title: 'تم تسجيل الدخول بنجاح!',
+                                    confirmButtonText: 'حسناً'
+                                }).then(function(){
+                                    window.location.href = response.redirectUrl || '/';
+                                });
+                            } else {
+                                alert('تم تسجيل الدخول بنجاح!');
+                                window.location.href = response.redirectUrl || '/';
+                            }
+                        } else {
+                            if (typeof Swal !== 'undefined') {
+                                Swal.fire({ icon: 'error', text: (response.message || 'فشل في تسجيل الدخول. يرجى التحقق من البيانات.'), confirmButtonText: 'حسناً' });
+                            } else {
+                                alert(response.message || 'فشل في تسجيل الدخول. يرجى التحقق من البيانات.');
+                            }
+                            // تحديث صورة captcha
+                            $('#captchaImage').attr('src', '/Captcha/GenerateCaptcha?' + new Date().getTime());
+                            $('#captchaInput').val('').focus();
+                        }
+                    },
+                    error: function(xhr, status, error) {
+                        if (typeof Swal !== 'undefined') {
+                            Swal.fire({ icon: 'error', text: 'حدث خطأ في تسجيل الدخول. يرجى المحاولة مرة أخرى.', confirmButtonText: 'حسناً' });
+                        } else {
+                            alert('حدث خطأ في تسجيل الدخول. يرجى المحاولة مرة أخرى.');
+                        }
+                        console.error('Login error:', error);
+                        // تحديث صورة captcha
+                        $('#captchaImage').attr('src', '/Captcha/GenerateCaptcha?' + new Date().getTime());
+                        $('#captchaInput').val('').focus();
+                    }
+                });
+            }
+        });
+    </script>
+}

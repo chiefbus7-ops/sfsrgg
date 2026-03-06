@@ -1,0 +1,221 @@
+/* Layout Fixes for Header and Sidebar in Collapsed Mode */
+
+/* Fix z-index conflicts between topbar and sidebar */
+.app-topbar {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    z-index: 1002 !important; /* Higher than sidebar to prevent overlap */
+}
+
+.sidenav-menu {
+    z-index: 1000 !important; /* Lower than topbar */
+}
+
+/* Fix logo duplication in collapsed mode */
+html[data-sidenav-size="condensed"] .sidenav-menu .logo,
+html[data-sidenav-size="compact"] .sidenav-menu .logo {
+    display: none !important; /* Hide sidebar logo in collapsed modes */
+}
+
+/* Ensure topbar logo is visible in collapsed mode */
+html[data-sidenav-size="condensed"] .app-topbar .logo-topbar,
+html[data-sidenav-size="compact"] .app-topbar .logo-topbar {
+    display: block !important;
+}
+
+/* Fix margin conflicts in collapsed mode */
+html[data-sidenav-size="condensed"] .app-topbar {
+    margin-left: var(--ins-sidenav-width-sm) !important;
+    transition: margin-left 0.25s ease-in-out;
+}
+
+html[data-sidenav-size="compact"] .app-topbar {
+    margin-left: var(--ins-sidenav-width-md) !important;
+    transition: margin-left 0.25s ease-in-out;
+}
+
+html[data-sidenav-size="on-hover"] .app-topbar {
+    margin-left: var(--ins-sidenav-width-sm) !important;
+    transition: margin-left 0.25s ease-in-out;
+}
+
+/* Fix content page margins to match topbar */
+html[data-sidenav-size="condensed"] .content-page {
+    margin-left: var(--ins-sidenav-width-sm) !important;
+    transition: margin-left 0.25s ease-in-out;
+}
+
+html[data-sidenav-size="compact"] .content-page {
+    margin-left: var(--ins-sidenav-width-md) !important;
+    transition: margin-left 0.25s ease-in-out;
+}
+
+html[data-sidenav-size="on-hover"] .content-page {
+    margin-left: var(--ins-sidenav-width-sm) !important;
+    transition: margin-left 0.25s ease-in-out;
+}
+
+/* Fix sidebar menu item text visibility in collapsed mode */
+html[data-sidenav-size="condensed"] .sidenav-menu .side-nav-item .menu-text,
+html[data-sidenav-size="compact"] .sidenav-menu .side-nav-item .menu-text {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease-in-out, visibility 0.25s ease-in-out;
+}
+
+html[data-sidenav-size="on-hover"] .sidenav-menu:hover .side-nav-item .menu-text {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Fix dropdown positioning in collapsed sidebar */
+html[data-sidenav-size="condensed"] .sidenav-menu .side-nav-item .sub-menu,
+html[data-sidenav-size="compact"] .sidenav-menu .side-nav-item .sub-menu {
+    position: absolute;
+    left: 100%;
+    top: 0;
+    min-width: 200px;
+    background: var(--ins-sidenav-bg);
+    border: 1px solid var(--ins-sidenav-border-color);
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    z-index: 1003;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease-in-out, visibility 0.25s ease-in-out;
+}
+
+html[data-sidenav-size="condensed"] .sidenav-menu .side-nav-item:hover .sub-menu,
+html[data-sidenav-size="compact"] .sidenav-menu .side-nav-item:hover .sub-menu {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Fix topbar search positioning */
+.app-topbar .app-search {
+    position: relative;
+    z-index: 1004;
+}
+
+/* Fix notification dropdown positioning */
+.app-topbar .dropdown-menu {
+    z-index: 1005 !important;
+}
+
+/* Responsive fixes for mobile */
+@media (max-width: 768px) {
+    html[data-sidenav-size="offcanvas"] .app-topbar {
+        margin-left: 0 !important;
+    }
+    
+    html[data-sidenav-size="offcanvas"] .content-page {
+        margin-left: 0 !important;
+    }
+    
+    .sidenav-menu {
+        z-index: 1010 !important; /* Higher z-index for mobile overlay */
+    }
+}
+
+/* RTL layout fixes - topbar only (content-page handled in rtl.css) */
+html[dir="rtl"] .app-topbar {
+    margin-left: 0;
+    margin-right: var(--ins-sidenav-width);
+    transition: margin-right 0.25s ease-in-out;
+}
+
+html[dir="rtl"][data-sidenav-size="condensed"] .app-topbar {
+    margin-right: var(--ins-sidenav-width-sm) !important;
+}
+
+html[dir="rtl"][data-sidenav-size="compact"] .app-topbar {
+    margin-right: var(--ins-sidenav-width-md) !important;
+}
+
+html[dir="rtl"][data-sidenav-size="on-hover"] .app-topbar {
+    margin-right: var(--ins-sidenav-width-sm) !important;
+}
+
+/* Fix sidebar toggle button positioning */
+.sidenav-toggle-button {
+    z-index: 1006 !important;
+    position: relative;
+}
+
+/* Fix content padding for fixed header */
+.content-page {
+    padding-top: var(--ins-topbar-height) !important;
+}
+
+/* User profile positioning fixes in new left position */
+.app-topbar .nav-user {
+    order: -1; /* Ensure user profile appears first in flex layout */
+}
+
+.app-topbar .nav-user .dropdown-menu {
+    left: 0 !important; /* Align dropdown to left since profile is now on left */
+    right: auto !important;
+    transform: none !important;
+}
+
+/* RTL specific fixes for user profile dropdown */
+html[dir="rtl"] .app-topbar .nav-user .dropdown-menu {
+    right: 0 !important;
+    left: auto !important;
+}
+
+/* Ensure proper spacing between user profile and sidebar toggle */
+.app-topbar .nav-user + .sidenav-toggle-button {
+    margin-right: 8px;
+}
+
+html[dir="rtl"] .app-topbar .nav-user + .sidenav-toggle-button {
+    margin-left: 8px;
+    margin-right: 0;
+}
+
+/* Ensure smooth transitions for all layout changes */
+.app-topbar,
+.content-page,
+.sidenav-menu {
+    transition: all 0.25s ease-in-out;
+}
+
+
+/* removed: enforce fixed layout on table */
+
+.dataTables_wrapper {
+    width: 100%;
+}
+
+/* removed: generic scroll overflow on wrapper */
+
+/* removed: forcing head inner width */
+
+/* removed: box-sizing on table cells */
+
+/* removed: forcing body table width/layout */
+
+.dt-rtl-wrapper {
+    direction: rtl;
+    width: 100%;
+}
+
+/* removed: duplicated direction on head/body */
+
+/* removed: duplicated direction on inner tables */
+
+/* removed: will re-add clean version below */
+
+/* === DataTables RTL + FixedHeader SAFE FIX === */
+.dataTables_wrapper {
+    width: 100%;
+}
+.dataTables_scrollBody {
+    overflow-x: auto;
+}
+.dataTables_scrollHeadInner table {
+    table-layout: auto !important;
+}

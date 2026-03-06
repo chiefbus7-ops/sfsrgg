@@ -1,0 +1,587 @@
+@using System.Linq
+@model Glory77.Models.BasicSetting
+<!-- Add Basic Settings Modal -->
+<div class="modal fade app-modal voucher-modal" id="addSettingsModal" tabindex="-1" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable modal-fullscreen-sm-down">
+    <div class="modal-content voucher-modal" dir="rtl">
+      <style>
+        #addSettingsModal .modal-body{
+          padding:18px 18px 10px;
+          background:#f3f7fb;
+        }
+        #addSettingsModal .v-cap{
+          font-weight:800;
+          font-size:14px;
+          color:#0b3b77;
+          margin:6px 0 14px;
+          padding:10px 12px;
+          background:#eaf2ff;
+          border:1px solid #cfe0ff;
+          border-radius:10px;
+        }
+        #addSettingsModal .v-group{
+          padding:12px 12px 10px;
+          background:#ffffff;
+          border:1px solid #d8e3f2;
+          border-radius:12px;
+          box-shadow:0 1px 0 rgba(16,24,40,.04);
+        }
+        #addSettingsModal .v-label{
+          display:block;
+          margin:0 0 8px;
+          font-weight:800;
+          font-size:13px;
+          color:#0b4aa2;
+          line-height:1.3;
+        }
+        #addSettingsModal .v-req{
+          color:#e11d48;
+          font-weight:900;
+        }
+        #addSettingsModal .form-control,
+        #addSettingsModal select.form-select{
+          height:46px;
+          border-radius:10px;
+          border:2px solid #d7e1f1;
+          background:#fff;
+          box-shadow:none;
+        }
+        #addSettingsModal .form-control:focus,
+        #addSettingsModal .form-select:focus{
+          border-color:#2563eb;
+          box-shadow:0 0 0 .2rem rgba(37,99,235,.15);
+        }
+        #addSettingsModal .note-highlight{
+          font-size:12px;
+          color:#0f3b73;
+          background:#eff6ff;
+          border:1px dashed #bfdbfe;
+          padding:8px 10px;
+          border-radius:10px;
+        }
+        #addSettingsModal .bootstrap-select > .dropdown-toggle{
+          height:46px;
+          border-radius:10px;
+          border:2px solid #d7e1f1;
+          background:#fff;
+          padding:10px 12px;
+          box-shadow:none !important;
+        }
+        #addSettingsModal .bootstrap-select .filter-option{
+          text-align:right;
+          font-weight:600;
+          color:#374151;
+        }
+        #addSettingsModal .bootstrap-select .dropdown-toggle::after{
+          margin-left:0 !important;
+          margin-right:.5rem !important;
+        }
+        #addSettingsModal .bootstrap-select.show > .dropdown-toggle,
+        #addSettingsModal .bootstrap-select > .dropdown-toggle:focus{
+          border-color:#2563eb !important;
+          box-shadow:0 0 0 .2rem rgba(37,99,235,.15) !important;
+        }
+        #addSettingsModal .dropdown-menu{
+          border-radius:12px;
+          border:1px solid #d8e3f2;
+          padding:8px;
+        }
+        #addSettingsModal .v-section .row{
+          --bs-gutter-x:14px;
+          --bs-gutter-y:14px;
+        }
+        @@media (min-width:768px){
+          #addSettingsModal .v-section .col-md-6{
+            flex:0 0 auto;
+            width:50%;
+          }
+        }
+        #addSettingsModal .modal-body { background: #f3f7fb; }
+        #addSettingsModal .row { align-items: stretch; }
+        #addSettingsModal .col-md-6,
+        #addSettingsModal .col-md-4,
+        #addSettingsModal .col-md-12 { display: flex; }
+        #addSettingsModal .v-group{
+          display: flex;
+          flex-direction: column;
+          width: 100%;
+          height: 100%;
+          background: #fff;
+          border: 1px solid #d8e3f2;
+          border-radius: 12px;
+          padding: 12px;
+        }
+        #addSettingsModal .v-group .v-label{
+          display: block;
+          font-weight: 800;
+          font-size: 13px;
+          color: #0b4aa2;
+          line-height: 1.25;
+          min-height: 34px;
+          margin-bottom: 8px;
+        }
+        #addSettingsModal .v-group .v-req{ color:#e11d48; font-weight:900; }
+        #addSettingsModal .form-control,
+        #addSettingsModal .form-select{
+          width: 100% !important;
+          height: 46px;
+          border-radius: 10px;
+          border: 2px solid #d7e1f1;
+        }
+        #addSettingsModal .bootstrap-select{ width: 100% !important; flex: 1 1 auto; }
+        #addSettingsModal .bootstrap-select > .dropdown-toggle{
+          width: 100% !important;
+          height: 46px !important;
+          border-radius: 10px !important;
+          border: 2px solid #d7e1f1 !important;
+          padding: 10px 12px !important;
+          display: flex !important;
+          align-items: center !important;
+          justify-content: space-between !important;
+        }
+        #addSettingsModal .bootstrap-select .filter-option{ text-align: right !important; }
+        [data-bs-theme="dark"] #addSettingsModal .v-group{ background: #111827; border-color: #334155; }
+        [data-bs-theme="dark"] #addSettingsModal .bootstrap-select > .dropdown-toggle,
+        [data-bs-theme="dark"] #addSettingsModal .form-control,
+        [data-bs-theme="dark"] #addSettingsModal .form-select{
+          background: #1f2937 !important;
+          color: #e5e7eb !important;
+          border-color: #334155 !important;
+        }
+        [data-bs-theme="dark"] #addSettingsModal .modal-body{
+          background: #0f172a !important;
+        }
+        [data-bs-theme="dark"] #addSettingsModal .v-cap{
+          background: #0f172a !important;
+          border-color: #334155 !important;
+          color: #9ec5fe !important;
+        }
+        [data-bs-theme="dark"] #addSettingsModal .note-highlight{
+          background: #0f1d2d !important;
+          border-color: #334155 !important;
+          color: #9ec5fe !important;
+        }
+      </style>
+
+      <!-- Header -->
+      <div class="modal-header swap-header" dir="rtl">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        <h5 class="modal-title mb-0">الإعدادات &gt; الإعدادات الأساسية</h5>
+      </div>
+
+      <form id="addSettingsForm" method="post" action="@Url.Action("SaveBasicSettings","Settings")" autocomplete="off">
+        @Html.AntiForgeryToken()
+
+        <div class="modal-body">
+          <div class="container-fluid">
+
+            <div class="alert alert-warning p-2 mb-4" role="alert">
+              ملاحظة: يجب التعديل في بيانات الاعدادات الاساسية وعدم حذف الاعدادات. لان عمل النظام يرتكز على الاعدادات الموجودة في هذا القسم
+            </div>
+
+            <!-- =========================
+                 1) خدمات التحويل والشحن + خدمات إضافية
+            ========================== -->
+            <div class="v-section">
+              <div class="v-cap">خدمات التحويل والشحن</div>
+              <div class="row g-3">
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة ارسال حوالة <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="SendTransferServiceId", Name="SendTransferServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة استلام حوالة <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="ReceiveTransferServiceId", Name="ReceiveTransferServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة شحن فوري يمن موبايل <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="InstantRechargeYemenMobileServiceId", Name="InstantRechargeYemenMobileServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة شحن فوري <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="InstantRechargeServiceId", Name="InstantRechargeServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة باقات يو <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="YouPackagesServiceId", Name="YouPackagesServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة شحن فوري واي <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="InstantRechargeWaiServiceId", Name="InstantRechargeWaiServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة شحن فوري سبأفون <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="InstantRechargeSabafonServiceId", Name="InstantRechargeSabafonServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة شحن فوري يو <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="InstantRechargeYouServiceId", Name="InstantRechargeYouServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة باقات سبافون <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="SabafonPackagesServiceId", Name="SabafonPackagesServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة وحدات سبافون <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="SabafonUnitsServiceId", Name="SabafonUnitsServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة الجملة <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="WholesaleServiceId", Name="WholesaleServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة رصيد موبايل <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="MobileBalanceServiceId", Name="MobileBalanceServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة تخفيضات النت <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="InternetDiscountsServiceId", Name="InternetDiscountsServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة تخفيضات الثابت <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="FixedDiscountsServiceId", Name="FixedDiscountsServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة سبافون جملة <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="SabafonWholesaleServiceId", Name="SabafonWholesaleServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة موبايل جملة <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="MobileWholesaleServiceId", Name="MobileWholesaleServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة يو جملة <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="YouWholesaleServiceId", Name="YouWholesaleServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-12 mb-3 v-group">
+                  <label class="v-label">ارقام خدمات الشرايح والعمليات اليدوي للربط، حط شرطة بين كل عملية وعملية مثال(120-115-170) <span class="v-req">*</span></label>
+                  <div class="text-primary mb-2">أرقام خدمات الشرايح والعمليات اليدوي للربط، ضع شرطة بين كل عملية وعملية مثال (170-115-120)</div>
+                  <input type="text" class="form-control" name="ManualServicesNumbers" required placeholder="120-115-170" value="@(Model?.ManualServicesNumbers ?? "")">
+                </div>
+              </div>
+            </div>
+
+            <div class="v-section mt-3">
+              <div class="v-cap">خدمات إضافية</div>
+              <div class="row g-3">
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة باقات يمن موبايل <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="YemenMobilePackagesServiceId", Name="YemenMobilePackagesServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة الهاتف الثابت <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="FixedPhoneServiceId", Name="FixedPhoneServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة الانترنت الارضي <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="LandlineInternetServiceId", Name="LandlineInternetServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة باقات سبافون الجنوب <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="SabafonSouthPackagesServiceId", Name="SabafonSouthPackagesServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة شحن فوري سبافون الجنوب <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="InstantRechargeSabafonSouthServiceId", Name="InstantRechargeSabafonSouthServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم خدمة مبيعات كروت الواي فاي <span class="v-req">*</span></label>
+                  @await Html.PartialAsync("_ServiceDropdownPartial", new Glory77.Models.ServiceDropdownModel {
+                    Id="WifiCardsSalesServiceId", Name="WifiCardsSalesServiceId", Placeholder="اختر الخدمة", IsRequired=true
+                  })
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">اختر العملة ريال يمني (تستخدم كعملة افتراضية للنظام) <span class="v-req">*</span></label>
+                  <select class="selectpicker v-select" name="DefaultCurrency" data-live-search="true" required>
+                    <option value="">اختر العملة</option>
+                    <option value="YER">ريال يمني (YER)</option>
+                    <option value="USD">دولار أمريكي (USD)</option>
+                    <option value="SAR">ريال سعودي (SAR)</option>
+                  </select>
+                </div>
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">اختر حساب العمولة (الحساب الافتراضي لعمولات التسديدات والعمليات الاخرى) <span class="v-req">*</span></label>
+                  <select class="selectpicker v-select" name="DefaultCommissionAccountId" data-live-search="true" required>
+                    <option value="">اختر الحساب</option>
+                    @if (ViewBag.CommissionAccounts != null)
+                    {
+                      foreach (var acc in (IEnumerable<SelectListItem>)ViewBag.CommissionAccounts)
+                      {
+                        <option value="@acc.Value">@acc.Text</option>
+                      }
+                    }
+                  </select>
+                </div>
+              </div>
+            </div>
+            
+            <script>
+            document.addEventListener('DOMContentLoaded', function(){
+              var modalEl = document.getElementById('addSettingsModal');
+              if (!modalEl) return;
+              modalEl.addEventListener('shown.bs.modal', function(){
+                try {
+                  if ($ && $.fn && $.fn.selectpicker) {
+                    $('#addSettingsModal .selectpicker').each(function(){
+                      var $el = $(this);
+                      if (!$.fn.selectpicker.Constructor || $.fn.selectpicker.Constructor.BootstrapVersion !== '5') {
+                        $.fn.selectpicker.Constructor.BootstrapVersion = '5';
+                      }
+                      if (!$el.data('sp-init')) {
+                        $el.selectpicker({ liveSearch: true, width: '100%' });
+                        $el.data('sp-init', true);
+                      } else {
+                        $el.selectpicker('render');
+                      }
+                    });
+                  }
+                } catch(e){}
+              });
+            });
+            </script>
+
+            <!-- =========================
+                 2) ربطيات اشعارات الرسائل النصية + حسابات مالية
+            ========================== -->
+            <div class="v-section mt-3">
+              <div class="v-cap">ربطيات اشعارات الرسائل النصية</div>
+              <label class="v-label mb-2">ربطيات اشعارات الرسائل النصية (حدد الخدمات التي تريد تفعيل الرسائل النصية فيها) <span class="v-req">*</span></label>
+
+              <div class="row g-2">
+                @* نخزنها كنص CSV في عمود واحد مثل: "AddInsurance,AddDaily,EnableCustomer..." *@
+                @{
+                  var smsOptions = new[]{
+                    new {Key="AddInsurance", Text="اضافة تامين للعميل"},
+                    new {Key="AddDaily", Text="اضافة يومية للعميل"},
+                    new {Key="EnableCustomer", Text="تفعيل حساب العميل"},
+                    new {Key="SendWifiCard", Text="ارسال كرت الواي فاي للزبون"},
+                    new {Key="GrantAgent", Text="عند منح العميل صلاحية وكيل"},
+                    new {Key="GrantApi", Text="عند منح العميل صلاحية الايه بي اي للربط"},
+                    new {Key="ResetPassword", Text="عند استعادة كلمة السر"},
+                    new {Key="SendTransfer", Text="إرسال حوالة مالية"},
+                    new {Key="TransferToOther", Text="التحويل الى حساب عميل اخر"},
+                    new {Key="AddLoan", Text="اضافة قرض للعميل"},
+                    new {Key="AddCommission", Text="اضافة عموله للعميل"},
+                    new {Key="BuyInvoice", Text="شراء فاتورة"},
+                    new {Key="SellInvoice", Text="بيع فاتورة"},
+                    new {Key="InviteDebtor", Text="دعوة المدين في التطبيق المحاسبي"},
+                    new {Key="AutoActivationReply", Text="الرد عندما يكون مفتاح تفعيل الحساب الالي عند التسجيل موقف"},
+                    new {Key="BankCardsMsgs", Text="رسائل بنك البطائق"},
+                    new {Key="AutoDailyCommissionMsgs", Text="رسائل العموله الاليه اليومية"},
+                  };
+                  var smsSelectedRaw = Model?.SmsNotificationServices as string ?? "";
+                  var smsSelected = (smsSelectedRaw.Split(new[]{','}, System.StringSplitOptions.RemoveEmptyEntries) as IEnumerable<string>) ?? Enumerable.Empty<string>();
+                }
+
+                @foreach (var opt in smsOptions)
+                {
+                  <div class="col-md-4">
+                    <div class="form-check">
+                      <input class="form-check-input" type="checkbox" name="SmsNotifications" value="@opt.Key" id="sms_@opt.Key" @(smsSelected.Contains(opt.Key) ? "checked" : null)>
+                      <label class="form-check-label" for="sms_@opt.Key">@opt.Text</label>
+                    </div>
+                  </div>
+                }
+              </div>
+
+              <hr class="my-3" />
+
+              <div class="row g-3">
+                <div class="col-md-4 mb-3 v-group">
+                  <label class="v-label">رقم حساب التحويل بين الحسابات <span class="v-req">*</span></label>
+                  <input type="text" class="form-control" name="TransferBetweenAccountsNumber" required value="@(Model?.TransferBetweenAccountsNumber ?? "")">
+                </div>
+
+                <div class="col-md-4 mb-3 v-group">
+                  <label class="v-label">رقم حساب العمولات المضافة للعملاء من قبل الادارة <span class="v-req">*</span></label>
+                  <input type="text" class="form-control" name="CommissionsAddedByAdminNumber" required value="@(Model?.CommissionsAddedByAdminNumber ?? "")">
+                </div>
+
+                <div class="col-md-4 mb-3 v-group">
+                  <label class="v-label">أرقام التسديد عبر الرسائل النصية <span class="v-req">*</span></label>
+                  <input type="text" class="form-control" name="SmsPaymentNumbers" required placeholder="77777777,733333333,71111111" value="@(Model?.SmsPaymentNumbers ?? "")">
+                  <div class="note-highlight mt-1">
+                    ملاحظة: يمكنك الان كتابة اكثر من رقم للتسديد عبر الرسائل النصية مثل 77777777,733333333,71111111. وسيتم استخدام الرقم حسب رقم الهاتف المسجل في حساب العميل.
+                  </div>
+                </div>
+
+                <div class="col-md-4 mb-3 v-group">
+                  <label class="v-label">رقم حساب صندوق المصارفة <span class="v-req">*</span></label>
+                  <input type="text" class="form-control" name="ExchangeFundAccountNumber" required value="@(Model?.ExchangeFundAccountNumber ?? "")">
+                </div>
+
+                <div class="col-md-4 mb-3 v-group">
+                  <label class="v-label">رقم حساب عميل ربط مبيعات الكروت الشاملة <span class="v-req">*</span></label>
+                  <input type="text" class="form-control" name="FullCardsSalesClientAccountNumber" required value="@(Model?.FullCardsSalesClientAccountNumber ?? "")">
+                </div>
+
+                <div class="col-md-4 mb-3 v-group">
+                  <label class="v-label">رقم التصميم للرابط (الواجهة الرئيسية) <span class="v-req">*</span></label>
+                  <input type="number" min="0" class="form-control" name="DesignNumber" required placeholder="0 / 1 / 2" value="@(Model?.DesignNumber?.ToString() ?? "")">
+                  <div class="note-highlight mt-1">
+                    ملاحظة: (0 - التصميم السابق، 1 - تصميم ١ ، 2 - تصميم ٢). اكتب رقم التصميم واعمل معاينة اولا لمشاهدة كيف يبدوا قبل الاختيار والحفظ!
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <!-- =========================
+                 3) أرقام الكريمي + واتساب + إعدادات الانتظار والمبالغ
+            ========================== -->
+            <div class="v-section mt-3">
+              <div class="v-cap">أرقام الكريمي / واتساب / التسديد عبر الرسائل</div>
+
+              <div class="row g-3">
+                <div class="col-md-4 mb-3 v-group">
+                  <label class="v-label">معاينة أرقام حسابات الكريمي المباشرة <span class="v-req">*</span></label>
+                  <input type="text" class="form-control" name="AlkareemDirectAccountNumbers" required placeholder="77777777,333333333,11111111" value="@(Model?.AlkareemDirectAccountNumbers ?? "")">
+                  <div class="note-highlight mt-1">
+                    ملاحظة: يمكنك كتابة اكثر من رقم حساب مثل 77777777,333333333,11111111.
+                  </div>
+                </div>
+
+                <div class="col-md-4 mb-3 v-group">
+                  <label class="v-label">أرقام حسابات الكريمي شمال <span class="v-req">*</span></label>
+                  <input type="text" class="form-control" name="AlkareemNorthAccountNumbers" required placeholder="77777777,333333333,11111111" value="@(Model?.AlkareemNorthAccountNumbers ?? "")">
+                  <div class="note-highlight mt-1">
+                    ملاحظة: يمكنك كتابة اكثر من رقم حساب مثل 77777777,333333333,11111111.
+                  </div>
+                </div>
+
+                <div class="col-md-4 mb-3 v-group">
+                  <label class="v-label">أرقام حسابات الكريمي جنوب <span class="v-req">*</span></label>
+                  <input type="text" class="form-control" name="AlkareemSouthAccountNumbers" required placeholder="77777777,333333333,11111111" value="@(Model?.AlkareemSouthAccountNumbers ?? "")">
+                  <div class="note-highlight mt-1">
+                    ملاحظة: يمكنك كتابة اكثر من رقم حساب مثل 77777777,333333333,11111111.
+                  </div>
+                </div>
+
+                <div class="col-md-4 mb-3 v-group">
+                  <label class="v-label">أرقام واتسابي <span class="v-req">*</span></label>
+                  <input type="text" class="form-control" name="WhatsappNumbers" required placeholder="77777777,333333333,11111111" value="@(Model?.WhatsappNumbers ?? "")">
+                  <div class="note-highlight mt-1">
+                    ملاحظة: يمكنك كتابة اكثر من رقم مثل 77777777,333333333,11111111.
+                  </div>
+                </div>
+
+                <div class="col-md-4 mb-3 v-group">
+                  <label class="v-label">عدد دقائق الانتظار للتسديد عبر الرسائل <span class="v-req">*</span></label>
+                  <input type="number" class="form-control" name="SmsPaymentWaitingMinutes" required value="@(Model?.SmsPaymentWaitingMinutes?.ToString() ?? "")">
+                  <div class="note-highlight mt-1">
+                    ملاحظة: في حال وصلت الرسالة النصية لروبوت التسديد عبر الرسائل بعد مرور عدد الدقائق المحددة هنا لا يسددها النظام.
+                  </div>
+                </div>
+
+                <div class="col-md-4 mb-3 v-group">
+                  <label class="v-label">مبلغ اضافي عند التسديد عبر الرسائل <span class="v-req">*</span></label>
+                  <input type="number" step="0.01" class="form-control" name="AdditionalAmountForSmsPayment" required value="@(Model?.AdditionalAmountForSmsPayment?.ToString() ?? "")">
+                </div>
+
+                <div class="col-md-4 mb-3 v-group">
+                  <label class="v-label">مبلغ حساب المزود في التقرير <span class="v-req">*</span></label>
+                  <input type="text" class="form-control" name="ProviderAmountType" required value="@(Model?.ProviderAmountType ?? "")">
+                </div>
+              </div>
+            </div>
+
+            <!-- =========================
+                 4) بيانات التغذية + توكن + روابط + إشعارات دخول الموظفين + واتساب أجهزة
+            ========================== -->
+            <div class="v-section mt-3">
+              <div class="v-cap">بيانات إضافية</div>
+
+              <div class="row g-3">
+                <div class="col-md-4 mb-3 v-group">
+                  <label class="v-label">اسم المستلم (تغذية مباشر عبر الشبكات) <span class="v-req">*</span></label>
+                  <input type="text" class="form-control" name="FeederName" required value="@(Model?.FeederName ?? "")">
+                </div>
+
+                <div class="col-md-4 mb-3 v-group">
+                  <label class="v-label">هاتف المستلم (تغذية مباشر عبر الشبكات) <span class="v-req">*</span></label>
+                  <input type="text" class="form-control" name="FeederPhone" required value="@(Model?.FeederPhone ?? "")">
+                </div>
+
+                <div class="col-md-4 mb-3 v-group">
+                  <label class="v-label">توكن رفع صور الشات <span class="v-req">*</span></label>
+                  <input type="text" class="form-control" name="ChatImageUploadToken" required value="@(Model?.ChatImageUploadToken ?? "")">
+                </div>
+
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رابط تطبيق الويب <span class="v-req">*</span></label>
+                  <input type="url" class="form-control" name="WebAppUrl" required placeholder="https://example.com" value="@(Model?.WebAppUrl ?? "")">
+                </div>
+
+                <div class="col-md-6 mb-3 v-group">
+                  <label class="v-label">رقم حساب عميل لاشعارات دخول الموظفين <span class="v-req">*</span></label>
+                  <input type="text" class="form-control" name="EmployeeLoginNotificationAccounts" required placeholder="111,222,333" value="@(Model?.EmployeeLoginNotificationAccounts ?? "")">
+                  <div class="note-highlight mt-1">
+                    ملاحظة: عند دخول الموظف الاداره يتم ارسال اشعار للتطبيق والواتس، والتيليجرام. يمكنك كتابة اكثر من رقم حساب مثل 111,222,333
+                  </div>
+                </div>
+
+                <div class="col-md-12 mb-3 v-group">
+                  <label class="v-label">ارقام اجهزة التسديد والتاكيد عبر الواتساب (ضع فاصلة , بين كل رقم ورقم) <span class="v-req">*</span></label>
+                  <input type="text" class="form-control" name="WhatsappConfirmationDevices" required placeholder="77777777,733333333,71111111" value="@(Model?.WhatsappConfirmationDevices ?? "")">
+                </div>
+              </div>
+            </div>
+
+        </div>
+
+        <div class="modal-footer d-flex justify-content-between">
+          <div class="d-flex gap-2">
+            <button type="submit" id="btnadd" name="btnadd" class="btn btn-success">حفظ</button>
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">إلغاء</button>
+          </div>
+          <div class="small text-white">* الحقول المطلوبة يجب تعبئتها</div>
+        </div>
+
+      </form>
+    </div>
+  </div>
+</div>

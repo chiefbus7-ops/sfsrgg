@@ -10,15 +10,8 @@
  * Copyright 2011-2025 The Bootstrap Authors
  * Licensed under MIT (https://github.com/twbs/bootstrap/blob/main/LICENSE)
  */
-@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap");
-@import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap");
+/* Google Fonts - Optimized single import for better performance */
+/* Google Fonts import removed to avoid blocked network requests */
 :root,
 [data-bs-theme=light] {
   --ins-blue: #1c84c6;
@@ -90,11 +83,11 @@
   --ins-dark-border-subtle: #a1a9b1;
   --ins-white-rgb: 255, 255, 255;
   --ins-black-rgb: 0, 0, 0;
-  --ins-font-sans-serif: "Open Sans", sans-serif;
+  --ins-font-sans-serif: "Noto Naskh Arabic", "Amiri", "Scheherazade New", serif, "Noto Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   --ins-font-monospace: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
   --ins-gradient: linear-gradient(180deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0));
   --ins-body-font-family: var(--ins-font-sans-serif);
-  --ins-body-font-size: 0.813rem;
+  --ins-body-font-size: 1rem;
   --ins-body-font-weight: 400;
   --ins-body-line-height: 1.5;
   --ins-body-color: #4c4c5c;
@@ -142,6 +135,40 @@
   --ins-form-valid-border-color: #0acf97;
   --ins-form-invalid-color: #ed5565;
   --ins-form-invalid-border-color: #ed5565;
+  
+  /* Auth page variables for light mode */
+  --auth-bg-color: #ffffff;
+  --auth-text-color: #495057;
+  --auth-primary-color: #4a89dc;
+  --auth-secondary-color: #764ba2;
+  --auth-border-color: #ced4da;
+  
+  /* Unified Dark Theme Variables */
+  --primary-bg: #121826;
+  --secondary-bg: #1e293b;
+  --accent: #6366f1;
+  --text-color: #f1f5f9;
+  --input-bg: #1e293b;
+  --border-color: #334155;
+  --gradient-primary: linear-gradient(90deg, #4f46e5, #6366f1);
+  --hover-accent: #4f46e5;
+  
+  /* Classic System Theme Variables */
+  --classic-primary-bg: #f8f9fa;
+  --classic-secondary-bg: #ffffff;
+  --classic-sidebar-bg: #2c3e50;
+  --classic-header-bg: #34495e;
+  --classic-accent: #3498db;
+  --classic-success: #27ae60;
+  --classic-warning: #f39c12;
+  --classic-danger: #e74c3c;
+  --classic-text-primary: #2c3e50;
+  --classic-text-secondary: #7f8c8d;
+  --classic-text-light: #ffffff;
+  --classic-border: #dee2e6;
+  --classic-shadow: rgba(0, 0, 0, 0.1);
+  --classic-gradient: linear-gradient(135deg, #3498db, #2980b9);
+  --classic-hover-accent: #2980b9;
 }
 
 [data-bs-theme=dark] {
@@ -198,6 +225,13 @@
   --ins-border-color: #293036;
   --ins-border-color-translucent: #8391a2;
   --ins-form-valid-color: #6ce2c1;
+  
+  /* Auth page variables for dark mode */
+  --auth-bg-color: #1e1f27;
+  --auth-text-color: #aab8c5;
+  --auth-primary-color: #1ab394;
+  --auth-secondary-color: #76d1bf;
+  --auth-border-color: #293036;
   --ins-form-valid-border-color: #6ce2c1;
   --ins-form-invalid-color: #f499a3;
   --ins-form-invalid-border-color: #f499a3;
@@ -399,7 +433,7 @@ pre {
   margin-top: 0;
   margin-bottom: 1rem;
   overflow: auto;
-  font-size: 0.813rem;
+  font-size: 1rem;
 }
 pre code {
   font-size: inherit;
@@ -408,7 +442,7 @@ pre code {
 }
 
 code {
-  font-size: 0.813rem;
+  font-size: 1rem;
   color: var(--ins-code-color);
   word-wrap: break-word;
 }
@@ -418,7 +452,7 @@ a > code {
 
 kbd {
   padding: 0.1875rem 0.375rem;
-  font-size: 0.813rem;
+  font-size: 1rem;
   color: var(--ins-body-bg);
   background-color: var(--ins-body-color);
   border-radius: 0.25rem;
@@ -14506,7 +14540,7 @@ textarea.form-control-lg {
 :root {
   --ins-logo-lg-height: 26px;
   --ins-logo-sm-height: 26px;
-  --ins-sidenav-width: 235px;
+  --ins-sidenav-width: 260px;
   --ins-sidenav-width-md: 160px;
   --ins-sidenav-width-sm: 75px;
   --ins-topbar-height: 65px;
@@ -15890,8 +15924,9 @@ html[data-menu-color=light][data-topbar-color=gradient] .sidenav-menu .sidenav-u
   width: var(--ins-sidenav-item-icon-size);
 }
 .side-nav .side-nav-item .side-nav-link .menu-text {
-  text-overflow: ellipsis;
-  overflow: hidden;
+  /* Removed text truncation to show full text */
+  white-space: normal;
+  word-wrap: break-word;
 }
 .side-nav .side-nav-item .side-nav-link .badge {
   margin-left: auto;
@@ -18889,15 +18924,14 @@ html[data-bs-theme=dark] .text-bg-light {
 }
 
 .card-side-img {
-    background-image: url("../images/auth.jpg");
+    background-image: url("../images/auth.gif");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
 }
 
 .auth-overlay {
-  background: -webkit-gradient(linear, left bottom, left top, from(#313a46), color-stop(rgba(49, 58, 70, 0.8)), to(rgba(49, 58, 70, 0.5)));
-  background: linear-gradient(to top, #313a46, rgba(49, 58, 70, 0.8), rgba(49, 58, 70, 0.5));
+  background: transparent;
 }
 
 html[data-bs-theme=dark] .auth-brand .logo-light {
@@ -22365,4 +22399,638 @@ div:where(.swal2-icon).swal2-success [class^=swal2-success-line][class$=tip] {
   opacity: 1;
   -webkit-transform: translateX(0);
           transform: translateX(0);
+}
+
+/* ========================================
+   Unified Dark Theme Styles for Auth Pages
+   ======================================== */
+
+/* Apply unified theme to auth pages */
+.auth-box {
+  background-color: var(--primary-bg);
+  color: var(--text-color);
+  min-height: 100vh;
+}
+
+.auth-box .card {
+  background-color: var(--secondary-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.auth-box .card-body {
+  background-color: var(--secondary-bg);
+}
+
+/* Form controls styling */
+.auth-box .form-control,
+.auth-box .form-select {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+  transition: all 0.3s ease;
+}
+
+.auth-box .form-control:focus,
+.auth-box .form-select:focus {
+  background-color: var(--input-bg);
+  border-color: var(--accent);
+  color: var(--text-color);
+  box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+}
+
+.auth-box .form-control::placeholder {
+  color: rgba(241, 245, 249, 0.6);
+}
+
+/* Input group styling */
+.auth-box .input-group-text {
+  background-color: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-color);
+}
+
+/* Button styling */
+.auth-box .btn-primary {
+  background: var(--accent);
+  border: none;
+  color: #fff;
+  transition: all 0.3s ease;
+  font-weight: 600;
+  padding: 12px 24px;
+}
+
+.auth-box .btn-primary:hover {
+  background: var(--hover-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(99, 102, 241, 0.4);
+}
+
+.auth-box .btn-outline-secondary {
+  border-color: var(--border-color);
+  color: var(--text-color);
+  background-color: transparent;
+}
+
+.auth-box .btn-outline-secondary:hover {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* Text and link styling */
+.auth-box .text-muted {
+  color: rgba(241, 245, 249, 0.7) !important;
+}
+
+.auth-box a {
+  color: var(--accent);
+  transition: color 0.3s ease;
+}
+
+.auth-box a:hover {
+  color: var(--hover-accent);
+}
+
+/* Form labels */
+.auth-box .form-label {
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+/* Checkbox styling */
+.auth-box .form-check-input {
+  background-color: var(--input-bg);
+  border-color: var(--border-color);
+}
+
+.auth-box .form-check-input:checked {
+  background-color: var(--accent);
+  border-color: var(--accent);
+}
+
+.auth-box .form-check-label {
+  color: var(--text-color);
+}
+
+/* Header gradient styling */
+.auth-box .auth-brand h4 {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  font-weight: 700;
+}
+
+/* Captcha container styling */
+.auth-box .captcha-container img {
+  border-color: var(--border-color);
+  background-color: var(--input-bg);
+}
+
+/* Card side image overlay */
+.auth-box .card-img-overlay {
+  background: transparent;
+}
+
+/* Logo styling for dark theme */
+.auth-box .logo-dark {
+  display: none;
+}
+
+.auth-box .logo-light {
+  display: inline-block;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .auth-box .card {
+    margin: 1rem;
+  }
+  
+  .auth-box .btn-primary {
+    padding: 10px 20px;
+  }
+}
+
+/* ========================================
+   Classic System Theme Styles
+   ======================================== */
+
+/* Classic theme for auth pages */
+.auth-box.classic-theme {
+  background: var(--classic-primary-bg);
+  color: var(--classic-text-primary);
+}
+
+.auth-box.classic-theme .card {
+  background: var(--classic-secondary-bg);
+  border: 1px solid var(--classic-border);
+  box-shadow: 0 4px 20px var(--classic-shadow);
+  color: var(--classic-text-primary);
+}
+
+.auth-box.classic-theme .card-body {
+  background: var(--classic-secondary-bg);
+}
+
+/* Classic form controls */
+.auth-box.classic-theme .form-control,
+.auth-box.classic-theme .form-select {
+  background: var(--classic-secondary-bg);
+  border: 2px solid var(--classic-border);
+  color: var(--classic-text-primary);
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.auth-box.classic-theme .form-control:focus,
+.auth-box.classic-theme .form-select:focus {
+  border-color: var(--classic-accent);
+  box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+  background: var(--classic-secondary-bg);
+}
+
+.auth-box.classic-theme .form-control::placeholder {
+  color: var(--classic-text-secondary);
+}
+
+/* Classic input groups */
+.auth-box.classic-theme .input-group-text {
+  background: var(--classic-accent);
+  border: 2px solid var(--classic-accent);
+  color: var(--classic-text-light);
+  border-radius: 8px 0 0 8px;
+}
+
+/* Classic buttons */
+.auth-box.classic-theme .btn-primary {
+  background: var(--classic-gradient);
+  border: none;
+  color: var(--classic-text-light);
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 12px 30px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.auth-box.classic-theme .btn-primary:hover {
+  background: var(--classic-hover-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(52, 152, 219, 0.4);
+}
+
+.auth-box.classic-theme .btn-outline-secondary {
+  border: 2px solid var(--classic-border);
+  color: var(--classic-text-primary);
+  background: transparent;
+  border-radius: 8px;
+}
+
+.auth-box.classic-theme .btn-outline-secondary:hover {
+  background: var(--classic-accent);
+  border-color: var(--classic-accent);
+  color: var(--classic-text-light);
+}
+
+/* Classic text styling */
+.auth-box.classic-theme .text-muted {
+  color: var(--classic-text-secondary) !important;
+}
+
+.auth-box.classic-theme a {
+  color: var(--classic-accent);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.auth-box.classic-theme a:hover {
+  color: var(--classic-hover-accent);
+  text-decoration: underline;
+}
+
+/* Classic form labels */
+.auth-box.classic-theme .form-label {
+  color: var(--classic-text-primary);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* Classic checkbox */
+.auth-box.classic-theme .form-check-input {
+  background: var(--classic-secondary-bg);
+  border: 2px solid var(--classic-border);
+  border-radius: 4px;
+}
+
+.auth-box.classic-theme .form-check-input:checked {
+  background: var(--classic-accent);
+  border-color: var(--classic-accent);
+}
+
+.auth-box.classic-theme .form-check-label {
+  color: var(--classic-text-primary);
+  font-weight: 500;
+}
+
+/* Classic header styling */
+.auth-box.classic-theme .auth-brand h4 {
+  color: var(--classic-text-primary);
+  font-weight: 700;
+  text-shadow: 1px 1px 2px var(--classic-shadow);
+}
+
+/* Classic captcha styling */
+.auth-box.classic-theme .captcha-container img {
+  border: 2px solid var(--classic-border);
+  border-radius: 6px;
+  background: var(--classic-secondary-bg);
+}
+
+/* Classic card overlay */
+.auth-box.classic-theme .card-img-overlay {
+  background: transparent;
+}
+
+/* Classic success states */
+.auth-box.classic-theme .alert-success {
+  background: rgba(39, 174, 96, 0.1);
+  border: 1px solid var(--classic-success);
+  color: var(--classic-success);
+}
+
+.auth-box.classic-theme .alert-danger {
+  background: rgba(231, 76, 60, 0.1);
+  border: 1px solid var(--classic-danger);
+  color: var(--classic-danger);
+}
+
+.auth-box.classic-theme .alert-warning {
+  background: rgba(243, 156, 18, 0.1);
+  border: 1px solid var(--classic-warning);
+  color: var(--classic-warning);
+}
+
+/* Classic responsive adjustments */
+@media (max-width: 768px) {
+  .auth-box.classic-theme .card {
+    margin: 1rem;
+    border-radius: 12px;
+  }
+  
+  .auth-box.classic-theme .btn-primary {
+    padding: 10px 24px;
+    font-size: 14px;
+  }
+  
+  .auth-box.classic-theme .form-control,
+  .auth-box.classic-theme .form-select {
+    border-radius: 6px;
+  }
+}
+
+/* ========================================
+   Classic Admin Dashboard Styles
+   ======================================== */
+
+/* Classic sidebar styling */
+.classic-sidebar {
+  background: var(--classic-sidebar-bg);
+  color: var(--classic-text-light);
+  box-shadow: 2px 0 10px var(--classic-shadow);
+  transition: all 0.3s ease;
+}
+
+.classic-sidebar .nav-link {
+  color: rgba(255, 255, 255, 0.8);
+  padding: 12px 20px;
+  border-radius: 6px;
+  margin: 4px 8px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+}
+
+.classic-sidebar .nav-link:hover,
+.classic-sidebar .nav-link.active {
+  background: var(--classic-accent);
+  color: var(--classic-text-light);
+  transform: translateX(5px);
+}
+
+.classic-sidebar .nav-link i {
+  margin-right: 10px;
+  width: 20px;
+  text-align: center;
+}
+
+/* Classic header styling */
+.classic-header {
+  background: var(--classic-header-bg);
+  color: var(--classic-text-light);
+  box-shadow: 0 2px 10px var(--classic-shadow);
+  padding: 15px 20px;
+}
+
+.classic-header .navbar-brand {
+  color: var(--classic-text-light);
+  font-weight: 700;
+  font-size: 1.5rem;
+}
+
+.classic-header .nav-link {
+  color: rgba(255, 255, 255, 0.9);
+  transition: color 0.3s ease;
+}
+
+.classic-header .nav-link:hover {
+  color: var(--classic-text-light);
+}
+
+/* Classic main content area */
+.classic-main-content {
+  background: var(--classic-primary-bg);
+  min-height: 100vh;
+  padding: 20px;
+}
+
+/* Classic cards */
+.classic-card {
+  background: var(--classic-secondary-bg);
+  border: 1px solid var(--classic-border);
+  border-radius: 10px;
+  box-shadow: 0 4px 15px var(--classic-shadow);
+  transition: all 0.3s ease;
+}
+
+.classic-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.classic-card .card-header {
+  background: var(--classic-gradient);
+  color: var(--classic-text-light);
+  border-radius: 10px 10px 0 0;
+  padding: 15px 20px;
+  font-weight: 600;
+}
+
+.classic-card .card-body {
+  padding: 20px;
+  color: var(--classic-text-primary);
+}
+
+/* Classic tables */
+.classic-table {
+  background: var(--classic-secondary-bg);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px var(--classic-shadow);
+}
+
+.classic-table thead {
+  background: var(--classic-accent);
+  color: var(--classic-text-light);
+}
+
+.classic-table th {
+  padding: 15px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.85rem;
+}
+
+.classic-table td {
+  padding: 12px 15px;
+  border-bottom: 1px solid var(--classic-border);
+  color: var(--classic-text-primary);
+}
+
+.classic-table tbody tr:hover {
+  background: rgba(52, 152, 219, 0.05);
+}
+
+/* Classic buttons */
+.btn-classic-primary {
+  background: var(--classic-gradient);
+  border: none;
+  color: var(--classic-text-light);
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  transition: all 0.3s ease;
+}
+
+.btn-classic-primary:hover {
+  background: var(--classic-hover-accent);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+  color: var(--classic-text-light);
+}
+
+.btn-classic-success {
+  background: var(--classic-success);
+  border: none;
+  color: var(--classic-text-light);
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-classic-success:hover {
+  background: #219a52;
+  transform: translateY(-2px);
+  color: var(--classic-text-light);
+}
+
+.btn-classic-warning {
+  background: var(--classic-warning);
+  border: none;
+  color: var(--classic-text-light);
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-classic-warning:hover {
+  background: #e67e22;
+  transform: translateY(-2px);
+  color: var(--classic-text-light);
+}
+
+.btn-classic-danger {
+  background: var(--classic-danger);
+  border: none;
+  color: var(--classic-text-light);
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-classic-danger:hover {
+  background: #c0392b;
+  transform: translateY(-2px);
+  color: var(--classic-text-light);
+}
+
+/* Classic form controls */
+.classic-form-control {
+  background: var(--classic-secondary-bg);
+  border: 2px solid var(--classic-border);
+  border-radius: 6px;
+  padding: 10px 15px;
+  color: var(--classic-text-primary);
+  transition: all 0.3s ease;
+}
+
+.classic-form-control:focus {
+  border-color: var(--classic-accent);
+  box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+  background: var(--classic-secondary-bg);
+}
+
+/* Classic badges */
+.badge-classic-primary {
+  background: var(--classic-accent);
+  color: var(--classic-text-light);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.badge-classic-success {
+  background: var(--classic-success);
+  color: var(--classic-text-light);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.badge-classic-warning {
+  background: var(--classic-warning);
+  color: var(--classic-text-light);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.badge-classic-danger {
+  background: var(--classic-danger);
+  color: var(--classic-text-light);
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+/* Classic stats cards */
+.classic-stats-card {
+  background: var(--classic-secondary-bg);
+  border-radius: 10px;
+  padding: 25px;
+  text-align: center;
+  box-shadow: 0 4px 15px var(--classic-shadow);
+  transition: all 0.3s ease;
+  border-left: 4px solid var(--classic-accent);
+}
+
+.classic-stats-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.classic-stats-card .stats-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--classic-accent);
+  margin-bottom: 10px;
+}
+
+.classic-stats-card .stats-label {
+  color: var(--classic-text-secondary);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 0.9rem;
+}
+
+/* Classic responsive adjustments for admin */
+@media (max-width: 768px) {
+  .classic-sidebar {
+    transform: translateX(-100%);
+  }
+  
+  .classic-sidebar.show {
+    transform: translateX(0);
+  }
+  
+  .classic-main-content {
+    padding: 15px;
+  }
+  
+  .classic-stats-card {
+    margin-bottom: 20px;
+  }
+  
+  .classic-table {
+    font-size: 0.85rem;
+  }
+  
+  .classic-table th,
+  .classic-table td {
+    padding: 8px 10px;
+  }
 }

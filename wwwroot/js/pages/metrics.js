@@ -24,7 +24,7 @@ function generateRandomData1() {
     return randomData;
 }
 
-function initDonutChart(element) {
+function initMetricsDonutChart(element) {
 
     const productData = generateRandomData1();
 
@@ -51,9 +51,9 @@ function initDonutChart(element) {
     })
 }
 
-const donutCharts = document.querySelectorAll('.donut-chart')
-if (donutCharts.length > 0) {
-    donutCharts.forEach(initDonutChart);
+const metricsDonutCharts = document.querySelectorAll('.donut-chart')
+if (metricsDonutCharts.length > 0) {
+    metricsDonutCharts.forEach(initMetricsDonutChart);
 }
 
 //

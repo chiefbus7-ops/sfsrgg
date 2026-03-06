@@ -1,0 +1,1415 @@
+@{
+    ViewData["Title"] = "  تغذية عبر الشبكات  ";
+}
+
+@section styles
+{
+    <!-- Datatables css -->
+    <link href="~/plugins/datatables/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css">
+    <link href="~/plugins/datatables/fixedHeader.bootstrap5.min.css" rel="stylesheet" type="text/css">
+    
+    <!-- Bootstrap Select -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css">
+    
+    <!-- Datepicker -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    
+    <!-- Bootstrap Icons css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="~/css/voucher-modal.css">
+    
+    <style>
+    /* ===========================
+       تنسيقات الحقول الأساسية
+       =========================== */
+
+    .mlabel {
+        display: block;
+        margin: 8px 0 4px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .msr {
+        color: red;
+        font-weight: bold;
+    }
+
+    .form-group {
+        margin-bottom: 12px;
+    }
+
+    .txt-r {
+        text-align: right;
+    }
+
+    .tmw {
+        width: 100% !important;
+    }
+
+    /* ===========================
+       Account Nature Info
+       =========================== */
+    
+    .account-nature-info {
+        margin-bottom: 8px;
+        font-size: 13px;
+        color: #666;
+    }
+    
+    /* ===========================
+       Radio Label Spacing
+       =========================== */
+       
+    .form-check {
+        margin-bottom: 4px;
+    }
+    
+    .form-check-inline {
+        margin-left: 15px;
+    }
+    
+    /* Modal header styling - using project's primary color */
+    .modal-header {
+        background-color: #1ab394; /* Project's primary color */
+        color: white;
+        border-bottom: 1px solid #16987e;
+    }
+    
+    /* Modal title styling */
+    .modal-header .modal-title {
+        font-weight: 500;
+        color: white;
+    }
+    
+    /* Close button styling for modal headers */
+    .modal-header .btn-close {
+        filter: invert(1) grayscale(100%) brightness(200%);
+    }
+    
+    /* Modal footer styling - using a lighter shade */
+    .modal-footer {
+        background-color: #f0f8f8; /* Light teal background */
+        border-top: 1px solid #d1e8e8;
+    }
+    
+    /* Primary buttons in modals */
+    .modal-footer .btn-primary {
+        background-color: #1ab394;
+        border-color: #1ab394;
+    }
+    
+    .modal-footer .btn-primary:hover {
+        background-color: #16987e;
+        border-color: #16987e;
+    }
+    
+    /* Consistent button styling across all modals */
+    .btn-info {
+        background-color: #23c6c8;
+        border-color: #23c6c8;
+    }
+    
+    .btn-info:hover {
+        background-color: #1ea8aa;
+        border-color: #1ea8aa;
+    }
+    
+    /* Alert styling for better visibility */
+    .alert-warning {
+        background-color: #fff3cd;
+        border-color: #ffeaa7;
+        color: #856404;
+    }
+    
+    .alert-info {
+        background-color: #e8f6ff;
+        border-color: #b8daff;
+        color: #084298;
+    }
+    
+    /* Popup menu card styles */
+    #popupMenuModal .card {
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        border: 1px solid rgba(0, 0, 0, 0.125);
+    }
+    
+    #popupMenuModal .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+    
+    #popupMenuModal .card i {
+        font-size: 2rem;
+    }
+    
+    #popupMenuModal .card .btn {
+        transition: all 0.2s ease-in-out;
+    }
+    
+    #popupMenuModal .card .btn:hover {
+        transform: scale(1.05);
+    }
+    
+    /* تنسيق عرض الأعمدة عبر CSS فقط */
+    #fixed-header-data th,
+    #fixed-header-data td {
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    /* عرض الأعمدة */
+    #fixed-header-data th:nth-child(1),
+    #fixed-header-data td:nth-child(1) {
+        width: 60px; /* عمود checkbox */
+    }
+
+    #fixed-header-data th:nth-child(2),
+    #fixed-header-data td:nth-child(2) {
+        width: 90px; /* رقم التعريف */
+    }
+
+    #fixed-header-data th:nth-child(3),
+    #fixed-header-data td:nth-child(3) {
+        width: 160px; /* التاريخ */
+    }
+
+    #fixed-header-data th:nth-child(4),
+    #fixed-header-data td:nth-child(4) {
+        width: 150px; /* المبلغ */
+    }
+
+    #fixed-header-data th:nth-child(5),
+    #fixed-header-data td:nth-child(5) {
+        width: 150px; /* من حساب */
+    }
+
+    #fixed-header-data th:nth-child(6),
+    #fixed-header-data td:nth-child(6) {
+        width: 150px; /* إلى حساب */
+    }
+
+    #fixed-header-data th:nth-child(7),
+    #fixed-header-data td:nth-child(7) {
+        width: 120px; /* المزيد */
+    }
+    
+    /* Fix for filter section shaking issue */
+    #filterSection {
+        visibility: hidden;
+        opacity: 0;
+        height: 0;
+        overflow: hidden;
+        transition: all 0.3s ease-in-out;
+    }
+    
+    #filterSection.show {
+        visibility: visible;
+        opacity: 1;
+        height: auto;
+        overflow: visible;
+    }
+    
+    /* Custom modal header styling */
+    .custom-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        direction: rtl;
+    }
+    
+    /* Custom close button styling */
+    .custom-close {
+        margin-right: auto;
+        margin-left: 0;
+    }
+
+    .modal-content {
+        max-height: 90vh;
+        background-color: #272832;
+        color: #aab8c5;
+    }
+    .modal-dialog-scrollable .modal-body {
+        max-height: 80vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+
+    /* Pagination styling */
+    .pagination-compact .pagination {
+        gap: 4px;
+    }
+
+    .pagination-compact .page-link {
+        border-radius: 6px !important;
+        padding: 4px 10px;
+        font-size: 0.75rem;
+        color: #0d6efd;
+        background-color: transparent;
+        border: 1px solid #dee2e6;
+    }
+
+    .pagination-compact .page-item.active .page-link {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+        color: #fff;
+        font-weight: bold;
+    }
+
+    .pagination-compact .page-item.disabled .page-link {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    .pagination-compact .page-link:hover {
+        background-color: rgba(13,110,253,.1);
+    }
+
+    /* Dark mode */
+    [data-bs-theme="dark"] .pagination-compact .page-link {
+        color: #9ec5fe;
+        border-color: #334155;
+    }
+
+    [data-bs-theme="dark"] .pagination-compact .page-item.active .page-link {
+        background-color: #2563eb;
+        border-color: #2563eb;
+        color: #fff;
+    }
+
+    [data-bs-theme="dark"] .pagination-compact .page-link:hover {
+        background-color: rgba(37,99,235,.2);
+    }
+    #addVoucherModal .modal-header.swap-header,
+    #editVoucherModal .modal-header.swap-header,
+    #viewVoucherModal .modal-header.swap-header {
+        background-color: #1ab394;
+        color: #fff;
+        border-bottom: 1px solid #16987e;
+        padding: .75rem 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    #addVoucherModal .modal-header.swap-header .modal-title,
+    #editVoucherModal .modal-header.swap-header .modal-title,
+    #viewVoucherModal .modal-header.swap-header .modal-title {
+        color: #fff;
+        font-weight: 500;
+        font-size: 1rem;
+        margin: 0;
+    }
+    #addVoucherModal .modal-body,
+    #editVoucherModal .modal-body,
+    #viewVoucherModal .modal-body {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        padding-bottom: 120px;
+    }
+    #addVoucherModal .actions-footer {
+        position: sticky;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        background-color: #f0f8f8;
+        border-top: 1px solid #d1e8e8;
+    }
+    html[data-bs-theme="dark"] #addVoucherModal .actions-footer {
+        background-color: #2b2f3a;
+        border-top-color: #293036;
+    }
+    html[data-bs-theme="dark"] .modal-content .mlabel,
+    html[data-bs-theme="dark"] .modal-content .form-label {
+        color: #aab8c5;
+    }
+    html[data-bs-theme="light"] .modal-content .form-control,
+    html[data-bs-theme="light"] .modal-content .form-select,
+    html[data-bs-theme="light"] #addVoucherModal .bootstrap-select .dropdown-toggle,
+    html[data-bs-theme="light"] #editVoucherModal .bootstrap-select .dropdown-toggle,
+    html[data-bs-theme="light"] #viewVoucherModal .bootstrap-select .dropdown-toggle {
+        background-color: #ffffff !important;
+        color: #212529 !important;
+        border-color: #d1d5db !important;
+        background-image: none !important;
+        box-shadow: none;
+    }
+    html[data-bs-theme="light"] #addVoucherModal .bootstrap-select .dropdown-toggle .filter-option-inner-inner,
+    html[data-bs-theme="light"] #editVoucherModal .bootstrap-select .dropdown-toggle .filter-option-inner-inner,
+    html[data-bs-theme="light"] #viewVoucherModal .bootstrap-select .dropdown-toggle .filter-option-inner-inner {
+        color: #495057 !important;
+    }
+    html[data-bs-theme="light"] .modal-content input::placeholder,
+    html[data-bs-theme="light"] .modal-content textarea::placeholder {
+        color: #6c757d;
+        opacity: 1;
+    }
+    
+    /* ضمان ظهور النص المختار داخل زر bootstrap-select في الوضع الداكن */
+    html[data-bs-theme="dark"] .bootstrap-select .dropdown-toggle .filter-option,
+    html[data-bs-theme="dark"] .bootstrap-select .dropdown-toggle .filter-option-inner-inner {
+        opacity: 1 !important;
+        visibility: visible !important;
+        color: #aab8c5 !important;
+    }
+    
+    </style>
+}
+
+<div class="container-fluid">
+
+    @await Html.PartialAsync("~/Views/Shared/Partials/_PageTitle.cshtml")
+
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header justify-content-between">
+                    <h4 class="card-title"></h4>
+                </div>
+
+                <!-- Filter toggle button -->
+                <div class="mb-2">
+                    <button id="toggleFilters" type="button" class="btn btn-primary">
+                        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
+                    </button>
+                </div>
+
+                <!-- ✅ قسم الفلاتر الكامل -->
+                <div class="card shadow-sm mb-3" id="filterSection">
+                  <div class="card-body p-4">
+                    <form id="filtersForm" class="row g-3 align-items-center">
+                      <div class="col-md-3">
+                        <label for="filter-date" class="form-label mb-1">التاريخ</label>
+                        <div class="input-group input-group-sm">
+                          <input type="text" id="filter-date" class="form-control" placeholder="يوم / شهر / سنة" autocomplete="off">
+                          <span class="input-group-text" id="filter-date-btn"><i class="bi bi-calendar-date"></i></span>
+                        </div>
+                      </div>
+                      
+                      <div class="col-md-3">
+                        <label for="filter-amount" class="form-label mb-1">المبلغ</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-amount" placeholder="المبلغ">
+                      </div>
+                      
+                      <div class="col-md-3">
+                        <label for="filter-from-account" class="form-label mb-1">من حساب</label>
+                        <select id="filter-from-account" class="selectpicker form-control"
+                                data-live-search="true" title="من حساب" data-width="100%">
+                          <option value="">من حساب</option>
+                          <option>حساب 1</option>
+                          <option>حساب 2</option>
+                          <option>حساب 3</option>
+                          <option>حساب 4</option>
+                          <option>حساب 5</option>
+                        </select>
+                      </div>
+                      
+                      <div class="col-md-3">
+                        <label for="filter-to-account" class="form-label mb-1">إلى حساب</label>
+                        <select id="filter-to-account" class="selectpicker form-control"
+                                data-live-search="true" title="إلى حساب" data-width="100%">
+                          <option value="">إلى حساب</option>
+                          <option>حساب 1</option>
+                          <option>حساب 2</option>
+                          <option>حساب 3</option>
+                          <option>حساب 4</option>
+                          <option>حساب 5</option>
+                        </select>
+                      </div>
+
+                      <!-- 🔹 أزرار التحكم -->
+                      <div class="col-12 d-flex justify-content-end gap-2 mt-3">
+                        <button type="button" class="btn btn-primary btn-sm" id="applyFilters"><i class="fa fa-search me-1"></i> بحث</button>
+                        <button type="button" class="btn btn-success btn-sm" id="printResults"><i class="fa fa-print me-1"></i> طباعة</button>
+                        <button type="button" class="btn btn-info btn-sm" id="exportExcel"><i class="fa fa-file-excel me-1"></i> تصدير إكسل</button>
+                        <button type="reset" class="btn btn-secondary btn-sm" id="resetFilters"><i class="fa fa-rotate-left me-1"></i> إعادة تعيين</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
+                <!-- شريط الأيقونات -->
+                <div class="icon-toolbar d-flex flex-wrap gap-2 p-2 border rounded bg-light shadow-sm">
+                  <button class="btn btn-info btn-sm" title="عرض"><i class="ti ti-eye"></i></button>
+                  <button class="btn btn-warning btn-sm" title="تعديل"><i class="ti ti-pencil"></i></button>
+                  <button class="btn btn-success btn-sm" title="إضافة"><i class="ti ti-plus"></i></button>
+                  <button class="btn btn-danger btn-sm" title="حذف"><i class="ti ti-trash"></i></button>
+                </div>
+
+                <div class="card-body">
+                    <table id="fixed-header-data" class="table table-striped dt-responsive align-middle mb-0 table-condensed">
+                        <thead class="thead-sm text-uppercase fs-xxs">
+                            <tr>
+                                <th class="text-center" width="40px">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="selectAll">
+                                    </div>
+                                </th>
+                                <th>الرقم</th>
+                                <th>التاريخ</th>
+                                <th>العميل</th>
+                                <th>الشبكة</th>
+                                <th>المبلغ</th>
+                                <th>العملة</th>
+                                <th>رقم الحوالة</th>
+                                <th>المرسل</th>
+                                <th>المستلم</th>
+                                <th>رقم السند</th>
+                                <th>الحالة</th>
+                                <th>الوقت</th>
+                                <th>كود</th>
+                                <th>الرد</th>
+                                <th>الصراف</th>
+                                <th>المبلغ الفعلي</th>
+                                <th>فترة.ج</th>
+                                <th style="text-align: center;">المزيد</th>
+                            </tr>
+                        </thead>
+                        <tbody>                        </tbody>
+                    </table>
+                    </div>
+                    <div class="row align-items-center mt-2 w-100 mx-0">
+                        <div class="col-md-12 text-center">
+                            <nav id="pagination" class="pagination-compact" dir="ltr"></nav>
+                        </div>
+                    </div>
+                </div> <!-- end card-body-->
+            </div> <!-- end card-->
+        </div>
+    </div>
+
+</div>
+
+<!-- Modal for Adding Voucher -->
+<!-- ===== نافذة إضافة سند جديد ===== -->
+<div class="modal fade app-modal" id="addVoucherModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false" dir="rtl">
+  <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable modal-fullscreen-sm-down">
+    <div class="modal-content voucher-modal">
+      <div class="modal-header swap-header" dir="rtl">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        <h5 class="modal-title mb-0">السندات المالية &gt; التغذية عبر الشبكات</h5>
+      </div>
+
+      <form id="voucherForm">
+        @Html.AntiForgeryToken()
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="mlabel">اختر العميل <span class="msr">*</span></label>
+              <select id="nfCustomer" class="selectpicker form-control" data-live-search="true" title="اختر العميل" data-width="100%">
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="mlabel">الشبكة أو البنك <span class="msr">*</span></label>
+              <select id="nfNetwork" class="selectpicker form-control" data-live-search="true" title="اختر شبكة المصارفة" data-width="100%">
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="mlabel">رقم الحوالة <span class="msr">*</span></label>
+              <input id="nfTransferNo" type="text" class="form-control" placeholder="يُترك فارغًا للتسلسل الآلي">
+            </div>
+            <div class="col-md-6">
+              <label class="mlabel">المبلغ <span class="msr">*</span></label>
+              <input id="nfAmount" type="number" class="form-control" placeholder="أدخل المبلغ المطلوب" min="0" step="0.01">
+            </div>
+            <div class="col-md-6">
+              <label class="mlabel">العملة <span class="msr">*</span></label>
+              <select id="nfCurrency" class="selectpicker form-control" data-live-search="true" title="اختر العملة" data-width="100%">
+                <option value="YER">ريال يمني (YER)</option>
+                <option value="SAR">ريال سعودي (SAR)</option>
+                <option value="USD">دولار أمريكي (USD)</option>
+                <option value="NYR">ريال يمني جديد (NYR)</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="mlabel">المستلم</label>
+              <input id="nfReceiver" type="text" class="form-control" placeholder="اسم المستلم (اختياري)">
+            </div>
+            <div class="col-md-6">
+              <label class="mlabel">الصراف</label>
+              <input id="nfCashier" type="text" class="form-control" placeholder="يُترك فارغًا ليأخذ اسم المستخدم تلقائيًا">
+            </div>
+            <div class="col-md-6">
+              <label class="mlabel">المبلغ الفعلي</label>
+              <input id="nfActualAmount" type="number" class="form-control" placeholder="إذا كان المبلغ النهائي مختلفًا" min="0" step="0.01">
+            </div>
+            <div class="col-md-12">
+              <label class="mlabel">ملاحظات / الرد</label>
+              <textarea id="nfResponse" class="form-control" rows="2" placeholder="أدخل ملاحظات أو رد (اختياري)"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer actions-footer" dir="rtl">
+          <small class="text-muted">الحقول بعلامة <span class="v-req">*</span> مطلوبة</small>
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary">حفظ</button>
+          </div>
+        </div>
+      </form>
+      
+      <div class="modal-footer d-flex justify-content-between border-top py-2 bg-light">
+        <p class="mb-0 text-muted">
+          مدخل السجل: <span class="fw-bold">system</span>
+        </p>
+        <p class="mb-0 text-muted">
+          تاريخ الإدخال: <span class="fw-bold">—</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== نافذة تعديل سند تغذية (مطابقة لتخطيط نافذة الإضافة) ===== -->
+<div class="modal fade app-modal voucher-modal" id="editVoucherModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false" dir="rtl">
+  <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable modal-fullscreen-sm-down">
+    <div class="modal-content voucher-modal">
+      <div class="modal-header swap-header" dir="rtl">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        <h5 class="modal-title mb-0">السندات المالية &gt; التغذية عبر الشبكات</h5>
+      </div>
+
+      <form id="editVoucherForm">
+        <input type="hidden" id="editVoucherNumber">
+        <input type="hidden" id="editVoucherType" value="NetworkFeeding">
+        
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="mlabel">التاريخ <span class="msr">*</span></label>
+              <input type="date" id="editVoucherDate" class="form-control" required>
+            </div>
+            
+            <div class="col-md-6">
+              <label class="mlabel">العميل <span class="msr">*</span></label>
+              <select id="editToAccount" class="selectpicker form-control" data-live-search="true" title="اختر العميل" data-width="100%" required>
+              </select>
+            </div>
+            
+            <div class="col-md-6">
+              <label class="mlabel">الشبكة <span class="msr">*</span></label>
+              <select id="editToFinancialCenter" class="selectpicker form-control" data-live-search="true" title="اختر الشبكة" data-width="100%" required>
+              </select>
+            </div>
+            
+            <div class="col-md-6">
+              <label class="mlabel">المبلغ <span class="msr">*</span></label>
+              <input id="editFromAmount" type="number" class="form-control" min="0" step="0.01" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer actions-footer" dir="rtl">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+          <button type="submit" class="btn btn-primary">حفظ التعديلات</button>
+        </div>
+      </form>
+      
+      <div class="modal-footer d-flex justify-content-between border-top py-2 bg-light">
+        <p class="mb-0 text-muted">
+          مدخل السجل: <span class="fw-bold">system</span>
+        </p>
+        <p class="mb-0 text-muted">
+          تاريخ الإدخال: <span class="fw-bold">—</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== نافذة مشاهدة السند (مطابقة لتخطيط نافذة الإضافة) ===== -->
+<div class="modal fade app-modal voucher-modal" id="viewVoucherModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false" dir="rtl">
+  <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable modal-fullscreen-sm-down">
+    <div class="modal-content voucher-modal">
+      <div class="modal-header swap-header" dir="rtl">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        <h5 class="modal-title mb-0">السندات المالية &gt; التغذية عبر الشبكات</h5>
+      </div>
+
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <label class="mlabel">الرقم</label>
+            <input id="viewNumber" type="text" class="form-control" readonly>
+          </div>
+          <div class="col-md-6">
+            <label class="mlabel">التاريخ</label>
+            <input id="viewDate" type="text" class="form-control" readonly>
+          </div>
+          <div class="col-md-6">
+            <label class="mlabel">العميل</label>
+            <input id="viewCustomer" type="text" class="form-control" readonly>
+          </div>
+          <div class="col-md-6">
+            <label class="mlabel">الشبكة أو البنك</label>
+            <input id="viewNetwork" type="text" class="form-control" readonly>
+          </div>
+          <div class="col-md-6">
+            <label class="mlabel">المبلغ</label>
+            <input id="viewAmount" type="text" class="form-control" readonly>
+          </div>
+          <div class="col-md-6">
+            <label class="mlabel">العملة</label>
+            <input id="viewCurrency" type="text" class="form-control" readonly>
+          </div>
+          <div class="col-md-6">
+            <label class="mlabel">رقم الحوالة</label>
+            <input id="viewTransferNo" type="text" class="form-control" readonly>
+          </div>
+          <div class="col-md-6">
+            <label class="mlabel">المرسل</label>
+            <input id="viewSender" type="text" class="form-control" readonly>
+          </div>
+          <div class="col-md-6">
+            <label class="mlabel">المستلم</label>
+            <input id="viewReceiver" type="text" class="form-control" readonly>
+          </div>
+          <div class="col-md-6">
+            <label class="mlabel">رقم السند</label>
+            <input id="viewVoucherNo" type="text" class="form-control" readonly>
+          </div>
+          <div class="col-md-6">
+            <label class="mlabel">الحالة</label>
+            <input id="viewStatus" type="text" class="form-control" readonly>
+          </div>
+          <div class="col-md-6">
+            <label class="mlabel">الوقت</label>
+            <input id="viewTime" type="text" class="form-control" readonly>
+          </div>
+          <div class="col-md-6">
+            <label class="mlabel">كود</label>
+            <input id="viewCode" type="text" class="form-control" readonly>
+          </div>
+          <div class="col-md-12">
+            <label class="mlabel">الرد</label>
+            <textarea id="viewResponse" class="form-control" rows="2" readonly></textarea>
+          </div>
+          <div class="col-md-6">
+            <label class="mlabel">الصراف</label>
+            <input id="viewCashier" type="text" class="form-control" readonly>
+          </div>
+          <div class="col-md-6">
+            <label class="mlabel">المبلغ الفعلي</label>
+            <input id="viewActualAmount" type="text" class="form-control" readonly>
+          </div>
+          <div class="col-md-6">
+            <label class="mlabel">فترة.ج</label>
+            <input id="viewPeriod" type="text" class="form-control" readonly>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer actions-footer" dir="rtl">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+        <button type="button" class="btn btn-primary" id="editFromViewBtn">تعديل</button>
+      </div>
+      
+      <div class="modal-footer d-flex justify-content-between border-top py-2 bg-light">
+        <p class="mb-0 text-muted">
+          مدخل السجل: <span id="viewEnteredBy" class="fw-bold">system</span>
+        </p>
+        <p class="mb-0 text-muted">
+          تاريخ الإدخال: <span id="viewEnteredAt" class="fw-bold">—</span>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+@section scripts
+{
+ <!-- Datatables js -->
+    <script src="~/plugins/datatables/dataTables.min.js"></script>
+    <script src="~/plugins/datatables/dataTables.bootstrap5.min.js"></script>
+    <script src="~/plugins/datatables/dataTables.responsive.min.js"></script>
+    <script src="~/plugins/datatables/responsive.bootstrap5.min.js"></script>
+    <script src="~/plugins/datatables/dataTables.fixedHeader.min.js"></script>
+    <script src="~/plugins/datatables/fixedHeader.bootstrap5.min.js"></script>
+
+    <!-- Bootstrap Select -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
+
+    <!-- Datepicker -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/locales/bootstrap-datepicker.ar.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.js"></script>
+
+    <!-- Page js -->
+
+    <!-- Filter functionality -->
+    <script>
+        $(function () {
+        // تفعيل جميع selectpicker مع البحث
+        $('.selectpicker').selectpicker({
+            liveSearch: true,
+            style: 'btn-outline-primary btn-sm text-start'
+        });
+
+        // التقويم
+        $('#filter-date').datepicker({
+            format: 'dd/mm/yyyy',
+            todayHighlight: true,
+            autoclose: true,
+            language: 'ar'
+        });
+
+        $('#filter-date-btn').on('click', function () {
+            $('#filter-date').datepicker('show');
+        });
+
+        // إعادة تعيين
+        $('#resetFilters').on('click', function () {
+            $('#filtersForm')[0].reset();
+            $('.selectpicker').selectpicker('refresh');
+            window.currentPage = 1;
+            window.lastFilters = {};
+            loadNetworkFeedingTable();
+        });
+
+        // طباعة
+        $('#printResults').on('click', function () {
+            window.print();
+        });
+
+        // تصدير CSV
+        $('#exportExcel').on('click', function () {
+            Swal.fire({ icon: 'info', title: 'معلومة', text: 'سيتم إضافة التصدير لاحقًا' });
+        });
+
+        // تطبيق الفلاتر
+        $('#applyFilters').on('click', function () {
+            var filters = {
+                customer: $('#filter-customer').val(),
+                network: $('#filter-network').val(),
+                date: $('#filter-date').val(),
+                status: $('#filter-status').val()
+            };
+            window.currentPage = 1;
+            window.lastFilters = filters;
+            loadNetworkFeedingTable(filters);
+        });
+        
+        // تفعيل زر إظهار/إخفاء الفلاتر
+        $('#toggleFilters').on('click', function() {
+            const filterSection = $('#filterSection');
+            const toggleText = $('#toggleFiltersText');
+            
+            if (filterSection.hasClass('show')) {
+                filterSection.removeClass('show');
+                toggleText.text('إظهار الفلترة');
+                $(this).html('<i class="ti ti-filter-off me-1"></i>إظهار الفلترة');
+            } else {
+                filterSection.addClass('show');
+                toggleText.text('إخفاء الفلترة');
+                $(this).html('<i class="ti ti-filter-off me-1"></i>إخفاء الفلترة');
+            }
+        });
+        
+        window.currentPage = 1;
+        window.pageSize = 30;
+        
+        function esc(v){ return v == null ? '' : $('<div>').text(v).html(); }
+        
+        // يرسم الترقيم: « السابق  1  2  3  التالي »
+        function renderFooter(totalCount, pageSize, page) {
+            var totalPages = Math.max(1, Math.ceil((totalCount || 0) / (pageSize || 30)));
+
+            var html = '<ul class="pagination pagination-sm justify-content-center mb-0">';
+
+            // السابق
+            html += `
+              <li class="page-item ${page <= 1 ? 'disabled' : ''}">
+                <a class="page-link page-prev" href="#" aria-label="السابق">
+                  <span aria-hidden="true">&laquo;</span>
+                  <span class="d-none d-sm-inline ms-1">السابق</span>
+                </a>
+              </li>
+            `;
+
+            // أرقام الصفحات
+            var start = Math.max(1, page - 2);
+            var end = Math.min(totalPages, page + 2);
+
+            for (var i = start; i <= end; i++) {
+                html += `
+                  <li class="page-item ${i === page ? 'active' : ''}">
+                    <a class="page-link page-number" href="#" data-page="${i}">
+                      ${i}
+                    </a>
+                  </li>
+                `;
+            }
+
+            // التالي
+            html += `
+              <li class="page-item ${page >= totalPages ? 'disabled' : ''}">
+                <a class="page-link page-next" href="#" aria-label="التالي">
+                  <span class="d-none d-sm-inline me-1">التالي</span>
+                  <span aria-hidden="true">&raquo;</span>
+                </a>
+              </li>
+            `;
+
+            html += '</ul>';
+
+            $('#pagination').html(html);
+        }
+        
+        function loadNetworkFeedingTable(filters) {
+            filters = filters || {};
+            $.getJSON('/api/FeedingVouchers', { _: Date.now() })
+            .done(function(resp) {
+                var data = (resp && Array.isArray(resp.data)) ? resp.data : [];
+                
+                // Client-side filtering
+                if(filters) {
+                    if(filters.customer) data = data.filter(d => String(d.customer || d.Customer || '').includes(filters.customer));
+                    if(filters.network) data = data.filter(d => String(d.network || d.Network || '').includes(filters.network));
+                    if(filters.date) {
+                        var filterDate = filters.date.split('/').reverse().join('-');
+                        data = data.filter(d => {
+                            var obDate = (d.date || d.Date || '').split('/').reverse().join('-');
+                            return obDate === filterDate;
+                        });
+                    }
+                    if(filters.status) data = data.filter(d => String(d.status || d.Status || '').includes(filters.status));
+                }
+                
+                var totalCount = data.length;
+                window.lastTotalCount = totalCount;
+                var pageSize = window.pageSize || 30;
+                var page = window.currentPage || 1;
+                var start = Math.max(0, (page - 1) * pageSize);
+                var end = Math.min(totalCount, start + pageSize);
+                var pageData = data.slice(start, end);
+                
+                var rowsHtml = '';
+                if (pageData.length > 0) {
+                    pageData.forEach(function(ob) {
+                        var id         = (ob.id ?? ob.Id ?? '');
+                        var number     = id;
+                        var date       = (ob.date ?? ob.Date ?? '');
+                        var customer   = (ob.customer ?? ob.Customer ?? '');
+                        var network    = (ob.network ?? ob.Network ?? '');
+                        var amount     = (ob.amount ?? ob.Amount ?? '');
+                        var currency   = (ob.currency ?? ob.Currency ?? '');
+                        var transferNo = (ob.transferNo ?? ob.TransferNo ?? '');
+                        var sender     = (ob.sender ?? ob.Sender ?? '');
+                        var receiver   = (ob.receiver ?? ob.Receiver ?? '');
+                        var voucherNo  = (ob.voucherNo ?? ob.VoucherNo ?? id ?? '');
+                        var status     = (ob.status ?? ob.Status ?? '');
+                        var time       = (ob.time ?? ob.Time ?? '');
+                        var code       = (ob.code ?? ob.Code ?? '');
+                        var response   = (ob.response ?? ob.Response ?? '');
+                        var cashier    = (ob.cashier ?? ob.Cashier ?? '');
+                        var actualAmt  = (ob.actualAmount ?? ob.ActualAmount ?? '');
+                        var period     = (ob.period ?? ob.Period ?? '');
+                        var idVal      = (id || voucherNo || number || '');
+                        
+                        rowsHtml += '<tr data-id="' + esc(id) + '">' +
+                            '<td><div class="form-check"><input class="form-check-input row-check" type="checkbox" value="' + esc(id) + '"></div></td>' +
+                            '<td>' + esc(number) + '</td>' +
+                            '<td>' + esc(date) + '</td>' +
+                            '<td>' + esc(customer) + '</td>' +
+                            '<td>' + esc(network) + '</td>' +
+                            '<td>' + esc(amount) + '</td>' +
+                            '<td>' + esc(currency) + '</td>' +
+                            '<td>' + esc(transferNo) + '</td>' +
+                            '<td>' + esc(sender) + '</td>' +
+                            '<td>' + esc(receiver) + '</td>' +
+                            '<td>' + esc(voucherNo) + '</td>' +
+                            '<td>' + esc(status) + '</td>' +
+                            '<td>' + esc(time) + '</td>' +
+                            '<td>' + esc(code) + '</td>' +
+                            '<td>' + esc(response) + '</td>' +
+                            '<td>' + esc(cashier) + '</td>' +
+                            '<td>' + esc(actualAmt + '') + '</td>' +
+                            '<td>' + esc(period) + '</td>' +
+                            '<td><div class="dropdown"><button class="btn btn-sm btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">المزيد</button><ul class="dropdown-menu"><li><a class="dropdown-item" href="#"><i class="ti ti-eye"></i> مشاهدة</a></li><li><a class="dropdown-item edit-voucher" href="#" data-bs-toggle="modal" data-bs-target="#editVoucherModal" data-voucher-id="' + esc(id) + '"><i class="ti ti-pencil"></i> تعديل</a></li><li><a class="dropdown-item delete-voucher" href="#" data-voucher-id="' + esc(idVal) + '"><i class="ti ti-trash"></i> حذف</a></li></ul></div></td>' +
+                        '</tr>';
+                    });
+                } else {
+                    rowsHtml = '<tr><td colspan="18" class="text-center text-muted">لا توجد بيانات</td></tr>';
+                }
+                
+                $('#fixed-header-data tbody').html(rowsHtml);
+                
+                // Reinitialize Bootstrap dropdowns
+                var dropdownToggles = document.querySelectorAll('#fixed-header-data .dropdown .dropdown-toggle');
+                dropdownToggles.forEach(function(toggle) {
+                    if (bootstrap.Dropdown.getInstance(toggle)) {
+                        bootstrap.Dropdown.getInstance(toggle).dispose();
+                    }
+                    new bootstrap.Dropdown(toggle);
+                });
+                
+                renderFooter(totalCount, pageSize, page);
+            }).fail(function() {
+                $('#fixed-header-data tbody').html('<tr><td colspan="18" class="text-center text-danger py-3">فشل تحميل البيانات</td></tr>');
+                renderFooter(0, window.pageSize || 30, 1);
+            });
+        }
+        
+        // Load table on page load
+        loadNetworkFeedingTable();
+
+        // تحميل العملاء لقائمة الاختيار من واجهة العملاء
+        $.getJSON('/api/customers', function(list){
+            var $customer = $('#nfCustomer');
+            var $editCustomer = $('#editToAccount');
+            
+            $customer.empty();
+            $editCustomer.empty();
+            
+            var defaultOpt = '<option value="">اختر العميل</option>';
+            $customer.append(defaultOpt);
+            $editCustomer.append(defaultOpt);
+            
+            if (Array.isArray(list)) {
+                list.forEach(function(c){
+                    var opt = '<option value="' + (c.id ?? '') + '">' + (c.name ?? '') + '</option>';
+                    $customer.append(opt);
+                    $editCustomer.append(opt);
+                });
+            }
+            $customer.selectpicker('refresh');
+            $editCustomer.selectpicker('refresh');
+        }).fail(function(){
+            var $customer = $('#nfCustomer');
+            var $editCustomer = $('#editToAccount');
+            var defaultOpt = '<option value="">اختر العميل</option>';
+            
+            $customer.empty().append(defaultOpt);
+            $editCustomer.empty().append(defaultOpt);
+            
+            $customer.selectpicker('refresh');
+            $editCustomer.selectpicker('refresh');
+        });
+
+        function loadNetworks() { 
+            var $add = $('#nfNetwork'); 
+            var $edit = $('#editToFinancialCenter'); 
+            $add.empty(); 
+            $edit.empty(); 
+        
+            $.getJSON('/api/network-providers?active=true') 
+                .done(function(list){ 
+                    if (!Array.isArray(list)) list = (list && list.data) ? list.data : []; 
+        
+                    list.sort(function(a,b){ 
+                        var sa = (a.sortOrder ?? a.SortOrder ?? 0); 
+                        var sb = (b.sortOrder ?? b.SortOrder ?? 0); 
+                        return sa - sb; 
+                    }); 
+        
+                    var optionsHtml = ''; 
+                    list.forEach(function(p){ 
+                        // يدعم PascalCase/camelCase 
+                        var id   = (p.id ?? p.Id ?? ''); 
+                        var name = (p.displayName ?? p.DisplayName ?? p.name ?? p.Name ?? ''); 
+                        if (id === '' || name === '') return; 
+        
+                        optionsHtml += '<option value="' + id + '">' + name + '</option>'; 
+                    }); 
+        
+                    $add.html('<option value=\"\" disabled selected hidden>اختر شبكة المصارفة</option>' + optionsHtml); 
+                    $edit.html('<option value=\"\" disabled selected hidden>اختر الشبكة</option>' + optionsHtml); 
+        
+                    $add.selectpicker('refresh'); 
+                    $edit.selectpicker('refresh'); 
+                }) 
+                .fail(function(xhr){ 
+                    console.error('Failed to load network providers:', xhr.status, xhr.responseText); 
+                    $add.selectpicker('refresh'); 
+                    $edit.selectpicker('refresh'); 
+                }); 
+        } 
+        
+        // تأكيد عرض النص المختار داخل الحقل بعد الاختيار
+        $(document).on('changed.bs.select', '#nfNetwork, #editToFinancialCenter', function () {
+            var txt = $(this).find('option:selected').text();
+            if (txt && txt.trim().length > 0) {
+                var $inner = $(this).closest('.bootstrap-select').find('.filter-option-inner-inner');
+                $inner.text(txt);
+            }
+        });
+        $(document).on('change', '#nfNetwork, #editToFinancialCenter', function () {
+            $(this).selectpicker('render');
+            var txt = $(this).find('option:selected').text();
+            if (txt && txt.trim().length > 0) {
+                var $inner = $(this).closest('.bootstrap-select').find('.filter-option-inner-inner');
+                $inner.text(txt);
+            }
+        });
+        // معالجة مباشرة عند النقر على عنصر من القائمة لضمان تحديث النص والقيمة
+        $(document).on('click', '#addVoucherModal .bootstrap-select .dropdown-item, #editVoucherModal .bootstrap-select .dropdown-item', function () {
+            var $select = $(this).closest('.bootstrap-select').prev('select');
+            var idx = $(this).data('original-index');
+            var opt = $select.find('option').eq(idx);
+            var val = opt.val();
+            var txt = opt.text();
+            if (val !== undefined) {
+                $select.selectpicker('val', val);
+                $select.selectpicker('render');
+                var $inner = $(this).closest('.bootstrap-select').find('.filter-option-inner-inner');
+                if (txt && txt.trim().length > 0) $inner.text(txt);
+            }
+        });
+        
+        $('#addVoucherModal').on('shown.bs.modal', function () { 
+            $('#nfNetwork').selectpicker('setStyle', 'btn-outline-primary btn-sm', 'add'); 
+            if ($('#nfNetwork option').length === 0) {
+                loadNetworks();
+            } else {
+                $('#nfNetwork').selectpicker('refresh').selectpicker('render');
+            }
+        });
+
+        // استدعاء أولي لضمان توفر البيانات لنافذة التعديل
+        loadNetworks();
+
+        // Add voucher button in the toolbar
+        $('.icon-toolbar .btn-success').on('click', function() {
+            $('#addVoucherModal').modal('show');
+        });
+        
+        $('#voucherForm').on('submit', function(e) {
+            e.preventDefault();
+            var data = {
+                customerId: Number($('#nfCustomer').val()),
+                networkId: Number($('#nfNetwork').val()),
+                transferNo: $('#nfTransferNo').val(),
+                amount: Number($('#nfAmount').val()),
+                currency: $('#nfCurrency').val(),
+                receiverName: $('#nfReceiver').val(),
+                cashierName: $('#nfCashier').val(),
+                actualAmount: $('#nfActualAmount').val() ? Number($('#nfActualAmount').val()) : null,
+                responseText: $('#nfResponse').val()
+            };
+            if (!data.customerId || !data.networkId || !data.amount || !data.currency) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء ملء جميع الحقول المطلوبة' });
+                return;
+            }
+            $.ajax({
+                url: '/FeedingVoucher/CreateFromNetwork',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(data),
+                success: function (resp) {
+                    if (resp && resp.success) {
+                        Swal.fire({ icon: 'success', title: 'نجاح', text: 'تم حفظ العملية بنجاح' });
+                        $('#addVoucherModal').modal('hide');
+                        $('#voucherForm')[0].reset();
+                        $('.selectpicker').selectpicker('refresh');
+                        loadNetworkFeedingTable(window.lastFilters);
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'خطأ', text: 'حدث خطأ: ' + (resp && resp.message ? resp.message : 'غير معروف') });
+                    }
+                },
+                error: function () {
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل الاتصال بالخادم' });
+                }
+            });
+        });
+        
+        // Handle edit voucher form submission
+        $('#editVoucherForm').on('submit', function(e) {
+            e.preventDefault();
+            
+            // Get form data
+            var voucherData = {
+                id: $('#editVoucherNumber').val(),
+                voucherType: $('#editVoucherType').val(),
+                date: $('#editVoucherDate').val(),
+                fromAmount: $('#editFromAmount').val(),
+                toAccount: $('#editToAccount').val(),
+                financialCenter: $('#editToFinancialCenter').val()
+            };
+            
+            // Validate required fields
+            if (!voucherData.voucherType || !voucherData.date || !voucherData.fromAmount || !voucherData.toAccount || !voucherData.financialCenter) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء ملء جميع الحقول المطلوبة' });
+                return;
+            }
+            
+            // Send data to server
+            $.ajax({
+                url: '/FeedingVoucher/Edit',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(voucherData),
+                success: function(response) {
+                    if (response.success) {
+                        Swal.fire({ icon: 'success', title: 'نجاح', text: 'تم تعديل بيانات السند!' });
+                        $('#editVoucherModal').modal('hide');
+                        // Refresh the table data
+                        loadNetworkFeedingTable(window.lastFilters);
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'خطأ', text: 'حدث خطأ: ' + response.message });
+                    }
+                },
+                error: function() {
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل الاتصال بالخادم' });
+                }
+            });
+        });
+        
+        // Delete voucher functionality
+        $(document).on('click', '.dropdown-item.delete-voucher', function(e) {
+            e.preventDefault();
+            var row = $(this).closest('tr');
+            var voucherId = $(this).data('voucher-id') || row.attr('data-id') || row.find('td').eq(1).text().trim();
+            if (!/^\d+$/.test(String(voucherId))) {
+                voucherId = row.attr('data-id') || '';
+            }
+            Swal.fire({
+                icon: 'question',
+                title: 'تأكيد الحذف',
+                text: 'هل أنت متأكد من حذف هذا السند؟',
+                showCancelButton: true,
+                confirmButtonText: 'حسناً',
+                cancelButtonText: 'إلغاء'
+            }).then(function(result){
+                if (!result.isConfirmed) return;
+                $.ajax({
+                    url: '/FeedingVoucher/Delete/' + voucherId,
+                    type: 'POST',
+                    success: function(response) {
+                        if (response.success) {
+                            Swal.fire({ icon: 'success', title: 'نجاح', text: 'تم حذف السند!' }).then(function(){
+                                loadNetworkFeedingTable(window.lastFilters);
+                            });
+                        } else {
+                            Swal.fire({ icon: 'error', title: 'خطأ', text: 'حدث خطأ: ' + (response.message || 'غير معروف') });
+                        }
+                    },
+                    error: function() {
+                        Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل الاتصال بالخادم' });
+                    }
+                });
+            });
+        });
+        
+        // Handle edit voucher links from dropdown menu
+        $(document).on('click', '.edit-voucher', function(e) {
+            e.preventDefault();
+            
+            // Get the row data
+            var row = $(this).closest('tr');
+            var voucherId = row.data('id'); // Use data-id for the database ID
+            var voucherDate = row.find('td').eq(2).text().trim();
+            var accountName = row.find('td').eq(3).text().trim();
+            var networkText = row.find('td').eq(4).text().trim();
+            var voucherAmount = row.find('td').eq(5).text().trim();
+            
+            // تحويل التاريخ إلى تنسيق مناسب للحقل
+            let dateParts = voucherDate.split('/');
+            let formattedDate = '';
+            if (dateParts.length === 3) {
+                 formattedDate = dateParts[2] + '-' + dateParts[0].padStart(2, '0') + '-' + dateParts[1].padStart(2, '0');
+            }
+
+            // تعبئة بيانات نموذج التعديل
+            $('#editVoucherNumber').val(voucherId);
+            $('#editVoucherDate').val(formattedDate);
+            $('#editFromAmount').val(voucherAmount);
+            
+            // Select Customer
+            var $customerSelect = $('#editToAccount');
+            var customerVal = $customerSelect.find('option').filter(function() {
+                return $(this).text().trim() === accountName;
+            }).val();
+            if (customerVal) {
+                $customerSelect.selectpicker('val', customerVal);
+            }
+            
+            // Select Network
+            var $networkSelect = $('#editToFinancialCenter');
+            if ($networkSelect.find('option[value="' + networkText + '"]').length > 0) {
+                 $networkSelect.selectpicker('val', networkText);
+            } else {
+                 var networkVal = $networkSelect.find('option').filter(function() {
+                    return $(this).text().trim() === networkText;
+                }).val();
+                if (networkVal) $networkSelect.selectpicker('val', networkVal);
+            }
+
+            // عرض نافذة التعديل
+            $('#editVoucherModal').modal('show');
+        });
+        
+        // زر التعديل في شريط الأيقونات (الزر الأصفر)
+        $(document).on('click', '.icon-toolbar .btn-warning', function () {
+            // اجلب كل checkboxes المحددة
+            let selected = $('#fixed-header-data tbody input[type="checkbox"]:checked');
+
+            if (selected.length === 0) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء اختيار سند أولاً' });
+                return;
+            }
+
+            if (selected.length > 1) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء اختيار سند واحد فقط' });
+                return;
+            }
+
+            // اجلب الصف المختار
+            let row = selected.closest('tr');
+
+            // قراءة البيانات من الأعمدة
+            let voucherId = row.data('id'); // Use data-id
+            let voucherDate = row.find('td').eq(2).text().trim();
+            let accountName = row.find('td').eq(3).text().trim();
+            let networkText = row.find('td').eq(4).text().trim();
+            let voucherAmount = row.find('td').eq(5).text().trim();
+            
+            // تحويل التاريخ إلى تنسيق مناسب للحقل
+            let dateParts = voucherDate.split('/');
+            let formattedDate = '';
+            if (dateParts.length === 3) {
+                 formattedDate = dateParts[2] + '-' + dateParts[0].padStart(2, '0') + '-' + dateParts[1].padStart(2, '0');
+            }
+
+            // تعبئة بيانات نموذج التعديل
+            $('#editVoucherNumber').val(voucherId);
+            $('#editVoucherDate').val(formattedDate);
+            $('#editFromAmount').val(voucherAmount);
+            
+            // Select Customer
+            var $customerSelect = $('#editToAccount');
+            var customerVal = $customerSelect.find('option').filter(function() {
+                return $(this).text().trim() === accountName;
+            }).val();
+            if (customerVal) {
+                $customerSelect.selectpicker('val', customerVal);
+            }
+            
+            // Select Network
+            var $networkSelect = $('#editToFinancialCenter');
+            if ($networkSelect.find('option[value="' + networkText + '"]').length > 0) {
+                 $networkSelect.selectpicker('val', networkText);
+            } else {
+                 var networkVal = $networkSelect.find('option').filter(function() {
+                    return $(this).text().trim() === networkText;
+                }).val();
+                if (networkVal) $networkSelect.selectpicker('val', networkVal);
+            }
+
+            // عرض نافذة التعديل
+            $('#editVoucherModal').modal('show');
+        });
+        
+        // Handle view voucher links from dropdown menu
+        $(document).on('click', '.dropdown-item:contains("مشاهدة")', function(e) {
+            e.preventDefault();
+            
+            // Get the row data
+            var row = $(this).closest('tr');
+            $('#viewNumber').val(row.find('td').eq(1).text().trim());
+            $('#viewDate').val(row.find('td').eq(2).text().trim());
+            $('#viewCustomer').val(row.find('td').eq(3).text().trim());
+            $('#viewNetwork').val(row.find('td').eq(4).text().trim());
+            $('#viewAmount').val(row.find('td').eq(5).text().trim());
+            $('#viewCurrency').val(row.find('td').eq(6).text().trim());
+            $('#viewTransferNo').val(row.find('td').eq(7).text().trim());
+            $('#viewSender').val(row.find('td').eq(8).text().trim());
+            $('#viewReceiver').val(row.find('td').eq(9).text().trim());
+            $('#viewVoucherNo').val(row.find('td').eq(10).text().trim());
+            $('#viewStatus').val(row.find('td').eq(11).text().trim());
+            $('#viewTime').val(row.find('td').eq(12).text().trim());
+            $('#viewCode').val(row.find('td').eq(13).text().trim());
+            $('#viewResponse').val(row.find('td').eq(14).text().trim());
+            $('#viewCashier').val(row.find('td').eq(15).text().trim());
+            $('#viewActualAmount').val(row.find('td').eq(16).text().trim());
+            $('#viewPeriod').val(row.find('td').eq(17).text().trim());
+            
+            // Show view modal
+            $('#viewVoucherModal').modal('show');
+        });
+        
+        // Handle edit from view button
+        $('#editFromViewBtn').on('click', function() {
+            // Close view modal
+            $('#viewVoucherModal').modal('hide');
+            
+            // Show edit modal (you would populate it with actual data)
+            $('#editVoucherModal').modal('show');
+        });
+        
+        // زر المشاهدة في شريط الأيقونات (الزر الأزرق)
+        $(document).on('click', '.icon-toolbar .btn-info', function () {
+            // اجلب كل checkboxes المحددة
+            let selected = $('#fixed-header-data tbody input[type="checkbox"]:checked');
+
+            if (selected.length === 0) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء اختيار سند أولاً' });
+                return;
+            }
+
+            if (selected.length > 1) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء اختيار سند واحد فقط' });
+                return;
+            }
+
+            // اجلب الصف المختار
+            let row = selected.closest('tr');
+
+            // قراءة البيانات من الأعمدة
+            let voucherId = row.find('td').eq(1).text().trim();
+            var accountName = row.find('td').eq(5).text().trim();
+            var amount = row.find('td').eq(7).text().trim();
+            
+            // Fill view modal with data
+            var $viewTableBody = $('#viewVoucherTable tbody');
+            $viewTableBody.empty();
+            
+            var viewRow = `
+                <tr>
+                    <td>${accountName}</td>
+                    <td>YER</td>
+                    <td>${amount}</td>
+                    <td>0.00</td>
+                    <td></td>
+                </tr>
+            `;
+            $viewTableBody.append(viewRow);
+            
+            // Update totals
+            $('#view-total-debit').text(amount);
+            $('#view-total-credit').text('0.00');
+            $('#view-total-difference').text(amount);
+
+            // عرض نافذة المشاهدة
+            $('#viewVoucherModal').modal('show');
+        });
+        
+        // أحداث الترقيم
+        $('#pagination').on('click', '.page-number', function(e){
+            e.preventDefault();
+            window.currentPage = parseInt($(this).data('page'), 10);
+            loadNetworkFeedingTable(window.lastFilters);
+        });
+        $('#pagination').on('click', '.page-prev', function(e){
+            e.preventDefault();
+            if (window.currentPage > 1){
+                window.currentPage--;
+                loadNetworkFeedingTable(window.lastFilters);
+            }
+        });
+        $('#pagination').on('click', '.page-next', function(e){
+            e.preventDefault();
+            var totalCount = window.lastTotalCount || 0;
+            var pageSize = window.pageSize || 30;
+            var totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+            if (window.currentPage < totalPages){
+                window.currentPage++;
+                loadNetworkFeedingTable(window.lastFilters);
+            }
+        });
+    });
+    </script>
+}

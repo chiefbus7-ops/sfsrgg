@@ -1,0 +1,92 @@
+@model ASP.Net_Core_MVC.Full.Models.EmployeeModel
+
+@{
+    ViewBag.Title = "تعديل الموظف";
+    ViewBag.SubTitle = "تعديل بيانات الموظف";
+}
+
+<div class="container-fluid">
+    @await Html.PartialAsync("~/Views/Shared/Partials/_PageTitle.cshtml")
+    
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title">تعديل بيانات الموظف</h4>
+                </div>
+                <div class="card-body">
+                    <form id="editEmployeeForm" method="post" asp-action="Edit">
+                        <input type="hidden" asp-for="Id" />
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="FullName" class="form-label">الاسم الثلاثي <span class="text-danger">*</span></label>
+                                <input asp-for="FullName" class="form-control" required />
+                                <span asp-validation-for="FullName" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="PhoneNumber" class="form-label">رقم التلفون <span class="text-danger">*</span></label>
+                                <input asp-for="PhoneNumber" class="form-control" required />
+                                <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="AccountId" class="form-label">حساب الموظف <span class="text-danger">*</span></label>
+                                <select asp-for="AccountId" class="form-select" required>
+                                    <option value="" selected disabled>اختر الحساب</option>
+                                    <option value="1">حساب 1</option>
+                                    <option value="2">حساب 2</option>
+                                    <option value="3">حساب 3</option>
+                                </select>
+                                <span asp-validation-for="AccountId" class="text-danger"></span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-4">
+                            <button type="submit" class="btn btn-primary">حفظ التعديلات</button>
+                            <a href="@Url.Action("Index")" class="btn btn-secondary">إلغاء</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script>
+        $(function () {
+            // Form submission handling
+            $('#editEmployeeForm').on('submit', function (e) {
+                e.preventDefault();
+                
+                var form = $(this);
+                // Basic validation
+                if (!form[0].checkValidity()) {
+                    form[0].reportValidity();
+                    return;
+                }
+
+                $.ajax({
+                    url: form.attr('action'),
+                    type: 'POST',
+                    data: form.serialize(),
+                    success: function (response) {
+                        if (response.success) {
+                            alert(response.message);
+                            window.location.href = '@Url.Action("Index")';
+                        } else {
+                            alert(response.message || 'حدث خطأ أثناء الحفظ');
+                        }
+                    },
+                    error: function () {
+                        alert('حدث خطأ في الاتصال بالسيرفر');
+                    }
+                });
+            });
+        });
+    </script>
+}

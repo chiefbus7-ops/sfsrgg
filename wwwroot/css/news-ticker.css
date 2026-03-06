@@ -10,10 +10,11 @@
     display: none;
 }
 
-[data-bs-theme="dark"] .news-ticker-container {
-    background: #1e1f27;
-    border: 1px solid #293036;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+/* Force light mode always */
+.news-ticker-container {
+    background: #f8f9fa;
+    border: 1px solid #e9ecef;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
 }
 
 .ticker-header {
@@ -31,9 +32,10 @@
     border-radius: 4px;
 }
 
-[data-bs-theme="dark"] .ticker-title {
-    background: rgba(78, 115, 223, 0.2);
-    color: #6795f8;
+/* Force light mode always */
+.ticker-title {
+    background: rgba(78, 115, 223, 0.1);
+    color: #4e73df;
 }
 
 .ticker-content {
@@ -46,8 +48,9 @@
     align-items: center;
 }
 
-[data-bs-theme="dark"] .ticker-content {
-    color: #aab8c5;
+/* Force light mode always */
+.ticker-content {
+    color: #495057;
 }
 
 .ticker-items {

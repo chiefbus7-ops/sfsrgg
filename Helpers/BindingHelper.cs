@@ -10,14 +10,16 @@ namespace Inspinia.Helpers
         /// </summary>
         public const string SystemConnectionCreateBinding =
             "ProviderId,ConnectionTime,SystemName,ConnectionStatus,LastCheck,ResponseTime,ErrorMessage," +
-            "ProviderType,Balance,SupportedNetworks,Direction,AccountSources,Employees,AlertSettings,SuspensionSettings";
+            "ProviderType,Balance,SupportedNetworks,Direction,AccountSources,Employees,AlertSettings,SuspensionSettings," +
+            "ApiNo,Username,Token,Url,AccountNo,Password,EmployeeId,AccountingSource,Status,LinkSide,AlertCustomerAccounts,AlertMobile,MinPayAllNetworks,MaxPayAllNetworks,StopIfOverBalance,LandlinePrefixes";
 
         /// <summary>
         /// نص Binding لـ SystemConnection Edit
         /// </summary>
         public const string SystemConnectionEditBinding =
             "Id,ProviderId,ConnectionTime,SystemName,ConnectionStatus,LastCheck,ResponseTime,ErrorMessage," +
-            "ProviderType,Balance,SupportedNetworks,Direction,AccountSources,Employees,AlertSettings,SuspensionSettings,CreatedAt";
+            "ProviderType,Balance,SupportedNetworks,Direction,AccountSources,Employees,AlertSettings,SuspensionSettings,CreatedAt," +
+            "ApiNo,Username,Token,Url,AccountNo,Password,EmployeeId,AccountingSource,Status,LinkSide,AlertCustomerAccounts,AlertMobile,MinPayAllNetworks,MaxPayAllNetworks,StopIfOverBalance,LandlinePrefixes";
 
         /// <summary>
         /// نص Binding لـ Employee Create

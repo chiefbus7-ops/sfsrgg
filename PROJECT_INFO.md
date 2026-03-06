@@ -26,7 +26,7 @@ Glory77/
 #### Backend Technologies
 - **ASP.NET Core 8.0**: إطار العمل الرئيسي
 - **Entity Framework Core**: ORM لقاعدة البيانات
-- **MySQL**: قاعدة البيانات الرئيسية
+- **PostgreSQL**: قاعدة البيانات الرئيسية
 - **SignalR**: للاتصال المباشر والإشعارات
 - **AutoMapper**: لتحويل البيانات بين الكائنات
 

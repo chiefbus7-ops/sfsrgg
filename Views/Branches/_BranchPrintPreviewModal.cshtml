@@ -1,0 +1,108 @@
+@model ASP.Net_Core_MVC.Full.Models.BranchDetailsVm
+
+<div class="modal fade app-modal modal-mdx" id="branchPrintModal" tabindex="-1" role="dialog" aria-labelledby="branchPrintModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header d-flex justify-content-between align-items-center">
+                <h5 class="modal-title mb-0" id="branchPrintModalLabel">معاينة الطباعة</h5>
+                <button type="button" class="btn-close m-0" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="print-content">
+                    <div class="text-center mb-4">
+                        <h3>بيانات الفرع</h3>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <strong>اسم الفرع او الوكيل كامل*:</strong>
+                                <span class="ms-2">@Model.Name</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <strong>رقم التلفون*:</strong>
+                                <span class="ms-2">@Model.PhoneNumber</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <strong>عنوان الفرع او الوكيل*:</strong>
+                                <span class="ms-2">@Model.Address</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <strong>اسم المدير الثلاثي*:</strong>
+                                <span class="ms-2">@Model.ManagerName</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-2">
+                        <strong>ملاحظات:</strong>
+                        <span class="ms-2">@Model.Description</span>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <strong>بيانات التحويل:</strong>
+                                <span class="ms-2">@Model.BankDetails</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <strong>الشروط:</strong>
+                                <span class="ms-2">@Model.Terms</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <strong>التعليمات:</strong>
+                                <span class="ms-2">@Model.Instructions</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <strong>الترويسة يمين للطباعة:</strong>
+                                <span class="ms-2">@Model.HeaderRight</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-2">
+                        <strong>الترويسة شمال للطباعة:</strong>
+                        <span class="ms-2">@Model.HeaderLeft</span>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <strong>تاريخ الإنشاء:</strong>
+                                <span class="ms-2">@Model.CreatedAt</span>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-2">
+                                <strong>تاريخ التعديل:</strong>
+                                <span class="ms-2">@Model.UpdatedAt</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                <button type="button" class="btn btn-primary" onclick="window.print()">طباعة</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,193 @@
+@{
+    ViewBag.Title = "تقارير الإداري";
+    ViewBag.SubTitle = "";
+}
+
+@section styles
+{
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <style>
+        .thead-sm th { background-color: #f8f9fa; color: #495057; font-weight: 600; padding: 0.5rem 0.75rem; border-bottom: 2px solid #dee2e6; }
+        [data-bs-theme="dark"] .thead-sm th { background-color: #1e293b; color: #e9ecef; border-bottom-color: #293036; }
+        .metric { font-size: 1.25rem; font-weight: 700; }
+    </style>
+}
+
+<div class="container-fluid">
+    @await Html.PartialAsync("~/Views/Shared/Partials/_PageTitle.cshtml")
+
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header justify-content-between">
+                    <h4 class="card-title"></h4>
+                </div>
+
+                <div class="mb-2">
+                    <button id="toggleFilters" type="button" class="btn btn-primary">
+                        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
+                    </button>
+                </div>
+
+                <div class="card shadow-sm mb-3" id="filterSection" style="display: none;">
+                  <div class="card-body p-4">
+                    <form id="filtersForm" class="row g-3 align-items-center">
+                      @Html.AntiForgeryToken()
+                      <div class="col-md-2">
+                        <label class="form-label mb-1">من تاريخ</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-fromDate" placeholder="dd/MM/yyyy">
+                      </div>
+                      <div class="col-md-2">
+                        <label class="form-label mb-1">إلى تاريخ</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-toDate" placeholder="dd/MM/yyyy">
+                      </div>
+                      <div class="col-md-2">
+                        <label class="form-label mb-1">حالة العملاء</label>
+                        <select class="selectpicker form-control form-control-sm" id="filter-status" title="اختر الحالة">
+                            <option value="">الكل</option>
+                            <option value="فعال">فعال</option>
+                            <option value="غير فعال">غير فعال</option>
+                        </select>
+                      </div>
+                      <div class="col-12 mt-3 pt-3 border-top border-secondary">
+                        <div class="d-flex flex-wrap justify-content-end align-items-center gap-2">
+                          <button type="button" class="btn btn-warning" id="applyFilters"><i class="ti ti-search me-1"></i>بحث</button>
+                          <button type="reset" class="btn btn-info" id="resetFilters"><i class="ti ti-rotate me-1"></i>إعادة</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
+                <div class="card-body">
+                    <div class="row g-3 mb-3">
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="text-muted mb-1">إجمالي الموظفين</div>
+                                    <div id="metric-totalEmployees" class="metric">0</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="text-muted mb-1">الموظفون النشطون</div>
+                                    <div id="metric-activeEmployees" class="metric">0</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="text-muted mb-1">إجمالي العملاء</div>
+                                    <div id="metric-totalCustomers" class="metric">0</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="text-muted mb-1">العملاء الفعالون</div>
+                                    <div id="metric-activeCustomers" class="metric">0</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card h-100">
+                                <div class="card-body">
+                                    <div class="text-muted mb-1">إجمالي الرصيد</div>
+                                    <div id="metric-totalBalance" class="metric">0.00</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                    <table id="topAgentsTable" class="table table-striped align-middle mb-0 table-condensed" style="width:100%" dir="rtl">
+                        <thead class="thead-sm text-uppercase fs-xxs">
+                            <tr>
+                                <th>الوكيل</th>
+                                <th>عدد العملاء</th>
+                                <th>إجمالي الرصيد</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts
+{
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+    $(function(){
+        function two(n){ return n < 10 ? '0'+n : ''+n; }
+        var today = new Date();
+        var dd = two(today.getDate());
+        var mm = two(today.getMonth()+1);
+        var yyyy = today.getFullYear();
+        $('#filter-fromDate').val('01/'+mm+'/'+yyyy);
+        $('#filter-toDate').val(dd+'/'+mm+'/'+yyyy);
+
+        function formatNumber(n){
+            try { return Number(n || 0).toLocaleString('ar-EG', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); } catch(_){ return n; }
+        }
+
+        function loadSummary(filters){
+            var params = $.param({
+                fromDate: filters.fromDate || '',
+                toDate: filters.toDate || '',
+                status: filters.status || ''
+            });
+            $.get('/AdminReports/PrintReport?'+params)
+             .done(function(res){
+                var m = res && res.metrics ? res.metrics : { totalEmployees:0, activeEmployees:0, totalCustomers:0, activeCustomers:0, totalBalance:0 };
+                $('#metric-totalEmployees').text(m.totalEmployees || 0);
+                $('#metric-activeEmployees').text(m.activeEmployees || 0);
+                $('#metric-totalCustomers').text(m.totalCustomers || 0);
+                $('#metric-activeCustomers').text(m.activeCustomers || 0);
+                $('#metric-totalBalance').text(formatNumber(m.totalBalance || 0));
+                var rows = '';
+                var list = res && res.topAgents ? res.topAgents : [];
+                for(var i=0;i<list.length;i++){
+                    var r = list[i] || {};
+                    rows += '<tr><td>'+ (r.agentName || '-') +'</td><td>'+ (r.customersCount || 0) +'</td><td>'+ formatNumber(r.balance || 0) +'</td></tr>';
+                }
+                if(rows === '') rows = '<tr><td colspan="3" class="text-center text-muted py-3">لا توجد بيانات</td></tr>';
+                $('#topAgentsTable tbody').html(rows);
+             });
+        }
+
+        loadSummary({ fromDate: $('#filter-fromDate').val(), toDate: $('#filter-toDate').val(), status: $('#filter-status').val() });
+        $('#applyFilters').on('click', function(){
+            var filters = {
+                fromDate: ($('#filter-fromDate').val() || '').trim(),
+                toDate: ($('#filter-toDate').val() || '').trim(),
+                status: ($('#filter-status').val() || '').trim()
+            };
+            loadSummary(filters);
+        });
+        $('#resetFilters').on('click', function(){
+            $('#filtersForm').find('input[type=text]').val('');
+            $('#filtersForm').find('.selectpicker').each(function(){ $(this).selectpicker('val',''); });
+            $('#filter-fromDate').val('01/'+mm+'/'+yyyy);
+            $('#filter-toDate').val(dd+'/'+mm+'/'+yyyy);
+            $('#applyFilters').trigger('click');
+        });
+        $('#toggleFilters').on('click', function(){
+            var el = document.getElementById('filterSection');
+            var visible = el.style.display !== 'none';
+            el.style.display = visible ? 'none' : '';
+            document.getElementById('toggleFiltersText').innerText = visible ? 'إظهار الفلترة' : 'إخفاء الفلترة';
+        });
+    });
+    </script>
+}

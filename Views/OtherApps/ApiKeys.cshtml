@@ -1,7 +1,7 @@
 
 @{
-    ViewBag.Title = "API Keys";
-    ViewBag.SubTitle = "Apps";
+    ViewBag.Title = "مفاتيح API";
+    ViewBag.SubTitle = "تطبيقات";
 }
 
 @section styles
@@ -22,7 +22,7 @@
                             <i class="ti ti-server-2 avatar-title fs-xxl"></i>
                         </div>
                         <div class="flex-grow-1">
-                            <h6 class="mb-2 text-muted text-uppercase fs-xs">Total API Calls</h6>
+                            <h6 class="mb-2 text-muted text-uppercase fs-xs">إجمالي مكالمات API</h6>
                             <h4 class="mb-0 fw-bold">1,254,300</h4>
                         </div>
                     </div>
@@ -40,7 +40,7 @@
                             <i class="ti ti-checks avatar-title fs-xxl"></i>
                         </div>
                         <div class="flex-grow-1">
-                            <h6 class="mb-2 text-muted text-uppercase fs-xs">Successful Conversions</h6>
+                            <h6 class="mb-2 text-muted text-uppercase fs-xs">التحويلات الناجحة</h6>
                             <h4 class="mb-0 fw-bold">1,192,450</h4>
                         </div>
                     </div>
@@ -58,7 +58,7 @@
                             <i class="ti ti-alert-triangle avatar-title fs-xxl"></i>
                         </div>
                         <div class="flex-grow-1">
-                            <h6 class="mb-2 text-muted text-uppercase fs-xs">Failed Requests</h6>
+                            <h6 class="mb-2 text-muted text-uppercase fs-xs">الطلبات الفاشلة</h6>
                             <h4 class="mb-0 fw-bold">61,850</h4>
                         </div>
                     </div>
@@ -76,7 +76,7 @@
                             <i class="ti ti-code-dots avatar-title fs-xxl"></i>
                         </div>
                         <div class="flex-grow-1">
-                            <h6 class="mb-2 text-muted text-uppercase fs-xs">Active Endpoints</h6>
+                            <h6 class="mb-2 text-muted text-uppercase fs-xs">نقاط النهاية النشطة</h6>
                             <h4 class="mb-0 fw-bold">143</h4>
                         </div>
                     </div>
@@ -93,25 +93,25 @@
                 <div class="card-header border-light justify-content-between">
                     <div class="d-flex gap-2">
                         <div class="app-search">
-                            <input data-table-search type="text" class="form-control" placeholder="Search API clients...">
+                            <input data-table-search type="text" class="form-control" placeholder="بحث عن عملاء API...">
                             <i data-lucide="search" class="app-search-icon text-muted"></i>
                         </div>
-                        <button data-table-delete-selected class="btn btn-danger d-none">Delete</button>
-                        <button type="submit" class="btn btn-purple rounded-circle btn-icon"><i class="ti ti-plus fs-lg"></i></button>
+                        <button data-table-delete-selected class="btn btn-danger d-none">حذف</button>
+                        <button type="button" class="btn btn-purple rounded-circle btn-icon" data-bs-toggle="modal" data-bs-target="#addApiKeyModal"><i class="ti ti-plus fs-lg"></i></button>
                     </div>
 
                     <div class="d-flex align-items-center gap-2">
-                        <span class="me-2 fw-semibold">Filter By:</span>
+                        <span class="me-2 fw-semibold">تصفية حسب:</span>
 
                         <!-- Status Filter -->
                         <div class="app-search">
                             <select data-table-filter="status" class="form-select form-control my-1 my-md-0">
-                                <option value="All">Status</option>
-                                <option value="Active">Active</option>
-                                <option value="Pending">Pending</option>
-                                <option value="Revoked">Revoked</option>
-                                <option value="Suspended">Suspended</option>
-                                <option value="Expired">Expired</option>
+                                <option value="All">الحالة</option>
+                                <option value="Active">نشط</option>
+                                <option value="Pending">قيد الانتظار</option>
+                                <option value="Revoked">ملغى</option>
+                                <option value="Suspended">معلق</option>
+                                <option value="Expired">منتهي</option>
                             </select>
                             <i data-lucide="circle-check" class="app-search-icon text-muted"></i>
                         </div>
@@ -119,12 +119,12 @@
                         <!-- Region Filter -->
                         <div class="app-search">
                             <select data-table-filter="region" class="form-select form-control my-1 my-md-0">
-                                <option value="All">Region</option>
-                                <option value="US">USA</option>
-                                <option value="UK">UK</option>
-                                <option value="IN">India</option>
-                                <option value="DE">Germany</option>
-                                <option value="AU">Australia</option>
+                                <option value="All">المنطقة</option>
+                                <option value="US">الولايات المتحدة</option>
+                                <option value="UK">المملكة المتحدة</option>
+                                <option value="IN">الهند</option>
+                                <option value="DE">ألمانيا</option>
+                                <option value="AU">أستراليا</option>
                             </select>
                             <i data-lucide="globe" class="app-search-icon text-muted"></i>
                         </div>
@@ -148,14 +148,14 @@
                                 <th scope="col" style="width: 1%;">
                                     <input class="form-check-input form-check-input-light fs-14 mt-0" data-table-select-all type="checkbox" value="option">
                                 </th>
-                                <th data-table-sort>Name</th>
-                                <th data-table-sort="name">Created By</th>
-                                <th>API Key</th>
-                                <th data-table-sort data-column="status">Status</th>
-                                <th data-table-sort>Created</th>
-                                <th data-table-sort>Expired</th>
-                                <th data-table-sort data-column="region">Region</th>
-                                <th class="text-center">Actions</th>
+                                <th data-table-sort>الاسم</th>
+                                <th data-table-sort="name">أنشأه</th>
+                                <th>مفتاح API</th>
+                                <th data-table-sort data-column="status">الحالة</th>
+                                <th data-table-sort>تاريخ الإنشاء</th>
+                                <th data-table-sort>تاريخ الانتهاء</th>
+                                <th data-table-sort data-column="region">المنطقة</th>
+                                <th class="text-center">الإجراءات</th>
                             </tr>
                         </thead><!-- end table-head -->
                         <tbody>
@@ -170,7 +170,7 @@
                                             <img src="~/images/users/user-2.jpg" alt="avatar-2" class="img-fluid rounded-circle">
                                         </div>
                                         <div>
-                                            <h5 data-sort="name" class="text-nowrap fs-sm mb-0 lh-base">Mark Reynolds</h5>
+                                            <h5 data-sort="name" class="text-nowrap fs-sm mb-0 lh-base">مارك رينولدز</h5>
                                         </div>
                                     </div>
                                 </td>
@@ -183,13 +183,13 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <span class="badge bg-warning-subtle text-warning badge-label">Pending</span>
+                                    <span class="badge bg-warning-subtle text-warning badge-label">قيد الانتظار</span>
                                 </td>
-                                <td>Jan 10, 2025</td>
-                                <td>Nov 15, 2025</td>
+                                <td>يناير 10, 2025</td>
+                                <td>نوفمبر 15, 2025</td>
                                 <td>
                                     <span class="badge p-1 text-bg-light fs-sm">
-                                        <img src="~/images/flags/de.svg" alt="" class="rounded-circle me-1" height="12"> DE
+                                        <img src="~/images/flags/de.svg" alt="" class="rounded-circle me-1" height="12"> ألمانيا
                                     </span>
                                 </td>
                                 <td>
@@ -212,7 +212,7 @@
                                             <img src="~/images/users/user-4.jpg" alt="avatar-4" class="img-fluid rounded-circle">
                                         </div>
                                         <div>
-                                            <h5 data-sort="name" class="text-nowrap fs-sm mb-0 lh-base">Sophia Turner</h5>
+                                            <h5 data-sort="name" class="text-nowrap fs-sm mb-0 lh-base">صوفيا تيرنر</h5>
                                         </div>
                                     </div>
                                 </td>
@@ -225,13 +225,13 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <span class="badge bg-danger-subtle text-danger badge-label">Revoked</span>
+                                    <span class="badge bg-danger-subtle text-danger badge-label">ملغى</span>
                                 </td>
-                                <td>Mar 5, 2025</td>
-                                <td>Aug 20, 2025</td>
+                                <td>مارس 5, 2025</td>
+                                <td>أغسطس 20, 2025</td>
                                 <td>
                                     <span class="badge p-1 text-bg-light fs-sm">
-                                        <img src="~/images/flags/gb.svg" alt="" class="rounded-circle me-1" height="12"> UK
+                                        <img src="~/images/flags/gb.svg" alt="" class="rounded-circle me-1" height="12"> المملكة المتحدة
                                     </span>
                                 </td>
                                 <td>
@@ -254,7 +254,7 @@
                                             <img src="~/images/users/user-5.jpg" alt="avatar-5" class="img-fluid rounded-circle">
                                         </div>
                                         <div>
-                                            <h5 data-sort="name" class="text-nowrap fs-sm mb-0 lh-base">Liam Watson</h5>
+                                            <h5 data-sort="name" class="text-nowrap fs-sm mb-0 lh-base">ليام واتسون</h5>
                                         </div>
                                     </div>
                                 </td>
@@ -267,13 +267,13 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <span class="badge bg-success-subtle text-success badge-label">Active</span>
+                                    <span class="badge bg-success-subtle text-success badge-label">نشط</span>
                                 </td>
-                                <td>Apr 22, 2025</td>
-                                <td>Dec 31, 2025</td>
+                                <td>أبريل 22, 2025</td>
+                                <td>ديسمبر 31, 2025</td>
                                 <td>
                                     <span class="badge p-1 text-bg-light fs-sm">
-                                        <img src="~/images/flags/in.svg" alt="" class="rounded-circle me-1" height="12"> IN
+                                        <img src="~/images/flags/in.svg" alt="" class="rounded-circle me-1" height="12"> الهند
                                     </span>
                                 </td>
                                 <td>
@@ -296,7 +296,7 @@
                                             <img src="~/images/users/user-2.jpg" alt="avatar-2" class="img-fluid rounded-circle">
                                         </div>
                                         <div>
-                                            <h5 data-sort="name" class="text-nowrap fs-sm mb-0 lh-base">Ava Turner</h5>
+                                            <h5 data-sort="name" class="text-nowrap fs-sm mb-0 lh-base">آفا تيرنر</h5>
                                         </div>
                                     </div>
                                 </td>
@@ -309,11 +309,11 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <span class="badge bg-warning-subtle text-warning badge-label">Pending</span>
+                                    <span class="badge bg-warning-subtle text-warning badge-label">قيد الانتظار</span>
                                 </td>
-                                <td>Apr 10, 2025</td>
-                                <td>Oct 10, 2025</td>
-                                <td><span class="badge p-1 text-bg-light fs-sm"><img src="~/images/flags/us.svg" alt="" class="rounded-circle me-1" height="12"> US</span></td>
+                                <td>أبريل 10, 2025</td>
+                                <td>أكتوبر 10, 2025</td>
+                                <td><span class="badge p-1 text-bg-light fs-sm"><img src="~/images/flags/us.svg" alt="" class="rounded-circle me-1" height="12"> الولايات المتحدة</span></td>
                                 <td>
                                     <div class="d-flex align-items-center justify-content-center gap-1">
                                         <a href="#" class="btn btn-light btn-icon btn-sm rounded-circle"><i class="ti ti-eye fs-lg"></i></a>
@@ -334,7 +334,7 @@
                                             <img src="~/images/users/user-7.jpg" alt="avatar-7" class="img-fluid rounded-circle">
                                         </div>
                                         <div>
-                                            <h5 data-sort="name" class="text-nowrap fs-sm mb-0 lh-base">Noah Reed</h5>
+                                            <h5 data-sort="name" class="text-nowrap fs-sm mb-0 lh-base">نوح ريد</h5>
                                         </div>
                                     </div>
                                 </td>
@@ -422,10 +422,10 @@
                                         </button>
                                     </div>
                                 </td>
-                                <td><span class="badge bg-info-subtle text-info badge-label">Trial</span></td>
-                                <td>Feb 01, 2025</td>
-                                <td>May 01, 2025</td>
-                                <td><span class="badge p-1 text-bg-light fs-sm"><img src="~/images/flags/au.svg" alt="" class="rounded-circle me-1" height="12"> AU</span></td>
+                                <td><span class="badge bg-info-subtle text-info badge-label">تجريبي</span></td>
+                                <td>فبراير 01, 2025</td>
+                                <td>مايو 01, 2025</td>
+                                <td><span class="badge p-1 text-bg-light fs-sm"><img src="~/images/flags/au.svg" alt="" class="rounded-circle me-1" height="12"> أستراليا</span></td>
                                 <td>
                                     <div class="d-flex align-items-center justify-content-center gap-1">
                                         <a href="#" class="btn btn-light btn-icon btn-sm rounded-circle"><i class="ti ti-eye fs-lg"></i></a>
@@ -446,7 +446,7 @@
                                             <img src="~/images/users/user-6.jpg" alt="avatar-6" class="img-fluid rounded-circle">
                                         </div>
                                         <div>
-                                            <h5 data-sort="name" class="text-nowrap fs-sm mb-0 lh-base">Ella James</h5>
+                                            <h5 data-sort="name" class="text-nowrap fs-sm mb-0 lh-base">إيلا جيمس</h5>
                                         </div>
                                     </div>
                                 </td>
@@ -459,11 +459,11 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <span class="badge bg-success-subtle text-success badge-label">Active</span>
+                                    <span class="badge bg-success-subtle text-success badge-label">نشط</span>
                                 </td>
-                                <td>Apr 01, 2025</td>
-                                <td>Jan 01, 2026</td>
-                                <td><span class="badge p-1 text-bg-light fs-sm"><img src="~/images/flags/ca.svg" alt="" class="rounded-circle me-1" height="12"> CA</span></td>
+                                <td>أبريل 01, 2025</td>
+                                <td>يناير 01, 2026</td>
+                                <td><span class="badge p-1 text-bg-light fs-sm"><img src="~/images/flags/ca.svg" alt="" class="rounded-circle me-1" height="12"> كندا</span></td>
                                 <td>
                                     <div class="d-flex align-items-center justify-content-center gap-1">
                                         <a href="#" class="btn btn-light btn-icon btn-sm rounded-circle"><i class="ti ti-eye fs-lg"></i></a>
@@ -484,7 +484,7 @@
                                             <img src="~/images/users/user-8.jpg" alt="avatar-8" class="img-fluid rounded-circle">
                                         </div>
                                         <div>
-                                            <h5 data-sort="name" class="text-nowrap fs-sm mb-0 lh-base">Lucas Hill</h5>
+                                            <h5 data-sort="name" class="text-nowrap fs-sm mb-0 lh-base">لوكاس هيل</h5>
                                         </div>
                                     </div>
                                 </td>
@@ -497,11 +497,11 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <span class="badge bg-secondary-subtle text-secondary badge-label">Expired</span>
+                                    <span class="badge bg-secondary-subtle text-secondary badge-label">منتهي</span>
                                 </td>
-                                <td>Jul 15, 2024</td>
-                                <td>Jan 15, 2025</td>
-                                <td><span class="badge p-1 text-bg-light fs-sm"><img src="~/images/flags/fr.svg" alt="" class="rounded-circle me-1" height="12"> FR</span></td>
+                                <td>يوليو 15, 2024</td>
+                                <td>يناير 15, 2025</td>
+                                <td><span class="badge p-1 text-bg-light fs-sm"><img src="~/images/flags/fr.svg" alt="" class="rounded-circle me-1" height="12"> فرنسا</span></td>
                                 <td>
                                     <div class="d-flex align-items-center justify-content-center gap-1">
                                         <a href="#" class="btn btn-light btn-icon btn-sm rounded-circle"><i class="ti ti-eye fs-lg"></i></a>
@@ -522,7 +522,7 @@
                                             <img src="~/images/users/user-9.jpg" alt="avatar-9" class="img-fluid rounded-circle">
                                         </div>
                                         <div>
-                                            <h5 data-sort="name" class="text-nowrap fs-sm mb-0 lh-base">Mia Bennett</h5>
+                                            <h5 data-sort="name" class="text-nowrap fs-sm mb-0 lh-base">ميا بينيت</h5>
                                         </div>
                                     </div>
                                 </td>
@@ -535,11 +535,11 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <span class="badge bg-success-subtle text-success badge-label">Active</span>
+                                    <span class="badge bg-success-subtle text-success badge-label">نشط</span>
                                 </td>
-                                <td>Mar 05, 2025</td>
-                                <td>Dec 05, 2025</td>
-                                <td><span class="badge p-1 text-bg-light fs-sm"><img src="~/images/flags/in.svg" alt="" class="rounded-circle me-1" height="12"> IN</span></td>
+                                <td>مارس 05, 2025</td>
+                                <td>ديسمبر 05, 2025</td>
+                                <td><span class="badge p-1 text-bg-light fs-sm"><img src="~/images/flags/in.svg" alt="" class="rounded-circle me-1" height="12"> الهند</span></td>
                                 <td>
                                     <div class="d-flex align-items-center justify-content-center gap-1">
                                         <a href="#" class="btn btn-light btn-icon btn-sm rounded-circle"><i class="ti ti-eye fs-lg"></i></a>
@@ -561,9 +561,77 @@
                 </div>
             </div>
         </div><!-- end col -->
-    </div><!-- end row -->
+                </div><!-- end row -->
 
 </div>
+
+<div class="modal fade" id="addApiKeyModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false" dir="rtl">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">إضافة مفتاح API</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="addApiKeyForm">
+                <div class="modal-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label">الاسم <span class="text-danger">*</span></label>
+                            <input type="text" name="name" class="form-control" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">أنشأه</label>
+                            <input type="text" name="createdBy" class="form-control">
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label">مفتاح API <span class="text-danger">*</span></label>
+                            <div class="input-group">
+                                <input type="text" name="apiKey" class="form-control" id="newApiKey" readonly required>
+                                <button class="btn btn-outline-secondary" type="button" id="generateApiKey"><i class="ti ti-refresh"></i></button>
+                                <button class="btn btn-outline-secondary" type="button" data-clipboard-target="#newApiKey"><i class="ti ti-copy"></i></button>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">الحالة</label>
+                            <select name="status" class="form-select">
+                                <option value="Active">نشط</option>
+                                <option value="Pending">قيد الانتظار</option>
+                                <option value="Revoked">ملغى</option>
+                                <option value="Suspended">معلق</option>
+                                <option value="Expired">منتهي</option>
+                                <option value="Trial">تجريبي</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">تاريخ الإنشاء</label>
+                            <input type="date" name="created" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">تاريخ الانتهاء</label>
+                            <input type="date" name="expired" class="form-control">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">المنطقة</label>
+                            <select name="region" class="form-select">
+                                <option value="DE">ألمانيا</option>
+                                <option value="UK">المملكة المتحدة</option>
+                                <option value="US">الولايات المتحدة</option>
+                                <option value="IN">الهند</option>
+                                <option value="AU">أستراليا</option>
+                                <option value="CA">كندا</option>
+                                <option value="FR">فرنسا</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-light" data-bs-dismiss="modal">إلغاء</button>
+                    <button type="submit" class="btn btn-primary">حفظ</button>
+                </div>
+            </form>
+        </div>
+    </div>
+    </div>
 
 @section scripts
 {
@@ -578,6 +646,85 @@
 
     <!-- API Key Page js -->
     <script src="~/js/pages/api-keys.js"></script>
+    <script>
+        (function(){
+            function randKey(len){
+                var chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789';
+                var out = '';
+                for (var i=0;i<len;i++){ out += chars[Math.floor(Math.random()*chars.length)]; }
+                return out;
+            }
+            var modalEl = document.getElementById('addApiKeyModal');
+            var formEl = document.getElementById('addApiKeyForm');
+            var genBtn = document.getElementById('generateApiKey');
+            var keyEl = document.getElementById('newApiKey');
+            if (modalEl){
+                modalEl.addEventListener('shown.bs.modal', function(){
+                    var today = new Date();
+                    var sixMonths = new Date();
+                    sixMonths.setMonth(sixMonths.getMonth()+6);
+                    formEl.name.value = '';
+                    formEl.createdBy.value = '';
+                    keyEl.value = randKey(26);
+                    formEl.status.value = 'Active';
+                    formEl.created.value = today.toISOString().slice(0,10);
+                    formEl.expired.value = sixMonths.toISOString().slice(0,10);
+                    formEl.region.value = 'US';
+                });
+            }
+            if (genBtn){
+                genBtn.addEventListener('click', function(e){
+                    e.preventDefault();
+                    keyEl.value = randKey(26);
+                });
+            }
+            if (formEl){
+                formEl.addEventListener('submit', function(e){
+                    e.preventDefault();
+                    var name = formEl.name.value.trim();
+                    var createdBy = formEl.createdBy.value.trim() || '-';
+                    var apiKey = keyEl.value.trim();
+                    var status = formEl.status.value;
+                    var created = formEl.created.value;
+                    var expired = formEl.expired.value;
+                    var region = formEl.region.value;
+                    if (!name || !apiKey){ return; }
+                    var regionText = {
+                        'DE':'ألمانيا','UK':'المملكة المتحدة','US':'الولايات المتحدة','IN':'الهند','AU':'أستراليا','CA':'كندا','FR':'فرنسا'
+                    }[region] || region;
+                    var badgeClass = {
+                        'Active':'bg-success-subtle text-success',
+                        'Pending':'bg-warning-subtle text-warning',
+                        'Revoked':'bg-danger-subtle text-danger',
+                        'Suspended':'bg-secondary-subtle text-secondary',
+                        'Expired':'bg-secondary-subtle text-secondary',
+                        'Trial':'bg-info-subtle text-info'
+                    }[status] || 'bg-light text-dark';
+                    var tbody = document.querySelector('table.table tbody');
+                    if (tbody){
+                        var idSuffix = Math.random().toString(36).slice(2,8);
+                        var keyId = 'key_' + idSuffix;
+                        var tr = document.createElement('tr');
+                        tr.innerHTML =
+                            '<td><input class=\"form-check-input form-check-input-light fs-14 mt-0\" type=\"checkbox\" value=\"option\"></td>' +
+                            '<td class=\"fw-medium\">' + name + '</td>' +
+                            '<td><div class=\"d-flex justify-content-start align-items-center gap-2\"><div><h5 data-sort=\"name\" class=\"text-nowrap fs-sm mb-0 lh-base\">' + createdBy + '</h5></div></div></td>' +
+                            '<td><div class=\"input-group\"><input type=\"text\" class=\"form-control form-control-sm\" id=\"' + keyId + '\" readonly value=\"' + apiKey + '\"><button class=\"btn btn-sm btn-icon btn-light\" type=\"button\" data-clipboard-target=\"#' + keyId + '\"><i class=\"ti ti-copy fs-lg\"></i></button></div></td>' +
+                            '<td><span class=\"badge ' + badgeClass + ' badge-label\">' + ({'Active':'نشط','Pending':'قيد الانتظار','Revoked':'ملغى','Suspended':'معلق','Expired':'منتهي','Trial':'تجريبي'}[status] || status) + '</span></td>' +
+                            '<td>' + created + '</td>' +
+                            '<td>' + expired + '</td>' +
+                            '<td><span class=\"badge p-1 text-bg-light fs-sm\"><img src=\"~/images/flags/' + region.toLowerCase() + '.svg\" alt=\"\" class=\"rounded-circle me-1\" height=\"12\"> ' + regionText + '</span></td>' +
+                            '<td><div class=\"d-flex align-items-center justify-content-center gap-1\"><a href=\"#\" class=\"btn btn-light btn-icon btn-sm rounded-circle\"><i class=\"ti ti-eye fs-lg\"></i></a><a href=\"#\" class=\"btn btn-light btn-icon btn-sm rounded-circle\"><i class=\"ti ti-edit fs-lg\"></i></a><a href=\"#\" data-table-delete-row class=\"btn btn-light btn-icon btn-sm rounded-circle\"><i class=\"ti ti-trash fs-lg\"></i></a></div></td>';
+                        tbody.appendChild(tr);
+                        new ClipboardJS('[data-clipboard-target]');
+                        var m = bootstrap.Modal.getInstance(modalEl);
+                        if (m) m.hide();
+                        try { new CustomTable(); } catch(e){}
+                    }
+                });
+            }
+        })();
+    </script>
 }
 
 

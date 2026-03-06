@@ -1,0 +1,1768 @@
+
+@{
+    ViewBag.Title = " مبالغ التامين ";
+    ViewBag.SubTitle = "";
+}
+
+@section styles
+{
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <style>
+        :root {
+            --tree-bg: #ffffff;
+            --tree-text: #333333;
+            --tree-border: #cccccc;
+            --tree-hover: #f1f1f1;
+            --tree-active: #e7f1ff;
+            --input-bg: #ffffff;
+            --input-text: #333333;
+            --dropdown-bg: #ffffff;
+            --modal-bg: #ffffff;
+            --modal-text: #333333;
+        }
+        [data-bs-theme="dark"], body.dark-mode {
+            --tree-bg: #1c1f26;
+            --tree-text: #ffffff;
+            --tree-border: #444444;
+            --tree-hover: #2a3038;
+            --tree-active: #232733;
+            --input-bg: #232733;
+            --input-text: #ffffff;
+            --dropdown-bg: #1c1f26;
+            --modal-bg: #1c1f26;
+            --modal-text: #ffffff;
+        }
+        .tree-dropdown .btn {
+            background-color: var(--input-bg) !important;
+            color: var(--input-text) !important;
+            border: 1px solid var(--tree-border) !important;
+        }
+        .tree-dropdown .dropdown-menu {
+            background-color: var(--dropdown-bg) !important;
+            border: 1px solid var(--tree-border) !important;
+        }
+        .account-tree-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .account-node .account-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 6px 8px;
+            border-radius: 4px;
+            color: var(--tree-text);
+            background-color: var(--tree-bg);
+        }
+        .account-info {
+            flex-grow: 1;
+            cursor: pointer;
+        }
+        .expand-icon {
+            cursor: pointer;
+            margin-right: 8px;
+            transition: transform 0.3s ease;
+        }
+        .child-accounts {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .account-item:hover {
+            background-color: var(--tree-hover) !important;
+        }
+        .account-node.active .account-item {
+            background-color: var(--tree-active) !important;
+        }
+        #filterSection {
+            border-radius: 6px;
+            padding: 0.5rem 0.75rem !important;
+        }
+        #filterSection .card-body {
+            padding: 0.25rem 0.5rem !important;
+        }
+        [data-bs-theme="dark"] .dropdown-menu {
+            background-color: var(--dropdown-bg) !important;
+            border-color: var(--tree-border) !important;
+        }
+        [data-bs-theme="dark"] .dropdown-item {
+            color: var(--tree-text) !important;
+        }
+        [data-bs-theme="dark"] .dropdown-item:hover,
+        [data-bs-theme="dark"] .dropdown-item:focus {
+            background-color: var(--tree-hover) !important;
+        }
+        #boxTreeSearch,
+        #editBoxTreeSearch {
+            background-color: var(--input-bg) !important;
+            color: var(--input-text) !important;
+            border: 1px solid var(--tree-border) !important;
+        }
+        /* Custom styles for Insurance Amounts page */
+        #filterSection .d-flex.justify-content-end.gap-2.mt-3 {
+            justify-content: flex-start !important;
+            margin-top: 0.25rem !important;
+            gap: 0.3rem !important;
+        }
+        
+        /* ترتيب الأزرار والفلاتر بشكل مضغوط */
+        #filterSection .btn i {
+            margin-inline-end: 0.2rem !important;
+        }
+        
+        /* تنسيق الخلفية للتماشي مع الثيم الداكن */
+        
+        
+        /* Dark mode filter section */
+        [data-bs-theme="dark"] #filterSection {
+            background-color: #1e293b !important;
+            color: #fff !important;
+        }
+        
+        /* Light mode filter section */
+        [data-bs-theme="light"] #filterSection {
+            background-color: #f8f9fa !important;
+            color: #333 !important;
+        }
+        
+        /* Form controls in dark mode */
+        [data-bs-theme="dark"] #filterSection .form-control,
+        [data-bs-theme="dark"] #filterSection .selectpicker,
+        [data-bs-theme="dark"] #filterSection .input-group-text {
+            background-color: #2d3748 !important;
+            color: #e2e8f0 !important;
+            border-color: #4a5568 !important;
+        }
+        
+        /* Form controls in light mode */
+        [data-bs-theme="light"] #filterSection .form-control,
+        [data-bs-theme="light"] #filterSection .selectpicker,
+        [data-bs-theme="light"] #filterSection .input-group-text {
+            background-color: #fff !important;
+            color: #333 !important;
+            border-color: #d1d5db !important;
+        }
+        
+        [data-bs-theme="light"] .app-modal .form-control,
+        [data-bs-theme="light"] .app-modal .form-select,
+        [data-bs-theme="light"] .app-modal .bootstrap-select > .dropdown-toggle {
+            background-color: #fff !important;
+            color: #333 !important;
+            border-color: #d1d5db !important;
+        }
+        [data-bs-theme="light"] .app-modal .dropdown-menu {
+            background-color: #fff !important;
+            color: #333 !important;
+            border-color: #d1d5db !important;
+        }
+        [data-bs-theme="light"] .app-modal .filter-option-inner,
+        [data-bs-theme="light"] .app-modal .filter-option-inner-inner {
+            color: #333 !important;
+        }
+        [data-bs-theme="light"] .app-modal .bootstrap-select .dropdown-menu li a:hover,
+        [data-bs-theme="light"] .app-modal .bootstrap-select .dropdown-menu li.active a {
+            background-color: #f1f5f9 !important;
+            color: #111827 !important;
+        }
+        
+        /* Icon toolbar */
+        .icon-toolbar {
+            padding: 0.5rem;
+            background-color: #f8f9fa;
+            border-radius: 0.375rem;
+            margin-bottom: 1rem;
+        }
+        
+        [data-bs-theme="dark"] .icon-toolbar {
+            background-color: #1e293b;
+        }
+        
+        /* Table header styling to match Data page */
+        .table thead.thead-sm th {
+            background-color: #f8f9fa;
+            color: #495057;
+            font-weight: 600;
+            padding: 0.5rem 0.75rem;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        [data-bs-theme="dark"] .table thead.thead-sm th {
+            background-color: #1e293b;
+            color: #e9ecef;
+            border-bottom: 2px solid #293036;
+        }
+        
+        /* طباعة: إخفاء أدوات التحكم والفلاتر */
+        @@media print {
+            .icon-toolbar,
+            #filterSection { display: none !important; }
+        }
+
+        /* Add Insurance Modal Header Color (Matched with AccountTree) - REMOVED as we use app-modal now */
+        /*
+        #addInsuranceModal .modal-header {
+            background-color: #1ab394 !important;
+            color: #ffffff !important;
+            border-bottom: 1px solid #16987e;
+        }
+        #addInsuranceModal .modal-title {
+            color: #ffffff !important;
+        }
+        #addInsuranceModal .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+        #editInsuranceModal .modal-header {
+            background-color: #1ab394 !important;
+            color: #ffffff !important;
+            border-bottom: 1px solid #16987e;
+        }
+        #editInsuranceModal .modal-title {
+            color: #ffffff !important;
+        }
+        #editInsuranceModal .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+        #viewInsuranceModal .modal-header {
+            background-color: #1ab394 !important;
+            color: #ffffff !important;
+            border-bottom: 1px solid #16987e;
+        }
+        #viewInsuranceModal .modal-title {
+            color: #ffffff !important;
+        }
+        #viewInsuranceModal .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+        */
+        #filterSection .row.g-3 {
+            --bs-gutter-x: 0.25rem !important;
+            --bs-gutter-y: 0.25rem !important;
+        }
+        #filterSection .col-md-2,
+        #filterSection .col-md-3,
+        #filterSection .col-md-4 {
+            padding-left: 0.25rem !important;
+            padding-right: 0.25rem !important;
+            flex: 0 0 auto;
+            width: auto !important;
+            min-width: 130px;
+        }
+        #filterSection form {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.25rem 0.3rem !important;
+        }
+        #filterSection .form-label {
+            display: none !important;
+            font-size: 0.7rem !important;
+            margin-bottom: 0.15rem !important;
+        }
+        #filterSection .form-control-sm,
+        #filterSection .selectpicker {
+            font-size: 0.7rem !important;
+            padding: 0.15rem 0.35rem !important;
+            height: 26px !important;
+            line-height: 1.1 !important;
+        }
+        #filterSection .bootstrap-select .btn {
+            padding: 0.15rem 0.35rem !important;
+            font-size: 0.7rem !important;
+            min-height: 26px !important;
+            line-height: 1.1 !important;
+            width: 100% !important;
+        }
+        #filterSection .btn-sm {
+            font-size: 0.7rem !important;
+            padding: 0.15rem 0.5rem !important;
+            height: 26px !important;
+            line-height: 1.1 !important;
+        }
+        /* Pagination styling */
+        .pagination-compact .pagination {
+            gap: 4px;
+        }
+
+        .pagination-compact .page-link {
+            border-radius: 6px !important;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            color: #0d6efd;
+            background-color: transparent;
+            border: 1px solid #dee2e6;
+        }
+
+        .pagination-compact .page-item.active .page-link {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .pagination-compact .page-item.disabled .page-link {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination-compact .page-link:hover {
+            background-color: rgba(13,110,253,.1);
+        }
+
+        /* Dark mode */
+        [data-bs-theme="dark"] .pagination-compact .page-link {
+            color: #9ec5fe;
+            border-color: #334155;
+        }
+
+        [data-bs-theme="dark"] .pagination-compact .page-item.active .page-link {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
+        }
+
+        [data-bs-theme="dark"] .pagination-compact .page-link:hover {
+            background-color: rgba(37,99,235,.2);
+        }
+        .mlabel {
+            display: block;
+            margin: 8px 0 4px;
+            font-weight: 600;
+            color: var(--modal-text);
+        }
+        .msr {
+            color: #dc3545;
+            font-weight: 700;
+        }
+        .datepicker-dropdown {
+            direction: rtl;
+            border-radius: 8px;
+            box-shadow: 0 10px 24px rgba(0,0,0,.15);
+            min-width: 260px;
+            padding: 6px;
+            font-size: .875rem;
+            z-index: 1065;
+        }
+        [data-bs-theme="light"] .datepicker-dropdown {
+            background-color: #ffffff;
+            border: 1px solid #d1d5db;
+            color: #333333;
+        }
+        [data-bs-theme="dark"] .datepicker-dropdown {
+            background-color: #1e293b;
+            border: 1px solid #293036;
+            color: #e2e8f0;
+        }
+        .datepicker-dropdown .datepicker-days table {
+            width: 100%;
+        }
+        .datepicker-dropdown .datepicker-days th,
+        .datepicker-dropdown .datepicker-days td {
+            text-align: center;
+            border-radius: 6px;
+        }
+        [data-bs-theme="light"] .datepicker-dropdown .day:hover {
+            background-color: #f1f5f9;
+        }
+        [data-bs-theme="dark"] .datepicker-dropdown .day:hover {
+            background-color: #2a3038;
+        }
+        [data-bs-theme="light"] .datepicker-dropdown .active,
+        [data-bs-theme="light"] .datepicker-dropdown .active:hover {
+            background-color: #0d6efd;
+            color: #ffffff;
+        }
+        [data-bs-theme="dark"] .datepicker-dropdown .active,
+        [data-bs-theme="dark"] .datepicker-dropdown .active:hover {
+            background-color: #2563eb;
+            color: #ffffff;
+        }
+        .datepicker-dropdown .prev,
+        .datepicker-dropdown .next {
+            border-radius: 50%;
+            width: 28px;
+            height: 28px;
+            line-height: 28px;
+        }
+        .customer-snapshot{
+            margin-top:.35rem;
+            padding:.5rem .75rem;
+            border-radius:10px;
+            border:1px dashed var(--tree-border);
+            background: color-mix(in oklab, var(--modal-bg) 92%, #0d6efd 8%);
+            color: var(--modal-text);
+            font-size:.85rem;
+            line-height:1.7;
+        }
+        .customer-snapshot b{ font-weight:800; }
+        .customer-snapshot .sep{ margin:0 .35rem; opacity:.65; }
+        .customer-snapshot .badge-soft{
+            display:inline-block;
+            padding:.1rem .5rem;
+            border-radius:999px;
+            border:1px solid var(--tree-border);
+            background: color-mix(in oklab, var(--modal-bg) 88%, #198754 12%);
+            font-size:.78rem;
+        }
+    </style>
+}
+
+<div class="container-fluid">
+
+    @await Html.PartialAsync("~/Views/Shared/Partials/_PageTitle.cshtml")
+
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header justify-content-between">
+                    <h4 class="card-title"></h4>
+                </div>
+
+                <!-- Filter toggle button -->
+                <div class="mb-2">
+                    <button id="toggleFilters" type="button" class="btn btn-primary">
+                        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
+                    </button>
+                </div>
+
+                <!-- ✅ قسم الفلاتر الكامل -->
+                <div class="card shadow-sm mb-3" id="filterSection" style="display: none;">
+                  <div class="card-body p-4">
+                    <form id="filtersForm" class="row g-3 align-items-center">
+                        @Html.AntiForgeryToken()
+
+                        <!-- الصف العلوي -->
+                        <div class="col-md-2">
+                            <label for="clientId" class="form-label mb-1">كل العملاء</label>
+                            <select id="clientId" name="clientId" class="selectpicker" data-live-search="true" data-width="100%" title="كل العملاء">
+                                <option value="" selected>كل العملاء</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="amountType" class="form-label mb-1">نوع المبلغ</label>
+                            <select id="amountType" name="amountType" class="selectpicker form-control" data-live-search="true" title="نوع المبلغ" data-width="100%">
+                                <option value="">الكل</option>
+                                <option value="1">مبلغ تأمين</option>
+                                <option value="0">رصيد سابق</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="employeeId" class="form-label mb-1">كل الموظفين</label>
+                            <select id="employeeId" name="employeeId" class="selectpicker form-control" data-live-search="true" title="كل الموظفين" data-width="100%">
+                                <option value="">كل الموظفين</option>
+                            </select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="dateFrom" class="form-label mb-1">التاريخ من</label>
+                            <input type="text" id="dateFrom" name="dateFrom" class="form-control form-control-sm datePicker" placeholder="yyyy-MM-dd">
+                        </div>
+                        <div class="col-md-2">
+                            <label for="dateTo" class="form-label mb-1">التاريخ إلى</label>
+                            <input type="text" id="dateTo" name="dateTo" class="form-control form-control-sm datePicker" placeholder="yyyy-MM-dd">
+                        </div>
+                        <div class="col-md-2">
+                            <label for="phone" class="form-label mb-1">رقم التلفون/رقم العميل</label>
+                            <input type="text" id="phone" name="phone" class="form-control form-control-sm" placeholder="رقم التلفون / العميل">
+                        </div>
+                        <div class="col-md-2">
+                            <label for="sourceAccountId" class="form-label mb-1">المصادر الحسابية</label>
+                            <select id="sourceAccountId" name="sourceAccountId" class="selectpicker form-control" data-live-search="true" title="المصادر الحسابية" data-width="100%"></select>
+                        </div>
+                        <div class="col-md-2">
+                            <label for="currencyId" class="form-label mb-1">العملات</label>
+                            <select id="currencyId" name="currencyId" class="selectpicker form-control" data-live-search="true" title="العملات" data-width="100%"></select>
+                        </div>
+                        <div class="col-md-4">
+                            <label for="filterStatement" class="form-label mb-1">بواسطة الكلمات في البيان</label>
+                            <input type="text" id="filterStatement" name="statement" class="form-control form-control-sm" placeholder="بحث في البيان">
+                        </div>
+
+                        <!-- الصف السفلي -->
+                        <div class="row g-3 align-items-center mt-2">
+                            <div class="col-md-2">
+                                <label for="newSourceAccountId" class="form-label mb-1">الحساب الجديد للتحديث</label>
+                                <select id="newSourceAccountId" name="newSourceAccountId" class="selectpicker form-control" data-live-search="true" title="الحساب الجديد للتحديث" data-width="100%"></select>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="year" class="form-label mb-1">السنة</label>
+                                <select id="year" name="year" class="selectpicker form-control" data-live-search="true" title="السنة" data-width="100%"></select>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="pageSize" class="form-label mb-1">عدد العناصر</label>
+                                <select id="pageSize" name="pageSize" class="selectpicker form-control" data-live-search="true" title="عدد العناصر" data-width="100%">
+                                    <option value="30">30</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                    <option value="250">250</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="isReversed" class="form-label mb-1">معكوس</label>
+                                <select id="isReversed" name="isReversed" class="selectpicker form-control" data-live-search="true" title="معكوس" data-width="100%">
+                                    <option value="">الكل</option>
+                                    <option value="1">معكوس</option>
+                                    <option value="0">غير معكوس</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="filterAmount" class="form-label mb-1">المبلغ</label>
+                                <input type="number" id="filterAmount" name="amount" class="form-control form-control-sm" placeholder="المبلغ">
+                            </div>
+                            <div class="col-md-2">
+                                <label for="clientType" class="form-label mb-1">نوع العميل</label>
+                                <select id="clientType" name="clientType" class="selectpicker form-control" data-live-search="true" title="نوع العميل" data-width="100%">
+                                    <option value="">نوع العميل</option>
+                                    <option value="1">العملاء</option>
+                                    <option value="2">الوكلاء</option>
+                                    <option value="3">النقاط والفروع</option>
+                                    <option value="4">التطبيقات و Api</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="groupId" class="form-label mb-1">كل المجموعات</label>
+                                <select id="groupId" name="groupId" class="selectpicker form-control" data-live-search="true" title="كل المجموعات" data-width="100%"></select>
+                            </div>
+                            <div class="col-md-2">
+                                <label for="debitType" class="form-label mb-1">نوع المديونية</label>
+                                <select id="debitType" name="debitType" class="selectpicker form-control" data-live-search="true" title="نوع المديونية" data-width="100%">
+                                    <option value="">الكل</option>
+                                    <option value="1">مديونية للعملاء</option>
+                                    <option value="-1">مديونية للإدارة</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row g-2 mt-2">
+                            <div class="col-auto">
+                                <button type="button" class="btn btn-success btn-sm" id="btnPrint"><i class="fa fa-print me-1"></i> طباعة</button>
+                            </div>
+                            <div class="col-auto">
+                                <button type="button" class="btn btn-secondary btn-sm" id="btnSelectPrintFields"><i class="fa fa-list-check me-1"></i> تحديد الحقول للطباعة</button>
+                            </div>
+                            <div class="col-auto">
+                                <button type="submit" class="btn btn-primary btn-sm"><i class="fa fa-search me-1"></i> بحث</button>
+                            </div>
+                            <div class="col-auto">
+                                <button type="button" class="btn btn-info btn-sm" id="btnExport"><i class="fa fa-file-excel me-1"></i> تصدير اكسل</button>
+                            </div>
+                        </div>
+                    </form>
+                  </div>
+                </div>
+
+                <!-- شريط الأيقونات -->
+                <div class="icon-toolbar d-flex flex-wrap gap-2 p-2 border rounded bg-light shadow-sm">
+
+                  <button class="btn btn-secondary btn-sm" title="تحديد الكل"><i class="fa fa-square-check"></i></button>
+
+                  <button class="btn btn-danger btn-sm" title="حذف"><i class="fa fa-trash"></i></button>
+
+                  <button class="btn btn-success btn-sm" title="إضافة" data-bs-toggle="modal" data-bs-target="#addInsuranceModal"><i class="fa fa-circle-plus"></i></button>
+
+                  <button class="btn btn-primary btn-sm" title="مشاهدة"><i class="fa fa-eye"></i></button>
+
+                  <button class="btn btn-warning btn-sm" title="تحديث"><i class="fa fa-pencil"></i></button>
+
+                  <button class="btn btn-info btn-sm" title="تحديث جماعي للمصدر الحسابي"><i class="fa fa-pencil-square-o"></i></button>
+
+                  <button class="btn btn-success btn-sm" title="إضافة قرض للعميل"><i class="fa fa-cc"></i></button>
+
+                  <button class="btn btn-secondary btn-sm" title="عكس مبلغ التأمين"><i class="fa fa-retweet"></i></button>
+
+                </div>
+
+                <div class="card-body">
+                    <div class="table-wrapper">
+                    <table id="fixed-header-data" class="table table-striped align-middle mb-0 table-condensed" style="width:100%" dir="rtl">
+                        <thead class="thead-sm text-uppercase fs-xxs">
+                            <tr>
+    <th class="text-center" width="40px"><input type="checkbox" id="chkAll"></th>
+    <th>رقم الحساب</th>
+    <th>العميل</th>
+    <th>مبلغ التأمين</th>
+    <th>النوع</th>
+    <th>البيان</th>
+    <th>الموظف</th>
+    <th>مصدر الحساب</th>
+    <th>العملة</th>
+    <th>تاريخ الاضافة</th>
+    <th>المجموعة</th>
+    <th>معكوس</th>
+    <th style="width: 100px; text-align: center;">المزيد</th>
+</tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    </div>
+                    <div class="row align-items-center mt-2 w-100 mx-0" id="tableFooter">
+                        <div class="col-md-4">
+                            <div id="totalAmountDisplay" class="fw-bold"></div>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <nav id="pagination" class="pagination-compact" dir="ltr"></nav>
+                        </div>
+                        <div class="col-md-4"></div>
+                    </div>
+                </div> <!-- end card-body-->
+            </div> <!-- end card-->
+        </div>
+    </div>
+
+</div>
+
+<!-- Add Insurance Amount Modal -->
+<div class="modal fade app-modal" id="addInsuranceModal" tabindex="-1" aria-labelledby="addInsuranceModalLabel" aria-hidden="true" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <h5 class="modal-title" id="addInsuranceModalLabel">السندات المالية > مبالغ التأمين</h5>
+        <button type="button" class="btn-close" id="closeModalHeaderBtn" aria-label="Close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-info">
+          ملاحظة: يمكنك الان مصارسة مبلغ التأمين لحساب العميل إذا كان في العملة الاجنبية، لكي يتم اضافة المبلغ بالريال اليمني لحساب العميل، والمبلغ بالعملة الاجنبية يتقيد على الصندوق بشكل تلقائي من هذه النافذة.<br><br>
+          يجب اضافة حساب جديد في شجرة الحسابات في قسم الصناديق وتسميته بصندوق المصارفة.<br>
+          ومن ثم اخذ رقم الحساب واضافته في الاعدادات الاساسية في حقل (رقم حساب صندوق المصارفة)<br><br>
+          عند اختيارك عملة اجنبية في هذه النافذة سوف تظهر لك حقلين، حقل المبلغ بالعملة الاجنبية وحقل سعر الصرف.
+        </div>
+        
+        <form id="addInsuranceForm">
+          @Html.AntiForgeryToken()
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="mlabel">اختر العميل <span class="msr">*</span></label>
+              <select id="customer" class="selectpicker form-control" data-live-search="true" title="اختر العميل" data-width="100%" required></select>
+              <div id="customerSnapshot" class="customer-snapshot d-none"></div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+              <label class="mlabel">العملة <span class="msr">*</span></label>
+              <select id="currency" class="selectpicker form-control" data-live-search="true" title="اختر العملة" data-width="100%" required></select>
+            </div>
+            
+            <div class="col-md-12 mb-3 d-none" id="fxFields">
+              <div class="alert alert-warning">
+                ملاحظة: يجب تحديد رقم حساب صندوق المصارفة من الاعدادات الاساسية لكي يتم احتساب المبلغ بالريال اليمني للعميل، وتقييد المبلغ بالعملة الاجنبية على الصندوق الذي تختاره هنا
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">حقل المبلغ*</label>
+                  <input type="number" class="form-control" id="foreignAmount" placeholder="أدخل المبلغ بالعملة الأجنبية" min="0" step="0.0001">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">حقل سعر الصرف*</label>
+                  <input type="number" class="form-control" id="exchangeRate" placeholder="أدخل سعر الصرف" min="0" step="0.0001">
+                </div>
+              </div>
+            </div>
+            
+            
+            
+            <div class="col-md-6 mb-3">
+              <label for="addAmount" class="form-label">مبلغ التأمين*</label>
+              <input type="number" class="form-control" id="addAmount" placeholder="أدخل المبلغ" required>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+              <label class="form-label">اختر الصندوق*</label>
+              <input type="hidden" id="boxAccountId" required>
+              <div id="boxAccountDropdown"></div>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+              <label for="depositDate" class="form-label">تأريخ الايداع*</label>
+              <input type="text" class="form-control datePicker" id="depositDate" placeholder="yyyy-MM-dd" required>
+            </div>
+            
+            <div class="col-md-12 mb-3">
+              <label for="statement" class="form-label">البيان</label>
+              <textarea class="form-control" id="statement" rows="3" placeholder="أدخل البيان"></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="saveInsuranceBtn">حفظ</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- View Insurance Amount Modal -->
+<div class="modal fade app-modal" id="viewInsuranceModal" tabindex="-1" aria-labelledby="viewInsuranceModalLabel" aria-hidden="true" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <h5 class="modal-title" id="viewInsuranceModalLabel">السندات المالية > مشاهدة مبالغ التأمين</h5>
+        <button type="button" class="btn-close" aria-label="Close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="viewInsuranceForm">
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="view-customer" class="form-label">العميل*</label>
+              <select class="form-select selectpicker" id="view-customer" data-live-search="true" title="اختر العميل" disabled></select>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="view-currency" class="form-label">اختر العملة*</label>
+              <select class="form-select selectpicker" id="view-currency" data-live-search="true" title="اختر العملة" disabled></select>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="view-amount" class="form-label">مبلغ التأمين*</label>
+              <input type="number" class="form-control" id="view-amount" disabled>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="view-box" class="form-label">اختر الصندوق*</label>
+              <select class="form-select selectpicker" id="view-box" data-live-search="true" title="اختر الصندوق" disabled>
+                @if (ViewBag.Boxes != null)
+                {
+                    foreach (var box in ViewBag.Boxes)
+                    {
+                        <option value="@box.Id">@box.AccountName</option>
+                    }
+                }
+              </select>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="view-depositDate" class="form-label">تأريخ الايداع*</label>
+              <input type="date" class="form-control" id="view-depositDate" disabled>
+            </div>
+            <div class="col-md-12 mb-3">
+              <label for="view-statement" class="form-label">البيان</label>
+              <textarea class="form-control" id="view-statement" rows="3" disabled></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Insurance Amount Modal -->
+<div class="modal fade app-modal" id="editInsuranceModal" tabindex="-1" aria-labelledby="editInsuranceModalLabel" aria-hidden="true" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <h5 class="modal-title" id="editInsuranceModalLabel">السندات المالية > تحديث مبالغ التأمين</h5>
+        <button type="button" class="btn-close" aria-label="Close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="editInsuranceForm">
+          @Html.AntiForgeryToken()
+          <input type="hidden" id="edit-id" />
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label class="mlabel">العميل <span class="msr">*</span></label>
+              <select class="form-select selectpicker" id="edit-customer" data-live-search="true" title="اختر العميل" required>
+              </select>
+              <div id="editCustomerSnapshot" class="customer-snapshot d-none"></div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="mlabel">العملة <span class="msr">*</span></label>
+              <select id="edit-currency" class="selectpicker form-control" data-live-search="true" title="اختر العملة" data-width="100%" required></select>
+            </div>
+            <div class="col-md-12 mb-3 d-none" id="edit-fxFields">
+              <div class="alert alert-warning">
+                ملاحظة: يجب تحديد رقم حساب صندوق المصارفة من الاعدادات الاساسية لكي يتم احتساب المبلغ بالريال اليمني للعميل، وتقييد المبلغ بالعملة الاجنبية على الصندوق الذي تختاره هنا
+              </div>
+              <div class="row">
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">حقل المبلغ*</label>
+                  <input type="number" class="form-control" id="edit-foreignAmount" placeholder="أدخل المبلغ بالعملة الأجنبية" min="0" step="0.0001">
+                </div>
+                <div class="col-md-6 mb-3">
+                  <label class="form-label">حقل سعر الصرف*</label>
+                  <input type="number" class="form-control" id="edit-exchangeRate" placeholder="أدخل سعر الصرف" min="0" step="0.0001">
+                </div>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="edit-amount" class="form-label">مبلغ التأمين*</label>
+              <input type="number" class="form-control" id="edit-amount" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="edit-box" class="form-label">اختر الصندوق*</label>
+              <div class="dropdown w-100 tree-dropdown">
+                <input type="hidden" id="edit-box" required>
+                <div id="editBoxAccountDropdown"></div>
+              </div>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="edit-depositDate" class="form-label">تأريخ الايداع*</label>
+              <input type="text" class="form-control datePicker" id="edit-depositDate" placeholder="yyyy-MM-dd" required>
+            </div>
+            <div class="col-md-12 mb-3">
+              <label for="edit-statement" class="form-label">البيان</label>
+              <textarea class="form-control" id="edit-statement" rows="3"></textarea>
+            </div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="saveEditInsuranceBtn">تحديث</button>
+      </div>
+    </div>
+  </div>
+  </div>
+@section scripts
+{
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/locales/bootstrap-datepicker.ar.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jstree@3.3.12/dist/jstree.min.js"></script>
+    <script src="~/js/account-tree.js"></script>
+    <script src="~/js/account-dropdown.js"></script>
+    <style></style>
+    
+    <script>
+    window.Swal = window.Swal || { fire: function(o){ var m = (o && (o.title || o.text)) ? (o.title || o.text) : 'تنبيه'; alert(m); } };
+    $(function() {
+        function renderCustomerSnapshot(targetSelector, data){
+            var $box = $(targetSelector);
+            if (!data) { $box.addClass('d-none').empty(); return; }
+            var html = ''
+                + '<div class="p-2 border rounded small bg-light">'
+                +   '<div class="row g-2">'
+                +     '<div class="col-auto"><span class="badge text-bg-secondary">آخر تأمين</span> ' + esc((data.lastInsuranceAmount ?? 0).toLocaleString('ar-EG', {minimumFractionDigits:2, maximumFractionDigits:2})) + '</div>'
+                +     '<div class="col-auto"><span class="badge text-bg-secondary">التاريخ</span> ' + esc(data.lastInsuranceDate ?? '—') + '</div>'
+                +     '<div class="col-auto"><span class="badge text-bg-secondary">الرصيد</span> ' + esc((data.balance ?? 0).toLocaleString('ar-EG', {minimumFractionDigits:2, maximumFractionDigits:2})) + '</div>'
+                +     '<div class="col-auto"><span class="badge text-bg-secondary">قرض</span> ' + esc(data.loan == null ? '—' : data.loan.toLocaleString('ar-EG', {minimumFractionDigits:2, maximumFractionDigits:2})) + '</div>'
+                +     '<div class="col-auto"><span class="badge text-bg-secondary">العملة</span> ' + esc(data.currency ?? '—') + '</div>'
+                +     '<div class="col-auto"><span class="badge text-bg-secondary">مجموعة التسعيرة</span> ' + esc(data.priceGroup ?? '—') + '</div>'
+                +   '</div>'
+                + '</div>';
+            $box.html(html).removeClass('d-none');
+        }
+        function fetchCustomerSnapshot(customerId, targetSelector){
+            customerId = parseInt(customerId || '0', 10);
+            var $box = $(targetSelector);
+            if (!customerId) { $box.addClass('d-none').empty(); return; }
+            $.get('/InsuranceAmounts/GetCustomerSnapshot', { customerId: customerId })
+                .done(function(res){
+                    if (res && res.success) { renderCustomerSnapshot(targetSelector, res.data); }
+                    else { $box.addClass('d-none').empty(); }
+                })
+                .fail(function(){
+                    $box.addClass('d-none').empty();
+                });
+        }
+        // تحميل العملاء لقائمة الاختيار (Add/Edit Modals) - مماثل لصفحة NetworkFeeding
+        (function(){
+            if (window.__customersLoaded) return;
+            window.__customersLoaded = true;
+            function rebuildPicker($sel, opts){
+                if ($sel.data('selectpicker')) $sel.selectpicker('destroy');
+                $sel.selectpicker(opts);
+            }
+            $.getJSON('/api/customers', function(list){
+                var $addCustomer    = $('#customer');
+                var $editCustomer   = $('#edit-customer');
+                var $viewCustomer   = $('#view-customer');
+                var $filterCustomer = $('#clientId');
+
+                [$addCustomer, $editCustomer, $viewCustomer].forEach(function($s){
+                    if ($s.length) $s.empty().append('<option value="">اختر العميل</option>');
+                });
+                if ($filterCustomer.length){
+                    $filterCustomer.empty().append('<option value="">كل العملاء</option>');
+                }
+
+                var seen = {};
+                (Array.isArray(list) ? list : []).forEach(function(c){
+                    var id = String(c.id ?? '').trim();
+                    var name = String(c.name ?? '').trim();
+                    if (!id || !name) return;
+                    if (seen[id]) return;
+                    seen[id] = true;
+                    var opt = '<option value="' + id + '">' + window.esc(name) + '</option>';
+                    $addCustomer.append(opt);
+                    $editCustomer.append(opt);
+                    if ($viewCustomer.length) $viewCustomer.append(opt);
+                    if ($filterCustomer.length){
+                        $filterCustomer.append('<option value="' + id + '">' + window.esc(id + ' / ' + name) + '</option>');
+                    }
+                });
+
+                var commonOpts = {
+                    liveSearch: true,
+                    liveSearchPlaceholder: 'ابحث...',
+                    noneResultsText: 'لا توجد نتائج لـ {0}',
+                    dropupAuto: false,
+                    width: '100%',
+                    style: 'btn-outline-secondary btn-sm text-start'
+                };
+                rebuildPicker($addCustomer, commonOpts);
+                rebuildPicker($editCustomer, commonOpts);
+                if ($viewCustomer.length) rebuildPicker($viewCustomer, commonOpts);
+                if ($filterCustomer.length) rebuildPicker($filterCustomer, commonOpts);
+            }).fail(function(){ console.error('Failed to load customers'); });
+        })();
+    });
+
+    // Global helper
+    window.isForeignCurrency = function(selectId) {
+        const opt = $(selectId + ' option:selected');
+        const code = opt.data('code');
+        return code && code !== 'YER_OLD';
+    };
+    window.esc = function(v){ return v == null ? '' : $('<div>').text(v).html(); };
+        window.getExchangeData = function(currencySelector, foreignAmountSelector, rateSelector) {
+            if (!window.isForeignCurrency(currencySelector)) return null;
+            var fa = parseFloat($(foreignAmountSelector).val());
+            var er = parseFloat($(rateSelector).val());
+            if (!fa || !er || fa <= 0 || er <= 0) {
+                throw 'بيانات المصارفة غير صحيحة';
+            }
+            return { foreignAmount: fa, exchangeRate: er, fromCurrencyId: parseInt($(currencySelector).val() || '0', 10) };
+        };
+        window.trySetPickerVal = function(sel, val, attempts){
+            var $sel = $(sel);
+            var v = val == null ? '' : String(val);
+            var tries = attempts == null ? 10 : attempts;
+            if ($sel.find('option[value="'+ v +'"]').length > 0){
+                $sel.selectpicker('val', v).selectpicker('refresh');
+            } else if (tries > 0) {
+                setTimeout(function(){ window.trySetPickerVal(sel, val, tries - 1); }, 100);
+            }
+        };
+        window.dedupeSelect = function(selectors, mode){
+            var m = (mode || 'value');
+            selectors.forEach(function(sel){
+                var $sel = $(sel);
+                var seen = {};
+                $sel.find('option').each(function(){
+                    var key;
+                    if (m === 'text') {
+                        key = ($(this).text() || '').trim().toUpperCase();
+                    } else if (m === 'both') {
+                        var v = String($(this).val() || $(this).attr('value') || '').trim();
+                        var t = ($(this).text() || '').trim().toUpperCase();
+                        key = v + '|' + t;
+                    } else {
+                        key = String($(this).val() || '').trim();
+                    }
+                    if (!key) {
+                        var fallback = ($(this).text() || '').trim().toUpperCase();
+                        if (!fallback) return;
+                        key = 'TEXT|' + fallback;
+                    }
+                    if (seen[key]) { $(this).remove(); } else { seen[key] = true; }
+                });
+                if ($sel.data('selectpicker')) { $sel.selectpicker('refresh'); }
+            });
+        };
+    $(function(){
+        function buildCell(v){ return '<td>'+ esc(v ?? '') +'</td>'; }
+        window.currentPage = 1;
+
+        var csrfToken = $('input[name="__RequestVerificationToken"]').val() || $('meta[name="csrf-token"]').attr('content');
+        if (csrfToken) { $.ajaxSetup({ headers: { 'RequestVerificationToken': csrfToken } }); }
+
+        
+
+        function loadCurrencies(selectors) {
+            if (window.__currenciesLoaded) return;
+            window.__currenciesLoaded = true;
+            $.get('/InsuranceAmounts/GetCurrencies').done(function(res) {
+                if (!(res && res.success)) return;
+                var data = Array.isArray(res.data) ? res.data : [];
+                var seenCode = {};
+                var options = [];
+                for (var i = 0; i < data.length; i++) {
+                    var c = data[i] || {};
+                    var code = String(c.code || '').trim().toUpperCase();
+                    var id = String(c.id || '').trim();
+                    var name = String(c.name || '').trim();
+                    var key = code || id;
+                    if (!key || !name) continue;
+                    if (seenCode[key]) continue;
+                    seenCode[key] = true;
+                    options.push('<option value="' + id + '" data-code="' + esc(code) + '">' + esc(name) + '</option>');
+                }
+                var commonOpts = {
+                    liveSearch: true,
+                    liveSearchPlaceholder: 'ابحث...',
+                    noneResultsText: 'لا توجد نتائج لـ {0}',
+                    dropupAuto: false,
+                    width: '100%',
+                    style: 'btn-outline-secondary btn-sm text-start'
+                };
+                selectors.forEach(function(sel) {
+                    var $sel = $(sel);
+                    if ($sel.data('selectpicker')) $sel.selectpicker('destroy');
+                    $sel.empty();
+                    if (sel === '#currency' || sel === '#edit-currency' || sel === '#view-currency') {
+                        $sel.append('<option value="">اختر العملة</option>');
+                    } else if (sel === '#currencyId') {
+                        $sel.append('<option value="">العملات</option>');
+                    }
+                    $sel.append(options.join(''));
+                    $sel.selectpicker(commonOpts);
+                });
+            });
+        }
+        function loadSourceAccounts(selectors) {
+            $.get('/AccountTree/GetBoxes').done(function(res){
+                if (res && res.success) {
+                    var data = res.data || [];
+                    var seen = {};
+                    selectors.forEach(function(sel){
+                        var $sel = $(sel);
+                        $sel.empty();
+                        if (sel === '#sourceAccountId') {
+                            $sel.append('<option value="">الكل</option>');
+                        }
+                        for (var i=0;i<data.length;i++){
+                            var b = data[i] || {};
+                            var id = String(b.id || '').trim();
+                            var txt = String(b.name || '').trim();
+                            var key = id + '|' + txt.toUpperCase();
+                            if (seen[key]) continue;
+                            seen[key] = true;
+                            $sel.append('<option value="'+ esc(id) +'">'+ esc(txt) +'</option>');
+                        }
+                        if ($sel.data('selectpicker')) { $sel.selectpicker('refresh'); }
+                    });
+                }
+            });
+        }
+        function loadEmployees(selectors){
+            $.get('/Employees/GetEmployees').done(function(res){
+                if (res && res.success) {
+                    var data = res.data || [];
+                    selectors.forEach(function(sel){
+                        var $sel = $(sel);
+                        var seen = {};
+                        $sel.empty();
+                        if (sel === '#employeeId') {
+                            $sel.append('<option value="">كل الموظفين</option>');
+                        }
+                        for (var i=0;i<data.length;i++){
+                            var e = data[i] || {};
+                            var id = String(e.id || '').trim();
+                            var name = String(e.name || '').trim();
+                            var key = id + '|' + name.toUpperCase();
+                            if (seen[key]) continue;
+                            seen[key] = true;
+                            $sel.append('<option value="'+ esc(id) +'">'+ esc(name) +'</option>');
+                        }
+                        if ($sel.data('selectpicker')) { $sel.selectpicker('refresh'); }
+                    });
+                }
+            });
+        }
+        
+        // Initial load
+        loadCurrencies(['#currency', '#edit-currency', '#view-currency', '#currencyId']);
+        $('#currency').selectpicker('val', '');
+        loadSourceAccounts(['#sourceAccountId', '#newSourceAccountId']);
+        loadEmployees(['#employeeId']);
+
+        function renderFooter(totalAmount, totalCount, pageSize, page) {
+            var amt = (totalAmount || 0).toLocaleString('ar-EG', {
+                minimumFractionDigits: 2,
+                maximumFractionDigits: 2
+            });
+            $('#totalAmountDisplay').text('اجمالي مبالغ التأمين: ' + amt);
+
+            var totalPages = Math.max(1, Math.ceil((totalCount || 0) / (pageSize || 30)));
+
+            var html = '<ul class="pagination pagination-sm justify-content-center mb-0">';
+
+            // السابق
+            html += `
+              <li class="page-item ${page <= 1 ? 'disabled' : ''}">
+                <a class="page-link page-prev" href="#" aria-label="السابق">
+                  <span aria-hidden="true">&laquo;</span>
+                  <span class="d-none d-sm-inline ms-1">السابق</span>
+                </a>
+              </li>
+            `;
+
+            // أرقام الصفحات
+            var start = Math.max(1, page - 2);
+            var end = Math.min(totalPages, page + 2);
+
+            for (var i = start; i <= end; i++) {
+                html += `
+                  <li class="page-item ${i === page ? 'active' : ''}">
+                    <a class="page-link page-number" href="#" data-page="${i}">
+                      ${i}
+                    </a>
+                  </li>
+                `;
+            }
+
+            // التالي
+            html += `
+              <li class="page-item ${page >= totalPages ? 'disabled' : ''}">
+                <a class="page-link page-next" href="#" aria-label="التالي">
+                  <span class="d-none d-sm-inline me-1">التالي</span>
+                  <span aria-hidden="true">&raquo;</span>
+                </a>
+              </li>
+            `;
+
+            html += '</ul>';
+
+            $('#pagination').html(html);
+        }
+        window.loadInsuranceTable = function(filters){
+            filters = filters || {};
+            var pageSize = parseInt($('#pageSize').val() || '30', 10);
+            filters.pageSize = pageSize;
+            filters.page = window.currentPage;
+            $.get('/InsuranceAmounts/List', filters).done(function(r){
+                var data = (r && r.data) ? r.data : [];
+                var rows = '';
+                for(var i=0;i<data.length;i++){
+                    var d = data[i] || {};
+                    rows += '<tr>'+ 
+                        '<td class="text-center"><input type="checkbox" class="row-check" data-id="'+ esc(d.id) +'"></td>'+ 
+                        buildCell(d.accountNumber)+
+                        buildCell(d.customer)+
+                        buildCell(d.insuranceAmount)+
+                        buildCell(d.type)+
+                        buildCell(d.statement)+
+                        buildCell(d.employee)+
+                        buildCell(d.boxName)+
+                        buildCell(d.currencyName)+
+                        buildCell(d.additionDate)+
+                        buildCell('')+
+                        buildCell(d.reversed)+
+                        '<td class="text-center">'+
+                          '<div class="dropdown">'+
+                            '<button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">المزيد</button>'+
+                            '<ul class="dropdown-menu">'+
+                              '<li><a class="dropdown-item row-action-view" href="#" data-id="'+ esc(d.id) +'">مشاهدة</a></li>'+
+                              '<li><a class="dropdown-item row-action-edit" href="#" data-id="'+ esc(d.id) +'">تحديث</a></li>'+
+                              '<li><a class="dropdown-item text-danger row-action-delete" href="#" data-id="'+ esc(d.id) +'">حذف</a></li>'+
+                            '</ul>'+
+                          '</div>'+
+                        '</td>'+ 
+                    '</tr>';
+                }
+                if(rows === ''){
+                    var cols = $('#fixed-header-data thead th').length || 1;
+                    rows = '<tr><td colspan="'+ cols +'" class="text-center text-muted py-3">لا توجد بيانات</td></tr>';
+                }
+                $('#fixed-header-data tbody').html(rows);
+                if (r && r.success){
+                    renderFooter(r.totalAmount || 0, r.totalCount || data.length, pageSize, window.currentPage);
+                }
+            }).fail(function(){
+                var cols = $('#fixed-header-data thead th').length || 1;
+                $('#fixed-header-data tbody').html('<tr><td colspan="'+ cols +'" class="text-center text-danger py-3">تعذر تحميل البيانات</td></tr>');
+            });
+        }
+        loadInsuranceTable();
+        $('#chkAll').on('change', function(){
+            var checked = $(this).is(':checked');
+            $('#fixed-header-data tbody .row-check').prop('checked', checked);
+        });
+        $('#fixed-header-data').on('change', '.row-check', function(){
+            var rows = $('#fixed-header-data tbody .row-check');
+            var allChecked = rows.length && rows.filter(':checked').length === rows.length;
+            $('#chkAll').prop('checked', allChecked);
+        });
+        
+        
+        var boxTreeInitialized = false;
+        function initBoxTree() {
+            if (boxTreeInitialized) return;
+            window.initAccountTree({
+                treeSelector: '#boxAccountTree',
+                dropdownBtnSelector: '#boxDropdownBtn',
+                hiddenInputSelector: '#boxAccountId',
+                searchInputSelector: '#treeSearchBox',
+                endpoint: '/AccountTree/GetAccountTreeNested',
+                selectParents: false
+            });
+            boxTreeInitialized = true;
+        }
+        function initEditBoxTree() {
+            if (window.editBoxTreeInitialized) return;
+            window.initAccountTree({
+                treeSelector: '#editBoxAccountTree',
+                dropdownBtnSelector: '#editBoxDropdownBtn',
+                hiddenInputSelector: '#edit-box',
+                searchInputSelector: '#editTreeSearchBox',
+                endpoint: '/AccountTree/GetAccountTreeNested',
+                selectParents: false
+            });
+            window.editBoxTreeInitialized = true;
+        }
+        $('#boxAccountId').off('change').on('change', function(){ /* keep value only */ });
+        window.initBoxTree = initBoxTree;
+        window.initEditBoxTree = initEditBoxTree;
+        
+        // Button event handlers
+        $('.icon-toolbar .btn-secondary[title="تحديد الكل"]').on('click', function() {
+            // Select all functionality
+            var checkboxes = $('#fixed-header-data tbody .row-check');
+            var allChecked = checkboxes.length === checkboxes.filter(':checked').length;
+            checkboxes.prop('checked', !allChecked);
+        });
+        
+        $('.icon-toolbar .btn-danger[title="حذف"]').on('click', function() {
+            var ids = $('#fixed-header-data tbody .row-check:checked').map(function(){ 
+                return $(this).data('id'); 
+            }).get();
+            if (!ids.length) { Swal.fire({ icon: 'warning', title: 'تحذير', text: 'لم يتم تحديد سجلات' }); return; }
+            Swal.fire({ icon: 'warning', title: 'تأكيد الحذف', showCancelButton: true, confirmButtonText: 'حذف', cancelButtonText: 'إلغاء' }).then(function(result){
+                if(result && result.isConfirmed){
+                    var reqs = ids.map(function(id){ return $.post('/InsuranceAmounts/Delete', { id: id }); });
+                    Promise.all(reqs).then(function(){ window.loadInsuranceTable(); Swal.fire({ icon: 'success', title: 'نجح', timer: 1200, showConfirmButton: false }); });
+                }
+            });
+        });
+        
+        function openViewRecord(id){
+            $.get('/InsuranceAmounts/Get', { id: id }).done(function(res){
+                if(res && res.success){
+                    var d = res.data || {};
+                    $('#view-amount').val((d.amount ?? '').toString().replace(/,/g,''));
+                    $('#view-depositDate').val(d.startDate);
+                    $('#view-statement').val(d.statement || '');
+                    window.trySetPickerVal('#view-customer', d.customerId);
+                    window.trySetPickerVal('#view-currency', d.currencyId);
+                    $('.selectpicker').selectpicker('refresh');
+                    (bootstrap.Modal.getOrCreateInstance(document.getElementById('viewInsuranceModal'))).show();
+                } else {
+                    Swal.fire({ icon: 'error', title: 'فشل', text: (res && res.message) ? res.message : 'تعذر جلب السجل' });
+                }
+            }).fail(function(){
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل الاتصال بالخادم عند جلب السجل' });
+            });
+        }
+        function openEditRecord(id){
+            $.get('/InsuranceAmounts/Get', { id: id }).done(function(res){
+                if(res && res.success){
+                    var d = res.data || {};
+                    $('#edit-id').val(id);
+                    $('#edit-amount').val((d.amount ?? '').toString().replace(/,/g,''));
+                    $('#edit-depositDate').val(d.startDate);
+                    $('#edit-statement').val(d.statement || '');
+                    window.trySetPickerVal('#edit-customer', d.customerId);
+                    window.trySetPickerVal('#edit-currency', d.currencyId);
+                    $('#edit-box').val(d.boxAccountId || '');
+                    if (d.boxAccountId) {
+                        fetch('/AccountTree/GetAccountDetails?id=' + d.boxAccountId)
+                            .then(function(r){ return r.json(); })
+                            .then(function(r){
+                                if (r && r.success && r.data) {
+                                    $('#editBoxDropdownBtn').text(String(r.data.accountNumber || '') + ' / ' + String(r.data.name || ''));
+                                }
+                            }).catch(function(){});
+                    } else {
+                        $('#editBoxDropdownBtn').text('اختر الصندوق');
+                    }
+                    toggleEditFxFields();
+                    $('.selectpicker').selectpicker('refresh');
+                    (bootstrap.Modal.getOrCreateInstance(document.getElementById('editInsuranceModal'))).show();
+                } else {
+                    Swal.fire({ icon: 'error', title: 'فشل', text: (res && res.message) ? res.message : 'تعذر جلب السجل' });
+                }
+            }).fail(function(){
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل الاتصال بالخادم عند جلب السجل' });
+            });
+        }
+
+        $('.icon-toolbar .btn-primary[title="مشاهدة"]').on('click', function() {
+            var selected = $('#fixed-header-data tbody .row-check:checked');
+            if (selected.length === 1) {
+                var id = selected.first().data('id');
+                if (id) { openViewRecord(id); }
+                return;
+            }
+            if (selected.length > 1) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء اختيار سجل واحد فقط للمشاهدة' });
+                return;
+            }
+            var first = $('#fixed-header-data tbody .row-action-view').first();
+            if (first.length) first.trigger('click');
+        });
+        
+        $('.icon-toolbar .btn-warning[title="تحديث"]').on('click', function() {
+            var selected = $('#fixed-header-data tbody .row-check:checked');
+            if (selected.length === 1) {
+                var id = selected.first().data('id');
+                if (id) { openEditRecord(id); }
+                return;
+            }
+            if (selected.length > 1) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء اختيار سجل واحد فقط للتحديث' });
+                return;
+            }
+            var first = $('#fixed-header-data tbody .row-action-edit').first();
+            if (first.length) first.trigger('click');
+        });
+        
+        $('.icon-toolbar .btn-info[title="تحديث جماعي للمصدر الحسابي"]').on('click', function() {
+            if (typeof changesidfpaids === 'function') { changesidfpaids(); }
+            else { Swal.fire({ icon: 'info', title: 'معلومة', text: 'الميزة غير مفعلة حالياً' }); }
+        });
+        
+        $('.icon-toolbar .btn-success[title="إضافة قرض للعميل"]').on('click', function() {
+            if (typeof addcredittocid === 'function') { addcredittocid(); }
+            else { Swal.fire({ icon: 'info', title: 'معلومة', text: 'الميزة غير مفعلة حالياً' }); }
+        });
+        
+        $('.icon-toolbar .btn-secondary[title="عكس مبلغ التأمين"]').on('click', function() {
+            if (typeof reversepaid === 'function') { reversepaid(); }
+            else { Swal.fire({ icon: 'info', title: 'معلومة', text: 'الميزة غير مفعلة حالياً' }); }
+        });
+
+        $(document).on('click', '.row-action-view', function(e){
+            e.preventDefault();
+            var id = $(this).data('id');
+            if (id) openViewRecord(id);
+        });
+
+        $(document).on('click', '.row-action-edit', function(e){
+            e.preventDefault();
+            var id = $(this).data('id');
+            if (id) openEditRecord(id);
+        });
+
+        $(document).on('click', '.row-action-delete', function(e){
+            e.preventDefault();
+            var id = $(this).data('id');
+            Swal.fire({ icon: 'warning', title: 'تأكيد الحذف', showCancelButton: true, confirmButtonText: 'حذف', cancelButtonText: 'إلغاء' }).then(function(result){
+                if(result && result.isConfirmed){
+                    $.post('/InsuranceAmounts/Delete', { id: id }).done(function(res){
+                        if(res && res.success){
+                            Swal.fire({ icon: 'success', title: 'نجح', text: 'تم حذف السجل بنجاح', timer: 1500, showConfirmButton: false });
+                            window.loadInsuranceTable();
+                        } else {
+                            Swal.fire({ icon: 'error', title: 'فشل', text: (res && res.message) ? res.message : 'تعذر حذف السجل' });
+                        }
+                    }).fail(function(){
+                        Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل الاتصال بالخادم عند حذف السجل' });
+                    });
+                }
+            });
+        });
+    });
+    </script>
+
+    <!-- Filter functionality -->
+    <script>
+    $(function(){
+        $('#toggleFilters').on('click', function(){
+            var s = $('#filterSection');
+            var t = $('#toggleFiltersText');
+            var icon = $(this).find('i');
+            if(s.is(':visible')){
+                s.stop(true, true).css('display', 'none');
+                t.text('إظهار الفلترة');
+                icon.removeClass('ti-filter').addClass('ti-filter-off');
+                $(this).html('<i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>');
+            } else {
+                s.stop(true, true).css('display', 'block');
+                t.text('إخفاء الفلترة');
+                icon.removeClass('ti-filter-off').addClass('ti-filter');
+                $(this).html('<i class="ti ti-filter me-1"></i><span id="toggleFiltersText">إخفاء الفلترة</span>');
+            }
+        });
+
+        function initPickers(){
+            if ($.fn.selectpicker && $.fn.selectpicker.Constructor) {
+                $.fn.selectpicker.Constructor.BootstrapVersion = '5';
+            }
+            $('.selectpicker').each(function(){
+                var $sel = $(this);
+                if (!$sel.data('selectpicker')) {
+                    $sel.selectpicker({
+                        liveSearch: true,
+                        liveSearchPlaceholder: 'ابحث...',
+                        noneResultsText: 'لا توجد نتائج لـ {0}',
+                        dropupAuto: false,
+                        width: '100%',
+                        style: 'btn-outline-secondary btn-sm text-start'
+                    });
+                } else {
+                    $sel.selectpicker('refresh');
+                }
+            });
+            if ($('#clientId').length) {
+                $('#clientId').selectpicker('setStyle', 'btn-outline-secondary btn-sm text-start', 'remove');
+                $('#clientId').selectpicker('setStyle', 'btn-default', 'add');
+            }
+        }
+        window.dedupeSelect(['#customer','#edit-customer','#view-customer','#clientId'], 'value');
+        initPickers();
+
+        $('.datePicker').datepicker({
+            format: 'yyyy-mm-dd',
+            todayHighlight: true,
+            autoclose: true,
+            language: 'ar',
+            orientation: 'auto',
+            container: '#filterSection'
+        });
+        $('#btnPrint').on('click', function(){ window.print(); });
+        $('#btnExport').on('click', function(){ Swal.fire({ icon: 'info', title: 'معلومة', text: 'سيتم دعم التصدير لاحقًا' }); });
+        
+        $('#clientId').selectpicker('val', '');
+        $('#btnSelectPrintFields').on('click', function(){ Swal.fire({ icon: 'info', title: 'معلومة', text: 'تحديد الحقول للطباعة سيُضاف لاحقًا' }); });
+        $('#btnBulkUpdateAccount').on('click', function(){ Swal.fire({ icon: 'info', title: 'معلومة', text: 'إجراء تحديث الحساب الجماعي سيُضاف لاحقًا' }); });
+        
+        (function fillYears(){
+            var y = new Date().getFullYear();
+            var $y = $('#year');
+            $y.empty();
+            for(var i=y;i>=2020;i--){
+                $y.append('<option value="'+i+'">'+i+'</option>');
+            }
+            $y.selectpicker('refresh');
+            $y.selectpicker('val', String(y));
+            $('#pageSize').selectpicker('val', '30');
+        })();
+        
+        $('#filtersForm').on('submit', function (e) {
+            e.preventDefault();
+            var filters = {};
+            var fd = new FormData(this);
+            fd.forEach(function(v, k){
+                if (v !== '' && v !== null) { filters[k] = v; }
+            });
+            window.lastFilters = filters;
+            window.loadInsuranceTable(filters);
+        });
+        $('#filtersForm').on('reset search', function(){
+            window.currentPage = 1;
+        });
+        $('button[type="submit"]').on('click', function(){
+            window.currentPage = 1;
+        });
+        $('#pagination').on('click', '.page-number', function(e){
+            e.preventDefault();
+            window.currentPage = parseInt($(this).data('page'), 10);
+            $('#filtersForm').trigger('submit');
+        });
+        $('#pagination').on('click', '.page-prev', function(e){
+            e.preventDefault();
+            if (window.currentPage > 1){
+                window.currentPage--;
+                $('#filtersForm').trigger('submit');
+            }
+        });
+        $('#pagination').on('click', '.page-next', function(e){
+            e.preventDefault();
+            window.currentPage++;
+            $('#filtersForm').trigger('submit');
+        });
+        
+        $('#saveInsuranceBtn').on('click', function() {
+            var customerId = parseInt($('#customer').val() || '0', 10);
+            var currencyId = $('#currency').val();
+            var amount = $('#addAmount').val();
+            var box = $('#boxAccountId').val();
+            var depositDate = $('#depositDate').val();
+            var statement = $('#statement').val();
+            var missing = [];
+            if (!customerId) missing.push('العميل');
+            if (!currencyId) missing.push('العملة');
+            // النوع اختياري عبر فلاتر أعلى الصفحة
+            if (!amount || parseFloat(amount) <= 0) missing.push('المبلغ');
+            if (!box) missing.push('الحساب');
+            if (!depositDate) missing.push('تأريخ الإيداع');
+            if (missing.length) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', html: 'الرجاء إكمال: ' + esc(missing.join('، ')), confirmButtonText: 'حسنًا' });
+                return;
+            }
+            
+            var exchangeData = null;
+            try { exchangeData = getExchangeData('#currency', '#foreignAmount', '#exchangeRate'); } 
+            catch (msg) { Swal.fire({ icon: 'warning', title: 'تحذير', text: msg }); return; }
+            if (exchangeData) {
+                var localAmount = (exchangeData.foreignAmount * exchangeData.exchangeRate).toFixed(4);
+                var fxNote = 'مصارفة: ' + exchangeData.foreignAmount + ' × ' + exchangeData.exchangeRate + ' = ' + localAmount;
+                statement = statement ? (statement + ' | ' + fxNote) : fxNote;
+            }
+            var data = {
+                customerId: customerId,
+                amount: exchangeData ? null : amount,
+                startDate: depositDate,
+                endDate: depositDate,
+                status: 'فعال',
+                currencyId: parseInt(currencyId),
+                accountId: parseInt(box),
+                statement: statement,
+                exchange: exchangeData
+            };
+            $.ajax({
+                url: '/InsuranceAmounts/Create',
+                type: 'POST',
+                contentType: 'application/json',
+                headers: { 'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val() || '' },
+                data: JSON.stringify(data)
+            }).done(function(res){
+                if(res && res.success){
+                    var txt = (res.duplicate ? 'تم العثور على سجل مطابق مسبقًا' : 'تم حفظ مبلغ التأمين بنجاح');
+                    Swal.fire({ icon: 'success', title: 'نجح', text: txt, confirmButtonText: 'حسنًا', timer: 2000, timerProgressBar: true });
+                    var addModal = document.getElementById('addInsuranceModal'); if (addModal) { var m = bootstrap.Modal.getInstance(addModal); if (m) m.hide(); }
+                    $('#addInsuranceForm')[0].reset();
+                    if (typeof loadInsuranceTable === 'function') { loadInsuranceTable(); }
+                } else {
+                    Swal.fire({ icon: 'error', title: 'فشل', text: (res && res.message) ? res.message : 'حدث خطأ أثناء الحفظ', confirmButtonText: 'حسنًا' });
+                }
+            }).fail(function(xhr){
+                var msg = 'حدث خطأ أثناء الحفظ';
+                try { msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : msg; } catch(e){}
+                Swal.fire({ icon: 'error', title: 'خطأ', text: msg, confirmButtonText: 'حسنًا' });
+            });
+        });
+
+        window.populateBoxes = function(targetSelector, selectedId){
+            fetch('/AccountTree/GetBoxes')
+                .then(function(r){ return r.json(); })
+                .then(function(res){
+                    if(!res || !res.success) return;
+                    var $sel = $(targetSelector);
+                    $sel.empty();
+                    var data = res.data || [];
+                    for(var i=0;i<data.length;i++){
+                        var b = data[i] || {};
+                        $sel.append('<option value="'+ (b.id ?? '') +'">'+ (b.name ?? '') +'</option>');
+                    }
+                    if(selectedId){
+                        $sel.val(selectedId);
+                    }
+                    $sel.selectpicker('refresh');
+                });
+        }
+        // Removed legacy populateBoxes for the add modal; tree selector is used instead
+        
+
+        $('#saveEditInsuranceBtn').on('click', function(){
+            var id = $('#edit-id').val();
+            var amount = $('#edit-amount').val();
+            var currencyId = $('#edit-currency').val();
+            var depositDate = $('#edit-depositDate').val();
+            var customerId = parseInt($('#edit-customer').val() || '0', 10);
+            if(!id || !amount || !depositDate){
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'يرجى ملء جميع الحقول المطلوبة' });
+                return;
+            }
+            var statementVal = $('#edit-statement').val();
+            var ex = null;
+            try {
+                ex = getExchangeData('#edit-currency', '#edit-foreignAmount', '#edit-exchangeRate');
+                if (ex) {
+                    var localAmount = (ex.foreignAmount * ex.exchangeRate).toFixed(4);
+                    var fxNote = 'مصارفة: ' + ex.foreignAmount + ' × ' + ex.exchangeRate + ' = ' + localAmount;
+                    statementVal = statementVal ? (statementVal + ' | ' + fxNote) : fxNote;
+                }
+            } catch (msg) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: msg });
+                return;
+            }
+            var payload = {
+                id: parseInt(id, 10),
+                amount: ex ? null : amount,
+                startDate: depositDate,
+                endDate: depositDate,
+                statement: statementVal,
+                currencyId: parseInt(currencyId),
+                customerId: customerId,
+                exchange: ex
+            };
+            $.ajax({
+                url: '/InsuranceAmounts/Edit',
+                type: 'POST',
+                contentType: 'application/json',
+                headers: { 'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val() || '' },
+                data: JSON.stringify(payload)
+            }).done(function(res){
+                if(res && res.success){
+                    Swal.fire({ icon: 'success', title: 'نجح', text: 'تم تحديث مبلغ التأمين بنجاح', timer: 1500, showConfirmButton: false });
+                    var editModal = document.getElementById('editInsuranceModal'); if (editModal) { var m = bootstrap.Modal.getInstance(editModal); if (m) m.hide(); }
+                    $('#editInsuranceForm')[0].reset();
+                    if (typeof loadInsuranceTable === 'function') { loadInsuranceTable(); }
+                } else {
+                    Swal.fire({ icon: 'error', title: 'فشل', text: (res && res.message) ? res.message : 'تعذر تحديث السجل' });
+                }
+            }).fail(function(){
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل الاتصال بالخادم عند تحديث السجل' });
+            });
+        });
+        
+        function toggleFxFields() {
+            var show = isForeignCurrency('#currency');
+            $('#fxFields').toggleClass('d-none', !show);
+        }
+        window.toggleEditFxFields = function () {
+            var show = isForeignCurrency('#edit-currency');
+            $('#edit-fxFields').toggleClass('d-none', !show);
+        };
+        $('#currency').on('change', toggleFxFields);
+        $('#edit-currency').on('change', toggleEditFxFields);
+        $('#addInsuranceModal').on('shown.bs.modal', function () { toggleFxFields(); });
+        $('#editInsuranceModal').on('shown.bs.modal', function () { toggleEditFxFields(); });
+        
+        // Auto focus first input when modal is shown
+        $('#addInsuranceModal').on('shown.bs.modal', function () {
+            $(this).find('select:first').trigger('focus');
+            $(this).find('.selectpicker').each(function(){
+                var $s = $(this);
+                if ($s.data('selectpicker')) $s.selectpicker('destroy');
+                $s.selectpicker({
+                    liveSearch: true,
+                    liveSearchPlaceholder: 'ابحث...',
+                    noneResultsText: 'لا توجد نتائج لـ {0}',
+                    dropupAuto: false,
+                    width: '100%',
+                    container: '#addInsuranceModal',
+                    style: 'btn-outline-secondary btn-sm text-start'
+                });
+            });
+            $('#depositDate').datepicker('destroy');
+            $('#depositDate').datepicker({
+                format: 'yyyy-mm-dd',
+                todayHighlight: true,
+                autoclose: true,
+                language: 'ar',
+                orientation: 'auto',
+                container: '#addInsuranceModal'
+            });
+            // Preselect first customer to avoid empty value
+            var firstCust = $('#customer option:first').val();
+            if (firstCust) { $('#customer').selectpicker('val', firstCust); }
+            $('#boxAccountId').val('');
+            if (window.createAccountDropdown){
+              if (window.__insuranceBoxDD && window.__insuranceBoxDD.clear){ window.__insuranceBoxDD.clear(); }
+              window.__insuranceBoxDD = window.createAccountDropdown({
+                container: '#boxAccountDropdown',
+                hiddenId: '#boxAccountId',
+                placeholder: 'اختر الصندوق',
+                selectParents: false,
+                endpoint: '/AccountTree/GetAccountTree'
+              });
+            }
+        });
+        $('#editInsuranceModal').on('shown.bs.modal', function () { 
+            $(this).find('.selectpicker').each(function(){
+                var $s = $(this);
+                if ($s.data('selectpicker')) $s.selectpicker('destroy');
+                $s.selectpicker({
+                    liveSearch: true,
+                    liveSearchPlaceholder: 'ابحث...',
+                    noneResultsText: 'لا توجد نتائج لـ {0}',
+                    dropupAuto: false,
+                    width: '100%',
+                    container: '#editInsuranceModal',
+                    style: 'btn-outline-secondary btn-sm text-start'
+                });
+            });
+            $('#edit-depositDate').datepicker('destroy');
+            $('#edit-depositDate').datepicker({
+                format: 'yyyy-mm-dd',
+                todayHighlight: true,
+                autoclose: true,
+                language: 'ar',
+                orientation: 'auto',
+                container: '#editInsuranceModal'
+            });
+            if (window.createAccountDropdown){
+              if (window.__editInsuranceBoxDD && window.__editInsuranceBoxDD.clear){ window.__editInsuranceBoxDD.clear(); }
+              window.__editInsuranceBoxDD = window.createAccountDropdown({
+                container: '#editBoxAccountDropdown',
+                hiddenId: '#edit-box',
+                placeholder: 'اختر الصندوق',
+                selectParents: false,
+                endpoint: '/AccountTree/GetAccountTree'
+              });
+              var selectedBox = $('#edit-box').val();
+              if (selectedBox){
+                fetch('/AccountTree/GetAccountDetails?id=' + selectedBox)
+                  .then(function(r){ return r.json(); })
+                  .then(function(r){
+                    if (r && r.success && r.data){
+                      var txt = String(r.data.accountNumber || '') + ' / ' + String(r.data.name || '');
+                      window.__editInsuranceBoxDD.setText(txt);
+                    }
+                  }).catch(function(){});
+              }
+            }
+            $('.selectpicker').selectpicker('refresh');
+        });
+        $('#viewInsuranceModal').on('shown.bs.modal', function () { 
+            $(this).find('.selectpicker').each(function(){
+                var $s = $(this);
+                if ($s.data('selectpicker')) $s.selectpicker('destroy');
+                $s.selectpicker({
+                    liveSearch: true,
+                    liveSearchPlaceholder: 'ابحث...',
+                    noneResultsText: 'لا توجد نتائج لـ {0}',
+                    dropupAuto: false,
+                    width: '100%',
+                    container: '#viewInsuranceModal',
+                    style: 'btn-outline-secondary btn-sm text-start'
+                });
+            });
+        });
+        
+        (function(){
+          function fmt(v, fallback){
+            if (v === null || v === undefined || v === '') return fallback ?? '0';
+            return String(v);
+          }
+          function renderSnapshot(targetSel, d){
+            var $box = $(targetSel);
+            if (!d) { $box.addClass('d-none').html(''); return; }
+            var html = ''
+              + '<span class="badge-soft">ملخص العميل</span>'
+              + '<span class="sep">•</span>'
+              + '<b>اخر تامين:</b> ' + fmt(d.lastInsuranceAmount, '0')
+              + '<span class="sep">|</span>'
+              + '<b>التاريخ:</b> ' + fmt(d.lastInsuranceDate, '—')
+              + '<span class="sep">|</span>'
+              + '<b>رصيد العميل:</b> ' + fmt(d.customerBalance, '0')
+              + '<span class="sep">|</span>'
+              + '<b>مبلغ القرض:</b> ' + fmt(d.loanAmount, '0')
+              + '<span class="sep">|</span>'
+              + '<b>عملة الحساب/</b> ' + fmt(d.accountCurrencyName, '—')
+              + '<span class="sep">|</span>'
+              + '<b>مجموعة التسعيرة:</b> ' + fmt(d.pricingGroupName, 'بدون مجموعة');
+            $box.removeClass('d-none').html(html);
+          }
+          function loadCustomerSnapshot(customerId, targetSel){
+            customerId = parseInt(customerId || '0', 10);
+            if (!customerId) { renderSnapshot(targetSel, null); return; }
+            $.get('/InsuranceAmounts/GetCustomerSnapshot', { customerId: customerId })
+              .done(function(res){
+                if (res && res.success) { renderSnapshot(targetSel, res.data); }
+                else { renderSnapshot(targetSel, null); }
+              })
+              .fail(function(){ renderSnapshot(targetSel, null); });
+          }
+          $(document).on('changed.bs.select', '#customer', function(){
+            var id = parseInt($(this).val() || '0', 10);
+            loadCustomerSnapshot(id, '#customerSnapshot');
+          });
+          $(document).on('changed.bs.select', '#edit-customer', function(){
+            var id = parseInt($(this).val() || '0', 10);
+            loadCustomerSnapshot(id, '#editCustomerSnapshot');
+          });
+          $('#addInsuranceModal').on('shown.bs.modal', function(){
+            var id = parseInt($('#customer').val() || '0', 10);
+            loadCustomerSnapshot(id, '#customerSnapshot');
+          });
+          $('#editInsuranceModal').on('shown.bs.modal', function(){
+            var id = parseInt($('#edit-customer').val() || '0', 10);
+            loadCustomerSnapshot(id, '#editCustomerSnapshot');
+          });
+        })();
+        
+    });
+    </script>
+    
+}
+
+

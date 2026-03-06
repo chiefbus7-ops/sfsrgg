@@ -1,0 +1,24 @@
+/* Slightly enlarge icons across the UI */
+
+/* Increase font-based icons (Tabler .ti and Font Awesome .fa) */
+i.ti,
+i.fa {
+  font-size: 1.12em;
+  line-height: 1;
+}
+
+/* Increase Lucide SVG icons size */
+svg.lucide {
+  width: 22px;
+  height: 22px;
+  vertical-align: middle;
+}
+
+/* Common control contexts where icons appear */
+.btn svg.lucide,
+.dropdown-item svg.lucide,
+.nav-link svg.lucide,
+.table svg.lucide {
+  width: 22px;
+  height: 22px;
+}

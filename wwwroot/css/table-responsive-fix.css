@@ -1,0 +1,35 @@
+/*
+  Global table adaptive fix
+  الهدف: إبقاء الحقول مرئية بدون تمرير أفقي عبر لفّ النص وتخطيط مرن
+*/
+
+/* اسمح للجداول بالتكيف داخل الحاويات دون تمرير أفقي */
+.table-responsive,
+.table-container,
+.dataTables_wrapper,
+.dataTables_scrollBody {
+  overflow-x: hidden !important;
+}
+
+/* اجعل الجداول تستخدم تخطيطاً تلقائياً ويُلفّ النص داخل الخلايا */
+table.dataTable,
+.table {
+  width: 100% !important;
+  table-layout: auto !important;
+  direction: rtl;
+}
+
+.table th,
+.table td,
+table.dataTable th,
+table.dataTable td {
+  white-space: normal !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+  text-align: right; /* تحسين قراءة العربية */
+}
+
+/* لا تقطع القوائم المنسدلة داخل الخلايا عند الفتح */
+td .dropdown, th .dropdown {
+  overflow: visible !important;
+}

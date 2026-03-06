@@ -1,0 +1,229 @@
+@{
+    ViewBag.Title = "تقارير الموظفين";
+    ViewBag.SubTitle = "";
+}
+
+@section styles
+{
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <style>
+        .thead-sm th { background-color: #f8f9fa; color: #495057; font-weight: 600; padding: 0.5rem 0.75rem; border-bottom: 2px solid #dee2e6; }
+        [data-bs-theme="dark"] .thead-sm th { background-color: #1e293b; color: #e9ecef; border-bottom-color: #293036; }
+        .icon-toolbar { padding: 0.5rem; background-color: #f8f9fa; border-radius: 0.375rem; margin-bottom: 1rem; }
+        [data-bs-theme="dark"] .icon-toolbar { background-color: #1e293b; }
+        .pagination-compact .pagination{ gap:4px; }
+        .pagination-compact .page-link{ border-radius:6px !important; padding:4px 10px; font-size:.75rem; }
+    </style>
+}
+
+<div class="container-fluid">
+    @await Html.PartialAsync("~/Views/Shared/Partials/_PageTitle.cshtml")
+
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header justify-content-between">
+                    <h4 class="card-title"></h4>
+                </div>
+
+                <div class="mb-2">
+                    <button id="toggleFilters" type="button" class="btn btn-primary">
+                        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
+                    </button>
+                </div>
+
+                <div class="card shadow-sm mb-3" id="filterSection" style="display: none;">
+                  <div class="card-body p-4">
+                    <form id="filtersForm" class="row g-3 align-items-center">
+                      @Html.AntiForgeryToken()
+                      <div class="col-md-2">
+                        <label class="form-label mb-1">الرقم</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-number" placeholder="الرقم">
+                      </div>
+                      <div class="col-md-3">
+                        <label class="form-label mb-1">الاسم</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-name" placeholder="اسم الموظف">
+                      </div>
+                      <div class="col-md-2">
+                        <label class="form-label mb-1">الهاتف</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-phone" placeholder="الهاتف">
+                      </div>
+                      <div class="col-md-2">
+                        <label class="form-label mb-1">اسم المستخدم</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-username" placeholder="اسم المستخدم">
+                      </div>
+                      <div class="col-md-2">
+                        <label class="form-label mb-1">الحالة</label>
+                        <select class="selectpicker form-control form-control-sm" id="filter-status" title="اختر الحالة">
+                            <option value="">الكل</option>
+                            <option value="فعال">فعال</option>
+                            <option value="غير فعال">غير فعال</option>
+                        </select>
+                      </div>
+                      <div class="col-md-2">
+                        <label class="form-label mb-1">التاريخ</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-date" placeholder="dd/MM/yyyy">
+                      </div>
+                      <div class="col-md-2">
+                        <label class="form-label mb-1">عدد السجلات</label>
+                        <select class="selectpicker form-control form-control-sm" id="filter-records" title="اختر السجلات">
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                            <option value="30" selected>30</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                      </div>
+                      <div class="col-12 mt-3 pt-3 border-top border-secondary">
+                        <div class="d-flex flex-wrap justify-content-end align-items-center gap-2">
+                          <button type="button" class="btn btn-warning" id="applyFilters"><i class="ti ti-search me-1"></i>بحث</button>
+                          <button type="button" class="btn btn-secondary" id="printResults"><i class="ti ti-printer me-1"></i>طباعة</button>
+                          <button type="reset" class="btn btn-info" id="resetFilters"><i class="ti ti-rotate me-1"></i>إعادة</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
+                <div class="icon-toolbar d-flex flex-wrap gap-2 p-2 border rounded bg-light shadow-sm">
+                  <button class="btn btn-secondary btn-sm" title="تحديد الكل"><i class="fa fa-square-check"></i></button>
+                  <button class="btn btn-danger btn-sm" title="حذف"><i class="fa fa-trash"></i></button>
+                  <button class="btn btn-primary btn-sm" title="مشاهدة"><i class="fa fa-eye"></i></button>
+                </div>
+
+                <div class="card-body">
+                    <div class="table-wrapper">
+                    <table id="employeeReportsTable" class="table table-striped align-middle mb-0 table-condensed" style="width:100%" dir="rtl">
+                        <thead class="thead-sm text-uppercase fs-xxs">
+                            <tr>
+                                <th style="width: 40px; text-align: center;">
+                                    <input type="checkbox" class="form-check-input" id="selectAllRows">
+                                </th>
+                                <th>الرقم</th>
+                                <th>الاسم</th>
+                                <th>الهاتف</th>
+                                <th>اسم المستخدم</th>
+                                <th>الحالة</th>
+                                <th>تاريخ الإنشاء</th>
+                                <th>الحساب</th>
+                                <th>آخر دخول</th>
+                                <th style="width: 100px; text-align: center;">المزيد</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    </div>
+                    <div class="row align-items-center mt-2 w-100 mx-0">
+                        <div class="col-md-12 text-center">
+                            <nav id="pagination" class="pagination-compact" dir="ltr"></nav>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts
+{
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+    $(function(){
+        window.employeeReportsData = [
+            { id: 1, name: 'محمد الحاج', phone: '777123456', username: 'mhaj', status: 'فعال', createdAt: '01/02/2026', account: 'الحساب العام', lastLogin: '22/02/2026 09:14' },
+            { id: 2, name: 'سارة أحمد', phone: '735654321', username: 'sahmad', status: 'غير فعال', createdAt: '15/12/2025', account: 'فرع صنعاء', lastLogin: '' }
+        ];
+        function esc(v){ return v == null ? '' : $('<div>').text(v).html(); }
+        function renderFooter(totalCount, pageSize, page) {
+            var totalPages = Math.max(1, Math.ceil((totalCount || 0) / (pageSize || 30)));
+            var html = '<ul class="pagination pagination-sm justify-content-center mb-0">';
+            html += '<li class="page-item ' + (page <= 1 ? 'disabled' : '') + '"><a class="page-link page-prev" href="#"><span aria-hidden="true">&laquo;</span><span class="d-none d-sm-inline ms-1">السابق</span></a></li>';
+            var start = Math.max(1, page - 2);
+            var end = Math.min(totalPages, page + 2);
+            for (var i = start; i <= end; i++) {
+                html += '<li class="page-item ' + (i === page ? 'active' : '') + '"><a class="page-link page-number" href="#" data-page="' + i + '">' + i + '</a></li>';
+            }
+            html += '<li class="page-item ' + (page >= totalPages ? 'disabled' : '') + '"><a class="page-link page-next" href="#"><span class="d-none d-sm-inline me-1">التالي</span><span aria-hidden="true">&raquo;</span></a></li>';
+            html += '</ul>';
+            $('#pagination').html(html);
+        }
+        function loadTable(filters){
+            var data = window.employeeReportsData || [];
+            if(filters){
+                if(filters.number) data = data.filter(d => String(d.id || '').includes(filters.number));
+                if(filters.name) data = data.filter(d => String(d.name || '').includes(filters.name));
+                if(filters.phone) data = data.filter(d => String(d.phone || '').includes(filters.phone));
+                if(filters.username) data = data.filter(d => String(d.username || '').includes(filters.username));
+                if(filters.status) data = data.filter(d => String(d.status || '').includes(filters.status));
+                if(filters.date) data = data.filter(d => String(d.createdAt || '').includes(filters.date));
+            }
+            var totalCount = data.length;
+            window.lastTotalCount = totalCount;
+            var pageSize = window.pageSize || 30;
+            var page = window.currentPage || 1;
+            var start = Math.max(0, (page - 1) * pageSize);
+            var end = Math.min(totalCount, start + pageSize);
+            var pageData = data.slice(start, end);
+            var rows = '';
+            for(var i=0;i<pageData.length;i++){
+                var d = pageData[i] || {};
+                var rowId = esc(d.id || '');
+                rows += '<tr data-id="' + rowId + '">'
+                    + '<td class="text-center"><input type="checkbox" class="form-check-input row-select" /></td>'
+                    + '<td>' + rowId + '</td>'
+                    + '<td>' + esc(d.name || '') + '</td>'
+                    + '<td>' + esc(d.phone || '') + '</td>'
+                    + '<td>' + esc(d.username || '') + '</td>'
+                    + '<td>' + esc(d.status || '') + '</td>'
+                    + '<td>' + esc(d.createdAt || '') + '</td>'
+                    + '<td>' + esc(d.account || '') + '</td>'
+                    + '<td>' + esc(d.lastLogin || '') + '</td>'
+                    + '<td class="text-center"><div class="dropdown"><button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">المزيد</button><ul class="dropdown-menu"><li><a class="dropdown-item row-action-view" href="#" data-id="'+ rowId +'">مشاهدة</a></li><li><a class="dropdown-item row-action-edit" href="#" data-id="'+ rowId +'">تحديث</a></li><li><a class="dropdown-item text-danger row-action-delete" href="#" data-id="'+ rowId +'">حذف</a></li></ul></div></td>'
+                    + '</tr>';
+            }
+            if(rows === '') rows = '<tr><td colspan="10" class="text-center text-muted py-3">لا توجد بيانات</td></tr>';
+            $('#employeeReportsTable tbody').html(rows);
+            document.querySelectorAll('#employeeReportsTable .dropdown .dropdown-toggle').forEach(function(toggle) {
+                if (bootstrap.Dropdown.getInstance(toggle)) bootstrap.Dropdown.getInstance(toggle).dispose();
+                new bootstrap.Dropdown(toggle);
+            });
+            renderFooter(totalCount, pageSize, page);
+        }
+        window.currentPage = 1;
+        loadTable();
+        $('#applyFilters').on('click', function(){
+            var filters = {
+                number: ($('#filter-number').val() || '').trim(),
+                name: ($('#filter-name').val() || '').trim(),
+                phone: ($('#filter-phone').val() || '').trim(),
+                username: ($('#filter-username').val() || '').trim(),
+                status: ($('#filter-status').val() || '').trim(),
+                date: ($('#filter-date').val() || '').trim(),
+                limit: parseInt($('#filter-records').val() || '0') || null
+            };
+            if(filters && filters.limit){ window.pageSize = filters.limit; }
+            window.currentPage = 1;
+            loadTable(filters);
+        });
+        $('#resetFilters').on('click', function(){
+            $('#filtersForm').find('input[type=text]').val('');
+            $('#filtersForm').find('.selectpicker').each(function(){ $(this).selectpicker('val',''); });
+            $('#applyFilters').trigger('click');
+        });
+        $('#toggleFilters').on('click', function(){
+            var el = document.getElementById('filterSection');
+            var visible = el.style.display !== 'none';
+            el.style.display = visible ? 'none' : '';
+            document.getElementById('toggleFiltersText').innerText = visible ? 'إظهار الفلترة' : 'إخفاء الفلترة';
+        });
+        $('.icon-toolbar .btn-secondary[title="تحديد الكل"]').on('click', function() {
+            var checkboxes = $('#employeeReportsTable tbody input[type="checkbox"]');
+            var allChecked = checkboxes.length === checkboxes.filter(':checked').length;
+            checkboxes.prop('checked', !allChecked);
+        });
+    });
+    </script>
+}

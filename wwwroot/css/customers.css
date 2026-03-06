@@ -1,0 +1,1193 @@
+/* Loading spinner styles */
+.loading-spinner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+}
+
+.loading-spinner .spinner-border {
+    width: 3rem;
+    height: 3rem;
+    margin-bottom: 1rem;
+}
+
+.loading-spinner p {
+    margin: 0;
+    font-weight: 500;
+}
+
+/* Ensure the table container can show the loading indicator */
+.table-container {
+    position: relative;
+    min-height: 300px;
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100%;
+}
+
+/* Overlay for loading indicator */
+.loading-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(255, 255, 255, 0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.loading-overlay.show {
+    display: flex;
+}
+
+/* Notification styles */
+.notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    width: 300px;
+}
+
+.notification {
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    color: white;
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    transform: translateX(100%);
+}
+
+.notification.show {
+    transform: translateX(0);
+}
+
+.notification.success {
+    background-color: #28a745;
+}
+
+.notification.error {
+    background-color: #dc3545;
+}
+
+.notification.warning {
+    background-color: #ffc107;
+    color: #212529;
+}
+
+.notification.info {
+    background-color: #17a2b8;
+}
+
+.notification .close-btn {
+    margin-left: auto;
+    background: none;
+    border: none;
+    color: white;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.notification.warning .close-btn {
+    color: #212529;
+}
+
+/* Action toolbar styles */
+.actions-dtble {
+    margin-bottom: 15px;
+    padding: 10px;
+    background-color: #f8f9fa;
+    border-radius: 5px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+}
+
+/* Responsive adjustments for action toolbar */
+@media (max-width: 768px) {
+    .actions-dtble {
+        gap: 5px;
+        padding: 8px;
+    }
+    
+    .actions-dtble span {
+        padding: 3px;
+    }
+    
+    .actions-dtble i {
+        font-size: 18px;
+    }
+}
+
+.actions-dtble span {
+    cursor: pointer;
+    padding: 5px;
+    border-radius: 3px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 30px;
+    min-height: 30px;
+}
+
+.actions-dtble span:hover {
+    background-color: #e9ecef;
+}
+
+.actions-dtble i {
+    font-size: 24px; /* Increased size for better visibility */
+    color: #495057;
+    width: 1em;
+    height: 1em;
+    display: inline-block;
+    line-height: 1;
+    /* Fallback styles in case Font Awesome doesn't load */
+    font-family: 'Font Awesome 6 Free', 'Font Awesome 6 Brands', 'FontAwesome', sans-serif;
+    font-weight: 900;
+    font-style: normal;
+    font-variant: normal;
+    text-rendering: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    /* Ensure proper icon rendering */
+    speak: none;
+    font-style: normal;
+    font-weight: normal;
+    font-variant: normal;
+    text-transform: none;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+.actions-dtble span:hover i {
+    color: #007bff;
+}
+
+/* Fallback CSS for icons in case Font Awesome fails to load */
+.actions-dtble i:before {
+    /* Generic fallback - in a real implementation, you might want to use Unicode symbols */
+    display: inline-block;
+    width: 1em;
+    text-align: center;
+    /* Ensure content is visible even if font fails */
+    content: "" !important;
+}
+
+/* Ensure proper icon sizing and visibility */
+.actions-dtble .fa-solid,
+.actions-dtble .fa-regular,
+.actions-dtble .fa-brands {
+    font-size: 24px;
+    min-width: 1em;
+    min-height: 1em;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Specific styling for each icon type as fallback when Font Awesome is not available */
+.no-fontawesome .actions-dtble .selectall {
+    /* Square with checkmark */
+    background-color: #495057;
+    border-radius: 4px;
+    position: relative;
+}
+
+.no-fontawesome .actions-dtble .selectall:before {
+    content: "";
+    position: absolute;
+    width: 60%;
+    height: 30%;
+    border-left: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(-45deg);
+    top: 50%;
+    left: 50%;
+    transform-origin: center;
+    margin-top: -15%;
+    margin-left: -30%;
+}
+
+.no-fontawesome .actions-dtble .fa-trash {
+    /* Trash can shape */
+    background-color: #495057;
+    border-radius: 4px;
+    position: relative;
+}
+
+.no-fontawesome .actions-dtble .fa-trash:before {
+    content: "";
+    position: absolute;
+    width: 60%;
+    height: 70%;
+    border: 2px solid white;
+    top: 15%;
+    left: 20%;
+}
+
+.no-fontawesome .actions-dtble .fa-trash:after {
+    content: "";
+    position: absolute;
+    width: 40%;
+    height: 20%;
+    background-color: white;
+    top: 0;
+    left: 30%;
+}
+
+.no-fontawesome .actions-dtble .fa-eye {
+    /* Eye shape */
+    background-color: #495057;
+    border-radius: 50%;
+    position: relative;
+}
+
+.no-fontawesome .actions-dtble .fa-eye:before {
+    content: "";
+    position: absolute;
+    width: 40%;
+    height: 40%;
+    border-radius: 50%;
+    background-color: white;
+    top: 30%;
+    left: 30%;
+}
+
+.no-fontawesome .actions-dtble .fa-print {
+    /* Printer shape */
+    background-color: #495057;
+    border-radius: 4px;
+    position: relative;
+}
+
+.no-fontawesome .actions-dtble .fa-print:before {
+    content: "";
+    position: absolute;
+    width: 70%;
+    height: 40%;
+    border: 2px solid white;
+    top: 10%;
+    left: 15%;
+}
+
+.no-fontawesome .actions-dtble .fa-print:after {
+    content: "";
+    position: absolute;
+    width: 50%;
+    height: 30%;
+    background-color: white;
+    bottom: 10%;
+    left: 25%;
+}
+
+.no-fontawesome .actions-dtble .fa-check {
+    /* Checkmark shape */
+    background-color: #495057;
+    border-radius: 4px;
+    position: relative;
+}
+
+.no-fontawesome .actions-dtble .fa-check:before {
+    content: "";
+    position: absolute;
+    width: 60%;
+    height: 30%;
+    border-left: 2px solid white;
+    border-bottom: 2px solid white;
+    transform: rotate(-45deg);
+    top: 35%;
+    left: 20%;
+}
+
+.no-fontawesome .actions-dtble .fa-ban {
+    /* Circle with slash */
+    background-color: #495057;
+    border-radius: 50%;
+    position: relative;
+}
+
+.no-fontawesome .actions-dtble .fa-ban:before {
+    content: "";
+    position: absolute;
+    width: 80%;
+    height: 20%;
+    background-color: white;
+    transform: rotate(45deg);
+    top: 40%;
+    left: 10%;
+}
+
+.no-fontawesome .actions-dtble .fa-circle-plus {
+    /* Circle with plus */
+    background-color: #495057;
+    border-radius: 50%;
+    position: relative;
+}
+
+.no-fontawesome .actions-dtble .fa-circle-plus:before {
+    content: "";
+    position: absolute;
+    width: 60%;
+    height: 20%;
+    background-color: white;
+    top: 40%;
+    left: 20%;
+}
+
+.no-fontawesome .actions-dtble .fa-circle-plus:after {
+    content: "";
+    position: absolute;
+    width: 20%;
+    height: 60%;
+    background-color: white;
+    top: 20%;
+    left: 40%;
+}
+
+.no-fontawesome .actions-dtble .fa-money-bill {
+    /* Money bill shape */
+    background-color: #495057;
+    border-radius: 4px;
+    position: relative;
+}
+
+.no-fontawesome .actions-dtble .fa-money-bill:before {
+    content: "";
+    position: absolute;
+    width: 80%;
+    height: 60%;
+    border: 2px solid white;
+    top: 20%;
+    left: 10%;
+}
+
+.no-fontawesome .actions-dtble .fa-users {
+    /* Multiple users shape */
+    background-color: #495057;
+    border-radius: 4px;
+    position: relative;
+}
+
+.no-fontawesome .actions-dtble .fa-users:before {
+    content: "";
+    position: absolute;
+    width: 40%;
+    height: 40%;
+    border-radius: 50%;
+    border: 2px solid white;
+    top: 10%;
+    left: 30%;
+}
+
+.no-fontawesome .actions-dtble .fa-users:after {
+    content: "";
+    position: absolute;
+    width: 60%;
+    height: 30%;
+    border: 2px solid white;
+    bottom: 20%;
+    left: 20%;
+}
+
+.no-fontawesome .actions-dtble .fa-slideshare {
+    /* Slideshare logo */
+    background-color: #495057;
+    border-radius: 4px;
+    position: relative;
+}
+
+.no-fontawesome .actions-dtble .fa-slideshare:before {
+    content: "";
+    position: absolute;
+    width: 60%;
+    height: 40%;
+    border: 2px solid white;
+    top: 30%;
+    left: 20%;
+    transform: skew(-20deg);
+}
+
+.no-fontawesome .actions-dtble .fa-mobile-screen-button {
+    /* Mobile phone shape */
+    background-color: #495057;
+    border-radius: 8px;
+    position: relative;
+}
+
+.no-fontawesome .actions-dtble .fa-mobile-screen-button:before {
+    content: "";
+    position: absolute;
+    width: 60%;
+    height: 80%;
+    border: 2px solid white;
+    border-radius: 4px;
+    top: 10%;
+    left: 20%;
+}
+
+.no-fontawesome .actions-dtble .fa-mobile-screen-button:after {
+    content: "";
+    position: absolute;
+    width: 20%;
+    height: 10%;
+    background-color: white;
+    border-radius: 2px;
+    bottom: 10%;
+    left: 40%;
+}
+
+.no-fontawesome .actions-dtble .fa-dollar-sign {
+    /* Dollar sign */
+    background-color: #495057;
+    border-radius: 4px;
+    position: relative;
+}
+
+.no-fontawesome .actions-dtble .fa-dollar-sign:before {
+    content: "$";
+    position: absolute;
+    color: white;
+    font-weight: bold;
+    font-size: 16px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.no-fontawesome .actions-dtble .fa-whatsapp {
+    /* WhatsApp logo */
+    background-color: #495057;
+    border-radius: 4px;
+    position: relative;
+}
+
+.no-fontawesome .actions-dtble .fa-whatsapp:before {
+    content: "";
+    position: absolute;
+    width: 60%;
+    height: 60%;
+    border: 2px solid white;
+    border-radius: 50%;
+    top: 20%;
+    left: 20%;
+}
+
+.no-fontawesome .actions-dtble .fa-square-minus {
+    /* Square with minus */
+    background-color: #495057;
+    border-radius: 4px;
+    position: relative;
+}
+
+.no-fontawesome .actions-dtble .fa-square-minus:before {
+    content: "";
+    position: absolute;
+    width: 60%;
+    height: 20%;
+    background-color: white;
+    top: 40%;
+    left: 20%;
+}
+
+/* Filter section styles with CSS variables for light/dark mode */
+.filter-container {
+    background-color: #f8f9fa; /* Light background for filter container */
+    border: 1px solid #e9ecef; /* Light border */
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15); /* Slightly lighter shadow */
+    margin-bottom: 20px;
+}
+
+.filter-item {
+    background-color: #ffffff; /* White background for filter items */
+    border: 1px solid #ced4da; /* Standard border color */
+    border-radius: 6px;
+    color: #495057; /* Standard text color */
+    flex: 1 1 calc(11.111% - 8px); /* 9 items per row */
+    min-width: 150px;
+    display: flex;
+    flex-direction: column;
+    padding: 6px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); /* Lighter shadow */
+}
+
+.filter-item label {
+    color: #6c757d; /* Standard label color */
+    font-weight: 500;
+    margin-bottom: 5px;
+}
+
+.filter-item .form-control,
+.filter-item .form-select {
+    background-color: #ffffff; /* White background */
+    color: #495057; /* Standard text color */
+    border: 1px solid #ced4da; /* Standard border */
+    border-radius: 5px;
+    min-width: 150px;
+}
+
+.filter-item .form-control:focus,
+.filter-item .form-select:focus {
+    border-color: #1ab394; /* Teal focus color */
+    box-shadow: 0 0 0 0.2rem rgba(26, 179, 148, 0.25); /* Teal focus ring */
+}
+
+.filter-item .form-control::placeholder {
+    color: #6c757d; /* Standard placeholder color */
+    font-style: italic;
+}
+
+/* Filter grid layout */
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 8px;
+}
+
+/* Responsive adjustments for filter section */
+@media (max-width: 1200px) {
+    .filter-item {
+        flex: 1 1 calc(16.666% - 8px); /* 6 items per row */
+        min-width: 140px;
+    }
+}
+
+@media (max-width: 992px) {
+    .filter-item {
+        flex: 1 1 calc(20% - 8px); /* 5 items per row */
+        min-width: 130px;
+    }
+}
+
+@media (max-width: 768px) {
+    .filter-item {
+        flex: 1 1 calc(33.333% - 8px); /* 3 items per row */
+        min-width: 120px;
+    }
+}
+
+@media (max-width: 576px) {
+    .filter-item {
+        flex: 1 1 calc(50% - 8px); /* 2 items per row */
+        min-width: 100px;
+    }
+}
+
+@media (max-width: 400px) {
+    .filter-item {
+        flex: 1 1 100%; /* 1 item per row */
+        min-width: 100%;
+    }
+}
+
+.filter-container h3 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+/* Filter action buttons - consistent with Data page */
+.filter-row.buttons .btn-search {
+    background-color: #3498db;
+    border-color: #3498db;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.filter-row.buttons .btn-print {
+    background-color: #2ecc71;
+    border-color: #2ecc71;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.filter-row.buttons .btn-export {
+    background-color: #1abc9c;
+    border-color: #1abc9c;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.filter-row.buttons .btn-secondary {
+    background-color: #95a5a6;
+    border-color: #95a5a6;
+    color: white;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+.filter-row.buttons .btn-search:hover,
+.filter-row.buttons .btn-print:hover,
+.filter-row.buttons .btn-export:hover,
+.filter-row.buttons .btn-secondary:hover {
+    opacity: 0.9;
+}
+
+/* Summary section styles */
+.summary-item {
+    padding: 5px 10px;
+    border-radius: 4px;
+    background-color: #f8f9fa;
+    border: 1px solid #e9ecef;
+}
+
+/* Modal styles */
+.modal-body input.form-control,
+.modal-body select.form-select {
+    background-color: #ffffff; /* White background */
+    color: #495057; /* Standard text color */
+    border: 1px solid #ced4da; /* Standard border */
+}
+
+.modal-body input.form-control:focus,
+.modal-body select.form-select:focus {
+    border-color: #1ab394; /* Teal focus color */
+    box-shadow: 0 0 0 0.2rem rgba(26, 179, 148, 0.25); /* Teal focus ring */
+}
+
+/* Table styles for dark mode */
+.table-dark {
+    background-color: #1D2128;
+    color: #E5E7EB;
+    border-color: #2E333B;
+}
+
+.table-dark th {
+    background-color: #181B21;
+    color: #9CA3AF;
+    font-weight: 600;
+    border-bottom: 1px solid #2E333B;
+}
+
+.table-dark tbody tr:hover {
+    background-color: #2B3038;
+    transition: background-color 0.2s ease-in-out;
+}
+
+.table-dark tbody tr td {
+    border-top: 1px solid #2E333B;
+}
+
+.table-dark .btn-outline-primary {
+    border-color: #3B82F6;
+    color: #3B82F6;
+}
+
+.table-dark .btn-outline-primary:hover {
+    background-color: #3B82F620;
+}
+
+/* General dark theme styles */
+body[data-bs-theme="dark"] {
+    background-color: #0F1115;
+    color: #E5E7EB;
+}
+
+.card {
+    background-color: #181B21;
+    border: 1px solid #2E333B;
+}
+
+.sidebar {
+    background-color: #121418;
+    border-right: 1px solid #1C1F26;
+}
+
+.nav-link {
+    color: #9CA3AF;
+}
+
+.nav-link.active {
+    background-color: #1E293B;
+    color: #10B981;
+}
+
+/* Soft visual effects */
+.card, .filter-container, .table-dark {
+    backdrop-filter: blur(6px);
+    transition: all 0.2s ease-in-out;
+}
+
+/* Bootstrap Select dropdown styles */
+.filter-item .bootstrap-select .dropdown-toggle {
+    background-color: #ffffff; /* White background */
+    border: 1px solid #ced4da; /* Standard border */
+    border-radius: 5px;
+    color: #495057; /* Standard text color */
+}
+
+.filter-item .bootstrap-select .dropdown-toggle:focus {
+    border-color: #1ab394; /* Teal focus color */
+    box-shadow: 0 0 0 0.2rem rgba(26, 179, 148, 0.25); /* Teal focus ring */
+}
+
+/* Dropdown menu styles */
+.filter-item .dropdown-menu {
+    background-color: #ffffff; /* White background */
+    border: 1px solid #ced4da; /* Standard border */
+    border-radius: 5px;
+}
+
+.filter-item .dropdown-menu .dropdown-item {
+    color: #495057; /* Standard text color */
+    padding: 8px 12px;
+}
+
+.filter-item .dropdown-menu .dropdown-item:hover,
+.filter-item .dropdown-menu .dropdown-item:focus {
+    background-color: #1ab394; /* Teal hover/focus */
+    color: white;
+}
+
+.filter-item .dropdown-menu .dropdown-item.active,
+.filter-item .dropdown-menu .dropdown-item:active {
+    background-color: #16987e; /* Darker teal for active */
+    color: white;
+}
+
+/* Ensure table takes full width without horizontal scroll */
+.table-responsive {
+    overflow-x: hidden !important;
+    -ms-overflow-style: auto;
+    scrollbar-width: auto;
+}
+
+/* Text wrapping class */
+.text-wrap {
+    white-space: normal !important;
+    word-wrap: break-word;
+}
+
+/* Adjust table cell padding for better fit */
+#customers-table td, #customers-table th {
+    padding: 8px 10px;
+    white-space: normal; /* Allow text wrapping for better visibility */
+    overflow: visible;
+    text-overflow: ellipsis;
+}
+
+/* Ensure table layout works with the new CSS from customers-dark.css */
+#customers-table {
+    table-layout: fixed;
+    width: 100%;
+    max-width: 100%;
+    display: table;
+    border-collapse: collapse;
+}
+
+/* Force table to maintain proper layout during zoom */
+#customers-table.zoom-adjusted {
+    table-layout: fixed !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 1200px) {
+    #customers-table td, #customers-table th {
+        padding: 6px 8px;
+    }
+    
+    /* Only keep minimal width for checkbox column */
+    #customers-table td:nth-child(1), #customers-table th:nth-child(1) {
+        width: 30px;
+        min-width: 30px;
+        max-width: 30px;
+    }
+}
+
+@media (max-width: 992px) {
+    #customers-table td, #customers-table th {
+        padding: 5px 6px;
+        font-size: 0.9em;
+    }
+}
+
+@media (max-width: 768px) {
+    #customers-table td, #customers-table th {
+        padding: 4px 5px;
+        font-size: 0.85em;
+    }
+    
+    .dropdown-menu {
+        min-width: 100px;
+    }
+}
+
+/* DataTables specific overrides */
+div.dataTables_wrapper div.dataTables_scrollBody td, 
+div.dataTables_wrapper div.dataTables_scrollBody th {
+    white-space: normal !important;
+}
+
+/* Adjust specific columns for better space utilization */
+/* Responsive column behavior - removed fixed widths for better zoom adaptation */
+#customers-table td, #customers-table th {
+    width: auto;
+    min-width: 40px;
+    max-width: none;
+    box-sizing: border-box;
+}
+
+/* Only keep minimal width for checkbox column */
+#customers-table td:nth-child(1), #customers-table th:nth-child(1) {
+    width: 40px;
+    min-width: 40px;
+    max-width: 40px;
+}
+
+/* Actions column */
+#customers-table td:nth-child(20), #customers-table th:nth-child(20) {
+    width: 100px;
+    min-width: 80px;
+    max-width: 120px;
+}
+
+/* Ensure dropdowns don't cause overflow */
+.dropdown {
+    position: static;
+}
+
+.dropdown-menu {
+    min-width: 120px;
+}
+
+/* Adjust dropdown menu for smaller screens */
+@media (max-width: 768px) {
+    .dropdown-menu {
+        min-width: 100px;
+        font-size: 0.9em;
+    }
+    
+    .dropdown-item {
+        padding: 0.25rem 0.5rem;
+    }
+}
+
+/* DataTables custom styling for dark theme */
+.dataTables_wrapper {
+    margin-top: 20px;
+}
+
+.dataTables_length,
+.dataTables_filter,
+.dataTables_info,
+.dataTables_paginate {
+    margin-bottom: 15px;
+}
+
+.dataTables_filter input {
+    border: 1px solid #ced4da;
+    border-radius: 5px;
+    padding: 5px 10px;
+    background-color: #ffffff;
+    color: #495057;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button {
+    padding: 5px 10px;
+    margin: 0 2px;
+    border-radius: 3px;
+    color: #495057 !important;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: #1ab394;
+    color: white !important;
+    border: 1px solid #1ab394;
+}
+
+.dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+    background: #16987e;
+    color: white !important;
+    border: 1px solid #16987e;
+}
+
+/* DataTables buttons styling */
+.dt-button {
+    background: #1ab394 !important;
+    color: white !important;
+    border: 1px solid #1ab394 !important;
+    border-radius: 5px !important;
+    padding: 5px 10px !important;
+    margin: 0 2px !important;
+}
+
+.dt-button:hover {
+    background: #16987e !important;
+    border: 1px solid #16987e !important;
+}
+
+/* Table container */
+.table-container {
+  width: 100%;
+  overflow-x: hidden;
+}
+
+/* Ensure proper responsive behavior */
+@media (max-width: 1200px) {
+  .table-container {
+    overflow-x: auto;
+  }
+}
+
+#customers-table {
+  width: 100%;
+  table-layout: fixed !important;
+  border-collapse: collapse;
+}
+
+#customers-table th, 
+#customers-table td {
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  padding: 8px 10px;
+}
+
+#fixed-header-data {
+  width: 100%;
+  table-layout: fixed !important;
+  border-collapse: collapse;
+}
+
+#fixed-header-data th,
+#fixed-header-data td {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  padding: 8px 10px;
+}
+
+.table-responsive {
+  overflow-x: hidden;
+}
+
+@media (min-width: 1400px) {
+  #customers-table th, 
+  #customers-table td {
+    white-space: normal; /* السماح بلف النص */
+  }
+}
+
+/* Special handling for high DPI displays and zoom scenarios */
+@media (-webkit-min-device-pixel-ratio: 1.5), (min-resolution: 144dpi) {
+    #customers-table td, #customers-table th {
+        white-space: normal;
+        max-width: none;
+        overflow: visible;
+        box-sizing: border-box;
+    }
+    
+    #customers-table {
+        table-layout: fixed;
+        width: 100%;
+        max-width: 100%;
+    }
+    
+    .table-container {
+        overflow-x: hidden;
+        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* ============================= */
+
+/* Table card styling to match feeding voucher style */
+.table-dark-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    box-shadow: 0 4px 20px rgba(0,0,0,.05);
+    margin-bottom: 20px;
+}
+
+.table-dark-card table {
+    width: 100%;
+    border-collapse: collapse;
+    color: #374151;
+    font-size: 14px;
+}
+
+.table-dark-card thead {
+    background: linear-gradient(180deg, #f3f4f6, #e5e7eb);
+}
+
+.table-dark-card thead th {
+    padding: 12px 14px;
+    text-align: center;
+    font-weight: 600;
+    color: #111827;
+    border-bottom: 1px solid #d1d5db;
+    white-space: nowrap;
+}
+
+.table-dark-card tbody tr {
+    background: #fff;
+    transition: background 0.2s;
+}
+
+.table-dark-card tbody tr:nth-child(even) {
+    background: #f9fafb;
+}
+
+.table-dark-card tbody tr:hover {
+    background: #f3f4f6;
+}
+
+.table-dark-card td {
+    padding: 12px 14px;
+    text-align: center;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.btn-more {
+    border: 1px solid #d1d5db;
+    background: transparent;
+    color: #3b82f6;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn-more:hover {
+    background: #2563eb;
+    color: #fff;
+    border-color: #2563eb;
+}
+
+/* Card header styling */
+.card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    padding: 1rem 1.25rem;
+}
+
+.card-header .card-title {
+    margin-bottom: 0;
+    font-weight: 600;
+    color: #495057;
+}
+
+/* Refresh button styling */
+.refresh-btn {
+    background: transparent;
+    border: 1px solid #d1d5db;
+    color: #4b5563;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.refresh-btn:hover {
+    background: #f3f4f6;
+    border-color: #9ca3af;
+}
+
+/* Responsive adjustments for table card */
+@media (max-width: 1200px) {
+    .table-dark-card thead th,
+    .table-dark-card td {
+        padding: 8px 6px;
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 768px) {
+    .card-header {
+        padding: 0.75rem 1rem;
+    }
+}
+
+/* Ensure the table appears directly on screen and alongside sidebar */
+.content-page {
+    margin-left: 250px !important; /* Match sidebar width */
+    padding: 0 !important;
+    width: calc(100% - 250px) !important; /* Account for sidebar width */
+    max-width: calc(100% - 250px) !important;
+    position: relative;
+    z-index: 5;
+}
+
+/* Make sure the wrapper doesn't constrain the table */
+.wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Remove any default container padding */
+.container, .container-fluid {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+/* Adjust table positioning to appear directly on screen */
+#customers-table_wrapper {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+}
+
+/* Adjust filter section to take full width */
+.filter-container {
+    margin: 0 !important;
+    width: 100% !important;
+}
+
+/* Adjust action toolbar to take full width */
+.actions-dtble {
+    margin: 0 !important;
+    width: 100% !important;
+}
+
+/* Adjust pagination to take full width */
+.dataTables_wrapper .row:last-child {
+    margin: 0 !important;
+    width: 100% !important;
+}
+
+/* Ensure proper positioning alongside sidebar */
+@media (min-width: 992px) {
+    .content-page {
+        margin-left: 250px !important;
+        width: calc(100% - 250px) !important;
+    }
+}
+
+@media (max-width: 991px) {
+    .content-page {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+}
+
+

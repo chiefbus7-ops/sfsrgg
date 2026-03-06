@@ -1,4 +1,5 @@
 using System;
+using Newtonsoft.Json;
 
 namespace Inspinia.Models
 {
@@ -11,5 +12,8 @@ namespace Inspinia.Models
         public DateTime ScheduleDate { get; set; }
         public int Status { get; set; }
         public string Notes { get; set; }
+        
+        [JsonProperty("whatsapp")]
+        public string Whatsapp { get; set; }
     }
 }

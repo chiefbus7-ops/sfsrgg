@@ -65,8 +65,9 @@
             }
 
             .menu-text {
-                text-overflow: ellipsis;
-                overflow: hidden;
+                /* Removed text truncation to show full text */
+                white-space: normal;
+                word-wrap: break-word;
             }
 
             .badge {
@@ -263,9 +264,23 @@ html[data-sidenav-size="condensed"] {
                     }
 
                     .menu-icon {
-                        display: flex;
+                        display: flex !important;
                         justify-content: center;
+                        align-items: center;
                         min-width: calc($sidenav-width-sm - calc($sidenav-item-padding-y * 2));
+                        opacity: 1 !important;
+                        visibility: visible !important;
+                        
+                        i {
+                            opacity: 1 !important;
+                            visibility: visible !important;
+                            color: inherit !important;
+                        }
+                        
+                        svg {
+                            opacity: 1 !important;
+                            visibility: visible !important;
+                        }
                     }
                 }
 
@@ -359,6 +374,33 @@ html[data-sidenav-size="condensed"] {
 
                     &[data-bs-toggle="collapse"] {
                         border-end-end-radius: 0;
+                    }
+                    
+                    .menu-icon {
+                        opacity: 1 !important;
+                        visibility: visible !important;
+                        
+                        i {
+                            opacity: 1 !important;
+                            visibility: visible !important;
+                            color: inherit !important;
+                        }
+                    }
+                }
+            }
+            
+            // إصلاح للعناصر النشطة
+            >.side-nav-item.active {
+                >.side-nav-link {
+                    .menu-icon {
+                        opacity: 1 !important;
+                        visibility: visible !important;
+                        
+                        i {
+                            opacity: 1 !important;
+                            visibility: visible !important;
+                            color: inherit !important;
+                        }
                     }
                 }
             }

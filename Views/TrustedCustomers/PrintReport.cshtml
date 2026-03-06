@@ -1,0 +1,195 @@
+@model ASP.Net_Core_MVC.Full.Models.TrustedCustomersPrintReportVm
+@{
+    Layout = null;
+    var now = Model.PrintedAt.ToString("HH:mm:ss , dd/MM/yyyy");
+}
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>كشف العملاء والوكلاء</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    :root{
+      --hdr-bg: #d9eaf9;
+      --grid:   #cfe0f1;
+      --row-alt:#f2f2f2;
+      --text:   #111;
+    }
+    * { box-sizing: border-box; }
+    body{
+      margin:0;
+      background:#fff;
+      color:var(--text);
+      font-family: Tahoma, Arial, sans-serif;
+      direction: rtl;
+    }
+    .report-page{
+      width: 100%;
+      padding: 8px 10px 14px;
+    }
+    .top-logo{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      padding-top: 6px;
+      padding-bottom: 6px;
+    }
+    .top-logo .logo-box{
+      width: 110px;
+      height: 110px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .top-logo img{
+      max-width: 110px;
+      max-height: 110px;
+      object-fit: contain;
+      display:block;
+    }
+    .top-rule{
+      border-top: 2px solid #000;
+      margin: 4px 0 6px;
+    }
+    .top-time{
+      text-align:center;
+      font-weight: 700;
+      font-size: 16px;
+      margin: 0 0 6px;
+    }
+    table.report{
+      width:100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+      font-size: 12px;
+    }
+    table.report thead th{
+      background: var(--hdr-bg);
+      border: 1px solid var(--grid);
+      padding: 6px 6px;
+      text-align: center;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+    table.report tbody td{
+      border: 1px solid #e2ecf6;
+      padding: 6px 6px;
+      text-align: center;
+      vertical-align: middle;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    table.report tbody tr:nth-child(even){
+      background: var(--row-alt);
+    }
+    .t-right{ text-align:right !important; }
+    .t-left{ text-align:left !important; }
+    .c-id{ width: 60px; }
+    .c-name{ width: 150px; }
+    .c-store{ width: 130px; }
+    .c-phone{ width: 130px; }
+    .c-address{ width: 130px; }
+    .c-status{ width: 80px; }
+    /* Removed unused columns widths */
+    .c-agent{ width: 130px; }
+    .c-balance{ width: 90px; }
+    .c-connected{ width: 70px; }
+    .c-currency{ width: 90px; }
+    @@page { size: A4 landscape; margin: 10mm; }
+    @@media print{
+      .no-print{ display:none !important; }
+      a{ text-decoration:none; color:inherit; }
+    }
+    .print-actions{
+      display:flex; gap:8px; justify-content:flex-start; margin-bottom:10px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="report-page">
+
+    <div class="print-actions no-print">
+      <button class="btn btn-primary btn-sm" onclick="window.print()">طباعة</button>
+      <button class="btn btn-secondary btn-sm" onclick="window.close()">إغلاق</button>
+    </div>
+
+    <div class="top-logo">
+      <div class="logo-box">
+        <img src="~/images/logo.png" alt="Logo">
+      </div>
+    </div>
+    <div class="top-rule"></div>
+    <div class="top-time">الوقت: @now</div>
+
+    <div class="filters-box mb-3" style="word-break: break-word;">
+      <span><b>فلترة:</b></span>
+      <span>التاريخ: <b>@(Model.Filters.Date ?? "-")</b></span> |
+      <span>الرقم: <b>@(Model.Filters.Number ?? "-")</b></span> |
+      <span>الاسم: <b>@(Model.Filters.Name ?? "-")</b></span> |
+      <span>المحل: <b>@(Model.Filters.Store ?? "-")</b></span> |
+      <span>الهاتف: <b>@(Model.Filters.Phone ?? "-")</b></span> |
+      <span>الحالة: <b>@(Model.Filters.Status ?? "-")</b></span>
+    </div>
+
+    <table class="report">
+      <thead>
+        <tr>
+          <th class="c-id">الرقم</th>
+          <th class="c-name">الاسم</th>
+          <th class="c-store">اسم المحل</th>
+          <th class="c-phone">رقم التلفون</th>
+          <th class="c-address">العنوان</th>
+          <th class="c-status">الحالة</th>
+          <!-- Removed unused columns -->
+          <th class="c-agent">الوكيل</th>
+          <th class="c-balance">الرصيد</th>
+          <th class="c-connected">متصل؟</th>
+          <th class="c-currency">عملة الحساب</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (Model.Rows != null && Model.Rows.Count > 0)
+        {
+          foreach (var r in Model.Rows)
+          {
+            var phoneDigits = new string((r.Phone ?? "").Where(char.IsDigit).ToArray());
+            <tr>
+              <td class="c-id">@(!string.IsNullOrEmpty(r.Number) ? r.Number : r.Id.ToString())</td>
+              <td class="c-name t-right">@r.Name</td>
+              <td class="c-store t-right">@r.StoreName</td>
+              <td class="c-phone">
+                <div style="font-weight:700;">@phoneDigits</div>
+              </td>
+              <td class="c-address t-right">@r.Address</td>
+              <td class="c-status">@r.Status</td>
+              <!-- Removed unused columns data -->
+              <td class="c-agent t-right">@r.AgentName</td>
+              <td class="c-balance">@r.Balance</td>
+              <td class="c-connected">@(r.Connected ? "نعم" : "لا")</td>
+              <td class="c-currency">@r.Currency</td>
+            </tr>
+          }
+        }
+        else
+        {
+          <tr>
+            <td colspan="10" class="text-muted" style="padding:14px;">لا توجد بيانات مطابقة للفلترة</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+  </div>
+    <script>
+        window.onload = function() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+@model ASP.Net_Core_MVC.Full.Models.TrustedCustomerCreateVm
+
+<div class="modal fade app-modal" id="trustedCustomerAddModal" 
+     tabindex="-1" 
+     aria-hidden="true" 
+     data-bs-backdrop="static" 
+     data-bs-keyboard="false">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+
+            <!-- Header -->
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    @(Model.Id > 0 ? "تعديل عميل موثق" : "إضافة عميل موثق")
+                </h5>
+                <button type="button" 
+                        class="btn-close ms-auto" 
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+
+                <form id="trustedCustomerForm" method="post" enctype="multipart/form-data">
+                    <input type="hidden" asp-for="Id" />
+                    @Html.AntiForgeryToken()
+
+                    <!-- العميل -->
+                    <div class="mb-3">
+                        <label class="mlabel" asp-for="CustomerId">العميل <span class="msr">*</span></label>
+                        <select class="selectpicker form-control" 
+                                asp-for="CustomerId"
+                                data-live-search="true" 
+                                title="اختر العميل">
+                            <option value="">اختر العميل</option>
+                            @if (ViewBag.Customers != null)
+                            {
+                                foreach (var c in (List<ASP.Net_Core_MVC.Full.Models.TrustedCustomerRowVm>)ViewBag.Customers)
+                                {
+                                    <option value="@c.Id" selected="@(Model.CustomerId == c.Id ? "selected" : null)">
+                                        @c.Id / @c.Name @(string.IsNullOrWhiteSpace(c.StoreName) ? "" : $" - {c.StoreName}")
+                                    </option>
+                                }
+                            }
+                        </select>
+                        <span asp-validation-for="CustomerId" class="text-danger"></span>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="mlabel" asp-for="RegNo">رقم البطاقة <span class="msr">*</span></label>
+                            <input type="text" asp-for="RegNo" class="form-control">
+                            <span asp-validation-for="RegNo" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="mlabel" asp-for="RegType">نوع البطاقة <span class="msr">*</span></label>
+                            <input type="text" asp-for="RegType" class="form-control">
+                            <span asp-validation-for="RegType" class="text-danger"></span>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="mlabel" asp-for="RegDate">تاريخ الإصدار</label>
+                            <input type="text" asp-for="RegDate" class="form-control datePicker">
+                        </div>
+
+                        <div class="col-md-6 mb-3">
+                            <label class="mlabel" asp-for="RegPlace">محل الإصدار</label>
+                            <input type="text" asp-for="RegPlace" class="form-control">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="mlabel" asp-for="BirthDate">تاريخ الميلاد</label>
+                        <input type="text" asp-for="BirthDate" class="form-control datePicker">
+                    </div>
+
+                    <!-- صور -->
+                    <div class="mb-3">
+                        <label class="mlabel">الصورة الأمامية للبطاقة</label>
+                        <input type="file" class="form-control" name="pic_front" accept="image/png,image/jpeg">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="mlabel">الصورة الخلفية للبطاقة</label>
+                        <input type="file" class="form-control" name="pic_back" accept="image/png,image/jpeg">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="mlabel">صورة سيلفي مع البطاقة</label>
+                        <input type="file" class="form-control" name="pic_selfie" accept="image/png,image/jpeg">
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer">
+                <button class="btn btn-success" 
+                        id="saveTrustedCustomerBtn">
+                    حفظ
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

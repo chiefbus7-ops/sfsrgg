@@ -18,8 +18,6 @@
 
     <!-- UI Polish CSS -->
     <link href="~/css/ui-polish.css" rel="stylesheet" type="text/css">
-    
-    <!-- Voucher Modal CSS -->
     <link href="~/css/voucher-modal.css" rel="stylesheet" type="text/css">
     
     <style>
@@ -446,19 +444,6 @@
             overflow: visible !important;
         }
         
-        /* Style for readonly input fields in view modal */
-        #viewCategoryModal .form-control[readonly] {
-            background-color: #f8f9fa;
-            border-color: #e9ecef;
-            color: #495057;
-            opacity: 1;
-        }
-        
-        [data-bs-theme="dark"] #viewCategoryModal .form-control[readonly] {
-            background-color: #272832;
-            border-color: #293036;
-            color: #aab8c5;
-        }
         
         /* Style for checkboxes in table */
         .table th input[type="checkbox"],
@@ -725,7 +710,6 @@
             <table id="categoriesTable" class="table table-striped table-bordered dt-responsive nowrap w-100">
                 <thead>
                     <tr>
-                        <th style="width: 30px;"><input type="checkbox" id="selectAllCheckbox"></th>
                         <th>الرقم</th>
                         <th>المجموعة</th>
                         <th>الخدمة</th>

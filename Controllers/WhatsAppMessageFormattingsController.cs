@@ -1,59 +1,104 @@
 using Microsoft.AspNetCore.Mvc;
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Inspinia.Models;
 using Microsoft.AspNetCore.Authorization;
+using Glory77.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace Inspinia.Controllers
 {
     [Authorize]
     public class WhatsAppMessageFormattingsController : Controller
     {
-        // GET: WhatsAppMessageFormattings
-        public IActionResult Index()
+        private readonly ApplicationDbContext _db;
+        public WhatsAppMessageFormattingsController(ApplicationDbContext db)
         {
-            // Create sample data for demonstration
+            _db = db;
+        }
+
+        // GET: WhatsAppMessageFormattings
+        public async Task<IActionResult> Index()
+        {
+            var items = await _db.WhatsAppMessageFormattings
+                .OrderByDescending(x => x.UpdateDate)
+                .Take(500)
+                .ToListAsync();
             var viewModel = new WhatsAppMessageFormattingsIndexVm
             {
-                WhatsAppMessageFormattings = new List<WhatsAppMessageFormatting>
-                {
-                    new WhatsAppMessageFormatting
-                    {
-                        Id = 1,
-                        MessageTitle = "رسالة ترحيب واتساب",
-                        MessageContent = "مرحباً بك في نظام واتساب لدينا",
-                        MessageType = "ترحيب",
-                        CreateDate = DateTime.Now.AddDays(-30),
-                        UpdateDate = DateTime.Now.AddDays(-30),
-                        Status = 1,
-                        Notes = "رسالة ترحيب أساسية لواتساب"
-                    },
-                    new WhatsAppMessageFormatting
-                    {
-                        Id = 2,
-                        MessageTitle = "رسالة تنبيه واتساب",
-                        MessageContent = "تنبيه هام: يوجد تحديث في نظام واتساب",
-                        MessageType = "تنبيه",
-                        CreateDate = DateTime.Now.AddDays(-29),
-                        UpdateDate = DateTime.Now.AddDays(-29),
-                        Status = 1,
-                        Notes = "للاستخدام عند التحديثات في واتساب"
-                    },
-                    new WhatsAppMessageFormatting
-                    {
-                        Id = 3,
-                        MessageTitle = "رسالة إشعار واتساب",
-                        MessageContent = "تم إتمام العملية بنجاح في واتساب",
-                        MessageType = "إشعار",
-                        CreateDate = DateTime.Now.AddDays(-28),
-                        UpdateDate = DateTime.Now.AddDays(-28),
-                        Status = 1,
-                        Notes = "للإشعارات العامة في واتساب"
-                    }
-                }
+                WhatsAppMessageFormattings = items
             };
-
             return View(viewModel);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> List()
+        {
+            var items = await _db.WhatsAppMessageFormattings
+                .OrderByDescending(x => x.UpdateDate)
+                .ToListAsync();
+            return Json(items);
+        }
+
+        public class CreateDto
+        {
+            public string waKey { get; set; }
+            public string waTemplate { get; set; }
+            public string Title { get; set; }
+        }
+        public class EditDto
+        {
+            public int Id { get; set; }
+            public string waKey { get; set; }
+            public string waTemplate { get; set; }
+            public string Title { get; set; }
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] CreateDto dto)
+        {
+            if (dto == null || string.IsNullOrWhiteSpace(dto.waKey) || string.IsNullOrWhiteSpace(dto.waTemplate))
+                return BadRequest(new { ok = false, message = "المدخلات غير صالحة" });
+            var now = DateTime.UtcNow;
+            var item = new WhatsAppMessageFormatting
+            {
+                MessageType = dto.waKey?.Trim(),
+                MessageContent = dto.waTemplate?.Trim(),
+                MessageTitle = string.IsNullOrWhiteSpace(dto.Title) ? $"رسالة واتساب - {dto.waKey}" : dto.Title.Trim(),
+                CreateDate = now,
+                UpdateDate = now,
+                Status = 1
+            };
+            _db.WhatsAppMessageFormattings.Add(item);
+            await _db.SaveChangesAsync();
+            return Json(new { ok = true, id = item.Id });
+        }
+
+        [HttpPut]
+        public async Task<IActionResult> Edit([FromBody] EditDto dto)
+        {
+            if (dto == null || dto.Id <= 0 || string.IsNullOrWhiteSpace(dto.waKey) || string.IsNullOrWhiteSpace(dto.waTemplate))
+                return BadRequest(new { ok = false, message = "المدخلات غير صالحة" });
+            var item = await _db.WhatsAppMessageFormattings.FirstOrDefaultAsync(x => x.Id == dto.Id);
+            if (item == null) return NotFound(new { ok = false, message = "غير موجود" });
+            item.MessageType = dto.waKey.Trim();
+            item.MessageContent = dto.waTemplate.Trim();
+            item.MessageTitle = string.IsNullOrWhiteSpace(dto.Title) ? item.MessageTitle : dto.Title.Trim();
+            item.UpdateDate = DateTime.UtcNow;
+            await _db.SaveChangesAsync();
+            return Json(new { ok = true });
+        }
+
+        [HttpDelete]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var item = await _db.WhatsAppMessageFormattings.FirstOrDefaultAsync(x => x.Id == id);
+            if (item == null) return NotFound(new { ok = false, message = "غير موجود" });
+            _db.WhatsAppMessageFormattings.Remove(item);
+            await _db.SaveChangesAsync();
+            return Json(new { ok = true });
         }
     }
 }

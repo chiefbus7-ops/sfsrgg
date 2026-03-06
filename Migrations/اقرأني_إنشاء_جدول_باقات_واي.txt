@@ -1,0 +1,19 @@
+خطأ: relation "baqat_wifi" does not exist
+==========================================
+
+السبب: جدول baqat_wifi غير موجود في قاعدة البيانات.
+
+الحل: تشغيل سكربت SQL لإنشاء الجدول يدوياً.
+
+الخطوات:
+---------
+1. افتح برنامج الاتصال بـ PostgreSQL (pgAdmin أو DBeaver أو أي عميل آخر).
+2. اتصل بقاعدة البيانات: glory77_dev (المنفذ 5433 حسب appsettings.json).
+3. افتح ملف: Migrations\create_baqat_wifi.sql
+4. نفّذ محتوى الملف (Execute / Run).
+
+أو من سطر الأوامر إذا كان psql مثبتاً:
+   set PGPASSWORD=كلمة_المرور
+   psql -h localhost -p 5433 -U postgres -d glory77_dev -f Migrations\create_baqat_wifi.sql
+
+بعد التنفيذ: أعد تحميل صفحة "باقات واي" في المتصفح.

@@ -1,1048 +1,1630 @@
-@using System.Globalization
-@model ASP.Net_Core_MVC.Full.Models.AccountTreeIndexVm
-
 @{
-    ViewData["Title"] = "شجرة الحسابات";
-    ViewData["Direction"] = "rtl";
+    ViewBag.Title = "شجرة الحسابات";
+    ViewBag.SubTitle = "الحسابات";
 }
 
 @section styles
 {
-    <!-- jstree css -->
-    <link href="~/plugins/jstree/style.min.css" rel="stylesheet" type="text/css">
+    <link href="~/plugins/datatables/fixedHeader.bootstrap5.min.css" rel="stylesheet" type="text/css" />
+    
+    <!-- Bootstrap Select -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css">
+
+    <!-- Datepicker -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css" />
+    
+    <!-- Bootstrap Icons css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="~/css/app-modal.css" rel="stylesheet" type="text/css">
+
+    
+    
+    <!-- Notyf CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.css">
     
     <style>
-        /* Popup menu card styles */
-        #popupMenuModal .card {
-            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-            border: 1px solid rgba(0, 0, 0, 0.125);
-        }
-        
-        #popupMenuModal .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
-        }
-        
-        #popupMenuModal .card i {
-            font-size: 2rem;
-        }
-        
-        #popupMenuModal .card .btn {
-            transition: all 0.2s ease-in-out;
-        }
-        
-        #popupMenuModal .card .btn:hover {
-            transform: scale(1.05);
-        }
-        
-        /* Modal header styling - using project's primary color */
-        .modal-header {
-            background-color: #1ab394; /* Project's primary color */
-            color: white;
-            border-bottom: 1px solid #16987e;
-        }
-        
-        /* Modal title styling */
-        .modal-header .modal-title {
-            font-weight: 500;
-            color: white;
-        }
-        
-        /* Close button styling for modal headers */
-        .modal-header .btn-close {
-            filter: invert(1) grayscale(100%) brightness(200%);
-        }
-        
-        /* Modal footer styling - using a lighter shade */
-        .modal-footer {
-            background-color: #f0f8f8; /* Light teal background */
-            border-top: 1px solid #d1e8e8;
-        }
-        
-        /* Primary buttons in modals */
-        .modal-footer .btn-primary {
-            background-color: #1ab394;
-            border-color: #1ab394;
-        }
-        
-        .modal-footer .btn-primary:hover {
-            background-color: #16987e;
-            border-color: #16987e;
-        }
-        
-        /* View account modal specific styles */
-        #viewAccountModal .form-control-plaintext {
-            background-color: #f8f9fa;
-            border: 1px solid #dee2e6;
-            min-height: 38px;
-            display: flex;
-            align-items: center;
-            font-weight: 500;
-        }
-        
-        /* Dark mode adjustments for view modal */
-        [data-bs-theme="dark"] #viewAccountModal .form-control-plaintext {
-            background-color: #272832;
-            border-color: #293036;
-            color: #aab8c5;
-        }
-        
-        /* Consistent button styling across all modals */
-        .btn-info {
-            background-color: #23c6c8;
-            border-color: #23c6c8;
-        }
-        
-        .btn-info:hover {
-            background-color: #1ea8aa;
-            border-color: #1ea8aa;
-        }
-        
-        /* Dark mode button adjustments */
-        [data-bs-theme="dark"] .btn-info {
-            background-color: #23c6c8;
-            border-color: #23c6c8;
-        }
-        
-        [data-bs-theme="dark"] .btn-info:hover {
-            background-color: #1ea8aa;
-            border-color: #1ea8aa;
-        }
-        
-        /* Tree view container */
-        #account-tree {
-            min-height: 400px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            padding: 10px;
-        }
-        
-        /* تعديل الجدول لإزالة المسافة بين الرأس والمحتوى */
-        .table-bordered thead th {
-            border-bottom-width: 1px;
-        }
-        
-        .table-bordered tbody tr:first-child td {
-            border-top: none;
-        }
-        
-        .table {
-            margin-bottom: 0;
-        }
-        
-        /* Select all checkboxes styling */
-        .form-check-input:checked {
-            background-color: #1ab394;
-            border-color: #1ab394;
-        }
-        
-        /* Alert styling for better visibility */
-        .alert-warning {
-            background-color: #fff3cd;
-            border-color: #ffeaa7;
-            color: #856404;
-        }
-        
-        .alert-danger {
-            background-color: #f8d7da;
-            border-color: #f5c6cb;
-            color: #721c24;
-        }
-        
-        /* Dark mode alert adjustments */
-        [data-bs-theme="dark"] .alert-warning {
-            background-color: #664d03;
-            border-color: #7d5f04;
-            color: #ffecb5;
-        }
-        
-        [data-bs-theme="dark"] .alert-danger {
-            background-color: #721c24;
-            border-color: #842029;
-            color: #f8d7da;
-        }
+    /* ===========================
+       نافذة النظام القديمة (Layout Window)
+       =========================== */
+/*
+    .wrapper-layout {
+        position: fixed;
+        top: 3%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 800px;
+        max-height: 94vh;
+        background: #fff;
+        border: 1px solid #b8c2cc;
+        border-radius: 6px;
+        z-index: 99999;
+        padding: 0;
+        overflow: hidden;
+        box-shadow: 0 0 12px rgba(0,0,0,0.25);
+        display: none;
+    }
+
+    .shapka-layout {
+        background: #f3f6fa;
+        padding: 10px 12px;
+        border-bottom: 1px solid #d5dee6;
+        font-size: 15px;
+        font-weight: bold;
+        color: #333;
+        overflow: hidden;
+    }
+
+    .shapka-layout .closelayout {
+        float: left;
+        cursor: pointer;
+        padding: 4px 10px;
+        background: #e74c3c;
+        color: #fff;
+        font-size: 13px;
+        border-radius: 4px;
+    }
+
+    .shapka-layout .closelayout:hover {
+        background: #c0392b;
+    }
+
+    .form {
+        padding: 15px 18px;
+        max-height: calc(94vh - 55px);
+        overflow-y: auto;
+    }
+*/
+    /* ===========================
+       تنسيقات الحقول الأساسية
+       =========================== */
+
+    .mlabel {
+        display: block;
+        margin: 8px 0 4px;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .msr {
+        color: red;
+        font-weight: bold;
+    }
+
+    .form-group {
+        margin-bottom: 12px;
+    }
+
+    .txt-r {
+        text-align: right;
+    }
+
+    .tmw {
+        width: 100% !important;
+    }
+
+    /* ===========================
+       Account Nature Info
+       =========================== */
+    
+    .account-nature-info {
+        margin-bottom: 8px;
+        font-size: 13px;
+        color: #666;
+    }
+    
+    /* ===========================
+       Radio Label Spacing
+       =========================== */
+       
+    .form-check {
+        margin-bottom: 4px;
+    }
+    
+    .form-check-inline {
+        margin-left: 15px;
+    }
+    
+    /* Custom CSS for table row selection */
+    .table-active {
+        background-color: #e7f1ff !important;
+        cursor: pointer;
+    }
+    
+    /* Table header styling - نفس تخطيط صفحة العملاء الموثوقين */
+    #fixed-header-data th,
+    #fixed-header-data td {
+        text-align: center;
+        vertical-align: middle;
+    }
+    #fixed-header-data thead th {
+        background-color: #1f2937;
+        color: #fff;
+        font-weight: 600;
+        text-align: center;
+        vertical-align: middle;
+        border-bottom: 1px solid #374151;
+        white-space: nowrap;
+    }
+    #filterSection .filter-action-btns .btn { background-color: #ffc107; border-color: #ffc107; color: #000; font-weight: 600; }
+    #filterSection .filter-action-btns .btn:hover { background-color: #e6ac00; border-color: #e6ac00; color: #000; }
+    /* محاذاة أعمدة النص الطويل (اسم الحساب، الحساب الأب) */
+    #fixed-header-data thead th.col-text-start,
+    #fixed-header-data tbody td.col-text-start {
+        text-align: start;
+    }
+    /* عرض الأعمدة - بنفس أسلوب TrustedCustomers */
+    #fixed-header-data th:nth-child(1),
+    #fixed-header-data td:nth-child(1) { width: 60px; }
+    #fixed-header-data th:nth-child(2),
+    #fixed-header-data td:nth-child(2) { width: 90px; }
+    #fixed-header-data th:nth-child(3),
+    #fixed-header-data td:nth-child(3) { min-width: 160px; }
+    #fixed-header-data th:nth-child(4),
+    #fixed-header-data td:nth-child(4) { width: 120px; }
+    #fixed-header-data th:nth-child(5),
+    #fixed-header-data td:nth-child(5) { min-width: 160px; }
+    #fixed-header-data th:nth-child(6),
+    #fixed-header-data td:nth-child(6) { width: 100px; }
+    #fixed-header-data th:nth-child(7),
+    #fixed-header-data td:nth-child(7) { width: 80px; }
+    #fixed-header-data th:nth-child(8),
+    #fixed-header-data td:nth-child(8) { width: 140px; }
+    #fixed-header-data th:nth-child(9),
+    #fixed-header-data td:nth-child(9) { width: 120px; }
+    
+    /* ===============================
+       Unified Dark/Light Theme Support
+       =============================== */
+
+    /* Default Light Mode Styles */
+    :root {
+        --tree-bg: #ffffff;
+        --tree-text: #333333;
+        --tree-border: #cccccc;
+        --tree-hover: #f1f1f1;
+        --tree-active: #e7f1ff;
+        --input-bg: #ffffff;
+        --input-text: #333333;
+        --dropdown-bg: #ffffff;
+        --modal-bg: #ffffff;
+        --modal-text: #333333;
+    }
+
+    /* Dark Mode Overrides (Applied when data-bs-theme is dark OR body has dark-mode class) */
+    [data-bs-theme="dark"], body.dark-mode {
+        --tree-bg: #1c1f26;
+        --tree-text: #ffffff;
+        --tree-border: #444444;
+        --tree-hover: #2a3038;
+        --tree-active: #232733;
+        --input-bg: #232733;
+        --input-text: #ffffff;
+        --dropdown-bg: #1c1f26;
+        --modal-bg: #1c1f26;
+        --modal-text: #ffffff;
+    }
+
+    .tree-dropdown .btn {
+        background-color: var(--input-bg) !important;
+        color: var(--input-text) !important;
+        border: 1px solid var(--tree-border) !important;
+    }
+    .tree-dropdown .dropdown-menu {
+        background-color: var(--dropdown-bg) !important;
+        border: 1px solid var(--tree-border) !important;
+    }
+
+    /* Tree Container */
+    #accountTree, #accountTreeModal {
+        background: var(--tree-bg) !important;
+        color: var(--tree-text) !important;
+        border: 1px solid var(--tree-border);
+    }
+    
+    /* Ensure dropdown menu background in dark mode */
+    [data-bs-theme="dark"] .dropdown-menu {
+        background-color: var(--dropdown-bg) !important;
+        border-color: var(--tree-border) !important;
+    }
+    
+    [data-bs-theme="dark"] .dropdown-item {
+        color: var(--tree-text) !important;
+    }
+    
+    [data-bs-theme="dark"] .dropdown-item:hover {
+        background-color: var(--tree-hover) !important;
+    }
+
+    
+
+    [data-bs-theme="dark"] .btn-close {
+        filter: invert(1) grayscale(100%) brightness(200%);
+    }
+
+    .account-tree-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .account-node .account-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 6px 8px;
+        border-radius: 4px;
+        color: var(--tree-text);
+        background-color: var(--tree-bg);
+    }
+    .account-item:hover {
+        background-color: var(--tree-hover) !important;
+    }
+    .account-node.active .account-item {
+        background-color: var(--tree-active) !important;
+    }
+
+    .account-info {
+        flex-grow: 1;
+        cursor: pointer;
+    }
+    
+    .expand-icon {
+        cursor: pointer;
+        margin-right: 8px;
+        transition: transform 0.3s ease;
+    }
+    
+    .child-accounts {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    
+    /* ===============================
+       FORCE DARK MODE FIX (FINAL)
+       =============================== */
+
+    /* Dropdowns */
+    [data-bs-theme="dark"] .dropdown-menu,
+    [data-bs-theme="dark"] .dropdown-menu.show {
+        background-color: var(--dropdown-bg) !important;
+        color: var(--tree-text) !important;
+        border-color: var(--tree-border) !important;
+    }
+
+    /* Dropdown items */
+    [data-bs-theme="dark"] .dropdown-item {
+        color: var(--tree-text) !important;
+    }
+
+    [data-bs-theme="dark"] .dropdown-item:hover,
+    [data-bs-theme="dark"] .dropdown-item:focus {
+        background-color: var(--tree-hover) !important;
+    }
+
+    /* jsTree container */
+    [data-bs-theme="dark"] .jstree,
+    [data-bs-theme="dark"] .jstree-default {
+        background-color: var(--tree-bg) !important;
+        color: var(--tree-text) !important;
+    }
+
+    /* jsTree nodes */
+    [data-bs-theme="dark"] .jstree-anchor {
+        background-color: transparent !important;
+        color: var(--tree-text) !important;
+    }
+
+    [data-bs-theme="dark"] .jstree-anchor:hover {
+        background-color: var(--tree-hover) !important;
+    }
+
+    /* jsTree selected */
+    [data-bs-theme="dark"] .jstree-clicked {
+        background-color: var(--tree-active) !important;
+    }
+
+    /* accountTreeModal specifically */
+    [data-bs-theme="dark"] #accountTreeModal {
+        background-color: var(--tree-bg) !important;
+    }
+
+    /* Search input */
+    [data-bs-theme="dark"] #treeSearchModal {
+        background-color: var(--input-bg) !important;
+        color: var(--input-text) !important;
+    }
+
+    /* bootstrap-select */
+    [data-bs-theme="dark"] .bootstrap-select .dropdown-menu {
+        background-color: var(--dropdown-bg) !important;
+    }
+
+    [data-bs-theme="dark"] .bootstrap-select .dropdown-item {
+        color: var(--tree-text) !important;
+    }
+
+    [data-bs-theme="dark"] .bootstrap-select .dropdown-item:hover {
+        background-color: var(--tree-hover) !important;
+    }
+
+    /* Fix white cards inside modals */
+    [data-bs-theme="dark"] .modal-body,
+    [data-bs-theme="dark"] .modal-header,
+    [data-bs-theme="dark"] .modal-footer {
+        background-color: var(--modal-bg) !important;
+        color: var(--modal-text) !important;
+    }
+
     </style>
 }
 
-<!-- Filter toggle button -->
-<div class="mb-2">
-    <button id="toggleFilters" type="button" class="btn btn-primary">
-        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
-    </button>
-</div>
+<style>
+#addAccountPopup .modal-header {
+    background-color: #1ab394 !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid #16987e;
+}
+#addAccountPopup .modal-title {
+    color: #ffffff !important;
+}
+#addAccountPopup .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+#accountTreeViewAccountModal .modal-header {
+    background-color: #1ab394 !important;
+    color: #ffffff !important;
+    border-bottom: 1px solid #16987e;
+}
+#accountTreeViewAccountModal .modal-title {
+    color: #ffffff !important;
+}
+#accountTreeViewAccountModal .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+/* النوافذ المنبثقة — عرض نظامي (لا تمتد على كامل الشاشة) */
+#accountTreeViewAccountModal .modal-dialog {
+    max-width: min(720px, calc(100% - 24px)) !important;
+    width: 100% !important;
+    margin: 12px auto;
+}
+#addAccountPopup .modal-dialog {
+    max-width: min(960px, calc(100% - 24px)) !important;
+    width: 100% !important;
+    margin: 12px auto;
+}
+</style>
 
-<!-- Filter section -->
-<div class="card mb-3" id="filterSection" style="display: none;">
-    <div class="card-body p-2">
-        <!-- Filter row -->
-        <div class="row g-2 mb-2">
-            <div class="col">
-                <input type="text" class="form-control form-control-sm" placeholder="اسم الحساب" id="filter-name">
-            </div>
-            <div class="col">
-                <input type="text" class="form-control form-control-sm" placeholder="رقم الهاتف" id="filter-phone">
-            </div>
-            <div class="col">
-                <input type="text" class="form-control form-control-sm" placeholder="الحساب" id="filter-account">
-            </div>
-            <div class="col">
-                <button type="button" class="btn btn-secondary btn-sm" id="resetFilters">إعادة تعيين</button>
-                <button type="button" class="btn btn-primary btn-sm" id="applyFilters">تطبيق</button>
-            </div>
-        </div>
-    </div>
-</div>
+<div id="pageContent" class="container-fluid" style="visibility:hidden;">
 
-<!-- Action buttons -->
-<div class="mb-3">
-    <div class="d-flex gap-2 flex-wrap">
-        <a href="#" class="btn btn-sm btn-outline-danger" title="حذف">
-            <i class="ti ti-trash"></i>
-        </a>
-        <a href="#" class="btn btn-sm btn-outline-success" title="إضافة" data-bs-toggle="modal" data-bs-target="#accountTreeAccountsModal">
-            <i class="ti ti-plus"></i>
-        </a>
-        <a href="#" class="btn btn-sm btn-outline-primary" title="تعديل" id="topEditButton">
-            <i class="ti ti-pencil"></i>
-        </a>
-        <a href="#" class="btn btn-sm btn-outline-info" title="مشاهدة" id="topViewButton">
-            <i class="ti ti-eye"></i>
-        </a>
-        <!-- New Popup Menu Button -->
-        <a href="#" class="btn btn-sm btn-outline-dark" title="قائمة الإجراءات" data-bs-toggle="modal" data-bs-target="#popupMenuModal">
-            <i class="ti ti-menu-2"></i>
-        </a>
-    </div>
-</div>
+    @await Html.PartialAsync("~/Views/Shared/Partials/_PageTitle.cshtml")
 
-<div class="card">
-    <div class="card-header">
-        <div class="d-flex align-items-center">
-            <h5 class="card-title mb-0 fw-bold">@ViewData["Title"]</h5>
-            <div class="me-auto">
-                <!-- Refresh button -->
-                <button type="button" class="btn btn-sm btn-outline-secondary ms-2" id="refreshBtn" title="تحديث">
-                    <i class="ti ti-refresh"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-    <div class="card-body">
-        <div class="table-responsive">
-            <table id="accounts-table" class="table table-striped table-bordered dt-responsive nowrap w-100">
-                <thead>
-                    <tr>
-                        <th class="text-center" width="40px">
-                            <div class="form-check"><input type="checkbox" class="form-check-input" id="selectAll"></div>
-                        </th>
-                        <th>الرقم</th>
-                        <th>اسم الحساب</th>
-                        <th>رقم الحساب</th>
-                        <th>الحساب الاب</th>
-                        <th>نوع الحساب</th>
-                        <th>الجهة</th>
-                        <th>طبيعة الحساب</th>
-                        <th style="width: 100px; text-align: center;">المزيد</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input employee-checkbox" value="1"></div>
-                        </td>
-                        <td>1</td>
-                        <td>ركن الايمن بيلكوم</td>
-                        <td>1001</td>
-                        <td>الأصول</td>
-                        <td>أصول</td>
-                        <td>شركة</td>
-                        <td>مدين</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="ti ti-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="ti ti-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="ti ti-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input employee-checkbox" value="2"></div>
-                        </td>
-                        <td>2</td>
-                        <td>تواصل بيلكوم</td>
-                        <td>1002</td>
-                        <td>الأصول</td>
-                        <td>أصول</td>
-                        <td>شركة</td>
-                        <td>مدين</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="ti ti-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="ti ti-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="ti ti-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input employee-checkbox" value="3"></div>
-                        </td>
-                        <td>3</td>
-                        <td>المجد كاش</td>
-                        <td>1003</td>
-                        <td>الأصول</td>
-                        <td>أصول</td>
-                        <td>شركة</td>
-                        <td>مدين</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="ti ti-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="ti ti-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="ti ti-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input employee-checkbox" value="4"></div>
-                        </td>
-                        <td>4</td>
-                        <td>البياض للاتصالات</td>
-                        <td>1004</td>
-                        <td>الأصول</td>
-                        <td>أصول</td>
-                        <td>شركة</td>
-                        <td>مدين</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="ti ti-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="ti ti-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="ti ti-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input employee-checkbox" value="5"></div>
-                        </td>
-                        <td>5</td>
-                        <td>اتصالاتي</td>
-                        <td>1005</td>
-                        <td>الأصول</td>
-                        <td>أصول</td>
-                        <td>شركة</td>
-                        <td>مدين</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="ti ti-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="ti ti-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="ti ti-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input employee-checkbox" value="6"></div>
-                        </td>
-                        <td>6</td>
-                        <td>صنعاء كاش</td>
-                        <td>1006</td>
-                        <td>الأصول</td>
-                        <td>أصول</td>
-                        <td>شركة</td>
-                        <td>مدين</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="ti ti-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="ti ti-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="ti ti-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input employee-checkbox" value="7"></div>
-                        </td>
-                        <td>7</td>
-                        <td>شخصيه</td>
-                        <td>1007</td>
-                        <td>الأصول</td>
-                        <td>أصول</td>
-                        <td>شخص</td>
-                        <td>مدين</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="ti ti-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="ti ti-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="ti ti-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input employee-checkbox" value="8"></div>
-                        </td>
-                        <td>8</td>
-                        <td>فوارق السداد</td>
-                        <td>1008</td>
-                        <td>الأصول</td>
-                        <td>أصول</td>
-                        <td>شركة</td>
-                        <td>مدين</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="ti ti-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="ti ti-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="ti ti-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header justify-content-between">
+                    <h4 class="card-title"></h4>
+                </div>
 
-<!-- Pagination -->
-<div class="d-flex justify-content-center mt-3">
-    <nav aria-label="Page navigation">
-        <ul class="pagination">
-            <li class="page-item">
-                <a class="page-link" href="#" aria-label="Previous">
-                    <span aria-hidden="true">&laquo;</span>
-                </a>
-            </li>
-            <li class="page-item">
-                <a class="page-link" href="#" aria-label="Previous">
-                    <span aria-hidden="true">‹</span>
-                    <span>السابق</span>
-                </a>
-            </li>
-            <li class="page-item active"><a class="page-link" href="#">1</a></li>
-            <li class="page-item">
-                <a class="page-link" href="#" aria-label="Next">
-                    <span>التالي</span>
-                    <span aria-hidden="true">›</span>
-                </a>
-            </li>
-            <li class="page-item">
-                <a class="page-link" href="#" aria-label="Next">
-                    <span aria-hidden="true">&raquo;</span>
-                </a>
-            </li>
-        </ul>
-    </nav>
-</div>
+                <!-- Filter toggle button -->
+                <div class="mb-2">
+                    <button id="toggleFilters" type="button" class="btn btn-primary">
+                        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
+                    </button>
+                </div>
 
-<!-- New Popup Menu Modal -->
-<div class="modal fade" id="popupMenuModal" tabindex="-1" aria-labelledby="popupMenuModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" style="max-width: 1200px;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="popupMenuModalLabel">قائمة الإجراءات</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <!-- Popup Menu Content -->
-                <div class="container-fluid">
-                    <div class="row">
-                        <div class="col-md-12 mb-3">
-                            <h6 class="text-primary">الإجراءات المتاحة</h6>
-                            <p>اختر الإجراء الذي ترغب في تنفيذه من القائمة التالية:</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Action Buttons Grid -->
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <div class="card h-100">
-                                <div class="card-body text-center">
-                                    <i class="ti ti-user-plus fs-1 text-primary mb-2"></i>
-                                    <h6 class="card-title">إضافة حساب</h6>
-                                    <p class="card-text">إضافة حساب جديد إلى النظام</p>
-                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#accountTreeAccountsModal">
-                                        <i class="ti ti-plus"></i> إضافة
-                                    </button>
-                                </div>
+                <!-- Filter section -->
+                <div class="card mb-3" id="filterSection" style="display: none;">
+                    <div class="card-body p-2">
+                        <!-- Filter row -->
+                        <div class="row g-2 mb-2">
+                            <div class="col">
+                                <input type="text" class="form-control form-control-sm" placeholder="اسم الحساب" id="filter-name">
                             </div>
-                        </div>
-                        
-                        <div class="col-md-4">
-                            <div class="card h-100">
-                                <div class="card-body text-center">
-                                    <i class="ti ti-file-export fs-1 text-success mb-2"></i>
-                                    <h6 class="card-title">تصدير البيانات</h6>
-                                    <p class="card-text">تصدير شجرة الحسابات إلى ملف</p>
-                                    <button type="button" class="btn btn-success">
-                                        <i class="ti ti-download"></i> تصدير
-                                    </button>
-                                </div>
+                            <div class="col">
+                                <input type="text" class="form-control form-control-sm" placeholder="الحساب" id="filter-account">
                             </div>
-                        </div>
-                        
-                        <div class="col-md-4">
-                            <div class="card h-100">
-                                <div class="card-body text-center">
-                                    <i class="ti ti-printer fs-1 text-info mb-2"></i>
-                                    <h6 class="card-title">طباعة التقارير</h6>
-                                    <p class="card-text">طباعة تقارير الحسابات</p>
-                                    <button type="button" class="btn btn-info">
-                                        <i class="ti ti-printer"></i> طباعة
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-4">
-                            <div class="card h-100">
-                                <div class="card-body text-center">
-                                    <i class="ti ti-search fs-1 text-warning mb-2"></i>
-                                    <h6 class="card-title">بحث متقدم</h6>
-                                    <p class="card-text">إجراء بحث متقدم في شجرة الحسابات</p>
-                                    <button type="button" class="btn btn-warning">
-                                        <i class="ti ti-filter"></i> بحث
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-4">
-                            <div class="card h-100">
-                                <div class="card-body text-center">
-                                    <i class="ti ti-settings fs-1 text-secondary mb-2"></i>
-                                    <h6 class="card-title">إعدادات النظام</h6>
-                                    <p class="card-text">ضبط إعدادات شجرة الحسابات</p>
-                                    <button type="button" class="btn btn-secondary">
-                                        <i class="ti ti-settings"></i> إعدادات
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-4">
-                            <div class="card h-100">
-                                <div class="card-body text-center">
-                                    <i class="ti ti-help fs-1 text-danger mb-2"></i>
-                                    <h6 class="card-title">المساعدة</h6>
-                                    <p class="card-text">عرض دليل المستخدم ومساعدة النظام</p>
-                                    <button type="button" class="btn btn-danger">
-                                        <i class="ti ti-help"></i> مساعدة
-                                    </button>
-                                </div>
+                            <div class="col-auto d-flex flex-wrap gap-1 filter-action-btns">
+                                <button type="button" class="btn btn-secondary btn-sm" id="resetFilters">
+                                    <i class="ti ti-rotate-2 me-1"></i> إعادة تعيين
+                                </button>
+                                <button type="button" class="btn btn-primary btn-sm" id="applyFilters">
+                                    <i class="ti ti-filter me-1"></i> تطبيق
+                                </button>
+                                <button type="button" class="btn btn-outline-info btn-sm" id="printTable">
+                                    <i class="ti ti-printer me-1"></i> طباعة
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="selectColumns">
+                                    <i class="ti ti-layout-columns me-1"></i> تحديد الحقول
+                                </button>
+                                <button type="button" class="btn btn-outline-success btn-sm" id="exportExcel">
+                                    <i class="ti ti-file-spreadsheet me-1"></i> تصدير Excel
+                                </button>
                             </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
-            </div>
+
+                <!-- شريط الأيقونات -->
+                <div class="icon-toolbar d-flex flex-wrap gap-2 p-2 border rounded bg-light shadow-sm">
+                  <button class="btn btn-danger btn-sm" title="حذف" id="deleteAccountBtn">
+                    <i class="fa fa-trash"></i>
+                  </button>
+
+                  <button class="btn btn-success btn-sm" title="اضافة" id="addAccountBtn">
+                    <i class="fa fa-circle-plus"></i>
+                  </button>
+
+                  <button class="btn btn-warning btn-sm" title="تعديل" id="editAccountBtn">
+                    <i class="fa fa-edit"></i>
+                  </button>
+
+                  <button class="btn btn-primary btn-sm" title="مشاهدة" id="viewAccountBtn">
+                    <i class="fa fa-eye"></i>
+                  </button>
+                </div>
+
+                <div class="card-body">
+                    <table id="fixed-header-data" class="table table-striped dt-responsive align-middle mb-0 table-condensed">
+                        <thead class="thead-sm text-uppercase fs-xxs">
+                            <tr>
+                                <th class="text-center">
+                                    <div class="form-check d-flex justify-content-center mb-0">
+                                        <input type="checkbox" class="form-check-input" id="selectAllAccounts" title="تحديد الكل">
+                                        <label class="form-check-label" for="selectAllAccounts">&nbsp;</label>
+                                    </div>
+                                </th>
+                                <th class="text-center">الرقم</th>
+                                <th class="col-text-start">اسم الحساب</th>
+                                <th class="text-center">رقم الحساب</th>
+                                <th class="col-text-start">الحساب الاب</th>
+                                <th class="text-center">نوع الحساب</th>
+                                <th class="text-center">الجهة</th>
+                                <th class="text-center">طبيعة الحساب</th>
+                                <th class="text-center">المزيد</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accountTreeBody"></tbody>
+                    </table>
+                </div> <!-- end card-body-->
+            </div> <!-- end card-->
         </div>
     </div>
+
 </div>
 
-<!-- Modal for Editing Account -->
-<div class="modal fade" id="accountTreeEditAccountModal" tabindex="-1" aria-labelledby="accountTreeEditAccountModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
+<!-- View Account Modal -->
+<div class="modal fade app-modal modal-mdx" id="accountTreeViewAccountModal" tabindex="-1" aria-labelledby="accountTreeViewAccountModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <h5 class="modal-title" id="accountTreeViewAccountModalLabel">عرض بيانات الحساب</h5>
+        <button type="button" class="btn-close m-0" data-bs-dismiss="modal" aria-label="Close" style="margin-right: auto !important; margin-left: 0 !important;"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <!-- Account Name -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">اسم الحساب:</label>
+            <p id="accountTreeViewAccountName" class="form-control-plaintext">-</p>
+          </div>
+          
+          <!-- Account Number -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">رقم الحساب:</label>
+            <p id="accountTreeViewAccountCode" class="form-control-plaintext">-</p>
+          </div>
+        </div>
+        
+        <div class="row">
+          <!-- Parent Account -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">الحساب الأب:</label>
+            <p id="accountTreeViewParentAccount" class="form-control-plaintext">-</p>
+          </div>
+          
+          <!-- Account Type -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">نوع الحساب:</label>
+            <p id="accountTreeViewAccountType" class="form-control-plaintext">-</p>
+          </div>
+        </div>
+        
+        <div class="row">
+          <!-- Account Side -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">الجهة:</label>
+            <p id="accountTreeViewAccountSide" class="form-control-plaintext">-</p>
+          </div>
+          
+          <!-- Account Nature -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">طبيعة الحساب:</label>
+            <p id="accountTreeViewAccountNature" class="form-control-plaintext">-</p>
+          </div>
+        </div>
+        
+        <div class="row">
+          <!-- Group -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">المجموعة:</label>
+            <p id="accountTreeViewGroup" class="form-control-plaintext">-</p>
+          </div>
+          
+          <!-- Employee -->
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">الموظف:</label>
+            <p id="accountTreeViewEmployee" class="form-control-plaintext">-</p>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="accountTreePrintAccountBtn">طباعة</button>
+        <button type="button" class="btn btn-warning" id="accountTreeEditFromViewBtn">تعديل</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Add Account Popup Window -->
+<div class="modal fade app-modal modal-lgx" id="addAccountPopup" tabindex="-1" aria-labelledby="addAccountPopupLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="accountTreeEditAccountModalLabel">تعديل بيانات الحساب</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            <div class="modal-header d-flex justify-content-between align-items-center">
+                <h5 class="modal-title" id="addAccountPopupLabel">إضافة حساب جديد</h5>
+                <button type="button" class="btn-close m-0" data-bs-dismiss="modal" aria-label="Close" style="margin-right: auto !important; margin-left: 0 !important;"></button>
             </div>
             <div class="modal-body">
-                <!-- Form Fields -->
-                <form id="editAccountForm" method="post">
-                    <input type="hidden" id="accountTreeEditAccountId" name="accountId">
+                <iframe name="upload_iframe" id="upload_iframe" style="display:none;"></iframe>
+                <form action="" method="post" id="formadd" name="formadd" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+                    <!-- Hidden fields for mode and ID -->
+                    <input type="hidden" id="accountMode" value="add">
+                    <input type="hidden" id="accountId" value="">
+                    <input type="hidden" name="idget" value="">
                     
-                    <!-- اسم المصدر الحسابي -->
-                    <div class="mb-3">
-                        <label class="form-label">اسم المصدر الحسابي <span class="text-danger">*</span></label>
-                        <input type="text" class="form-control" id="accountTreeEditAccountName" name="accountName" required>
-                    </div>
-
-                    <!-- رقم الحساب -->
-                    <div class="mb-3">
-                        <label class="form-label">رقم الحساب (اختياري)</label>
-                        <input type="text" class="form-control" id="accountTreeEditAccountCode" name="accountCode">
-                        <div class="alert alert-light border p-2">
-                            <strong>ملاحظة:</strong> للحسابات التالية، حط الرقم الموضح (1101- عمولات الإدارة من مبيعات كروت الوايرلس، 1102- عمولات الإدارة من مبيعات التاجر، 11001 - حساب الكريمي، 11055 - حساب التأمينات بواسطة روبوت (تغذية المزودين)، 1108 - عمولات الإدارة من مبيعات الكهرباء، 10001 - حساب العملاء والوكلاء الأب، 10002 - حساب المزودين | الموردين الأب، 12003 - حساب الأب الإيرادات (مهم لتقرير الأرباح والخسائر)، 12004 - حساب الأب المصروفات (مهم لتقرير الأرباح والخسائر)، 41120 - حساب فوارق السداد (يضاف في قسم الإيرادات)، 41121 - حساب فوارق السداد الشمال والجنوب)
+                    <div class="row">
+                        <!-- Account Name -->
+                        <div class="col-md-6 mb-3">
+                            <label for="sourcename" class="form-label">اسم المصدر الحسابي<span class="text-danger">*</span></label>
+                            <input type="text" id="sourcename" name="sourcename" class="form-control" required>
+                        </div>
+                        
+                        <!-- Account Number -->
+                        <div class="col-md-6 mb-3">
+                            <label for="sourceaccount" class="form-label">رقم الحساب (اختياري)</label>
+                            <input type="text" id="sourceaccount" name="sourceaccount" class="form-control">
                         </div>
                     </div>
-
-                    <!-- الحساب الأب -->
-                    <div class="mb-3">
-                        <label class="form-label">الحساب الاب <span class="text-danger">*</span></label>
-                        <select class="form-select" id="accountTreeEditParentAccount" name="parentAccount">
-                            <option value="" selected>اختر حساب الأب</option>
-                            <option value="1">الأصول</option>
-                            <option value="2">الخصوم</option>
-                            <option value="3">حقوق الملكية</option>
-                        </select>
+                    
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <div class="alert alert-warning">
+                                ملاحظة: للحسابات التالية، حط الرقم الموضح 
+                                (1101- عمولات الإدارة من مبيعات كروت الوايرليس، 
+                                1102- عمولات الإدارة من مبيعات التاجر, 
+                                11001 - حساب الكريمي, 
+                                11055 - حساب التأمينات بواسطة روبوت (تغذية المزودين) , 
+                                1108 - عمولات� الإدارة من تسديد فواتير الكهرباء, 
+                                10001 - حساب العملاء والوكلاء الاب, 
+                                10002 - حساب المزودين | الموردين الاب, 
+                                12003 - حساب الاب الايرادات (مهم لتقرير الارباح والخسائر)، 
+                                12004 - حساب الاب المصروفات (مهم لتقرير الارباح والخسائر), 
+                                41120 - حساب فوارق السداد ( يضاف في قسم الايرادات) , 
+                                41121 - حساب فوارق السداد الشمال والجنوب)
+                            </div>
+                        </div>
                     </div>
-
-                    <!-- جهة الحساب -->
-                    <div class="mb-3">
-                        <label class="form-label">حدد جهة الحساب <span class="text-danger">*</span></label>
-                        <div>
+                    
+                    <div class="row">
+                        <!-- Parent Account -->
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">الحساب الأب <span class="text-danger">*</span></label>
+                            <input type="hidden" id="parentAccountId" name="ParentId" value="">
+                            <div id="parentAccountDropdown"></div>
+                        </div>
+                        
+                        <!-- Account Side -->
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">حدد جهة الحساب <span class="text-danger">*</span></label>
                             <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" name="side" id="accountTreeEditSideNorth" value="north">
-                                <label class="form-check-label" for="accountTreeEditSideNorth">شمال</label>
+                                <input class="form-check-input" type="radio" name="isyoug" id="sideNorth" value="0">
+                                <label class="form-check-label" for="sideNorth">شمال</label>
                             </div>
                             <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" name="side" id="accountTreeEditSideSouth" value="south">
-                                <label class="form-check-label" for="accountTreeEditSideSouth">جنوب</label>
+                                <input class="form-check-input" type="radio" name="isyoug" id="sideSouth" value="1">
+                                <label class="form-check-label" for="sideSouth">جنوب</label>
                             </div>
                             <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="radio" name="side" id="accountTreeEditSideNone" value="none" checked>
-                                <label class="form-check-label" for="accountTreeEditSideNone">بدون</label>
+                                <input class="form-check-input" type="radio" name="isyoug" id="sideNone" value="" checked>
+                                <label class="form-check-label" for="sideNone">بدون</label>
                             </div>
                         </div>
                     </div>
-
-                    <!-- المجموعة -->
-                    <div class="mb-3">
-                        <label class="form-label">اختر المجموعة (اختياري)</label>
-                        <select class="form-select" id="accountTreeEditGroup" name="group">
-                            <option selected>اختر المجموعة</option>
-                        </select>
-                    </div>
-
-                    <!-- الموظف -->
-                    <div class="mb-3">
-                        <label class="form-label">الموظف (اختياري)</label>
-                        <select class="form-select" id="accountTreeEditEmployee" name="employee">
-                            <option selected>اختر الموظف</option>
-                        </select>
-                        <div class="alert alert-light border p-2">
-                            ملاحظة: اختيارك موظف للحساب يعني ذلك انه فقط من يستطيع التعامل مع الحساب بالإضافة للمدير
+                    
+                    <div class="row">
+                        <!-- Group Selection -->
+                        <div class="col-md-6 mb-3">
+                            <label for="groupid" class="form-label">اختر المجموعة (اختياري)</label>
+                            <select name="groupid" id="groupid" class="selectpicker form-control" data-live-search="true" data-size="8" title="اختر المجموعة">
+                                <option value="">اختر المجموعة</option>
+                                <option value="0">بدون مجموعة</option>
+                                <option value="29">عميل مميز</option>
+                                <option value="32">الوكيل المميز</option>
+                                <option value="35">الوكلاء والتطبيقات</option>
+                                <option value="36">التطبيقات الام</option>
+                                <option value="37">اضافه 1</option>
+                                <option value="38">اضافه 2</option>
+                                <option value="39">اضافه النت</option>
+                                <option value="40">جراند كول تيليكم</option>
+                                <option value="41">يمن مبايل صنعاء كاش</option>
+                                <option value="42">المجد تيليكم</option>
+                                <option value="43">كو ماكس</option>
+                                <option value="44">تساهيل</option>
+                                <option value="45">المحلات</option>
+                                <option value="46">الامين تيليكم</option>
+                                <option value="47">اضافة النت الثابت وفور جي</option>
+                                <option value="48">سباء فون و يو و النت وفور جي</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Employee Selection -->
+                        <div class="col-md-6 mb-3">
+                            <label for="adminid" class="form-label">الموظف (اختياري)</label>
+                            <select name="adminid" id="adminid" class="selectpicker form-control" data-live-search="true" data-size="8" title="اختر الموظف">
+                                <option value="">اختر الموظف</option>
+                                <option value="0">بدون موظف</option>
+                                <option value="123">المدير</option>
+                                <option value="124">محمد عبدالرحمن يحيى الوشلي</option>
+                                <option value="125">جراندكول</option>
+                                <option value="126">صنعاء كاش</option>
+                                <option value="127">اتصالاتي</option>
+                                <option value="128">المياس الاتصالات</option>
+                                <option value="129">المجد كاش</option>
+                                <option value="130">توايس تيليكوم</option>
+                                <option value="131">ركن الامين تيليكوم</option>
+                                <option value="132">مازن الوشلي</option>
+                            </select>
                         </div>
                     </div>
-
-                    <!-- نوع الحساب -->
-                    <div class="mb-3">
-                        <label class="form-label">نوع الحساب <span class="text-danger">*</span></label>
-                        <div class="alert alert-light border p-2">
-                            (الحساب الرئيسي لا يمكن اختياره في السندات المالية، ويبقى حساب تصنيف أب يتأثر بالحسابات التابعة له. 
-                            الحساب الفرعي لا يمكن تتفرع منه حسابات أخرى فقط من الحساب الرئيسي يمكن تفرع حسابات أخرى)
-                        </div>
-                        <div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="accountType" id="accountTreeEditAccountTypeMain" value="main">
-                                <label class="form-check-label" for="accountTreeEditAccountTypeMain">حساب رئيسي</label>
-                            </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="accountType" id="accountTreeEditAccountTypeSub" value="sub" checked>
-                                <label class="form-check-label" for="accountTreeEditAccountTypeSub">حساب فرعي</label>
-                            </div>
+                    
+                    <div class="row">
+                        <div class="col-md-12 mb-3">
+                            <div class="alert alert-info">ملاحظة: اختيارك موظف للحساب يعني ذلك أنه فقط من يستطيع التعامل مع الحساب بالاضافة للمدير</div>
                         </div>
                     </div>
-
-                    <!-- طبيعة الحساب -->
-                    <div class="mb-3">
-                        <label class="form-label">طبيعة الحساب <span class="text-danger">*</span></label>
-                        <div class="alert alert-light border p-2">
-                            عند الاقفال السنوي، سيتم نقل ارصدة حسابات الميزانية العمومية، ولا يتم نقل ارصدة حسابات الارباح والخسائر
-                        </div>
-                        <div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="nature" id="accountTreeEditNatureBalance" value="balance" checked>
-                                <label class="form-check-label" for="accountTreeEditNatureBalance">ميزانية عمومية</label>
+                    
+                    <div class="row">
+                        <!-- Account Type -->
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">نوع الحساب <span class="text-danger">*</span></label>
+                            <div class="form-text">الحساب الرئيسي لا يمكن اختياره في السندات المالية. ويبقا حساب تصنيف اب يتاثر بالحسابات التابعه له. الحساب الفرعي لا يمكن تتفرع منه حسابات اخرى فقط من الحساب الرئيسي يمكن تفرع حسابات اخرى</div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="stype" id="accountTypeMain" value="1">
+                                <label class="form-check-label" for="accountTypeMain"> حساب رئيسي</label>
                             </div>
-                            <div class="form-check">
-                                <input class="form-check-input" type="radio" name="nature" id="accountTreeEditNatureIncome" value="income">
-                                <label class="form-check-label" for="accountTreeEditNatureIncome">أرباح وخسائر</label>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="stype" id="accountTypeSub" value="0" checked>
+                                <label class="form-check-label" for="accountTypeSub"> حساب فرعي</label>
+                            </div>
+                        </div>
+                        
+                        <!-- Account Nature -->
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">طبيعة الحساب <span class="text-danger">*</span></label>
+                            <div class="form-text">عند الاقفال السنوي، سيتم نقل ارصدة حسابات الميزانية العمومية، ولا يتم نقل ارصدة حسابات الارباح والخسائر</div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="snature" id="accountNatureBalance" value="1" checked>
+                                <label class="form-check-label" for="accountNatureBalance"> ميزانية عمومية</label>
+                            </div>
+                            <div class="form-check form-check-inline">
+                                <input class="form-check-input" type="radio" name="snature" id="accountNatureIncome" value="2">
+                                <label class="form-check-label" for="accountNatureIncome"> أرباح وخسائر</label>
                             </div>
                         </div>
                     </div>
                 </form>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
-                <button type="button" class="btn btn-success" id="accountTreeSaveEditAccountBtn">حفظ التعديلات</button>
+                <button type="button" class="btn btn-primary" id="btnadd">حفظ</button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Modal for Viewing Account -->
-<div class="modal fade" id="accountTreeViewAccountModal" tabindex="-1" aria-labelledby="accountTreeViewAccountModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-lg">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="accountTreeViewAccountModalLabel">عرض بيانات الحساب</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <!-- Account Information Display -->
-                <div class="container-fluid">
-                    <!-- اسم المصدر الحسابي -->
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">اسم المصدر الحسابي</label>
-                        <div class="form-control-plaintext border rounded p-2 bg-light" id="accountTreeViewAccountName">
-                            <!-- TODO: Replace with real account data from AJAX or server -->
-                        </div>
-                    </div>
 
-                    <!-- رقم الحساب -->
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">رقم الحساب</label>
-                        <div class="form-control-plaintext border rounded p-2 bg-light" id="accountTreeViewAccountCode">
-                            <!-- TODO: Replace with real account data from AJAX or server -->
-                        </div>
-                        <div class="alert alert-light border p-2 mt-2">
-                            <strong>ملاحظة:</strong> للحسابات التالية، حط الرقم الموضح (1101- عمولات الإدارة من مبيعات كروت الوايرلس، 1102- عمولات الإدارة من مبيعات التاجر، 11001 - حساب الكريمي، 11055 - حساب التأمينات بواسطة روبوت (تغذية المزودين)، 1108 - عمولات الإدارة من مبيعات الكهرباء، 10001 - حساب العملاء والوكلاء الأب، 10002 - حساب المزودين | الموردين الأب، 12003 - حساب الأب الإيرادات (مهم لتقرير الأرباح والخسائر)، 12004 - حساب الأب المصروفات (مهم لتقرير الأرباح والخسائر)، 41120 - حساب فوارق السداد (يضاف في قسم الإيرادات)، 41121 - حساب فوارق السداد الشمال والجنوب)
-                        </div>
-                    </div>
+@section scripts
+{
+    <script src="~/plugins/datatables/dataTables.min.js"></script>
+    <script src="~/plugins/datatables/dataTables.bootstrap5.min.js"></script>
+    <script src="~/plugins/datatables/dataTables.responsive.min.js"></script>
+    <script src="~/plugins/datatables/responsive.bootstrap5.min.js"></script>
+    <script src="~/plugins/datatables/dataTables.fixedHeader.min.js"></script>
 
-                    <!-- الحساب الأب -->
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">الحساب الاب</label>
-                        <div class="form-control-plaintext border rounded p-2 bg-light" id="accountTreeViewParentAccount">
-                            <!-- TODO: Replace with real account data from AJAX or server -->
-                        </div>
-                    </div>
+    <!-- Bootstrap Select -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
 
-                    <!-- جهة الحساب -->
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">جهة الحساب</label>
-                        <div class="form-control-plaintext border rounded p-2 bg-light" id="accountTreeViewAccountSide">
-                            <!-- TODO: Replace with real account data from AJAX or server -->
-                        </div>
-                    </div>
+    <!-- Datepicker -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/locales/bootstrap-datepicker.ar.min.js"></script>
 
-                    <!-- المجموعة -->
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">المجموعة</label>
-                        <div class="form-control-plaintext border rounded p-2 bg-light" id="accountTreeViewGroup">
-                            <!-- TODO: Replace with real account data from AJAX or server -->
-                        </div>
-                    </div>
-
-                    <!-- الموظف -->
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">الموظف</label>
-                        <div class="form-control-plaintext border rounded p-2 bg-light" id="accountTreeViewEmployee">
-                            <!-- TODO: Replace with real account data from AJAX or server -->
-                        </div>
-                        <div class="alert alert-light border p-2 mt-2">
-                            ملاحظة: اختيارك موظف للحساب يعني ذلك انه فقط من يستطيع التعامل مع الحساب بالإضافة للمدير
-                        </div>
-                    </div>
-
-                    <!-- نوع الحساب -->
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">نوع الحساب</label>
-                        <div class="form-control-plaintext border rounded p-2 bg-light" id="accountTreeViewAccountType">
-                            <!-- TODO: Replace with real account data from AJAX or server -->
-                        </div>
-                        <div class="alert alert-light border p-2 mt-2">
-                            (الحساب الرئيسي لا يمكن اختياره في السندات المالية، ويبقى حساب تصنيف أب يتأثر بالحسابات التابعة له. 
-                            الحساب الفرعي لا يمكن تتفرع منه حسابات أخرى فقط من الحساب الرئيسي يمكن تفرع حسابات أخرى)
-                        </div>
-                    </div>
-
-                    <!-- طبيعة الحساب -->
-                    <div class="mb-3">
-                        <label class="form-label fw-bold">طبيعة الحساب</label>
-                        <div class="form-control-plaintext border rounded p-2 bg-light" id="accountTreeViewAccountNature">
-                            <!-- TODO: Replace with real account data from AJAX or server -->
-                        </div>
-                        <div class="alert alert-light border p-2 mt-2">
-                            عند الاقفال السنوي، سيتم نقل ارصدة حسابات الميزانية العمومية، ولا يتم نقل ارصدة حسابات الارباح والخسائر
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
-                <button type="button" class="btn btn-primary" id="accountTreeEditFromViewBtn">
-                    <i class="ti ti-pencil me-1"></i> تعديل
-                </button>
-                <button type="button" class="btn btn-info" id="accountTreePrintAccountBtn">
-                    <i class="ti ti-printer me-1"></i> طباعة
-                </button>
-            </div>
-        </div>
-    </div>
-</div>
-
-<!-- Accounts Modal - New Popup Window -->
-<div class="modal fade" id="accountTreeAccountsModal" tabindex="-1">
-  <div class="modal-dialog modal-lg">
-    <div class="modal-content">
-      
-      <div class="modal-header">
-        <h5 class="modal-title">الحسابات 2 &gt; شجرة الحسابات</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
-      
-      <div class="modal-body">
-        
-        <!-- اسم المصدر الحسابي -->
-        <div class="mb-3">
-          <label class="form-label">اسم المصدر الحسابي <span class="text-danger">*</span></label>
-          <input type="text" class="form-control">
-        </div>
-
-        <!-- رقم الحساب -->
-        <div class="mb-3">
-          <label class="form-label">رقم الحساب (اختياري)</label>
-          <input type="text" class="form-control">
-          <div class="alert alert-light border p-2">
-            <strong>ملاحظة:</strong> للحسابات التالية، حط الرقم الموضح (1101- عمولات الإدارة من مبيعات كروت الوايرلس، 1102- عمولات الإدارة من مبيعات التاجر، 11001 - حساب الكريمي، 11055 - حساب التأمينات بواسطة روبوت (تغذية المزودين)، 1108 - عمولات الإدارة من مبيعات الكهرباء، 10001 - حساب العملاء والوكلاء الأب، 10002 - حساب المزودين | الموردين الأب، 12003 - حساب الأب الإيرادات (مهم لتقرير الأرباح والخسائر)، 12004 - حساب الأب المصروفات (مهم لتقرير الأرباح والخسائر)، 41120 - حساب فوارق السداد (يضاف في قسم الإيرادات)، 41121 - حساب فوارق السداد الشمال والجنوب)
-          </div>
-        </div>
-
-        <!-- الحساب الأب -->
-        <div class="mb-3">
-          <label class="form-label">الحساب الاب <span class="text-danger">*</span></label>
-          <select class="form-select">
-            <option>اختر حساب الأب</option>
-          </select>
-        </div>
-
-        <!-- جهة الحساب -->
-        <div class="mb-3">
-          <label class="form-label">حدد جهة الحساب <span class="text-danger">*</span></label>
-          <div>
-            <div class="form-check form-check-inline">
-              <input class="form-check-input" type="radio" name="side" value="north">
-              <label class="form-check-label">شمال</label>
-            </div>
-            <div class="form-check form-check-inline">
-              <input class="form-check-input" type="radio" name="side" value="south">
-              <label class="form-check-label">جنوب</label>
-            </div>
-            <div class="form-check form-check-inline">
-              <input class="form-check-input" type="radio" name="side" value="none" checked>
-              <label class="form-check-label">بدون</label>
-            </div>
-          </div>
-        </div>
-
-        <!-- المجموعة -->
-        <div class="mb-3">
-          <label class="form-label">اختر المجموعة (اختياري)</label>
-          <select class="form-select">
-            <option>اختر المجموعة</option>
-          </select>
-        </div>
-
-        <!-- الموظف -->
-        <div class="mb-3">
-          <label class="form-label">الموظف (اختياري)</label>
-          <select class="form-select">
-            <option>اختر الموظف</option>
-          </select>
-          <div class="alert alert-light border p-2">
-            ملاحظة: اختيارك موظف للحساب يعني ذلك انه فقط من يستطيع التعامل مع الحساب بالإضافة للمدير
-          </div>
-        </div>
-
-        <!-- نوع الحساب -->
-        <div class="mb-3">
-          <label class="form-label">نوع الحساب <span class="text-danger">*</span></label>
-          <div class="alert alert-light border p-2">
-            (الحساب الرئيسي لا يمكن اختياره في السندات المالية، ويبقى حساب تصنيف أب يتأثر بالحسابات التابعة له. 
-            الحساب الفرعي لا يمكن تتفرع منه حسابات أخرى فقط من الحساب الرئيسي يمكن تفرع حسابات أخرى)
-          </div>
-          <div>
-            <div class="form-check">
-              <input class="form-check-input" type="radio" name="accountType" value="main">
-              <label class="form-check-label">حساب رئيسي</label>
-            </div>
-            <div class="form-check">
-              <input class="form-check-input" type="radio" name="accountType" value="sub" checked>
-              <label class="form-check-label">حساب فرعي</label>
-            </div>
-          </div>
-        </div>
-
-        <!-- طبيعة الحساب -->
-        <div class="mb-3">
-          <label class="form-label">طبيعة الحساب <span class="text-danger">*</span></label>
-          <div class="alert alert-light border p-2">
-            عند الاقفال السنوي، سيتم نقل ارصدة حسابات الميزانية العمومية، ولا يتم نقل ارصدة حسابات الارباح والخسائر
-          </div>
-          <div>
-            <div class="form-check">
-              <input class="form-check-input" type="radio" name="nature" value="balance" checked>
-              <label class="form-check-label">ميزانية عمومية</label>
-            </div>
-            <div class="form-check">
-              <input class="form-check-input" type="radio" name="nature" value="income">
-              <label class="form-check-label">أرباح وخسائر</label>
-            </div>
-          </div>
-        </div>
-
-      </div>
-      
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
-        <button type="button" class="btn btn-success">حفظ</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-@section Scripts {
-<!-- jstree plugin Js-->
-<script src="~/plugins/jstree/jstree.min.js"></script>
-<script src="~/js/account-tree.js"></script>
-
-<script>
-  $(function () {
-    // Show debug message
-    $('#debug-message').show();
+    <!-- Page js -->
     
-    // Test jQuery
-    if (typeof $ === 'undefined') {
-        $('#debug-message').removeClass('alert-info').addClass('alert-danger')
-            .text('jQuery لم يتم تحميله بشكل صحيح');
-        return;
-    } else {
-        $('#debug-message').append('<br>jQuery تم تحميله بشكل صحيح');
-    }
+    <!-- Notyf JS -->
+    <script src="https://cdn.jsdelivr.net/npm/notyf@3/notyf.min.js"></script>
+    <script src="~/js/account-tree.js"></script>
+    <script src="~/js/account-dropdown.js"></script>
+
+    <!-- Filter functionality -->
+    <script>
+    let cachedAccounts = [];
     
-    // Handle filter toggle button
-    $('#toggleFilters').on('click', function() {
-        var filterSection = $('#filterSection');
-        var icon = $(this).find('i');
-        var textSpan = $('#toggleFiltersText');
-        
-        if (filterSection.is(':visible')) {
-            // Hide the filter section
-            filterSection.hide();
-            icon.removeClass('ti-filter-off').addClass('ti-filter');
-            textSpan.text('إظهار الفلترة');
-        } else {
-            // Show the filter section
-            filterSection.show();
-            icon.removeClass('ti-filter').addClass('ti-filter-off');
-            textSpan.text('إخفاء الفلترة');
-        }
+    $(function(){});
+
+    $('#addAccountPopup').off('shown.bs.modal.accounttree').on('shown.bs.modal.accounttree', function () {
+         // Re-init logic is handled inside initAccountTree via promise
+         // Nothing special needed here, just let initAccountTree handle it
     });
     
-    // Initialize the tree view
-    try {
-        if (typeof $.fn.jstree === 'undefined') {
-            $('#debug-message').removeClass('alert-info').addClass('alert-danger')
-                .text('jstree plugin لم يتم تحميله بشكل صحيح');
-            return;
+    $(document).ready(function () {
+        // Initialize Notyf
+        const notyf = new Notyf({
+            duration: 5000,
+            position: {
+                x: 'right',
+                y: 'top',
+            }
+        });
+        
+        showLoader('جاري تحميل الحسابات...');
+        // Add row selection functionality
+        let selectedRow = null;
+
+        $('tbody').on('click', 'tr', function () {
+            $('tbody tr').removeClass('table-active');
+            $(this).addClass('table-active');
+            selectedRow = $(this);
+        });
+
+        // تحديد الكل في رأس الجدول: تحديد/إلغاء تحديد كل صفوف الصفحة الحالية
+        $(document).on('change', '#selectAllAccounts', function () {
+            var checked = this.checked;
+            $('#accountTreeBody input.row-check').prop('checked', checked);
+        });
+
+        // عند تغيير أي checkbox في الصفوف، تحديث حالة checkbox الرأس (تحديد الكل)
+        $(document).on('change', '#accountTreeBody input.row-check', function () {
+            var total = $('#accountTreeBody input.row-check').length;
+            var checked = $('#accountTreeBody input.row-check:checked').length;
+            var $header = $('#selectAllAccounts');
+            $header.prop('checked', total > 0 && total === checked);
+            $header.prop('indeterminate', checked > 0 && checked < total);
+        });
+        
+        // Load accounts on page load
+        loadAccounts();
+        
+        // Initialize Bootstrap Select
+        $('.selectpicker').selectpicker({
+            liveSearch: true,
+            style: 'btn-outline-primary',
+            noneSelectedText: 'اختر'
+        });
+
+        // Reserved accounts mapping (loaded from database)
+        const reservedAccounts = {
+            // Will be populated dynamically
+        };
+
+        // Load reserved accounts from API
+        fetch('/AccountTree/GetReservedAccountRules')
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    data.data.forEach(rule => {
+                        reservedAccounts[rule.accountName] = rule.forcedAccountNumber;
+                    });
+                }
+            })
+            .catch(err => console.error('Error loading reserved accounts:', err));
+
+        // تحميل الحسابات وعرضها في الجدول
+        function loadAccounts(nameFilter = '', accountFilter = '') {
+            const tbody = $('#accountTreeBody');
+            tbody.empty();
+            
+            fetch(`/AccountTree/GetAccounts?name=${encodeURIComponent(nameFilter)}&account=${encodeURIComponent(accountFilter)}`)
+                .then(response => response.json())
+                .then(res => {
+                    if (res.success && res.data.length > 0) {
+                        cachedAccounts = res.data; // Cache the accounts
+                        
+                        res.data.forEach(account => {
+                            const row = `
+                                <tr data-id="${account.id}">
+                                    <td class="text-center">
+                                        <div class="form-check">
+                                            <input type="checkbox" class="form-check-input row-check" id="chk${account.id}" data-id="${account.id}">
+                                            <label class="form-check-label" for="chk${account.id}">&nbsp;</label>
+                                        </div>
+                                    </td>
+                                    <td class="text-center">${account.id}</td>
+                                    <td class="col-text-start">${account.name}</td>
+                                    <td class="text-center">${account.accountNumber}</td>
+                                    <td class="col-text-start">${account.parentAccount}</td>
+                                    <td class="text-center">${account.type}</td>
+                                    <td class="text-center">${account.entity}</td>
+                                    <td class="text-center">${account.nature}</td>
+                                    <td class="text-center">
+                                        <div class="dropdown">
+                                            <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">المزيد</button>
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li><a class="dropdown-item" href="#" data-action="view" data-id="${account.id}"><i class="ti ti-eye me-1"></i> مشاهدة</a></li>
+                                                <li><a class="dropdown-item" href="#" data-action="edit" data-id="${account.id}"><i class="ti ti-pencil me-1"></i> تعديل</a></li>
+                                                <li><a class="dropdown-item" href="#" data-action="delete" data-id="${account.id}"><i class="ti ti-trash me-1"></i> حذف</a></li>
+                                            </ul>
+                                        </div>
+                                    </td>
+                                </tr>
+                            `;
+                            tbody.append(row);
+                        });
+                        
+                    if ($.fn.DataTable) {
+                        if ($.fn.dataTable.isDataTable('#fixed-header-data')) {
+                            $('#fixed-header-data').DataTable().destroy();
+                        }
+                            $('#fixed-header-data').DataTable({
+                                responsive: true,
+                                fixedHeader: true,
+                                language: {
+                                    "emptyTable": "لا توجد بيانات متاحة في الجدول",
+                                    "info": "إظهار _START_ إلى _END_ من أصل _TOTAL_ مدخل",
+                                    "infoEmpty": "يعرض 0 إلى 0 من أصل 0 مدخل",
+                                    "infoFiltered": "(منتقاة من مجموع _MAX_ مُدخل)",
+                                    "thousands": ",",
+                                    "lengthMenu": "أظهر _MENU_ مدخلات",
+                                    "loadingRecords": "جارٍ التحميل...",
+                                    "processing": "جارٍ المعالجة...",
+                                    "search": "ابحث:",
+                                    "zeroRecords": "لم يعثر على أية سجلات",
+                                    "paginate": {
+                                        "first": "الأول",
+                                        "last": "الأخير",
+                                        "next": "التالي",
+                                        "previous": "السابق"
+                                    },
+                                    "aria": {
+                                        "sortAscending": ": تفعيل لترتيب العمود تصاعدياً",
+                                        "sortDescending": ": تفعيل لترتيب العمود تنازلياً"
+                                    }
+                                },
+                                order: [],
+                                pageLength: 25,
+                                columnDefs: [
+                                    { targets: 0, orderable: false },
+                                    { targets: 8, orderable: false }
+                                ]
+                            });
+                        }
+                        $('#selectAllAccounts').prop('checked', false).prop('indeterminate', false);
+                        $('#pageContent').css('visibility','visible');
+                        hideLoader();
+                    } else {
+                        cachedAccounts = [];
+                        if ($.fn.DataTable && $.fn.dataTable.isDataTable('#fixed-header-data')) {
+                            $('#fixed-header-data').DataTable().destroy();
+                        }
+                        tbody.empty();
+                        $('#selectAllAccounts').prop('checked', false).prop('indeterminate', false);
+                        $('#pageContent').css('visibility', 'visible');
+                        hideLoader();
+                    }
+                })
+                .catch(err => {
+                    console.error('Error loading accounts:', err);
+                    showUnifiedNotification({ title: 'خطأ', message: 'حدث خطأ في تحميل البيانات', type: 'error' });
+                    $('#pageContent').css('visibility', 'visible');
+                    hideLoader();
+                });
+        }
+
+        // loadParentAccountsTree function has been moved to external JS file
+        // to avoid duplication and conflicts with the new tree implementation
+
+        // تفعيل زر إظهار/إخفاء الفلاتر
+        $('#toggleFilters').on('click', function() {
+            const filterSection = $('#filterSection');
+            const toggleText = $('#toggleFiltersText');
+            
+            if (filterSection.is(':visible')) {
+                filterSection.hide();
+                toggleText.text('إظهار الفلترة');
+                $(this).html('<i class="ti ti-filter-off me-1"></i>إظهار الفلترة');
+            } else {
+                filterSection.show();
+                toggleText.text('إخفاء الفلترة');
+                $(this).html('<i class="ti ti-filter-off me-1"></i>إخفاء الفلترة');
+            }
+        });
+        
+        // Account Tree JavaScript functionality
+        // Tree functionality is now in external JS file
+        // The tree will be loaded when the modal is shown via the event in account-tree.js
+        
+        // Auto focus first input when other modals are shown
+        $('.modal').not('#addAccountPopup').on('shown.bs.modal', function () {
+            $(this).find('input:first').trigger('focus');
+        });
+        
+        // Reset filters - generalized approach
+        $('#resetFilters').on('click', function() {
+            $('#filterSection').find('input, select').val('');
+            // TODO: إعادة تحميل البيانات هنا
+        });
+        
+        // Apply filters
+        $('#applyFilters').on('click', function() {
+            var nameFilter = $('#filter-name').val().toLowerCase();
+            var accountFilter = $('#filter-account').val().toLowerCase();
+            
+            // In a real implementation, you would filter the tree data here
+            showLoader('جاري الفلترة...');
+            loadAccounts(nameFilter, accountFilter);
+        });
+        
+        // Print table
+        $('#printTable').on('click', function() {
+            const printWindow = window.open('', '_blank');
+            const tableHtml = `
+                <!DOCTYPE html>
+                <html dir="rtl" lang="ar">
+                <head>
+                    <meta charset="UTF-8">
+                    <title>شجرة الحسابات</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; direction: rtl; }
+                        table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+                        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+                        th { background-color: #1f2937; color: white; }
+                        h2 { text-align: center; }
+                        @@media print {\n                            button { display: none; }\n                        }
+                    </style>
+                </head>
+                <body>
+                    <h2>شجرة الحسابات</h2>
+                    <button onclick="window.print()" style="margin: 10px; padding: 10px 20px;">طباعة</button>
+                    ${$('#fixed-header-data').prop('outerHTML')}
+                </body>
+                </html>
+            `;
+            printWindow.document.write(tableHtml);
+            printWindow.document.close();
+        });
+        
+        // Export to Excel
+        $('#exportExcel').on('click', function() {
+            // Simple CSV export (can be opened in Excel)
+            let csv = [];
+            const rows = document.querySelectorAll('#fixed-header-data tr');
+            
+            for (let i = 0; i < rows.length; i++) {
+                const row = [], cols = rows[i].querySelectorAll('td, th');
+                
+                for (let j = 0; j < cols.length - 1; j++) { // Skip last column (actions)
+                    let data = cols[j].innerText.replace(/(\r\n|\n|\r)/gm, '').replace(/(\s\s)/gm, ' ');
+                    data = data.replace(/"/g, '""');
+                    row.push('"' + data + '"');
+                }
+                
+                csv.push(row.join(','));
+            }
+            
+            const csvString = '\uFEFF' + csv.join('\n'); // Add BOM for UTF-8
+            const blob = new Blob([csvString], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement('a');
+            const url = URL.createObjectURL(blob);
+            
+            link.setAttribute('href', url);
+            link.setAttribute('download', 'شجرة_الحسابات_' + new Date().toISOString().split('T')[0] + '.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            
+            showUnifiedNotification({ title: 'تم التصدير', message: 'تم تصدير البيانات بنجاح', type: 'success' });
+        });
+        
+        // Select columns (simple implementation)
+        $('#selectColumns').on('click', function() {
+            notyf.info('وظيفة تحديد الحقول قيد التطوير');
+        });
+        
+        // Edit button functionality
+        $('#editAccountBtn').on('click', function() {
+            if (!selectedRow) {
+                showUnifiedNotification({ title: 'تنبيه', message: 'الرجاء تحديد حساب من الجدول أولاً', type: 'warning' });
+                return;
+            }
+
+            const accountId = selectedRow.data('id');
+            
+            $('#accountMode').val('edit');
+            $('#addAccountPopupLabel').text('تعديل بيانات الحساب');
+            $('#accountId').val(accountId);
+            
+            // Show modal with loading state
+            $('#sourcename').val('جاري التحميل...');
+            $('#sourceaccount').val('');
+            new bootstrap.Modal('#addAccountPopup').show();
+            
+            // Fetch full account details from server
+            fetch(`/AccountTree/GetAccountDetails?id=${accountId}`)
+                .then(r => r.json())
+                .then(res => {
+                    if (res.success) {
+                        const data = res.data;
+                        
+                        // Fill form fields
+                        $('#sourcename').val(data.name);
+                        $('#sourceaccount').val(data.accountNumber);
+                        
+                        // Pass parent name to update the button text
+                        let pName = data.parentName;
+                        if(data.parentAccountNumber) pName = data.parentAccountNumber + ' / ' + pName;
+                        
+                        loadParentAccountsSelect(data.parentId || null, data.parentId ? pName : null);
+                        $('#groupid').val(data.groupId || '');
+                        $('#adminid').val(data.employeeId || '');
+                        
+                        // Set radio buttons
+                        $('input[name="isyoug"]').prop('checked', false);
+                        if (data.side === 0) {
+                            $('#sideNorth').prop('checked', true);
+                        } else if (data.side === 1) {
+                            $('#sideSouth').prop('checked', true);
+                        } else {
+                            $('#sideNone').prop('checked', true);
+                        }
+                        
+                        $('input[name="stype"]').prop('checked', false);
+                        if (data.accountType === 1) {
+                            $('#accountTypeMain').prop('checked', true);
+                        } else {
+                            $('#accountTypeSub').prop('checked', true);
+                        }
+                        
+                        $('input[name="snature"]').prop('checked', false);
+                        if (data.accountNature === 1) {
+                            $('#accountNatureBalance').prop('checked', true);
+                        } else {
+                            $('#accountNatureIncome').prop('checked', true);
+                        }
+                        
+                        $('.selectpicker').selectpicker('refresh');
+                    } else {
+                        showUnifiedNotification({ title: 'خطأ', message: (res.message || 'فشل تحميل البيانات'), type: 'error' });
+                        bootstrap.Modal.getInstance('#addAccountPopup').hide();
+                    }
+                })
+                .catch(err => {
+                    console.error('Error loading account details:', err);
+                    showUnifiedNotification({ title: 'خطأ', message: 'حدث خطأ في تحميل البيانات', type: 'error' });
+                    bootstrap.Modal.getInstance('#addAccountPopup').hide();
+                });
+        });
+        
+
+        
+        // Add account button - reset form for new account
+        $('#addAccountBtn').on('click', function() {
+            $('#accountMode').val('add');
+            $('#accountId').val('');
+            $('#formadd')[0].reset();
+            
+            // إعادة تعيين الأزرار الراديو
+            $('input[name="isyoug"]').prop('checked', false);
+            $('input[name="stype"]').prop('checked', false);
+            $('input[name="snature"]').prop('checked', false);
+            
+            // تعيين القيم الافتراضية
+            $('#sideNone').prop('checked', true);
+            $('#accountTypeSub').prop('checked', true);
+            $('#accountNatureBalance').prop('checked', true);
+
+            $('#parentAccountId').val('');
+            loadParentAccountsSelect();
+            $('.selectpicker').selectpicker('refresh');
+
+            $('#addAccountPopupLabel').text('إضافة حساب جديد');
+
+            new bootstrap.Modal('#addAccountPopup').show();
+        });
+        
+        // Validate account form
+        function validateAccountForm() {
+            const name = $('#sourcename').val().trim();
+            const accountType = $('input[name="stype"]:checked').val();
+            const parentId = $('#parentAccountId').val();
+            const accountNature = $('input[name="snature"]:checked').val();
+            
+            if (!name) {
+                showUnifiedNotification({ title: 'بيانات غير مكتملة', message: 'اسم الحساب مطلوب', type: 'error' });
+                $('#sourcename').focus();
+                return false;
+            }
+            
+            if (!accountType) {
+                showUnifiedNotification({ title: 'بيانات غير مكتملة', message: 'نوع الحساب مطلوب', type: 'error' });
+                return false;
+            }
+            
+            if (accountType === '0' && (!parentId || parentId === '')) {
+                showUnifiedNotification({ title: 'بيانات غير مكتملة', message: 'الحساب الفرعي يجب أن يكون له حساب أب', type: 'error' });
+                return false;
+            }
+            
+            if (!accountNature) {
+                showUnifiedNotification({ title: 'بيانات غير مكتملة', message: 'طبيعة الحساب مطلوبة', type: 'error' });
+                return false;
+            }
+            
+            return true;
         }
         
-        $('#account-tree').jstree({
-            core: {
-                themes: {responsive: false},
-                data: @Html.Raw(Json.Serialize(Model.TreeData))
-            },
-            plugins: ["types", "contextmenu"],
-            types: {
-                default: {icon: "ti ti-folder-filled fs-lg text-warning"},
-                file: {icon: "ti ti-file-text fs-lg text-primary"}
-            },
-            contextmenu: {
-                items: function(node) {
-                    return {
-                        "edit": {
-                            "label": "تعديل",
-                            "icon": "ti ti-pencil",
-                            "action": function (obj) {
-                                editAccount(node);
-                            }
-                        },
-                        "view": {
-                            "label": "مشاهدة",
-                            "icon": "ti ti-eye",
-                            "action": function (obj) {
-                                viewAccount(node);
-                            }
-                        },
-                        "delete": {
-                            "label": "حذف",
-                            "icon": "ti ti-trash",
-                            "action": function (obj) {
-                                deleteAccount(node);
-                            }
+        // Save account from popup (both add and edit)
+        $('#btnadd').on('click', function () {
+            if (!validateAccountForm()) {
+                return;
+            }
+
+            showLoader('جاري حفظ الحساب...');
+            const mode = $('#accountMode').val();
+            const accountId = $('#accountId').val();
+            const url = mode === 'add'
+                ? '/AccountTree/AddAccount'
+                : `/AccountTree/UpdateAccount/${accountId}`;
+
+            const data = {
+                id: accountId,
+                name: $('#sourcename').val().trim(),
+                accountNumber: $('#sourceaccount').val().trim(),
+                parentId: ($('#parentAccountId').val() && $('#parentAccountId').val() !== '0') ? parseInt($('#parentAccountId').val()) : null,
+                side: $('input[name="isyoug"]:checked').val() || null,
+                accountType: parseInt($('input[name="stype"]:checked').val()),
+                accountNature: parseInt($('input[name="snature"]:checked').val()),
+                groupId: $('#groupid').val() || null,
+                employeeId: $('#adminid').val() || null
+            };
+            
+            // Disable button during save
+            const $btn = $(this);
+            $btn.prop('disabled', true);
+
+            fetch(url, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                },
+                body: JSON.stringify(data)
+            })
+            .then(r => r.json())
+            .then(res => {
+                if (res.success) {
+                    showUnifiedNotification({ title: (mode === 'add' ? 'تمت الإضافة بنجاح' : 'تم التعديل'), message: (mode === 'add' ? 'تم إنشاء الحساب الجديد وإضافته إلى شجرة الحسابات' : 'تم تحديث بيانات الحساب بنجاح'), type: 'success' });
+                    bootstrap.Modal.getInstance('#addAccountPopup').hide();
+                    loadAccounts();
+                } else {
+                    showUnifiedNotification({ title: 'فشل الحفظ', message: (res.message || 'حدث خطأ غير متوقع'), type: 'error' });
+                }
+                hideLoader();
+            })
+            .catch(err => {
+                console.error('Error saving account:', err);
+                showUnifiedNotification({ title: 'خطأ في الاتصال', message: 'فشل الاتصال بالخادم', type: 'error' });
+                hideLoader();
+            })
+            .finally(() => {
+                $btn.prop('disabled', false).html('حفظ');
+            });
+        });
+    
+        // Edit from view modal: use stored accountId and fetch full details (same as dropdown edit)
+        $('#accountTreeEditFromViewBtn').on('click', function() {
+            var viewModalEl = document.getElementById('accountTreeViewAccountModal');
+            var viewModal = bootstrap.Modal.getInstance(viewModalEl);
+            if (viewModal) viewModal.hide();
+
+            var accountId = $('#accountTreeViewAccountModal').data('accountId');
+            if (!accountId) {
+                showUnifiedNotification({ title: 'تنبيه', message: 'الرجاء تحديد حساب من الجدول أولاً', type: 'warning' });
+                return;
+            }
+
+            $('#accountMode').val('edit');
+            $('#addAccountPopupLabel').text('تعديل بيانات الحساب');
+            $('#accountId').val(accountId);
+            $('#sourcename').val('جاري التحميل...');
+            $('#sourceaccount').val('');
+            new bootstrap.Modal('#addAccountPopup').show();
+
+            fetch(`/AccountTree/GetAccountDetails?id=${accountId}`)
+                .then(r => r.json())
+                .then(res => {
+                    if (res.success) {
+                        var data = res.data;
+                        $('#sourcename').val(data.name);
+                        $('#sourceaccount').val(data.accountNumber);
+                        var pName = data.parentName;
+                        if (data.parentAccountNumber) pName = data.parentAccountNumber + ' / ' + pName;
+                        loadParentAccountsSelect(data.parentId || null, data.parentId ? pName : null);
+                        $('#groupid').val(data.groupId || '');
+                        $('#adminid').val(data.employeeId || '');
+                        $('input[name="isyoug"]').prop('checked', false);
+                        if (data.side === 0) $('#sideNorth').prop('checked', true);
+                        else if (data.side === 1) $('#sideSouth').prop('checked', true);
+                        else $('#sideNone').prop('checked', true);
+                        $('input[name="stype"]').prop('checked', false);
+                        if (data.accountType === 1) $('#accountTypeMain').prop('checked', true);
+                        else $('#accountTypeSub').prop('checked', true);
+                        $('input[name="snature"]').prop('checked', false);
+                        if (data.accountNature === 1) $('#accountNatureBalance').prop('checked', true);
+                        else $('#accountNatureIncome').prop('checked', true);
+                        $('.selectpicker').selectpicker('refresh');
+                    } else {
+                        showUnifiedNotification({ title: 'خطأ', message: (res.message || 'فشل تحميل البيانات'), type: 'error' });
+                        bootstrap.Modal.getInstance(document.getElementById('addAccountPopup'))?.hide();
+                    }
+                })
+                .catch(function(err) {
+                    console.error('Error loading account details:', err);
+                    showUnifiedNotification({ title: 'خطأ', message: 'حدث خطأ في تحميل البيانات', type: 'error' });
+                    bootstrap.Modal.getInstance(document.getElementById('addAccountPopup'))?.hide();
+                });
+        });
+    
+        // Print account
+        $('#accountTreePrintAccountBtn').on('click', function() {
+            window.print();
+        });
+    
+        // Top action buttons
+        $('#viewAccountBtn').off('click').on('click', function (e) {
+            e.preventDefault();
+
+            if (!selectedRow) {
+                showUnifiedNotification({ title: 'تنبيه', message: 'الرجاء تحديد حساب من الجدول أولاً', type: 'warning' });
+                return;
+            }
+
+            var accountName = selectedRow.find('td:nth-child(3)').text();
+            var accountCode = selectedRow.find('td:nth-child(4)').text();
+            var parentAccount = selectedRow.find('td:nth-child(5)').text();
+            var accountType = selectedRow.find('td:nth-child(6)').text();
+            var accountSide = selectedRow.find('td:nth-child(7)').text();
+            var accountNature = selectedRow.find('td:nth-child(8)').text();
+
+            $('#accountTreeViewAccountName').text(accountName);
+            $('#accountTreeViewAccountCode').text(accountCode);
+            $('#accountTreeViewParentAccount').text(parentAccount);
+            $('#accountTreeViewAccountType').text(accountType);
+            $('#accountTreeViewAccountSide').text(accountSide);
+            $('#accountTreeViewAccountNature').text(accountNature);
+            $('#accountTreeViewGroup').text('غير محدد');
+            $('#accountTreeViewEmployee').text('غير محدد');
+
+            new bootstrap.Modal(
+                document.getElementById('accountTreeViewAccountModal')
+            ).show();
+        });
+    
+        $('#deleteAccountBtn').on('click', function(e) {
+            e.preventDefault();
+            
+            if (!selectedRow) {
+                showUnifiedNotification({ title: 'تنبيه', message: 'الرجاء تحديد صف أولاً', type: 'info' });
+                return;
+            }
+            
+            var accountId = selectedRow.find('td:nth-child(2)').text();
+            
+            if (confirm('هل أنت متأكد من حذف هذا الحساب؟')) {
+                showLoader('جاري حذف الحساب...');
+                fetch(`/AccountTree/DeleteAccount/${accountId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                    }
+                })
+                .then(r => r.json())
+                .then(res => {
+                    if (res.success) {
+                        showUnifiedNotification({ title: 'تم الحذف', message: 'تم حذف الحساب بنجاح', type: 'success' });
+                        selectedRow.remove();
+                    } else {
+                        showUnifiedNotification({ title: 'فشل الحذف', message: res.message || 'تعذر تنفيذ العملية', type: 'error' });
+                    }
+                    hideLoader();
+                })
+                .catch(err => {
+                    console.error('Error deleting account:', err);
+                    showUnifiedNotification({ title: 'خطأ', message: 'حدث خطأ أثناء الحذف', type: 'error' });
+                    hideLoader();
+                });
+            }
+        });
+    
+        // Handle view action from dropdown menu using delegated events
+        $('tbody').on('click', '[data-action="view"]', function(e) {
+            e.preventDefault();
+            
+            const accountId = $(this).data('id');
+            
+            // Show loading state
+            $('#accountTreeViewAccountName').text('جاري التحميل...');
+            $('#accountTreeViewAccountCode').text('-');
+            $('#accountTreeViewParentAccount').text('-');
+            $('#accountTreeViewAccountType').text('-');
+            $('#accountTreeViewAccountSide').text('-');
+            $('#accountTreeViewAccountNature').text('-');
+            $('#accountTreeViewGroup').text('-');
+            $('#accountTreeViewEmployee').text('-');
+            
+            // Show the view modal
+            var modal = new bootstrap.Modal(document.getElementById('accountTreeViewAccountModal'));
+            modal.show();
+            
+            // Fetch full account details
+            fetch(`/AccountTree/GetAccountDetails?id=${accountId}`)
+                .then(r => r.json())
+                .then(res => {
+                    if (res.success) {
+                        const data = res.data;
+                        $('#accountTreeViewAccountName').text(data.name);
+                        $('#accountTreeViewAccountCode').text(data.accountNumber);
+                        const parentDisplay = [data.parentAccountNumber, data.parentName].filter(Boolean).join(' ');
+                        $('#accountTreeViewParentAccount').text(parentDisplay || '-');
+                        $('#accountTreeViewAccountType').text(data.accountTypeText);
+                        $('#accountTreeViewAccountSide').text(data.sideText);
+                        $('#accountTreeViewAccountNature').text(data.accountNatureText);
+                        $('#accountTreeViewGroup').text(data.groupName);
+                        $('#accountTreeViewEmployee').text(data.employeeName);
+                        
+                        // Store account ID for edit button
+                        $('#accountTreeViewAccountModal').data('accountId', accountId);
+                    } else {
+                        showUnifiedNotification({ title: 'خطأ', message: (res.message || 'فشل تحميل البيانات'), type: 'error' });
+                        modal.hide();
+                    }
+                })
+                .catch(err => {
+                    console.error('Error loading account details:', err);
+                    showUnifiedNotification({ title: 'خطأ', message: 'حدث خطأ في تحميل البيانات', type: 'error' });
+                    modal.hide();
+                });
+        });
+        
+        // Handle edit action from dropdown menu using delegated events
+        $('tbody').on('click', '[data-action="edit"]', function(e) {
+            e.preventDefault();
+            
+            const accountId = $(this).data('id');
+            
+            $('#accountMode').val('edit');
+            $('#addAccountPopupLabel').text('تعديل بيانات الحساب');
+            $('#accountId').val(accountId);
+            
+            // Show modal with loading state
+            $('#sourcename').val('جاري التحميل...');
+            $('#sourceaccount').val('');
+            new bootstrap.Modal('#addAccountPopup').show();
+            
+            // Fetch full account details from server
+            fetch(`/AccountTree/GetAccountDetails?id=${accountId}`)
+                .then(r => r.json())
+                .then(res => {
+                    if (res.success) {
+                        const data = res.data;
+                        
+                        // Fill form fields
+                        $('#sourcename').val(data.name);
+                        $('#sourceaccount').val(data.accountNumber);
+                        var pName = data.parentName;
+                        if (data.parentAccountNumber) pName = data.parentAccountNumber + ' / ' + pName;
+                        loadParentAccountsSelect(data.parentId || null, data.parentId ? pName : null);
+                        $('#groupid').val(data.groupId || '');
+                        $('#adminid').val(data.employeeId || '');
+                        
+                        // Set radio buttons
+                        $('input[name="isyoug"]').prop('checked', false);
+                        if (data.side === 0) {
+                            $('#sideNorth').prop('checked', true);
+                        } else if (data.side === 1) {
+                            $('#sideSouth').prop('checked', true);
+                        } else {
+                            $('#sideNone').prop('checked', true);
                         }
-                    };
+                        
+                        $('input[name="stype"]').prop('checked', false);
+                        if (data.accountType === 1) {
+                            $('#accountTypeMain').prop('checked', true);
+                        } else {
+                            $('#accountTypeSub').prop('checked', true);
+                        }
+                        
+                        $('input[name="snature"]').prop('checked', false);
+                        if (data.accountNature === 1) {
+                            $('#accountNatureBalance').prop('checked', true);
+                        } else {
+                            $('#accountNatureIncome').prop('checked', true);
+                        }
+                        
+                        $('.selectpicker').selectpicker('refresh');
+                    } else {
+                        showUnifiedNotification({ title: 'خطأ', message: (res.message || 'فشل تحميل البيانات'), type: 'error' });
+                        bootstrap.Modal.getInstance('#addAccountPopup').hide();
+                    }
+                })
+                .catch(err => {
+                    console.error('Error loading account details:', err);
+                    showUnifiedNotification({ title: 'خطأ', message: 'حدث خطأ في تحميل البيانات', type: 'error' });
+                    bootstrap.Modal.getInstance('#addAccountPopup').hide();
+                });
+        });
+        
+        // Handle delete action from dropdown menu using delegated events
+        $('tbody').on('click', '[data-action="delete"]', function(e) {
+            e.preventDefault();
+            
+            var accountId = $(this).data('id');
+            var row = $(this).closest('tr');
+            
+            confirmUnified({ title: 'تأكيد الحذف', message: 'هل أنت متأكد من حذف هذا الحساب؟' }).then(function(ok){
+                if(!ok) return;
+                showLoader('جاري حذف الحساب...');
+                fetch(`/AccountTree/DeleteAccount/${accountId}`, {
+                    method: 'DELETE',
+                    headers: {
+                        'RequestVerificationToken': $('input[name="__RequestVerificationToken"]').val()
+                    }
+                })
+                .then(r => r.json())
+                .then(res => {
+                    if (res.success) {
+                        showUnifiedNotification({ title: 'تم حذف العمود', message: 'تم حذف الحساب من الجدول', type: 'success' });
+                        row.remove();
+                    } else {
+                        showUnifiedNotification({ title: 'فشل الحذف', message: res.message || 'تعذر تنفيذ العملية', type: 'error' });
+                    }
+                    hideLoader();
+                })
+                .catch(err => {
+                    console.error('Error deleting account:', err);
+                    showUnifiedNotification({ title: 'خطأ', message: 'حدث خطأ أثناء الحذف', type: 'error' });
+                    hideLoader();
+                });
+            });
+        });
+        
+        function loadParentAccountsSelect(selectedId = null, selectedName = null) {
+            $('#parentAccountId').val(selectedId || '');
+            if (window.__parentDD) {
+                if (selectedId && selectedName) {
+                    window.__parentDD.setValue(selectedId, selectedName);
+                } else {
+                    window.__parentDD.clear();
                 }
             }
-        }).on('ready.jstree', function() {
-            $('#debug-message').append('<br>jstree تم تهيئة الشجرة بشكل صحيح');
-        }).on('error.jstree', function(e, data) {
-            console.error('jstree error:', data);
-            $('#debug-message').removeClass('alert-info').addClass('alert-danger')
-                .text('حدث خطأ أثناء تهيئة jstree: ' + data.reason);
-        });
-    } catch (error) {
-        console.error('Error initializing jstree:', error);
-        $('#debug-message').removeClass('alert-info').addClass('alert-danger')
-            .text('حدث خطأ أثناء تحميل شجرة الحسابات: ' + error.message);
-    }
-    
-    // Handle reset filters button
-    $('#resetFilters').on('click', function() {
-        // Reset all filter input fields
-        $('#filter-name').val('');
-        $('#filter-phone').val('');
-        $('#filter-account').val('');
-        alert('تم إعادة تعيين الفلاتر');
-    });
-    
-    // Handle apply filters button
-    $('#applyFilters').on('click', function() {
-        // Get filter values
-        var name = $('#filter-name').val();
-        var phone = $('#filter-phone').val();
-        var account = $('#filter-account').val();
+        }
         
-        // In a real application, you would apply these filters to the data
-        console.log('Applying filters:', { name: name, phone: phone, account: account });
-        alert('تم تطبيق الفلاتر');
+        $('#addAccountPopup').on('shown.bs.modal', function () {
+            if (window.createAccountDropdown) {
+                window.__parentDD && window.__parentDD.clear();
+                window.__parentDD = window.createAccountDropdown({
+                    container: '#parentAccountDropdown',
+                    hiddenId: '#parentAccountId',
+                    placeholder: 'اختر الحساب الأب',
+                    selectParents: true,
+                    onlyPrimary: true,
+                    endpoint: '/AccountTree/GetAccountTree',
+                    onSelected: function(node){
+                        $('#parentAccountId').val(node.id);
+                    }
+                });
+            }
+            if ($('#accountMode').val() === 'add') {
+                loadParentAccountsSelect();
+            }
+        });
     });
-  });
-</script>
+    
+    // Add CSS for selected row
+    $(document).ready(function() {
+        $('<style>.table-active { background-color: #e7f1ff !important; cursor: pointer; }</style>').appendTo('head');
+    });
+
+    function showLoader(text){ /* no-op: loader removed */ }
+    function hideLoader(){ /* no-op: loader removed */ }
+    </script>
 }
+
+<div class="modal fade app-modal" id="notifyModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-sm modal-dialog-centered">
+    <div class="modal-content text-center p-3" style="z-index:99999">
+      <div id="notifyIcon" class="mb-2"></div>
+      <div id="notifyTitle" class="fw-bold mb-1"></div>
+      <div id="notifyMessage" class="text-muted small"></div>
+    </div>
+  </div>
+  </div>
+<style>
+#notifyModal .modal-content{
+  border-radius:10px;
+  box-shadow:0 8px 24px rgba(0,0,0,.25);
+}
+#notifyModal .text-success{color:#1ab394 !important}
+#notifyModal .text-danger{color:#dc3545 !important}
+#notifyModal .text-warning{color:#f0ad4e !important}
+#notifyModal .text-primary{color:#0d6efd !important}
+</style>
+<script>
+function showUnifiedNotification(options){
+  const o = Object.assign({ title:'', message:'', type:'info', autoClose:1800 }, options || {});
+  try{
+    if(window.notyf){
+      if(o.type==='success'){ notyf.success(o.message || o.title); }
+      else if(o.type==='error'){ notyf.error(o.message || o.title); }
+      else { notyf.open({ type:'info', message:o.message || o.title }); }
+    }
+  }catch(e){}
+  const modalEl = document.getElementById('notifyModal');
+  if(!modalEl) return;
+  document.getElementById('notifyTitle').textContent = o.title;
+  document.getElementById('notifyMessage').textContent = o.message;
+  const iconBox = document.getElementById('notifyIcon');
+  iconBox.innerHTML = '';
+  const icon = document.createElement('i');
+  icon.className = (
+    o.type==='success' ? 'ti ti-check-circle fs-3 text-success' :
+    o.type==='error'   ? 'ti ti-alert-circle fs-3 text-danger'  :
+    o.type==='warning' ? 'ti ti-alert-triangle fs-3 text-warning':
+                         'ti ti-info-circle fs-3 text-primary'
+  );
+  iconBox.appendChild(icon);
+  const modal = bootstrap.Modal.getOrCreateInstance(modalEl);
+  modal.show();
+  if(o.autoClose){ setTimeout(() => modal.hide(), o.autoClose); }
+}
+
+function confirmUnified(o){
+  var opts = Object.assign({title:'تأكيد',message:'هل أنت متأكد؟'}, o||{});
+  return new Promise(function(resolve){
+    var id = 'confirmUnifiedModal';
+    var el = document.getElementById(id);
+    if(!el){
+      var html = document.createElement('div');
+      html.innerHTML = '<div class="modal fade app-modal" id="'+id+'" tabindex="-1" aria-hidden="true"><div class="modal-dialog modal-sm modal-dialog-centered"><div class="modal-content"><div class="modal-header"><h6 class="modal-title"></h6><button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button></div><div class="modal-body"><div class="text-muted small"></div></div><div class="modal-footer"><button type="button" class="btn btn-secondary" data-role="cancel">إلغاء</button><button type="button" class="btn btn-danger" data-role="ok">حسناً</button></div></div></div></div>';
+      document.body.appendChild(html.firstChild);
+      el = document.getElementById(id);
+    }
+    el.querySelector('.modal-title').textContent = opts.title || '';
+    el.querySelector('.modal-body .small').textContent = opts.message || '';
+    var modal = bootstrap.Modal.getOrCreateInstance(el);
+    var okBtn = el.querySelector('[data-role="ok"]');
+    var cancelBtn = el.querySelector('[data-role="cancel"]');
+    function cleanup(){
+      okBtn.removeEventListener('click', onOk);
+      cancelBtn.removeEventListener('click', onCancel);
+    }
+    function onOk(){ cleanup(); modal.hide(); resolve(true); }
+    function onCancel(){ cleanup(); modal.hide(); resolve(false); }
+    okBtn.addEventListener('click', onOk);
+    cancelBtn.addEventListener('click', onCancel);
+    modal.show();
+  });
+}
+</script>

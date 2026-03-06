@@ -12,7 +12,7 @@ namespace Inspinia.Services
     public class PermissionsService
     {
         private readonly string _dataPath;
-        private List<PagePermissionVm> _cachedPermissions;
+        private List<PermissionCategoryVm> _cachedPermissions = new List<PermissionCategoryVm>();
 
         public PermissionsService()
         {
@@ -23,9 +23,9 @@ namespace Inspinia.Services
         /// تحميل جميع الصلاحيات من ملف JSON
         /// </summary>
         /// <returns>قائمة الصلاحيات</returns>
-        public List<PagePermissionVm> GetAllPermissions()
+        public List<PermissionCategoryVm> GetAllPermissions()
         {
-            if (_cachedPermissions != null)
+            if (_cachedPermissions != null && _cachedPermissions.Count > 0)
                 return _cachedPermissions;
 
             try
@@ -37,12 +37,12 @@ namespace Inspinia.Services
                 }
 
                 var jsonContent = File.ReadAllText(_dataPath);
-                var permissionsData = JsonSerializer.Deserialize<List<PermissionData>>(jsonContent, new JsonSerializerOptions
+                var categoriesData = JsonSerializer.Deserialize<List<PermissionCategoryData>>(jsonContent, new JsonSerializerOptions
                 {
                     PropertyNamingPolicy = JsonNamingPolicy.CamelCase
                 });
 
-                _cachedPermissions = ConvertToPagePermissionVm(permissionsData);
+                _cachedPermissions = ConvertToPermissionCategoryVm(categoriesData);
                 return _cachedPermissions;
             }
             catch (Exception ex)
@@ -54,30 +54,40 @@ namespace Inspinia.Services
         }
 
         /// <summary>
-        /// تحويل بيانات JSON إلى نموذج PagePermissionVm
+        /// تحويل بيانات JSON إلى نموذج PermissionCategoryVm
         /// </summary>
-        private List<PagePermissionVm> ConvertToPagePermissionVm(List<PermissionData> permissionsData)
+        private List<PermissionCategoryVm> ConvertToPermissionCategoryVm(List<PermissionCategoryData> categoriesData)
         {
-            var result = new List<PagePermissionVm>();
+            var result = new List<PermissionCategoryVm>();
 
-            foreach (var data in permissionsData)
+            foreach (var categoryData in categoriesData)
             {
-                var options = new List<PermissionOptionVm>();
-                foreach (var option in data.Options)
+                var pages = new List<PagePermissionVm>();
+                foreach (var pageData in categoryData.Pages)
                 {
-                    options.Add(new PermissionOptionVm
+                    var options = new List<PermissionOptionVm>();
+                    foreach (var option in pageData.Options)
                     {
-                        Key = option.Key,
-                        DisplayName = option.DisplayName,
-                        IsSelected = option.IsSelected
+                        options.Add(new PermissionOptionVm
+                        {
+                            Key = option.Key,
+                            DisplayName = option.DisplayName,
+                            IsSelected = option.IsSelected
+                        });
+                    }
+
+                    pages.Add(new PagePermissionVm
+                    {
+                        PageKey = pageData.PageKey,
+                        PageTitle = pageData.PageTitle,
+                        Options = options
                     });
                 }
 
-                result.Add(new PagePermissionVm
+                result.Add(new PermissionCategoryVm
                 {
-                    PageKey = data.PageKey,
-                    PageTitle = data.PageTitle,
-                    Options = options
+                    Category = categoryData.Category,
+                    Pages = pages
                 });
             }
 
@@ -104,34 +114,29 @@ namespace Inspinia.Services
         /// <summary>
         /// الحصول على صلاحيات افتراضية في حالة الخطأ
         /// </summary>
-        private List<PagePermissionVm> GetDefaultPermissions()
+        private List<PermissionCategoryVm> GetDefaultPermissions()
         {
-            return new List<PagePermissionVm>
+            return new List<PermissionCategoryVm>
             {
-                new PagePermissionVm
+                new PermissionCategoryVm
                 {
-                    PageKey = "employees",
-                    PageTitle = "الموظفين",
-                    Options = new List<PermissionOptionVm>
+                    Category = "إدارة النظام",
+                    Pages = new List<PagePermissionVm>
                     {
-                        new PermissionOptionVm { Key = "selectEmployeesAll", DisplayName = "تحديد الكل", IsSelected = true },
-                        new PermissionOptionVm { Key = "viewEmployees", DisplayName = "مشاهدة", IsSelected = true },
-                        new PermissionOptionVm { Key = "addEmployees", DisplayName = "اضافة", IsSelected = true },
-                        new PermissionOptionVm { Key = "updateEmployees", DisplayName = "تحديث", IsSelected = false },
-                        new PermissionOptionVm { Key = "deleteEmployees", DisplayName = "حذف", IsSelected = false }
-                    }
-                },
-                new PagePermissionVm
-                {
-                    PageKey = "customers",
-                    PageTitle = "العملاء",
-                    Options = new List<PermissionOptionVm>
-                    {
-                        new PermissionOptionVm { Key = "selectCustomersAll", DisplayName = "تحديد الكل", IsSelected = true },
-                        new PermissionOptionVm { Key = "viewCustomers", DisplayName = "مشاهدة", IsSelected = true },
-                        new PermissionOptionVm { Key = "addCustomers", DisplayName = "اضافة", IsSelected = true },
-                        new PermissionOptionVm { Key = "updateCustomers", DisplayName = "تحديث", IsSelected = false },
-                        new PermissionOptionVm { Key = "deleteCustomers", DisplayName = "حذف", IsSelected = false }
+                        new PagePermissionVm
+                        {
+                            PageKey = "employees",
+                            PageTitle = "الموظفين",
+                            Options = new List<PermissionOptionVm>
+                            {
+                                new PermissionOptionVm { Key = "selectEmployeesAll", DisplayName = "تحديد الكل", IsSelected = true },
+                                new PermissionOptionVm { Key = "viewEmployees", DisplayName = "مشاهدة", IsSelected = true },
+                                new PermissionOptionVm { Key = "addEmployees", DisplayName = "اضافة", IsSelected = true },
+                                new PermissionOptionVm { Key = "updateEmployees", DisplayName = "تحديث", IsSelected = false },
+                                new PermissionOptionVm { Key = "deleteEmployees", DisplayName = "حذف", IsSelected = false },
+                                new PermissionOptionVm { Key = "defineEmployeesPrintFields", DisplayName = "تحديد الحقول للطباعه", IsSelected = false }
+                            }
+                        }
                     }
                 }
             };
@@ -140,21 +145,29 @@ namespace Inspinia.Services
         /// <summary>
         /// بيانات الصلاحيات الافتراضية للإنشاء
         /// </summary>
-        private List<PermissionData> GetDefaultPermissionsData()
+        private List<PermissionCategoryData> GetDefaultPermissionsData()
         {
-            return new List<PermissionData>
+            return new List<PermissionCategoryData>
             {
-                new PermissionData
+                new PermissionCategoryData
                 {
-                    PageKey = "employees",
-                    PageTitle = "الموظفين",
-                    Options = new List<PermissionOptionData>
+                    Category = "إدارة النظام",
+                    Pages = new List<PagePermissionData>
                     {
-                        new PermissionOptionData { Key = "selectEmployeesAll", DisplayName = "تحديد الكل", IsSelected = true },
-                        new PermissionOptionData { Key = "viewEmployees", DisplayName = "مشاهدة", IsSelected = true },
-                        new PermissionOptionData { Key = "addEmployees", DisplayName = "اضافة", IsSelected = true },
-                        new PermissionOptionData { Key = "updateEmployees", DisplayName = "تحديث", IsSelected = false },
-                        new PermissionOptionData { Key = "deleteEmployees", DisplayName = "حذف", IsSelected = false }
+                        new PagePermissionData
+                        {
+                            PageKey = "employees",
+                            PageTitle = "الموظفين",
+                            Options = new List<PermissionOptionData>
+                            {
+                                new PermissionOptionData { Key = "selectEmployeesAll", DisplayName = "تحديد الكل", IsSelected = true },
+                                new PermissionOptionData { Key = "viewEmployees", DisplayName = "مشاهدة", IsSelected = true },
+                                new PermissionOptionData { Key = "addEmployees", DisplayName = "اضافة", IsSelected = true },
+                                new PermissionOptionData { Key = "updateEmployees", DisplayName = "تحديث", IsSelected = false },
+                                new PermissionOptionData { Key = "deleteEmployees", DisplayName = "حذف", IsSelected = false },
+                                new PermissionOptionData { Key = "defineEmployeesPrintFields", DisplayName = "تحديد الحقول للطباعه", IsSelected = false }
+                            }
+                        }
                     }
                 }
             };
@@ -163,34 +176,44 @@ namespace Inspinia.Services
         /// <summary>
         /// حفظ الصلاحيات المحدثة
         /// </summary>
-        public void SavePermissions(List<PagePermissionVm> permissions)
+        public void SavePermissions(List<PermissionCategoryVm> permissions)
         {
             try
             {
-                var permissionsData = new List<PermissionData>();
+                var categoriesData = new List<PermissionCategoryData>();
                 
-                foreach (var permission in permissions)
+                foreach (var category in permissions)
                 {
-                    var options = new List<PermissionOptionData>();
-                    foreach (var option in permission.Options)
+                    var pagesData = new List<PagePermissionData>();
+                    foreach (var page in category.Pages)
                     {
-                        options.Add(new PermissionOptionData
+                        var options = new List<PermissionOptionData>();
+                        foreach (var option in page.Options)
                         {
-                            Key = option.Key,
-                            DisplayName = option.DisplayName,
-                            IsSelected = option.IsSelected
+                            options.Add(new PermissionOptionData
+                            {
+                                Key = option.Key,
+                                DisplayName = option.DisplayName,
+                                IsSelected = option.IsSelected
+                            });
+                        }
+
+                        pagesData.Add(new PagePermissionData
+                        {
+                            PageKey = page.PageKey,
+                            PageTitle = page.PageTitle,
+                            Options = options
                         });
                     }
 
-                    permissionsData.Add(new PermissionData
+                    categoriesData.Add(new PermissionCategoryData
                     {
-                        PageKey = permission.PageKey,
-                        PageTitle = permission.PageTitle,
-                        Options = options
+                        Category = category.Category,
+                        Pages = pagesData
                     });
                 }
 
-                var jsonContent = JsonSerializer.Serialize(permissionsData, new JsonSerializerOptions
+                var jsonContent = JsonSerializer.Serialize(categoriesData, new JsonSerializerOptions
                 {
                     PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
                     WriteIndented = true,
@@ -216,13 +239,32 @@ namespace Inspinia.Services
     }
 
     /// <summary>
+    /// نموذج بيانات تصنيف الصلاحيات للـ JSON
+    /// </summary>
+    public class PermissionCategoryData
+    {
+        public string Category { get; set; } = string.Empty;
+        public List<PagePermissionData> Pages { get; set; } = new List<PagePermissionData>();
+    }
+
+    /// <summary>
+    /// نموذج بيانات الصفحة للـ JSON
+    /// </summary>
+    public class PagePermissionData
+    {
+        public string PageKey { get; set; } = string.Empty;
+        public string PageTitle { get; set; } = string.Empty;
+        public List<PermissionOptionData> Options { get; set; } = new List<PermissionOptionData>();
+    }
+
+    /// <summary>
     /// نموذج بيانات الصلاحية للـ JSON
     /// </summary>
     public class PermissionData
     {
-        public string PageKey { get; set; }
-        public string PageTitle { get; set; }
-        public List<PermissionOptionData> Options { get; set; }
+        public string PageKey { get; set; } = string.Empty;
+        public string PageTitle { get; set; } = string.Empty;
+        public List<PermissionOptionData> Options { get; set; } = new List<PermissionOptionData>();
     }
 
     /// <summary>
@@ -230,8 +272,8 @@ namespace Inspinia.Services
     /// </summary>
     public class PermissionOptionData
     {
-        public string Key { get; set; }
-        public string DisplayName { get; set; }
+        public string Key { get; set; } = string.Empty;
+        public string DisplayName { get; set; } = string.Empty;
         public bool IsSelected { get; set; }
     }
 }

@@ -1,0 +1,17 @@
+/* Local fallback for Tabler Icons webfont */
+@font-face {
+  font-family: 'tabler-icons';
+  font-style: normal;
+  font-weight: normal;
+  font-display: swap;
+  src: url('/css/fonts/tabler-icons.woff2') format('woff2'),
+       url('/css/fonts/tabler-icons.woff') format('woff'),
+       url('/css/fonts/tabler-icons.ttf') format('truetype');
+}
+
+/* Ensure elements with .ti use the correct icon font */
+.ti {
+  font-family: 'tabler-icons' !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

@@ -1,1677 +1,1260 @@
 @{
     ViewData["Title"] = "يوميات الموظفين";
-    ViewData["Direction"] = "rtl";
-    Layout = "_VerticalLayout";
+    var employeeOptions = ViewBag.EmployeeOptions as IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>;
 }
 
 @section styles
 {
-    <!-- date range picker css -->
-    <link href="~/plugins/daterangepicker/daterangepicker.css" rel="stylesheet" type="text/css">
-    <!-- flatpickr css -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/material_blue.css">
+    <!-- Datatables css -->
+    <link href="~/plugins/datatables/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css">
+    <link href="~/plugins/datatables/fixedHeader.bootstrap5.min.css" rel="stylesheet" type="text/css">
     
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
-
-    <!-- UI Polish CSS -->
-    <link href="~/css/ui-polish.css" rel="stylesheet" type="text/css">
+    <!-- Bootstrap Select -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css">
     
-    <!-- Voucher Modal CSS -->
-    <link href="~/css/voucher-modal.css" rel="stylesheet" type="text/css">
-
+    <!-- Datepicker -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <link href="~/css/app-modal.css" rel="stylesheet" type="text/css">
+    
+    <!-- Bootstrap Icons css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
     <style>
-        body[dir="rtl"] * {
-            font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-        }
-        
-        /* تعديل الجدول لإزالة المسافة بين الرأس والمحتوى */
-        .table-bordered thead th {
-            border-bottom-width: 1px;
-        }
-        
-        .table-bordered tbody tr:first-child td {
-            border-top: none;
-        }
-        
-        .table {
-            margin-bottom: 0;
-        }
-        
-        /* Select all checkboxes styling */
-        .form-check-input:checked {
-            background-color: #1ab394;
-            border-color: #1ab394;
-        }
-        
-        /* Alert styling for better visibility */
-        .alert-warning {
-            background-color: #fff3cd;
-            border-color: #ffeaa7;
-            color: #856404;
-        }
-        
-        .alert-danger {
-            background-color: #f8d7da;
-            border-color: #f5c6cb;
-            color: #721c24;
-        }
-        
-        /* Dark mode alert adjustments */
-        [data-bs-theme="dark"] .alert-warning {
-            background-color: #664d03;
-            border-color: #7d5f04;
-            color: #ffecb5;
-        }
-        
-        [data-bs-theme="dark"] .alert-danger {
-            background-color: #721c24;
-            border-color: #842029;
-            color: #f8d7da;
-        }
-        
-        /* Calendar icon positioning */
-        .date-input-wrapper {
-            position: relative;
-            width: 100%;
-        }
-        
-        .calendar-icon {
-            position: absolute;
-            left: 0.75rem;
-            top: 50%;
-            transform: translateY(-50%);
-            pointer-events: none;
-            z-index: 2;
-            color: #6b7280;
-        }
-        
-        [data-bs-theme="dark"] .calendar-icon {
-            color: #9ca3af;
-        }
-        
-        /* اجعل التقويم فوق المودال */
-        .flatpickr-calendar { z-index: 200000 !important; }
-        
-        /* Popup menu card styles */
-        #popupMenuModal .card {
-            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-            border: 1px solid rgba(0, 0, 0, 0.125);
-        }
-        
-        #popupMenuModal .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
-        }
-        
-        #popupMenuModal .card i {
-            font-size: 2rem;
-        }
-        
-        #popupMenuModal .card .btn {
-            transition: all 0.2s ease-in-out;
-        }
-        
-        #popupMenuModal .card .btn:hover {
-            transform: scale(1.05);
-        }
-        
-        /* Modal header styling - using project's primary color */
-        .modal-header {
-            background-color: #1ab394; /* Project's primary color */
-            color: white;
-            border-bottom: 1px solid #16987e;
-        }
-        
-        /* Modal title styling */
-        .modal-header .modal-title {
-            font-weight: 500;
-            color: white;
-        }
-        
-        /* Close button styling for modal headers */
-        .modal-header .btn-close {
-            filter: invert(1) grayscale(100%) brightness(200%);
-        }
-        
-        /* Modal footer styling - using a lighter shade */
-        .modal-footer {
-            background-color: #f0f8f8; /* Light teal background */
-            border-top: 1px solid #d1e8e8;
-        }
-        
-        /* Primary buttons in modals */
-        .modal-footer .btn-primary {
-            background-color: #1ab394;
-            border-color: #1ab394;
-        }
-        
-        .modal-footer .btn-primary:hover {
-            background-color: #16987e;
-            border-color: #16987e;
-        }
-        
-        /* View account modal specific styles */
-        #viewCustomerModal .form-control-plaintext {
-            background-color: #f8f9fa;
-            border: 1px solid #dee2e6;
-            min-height: 38px;
-            display: flex;
-            align-items: center;
-            font-weight: 500;
-        }
-        
-        /* Dark mode adjustments for view modal */
-        [data-bs-theme="dark"] #viewCustomerModal .form-control-plaintext {
-            background-color: #272832;
-            border-color: #293036;
-            color: #aab8c5;
-        }
-        
-        /* Consistent button styling across all modals */
-        .btn-info {
-            background-color: #23c6c8;
-            border-color: #23c6c8;
-        }
-        
-        .btn-info:hover {
-            background-color: #1ea8aa;
-            border-color: #1ea8aa;
-        }
-        
-        /* Dark mode button adjustments */
-        [data-bs-theme="dark"] .btn-info {
-            background-color: #23c6c8;
-            border-color: #23c6c8;
-        }
-        
-        [data-bs-theme="dark"] .btn-info:hover {
-            background-color: #1ea8aa;
-            border-color: #1ea8aa;
-        }
-        
-        /* RTL adjustments for input group */
-        [dir="rtl"] .input-group > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
-            margin-left: -1px;
-            border-top-left-radius: 0.375rem;
-            border-bottom-left-radius: 0.375rem;
-        }
-        
-        [dir="rtl"] .input-group > :not(:last-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
-            border-top-right-radius: 0.375rem;
-            border-bottom-right-radius: 0.375rem;
-        }
-        
-        /* RTL adjustments for date picker */
-        [dir="rtl"] .daterangepicker {
-            direction: rtl;
-            text-align: right;
-        }
-        
-        [dir="rtl"] .daterangepicker .calendar-table {
-            direction: rtl;
-        }
-        
-        [dir="rtl"] .daterangepicker .drp-calendar.left {
-            float: right;
-        }
-        
-        [dir="rtl"] .daterangepicker .drp-calendar.right {
-            float: left;
-        }
-        
-        [dir="rtl"] .daterangepicker .ranges ul {
-            direction: rtl;
-            text-align: right;
-        }
-        
-        [dir="rtl"] .daterangepicker .ranges li {
-            text-align: right;
-        }
-        
-        [dir="rtl"] .daterangepicker .drp-buttons {
-            direction: rtl;
-            text-align: left;
-        }
-        
-        /* Custom flatpickr calendar styling to match React component */
-        .flatpickr-calendar {
-            direction: rtl;
-            display: block !important; /* Ensure calendar is always displayed */
-        }
-        
-        .flatpickr-calendar .flatpickr-months {
-            background: #111827;
-            border-bottom: 1px solid #374151;
-        }
-        
-        .flatpickr-calendar .flatpickr-weekdays {
-            background: #111827;
-            border-bottom: 1px solid #374151;
-        }
-        
-        .flatpickr-calendar .flatpickr-weekday {
-            color: #e5e7eb;
-        }
-        
-        .flatpickr-calendar .flatpickr-day {
-            color: #e5e7eb;
-            border-radius: 8px;
-        }
-        
-        .flatpickr-calendar .flatpickr-day.today {
-            border-color: #60a5fa;
-        }
-        
-        .flatpickr-calendar .flatpickr-day.selected {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: #fff;
-        }
-        
-        .flatpickr-calendar .flatpickr-day:hover {
-            background: #3b82f6;
-            border-color: #3b82f6;
-            color: #fff;
-        }
-        
-        /* Light mode flatpickr styling */
-        .flatpickr-calendar:not(.dark) {
-            background: #ffffff;
-            border: 1px solid #d1d5db;
-        }
-        
-        .flatpickr-calendar:not(.dark) .flatpickr-months {
-            background: #f3f4f6;
-            border-bottom: 1px solid #d1d5db;
-        }
-        
-        .flatpickr-calendar:not(.dark) .flatpickr-weekdays {
-            background: #f3f4f6;
-            border-bottom: 1px solid #d1d5db;
-        }
-        
-        .flatpickr-calendar:not(.dark) .flatpickr-weekday {
-            color: #4b5563;
-        }
-        
-        .flatpickr-calendar:not(.dark) .flatpickr-day {
-            color: #374151;
-        }
-        
-        .flatpickr-calendar:not(.dark) .flatpickr-day.today {
-            border-color: #60a5fa;
-        }
-        
-        .flatpickr-calendar:not(.dark) .flatpickr-day.selected {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: #fff;
-        }
-        
-        .flatpickr-calendar:not(.dark) .flatpickr-day:hover {
-            background: #3b82f6;
-            border-color: #3b82f6;
-            color: #fff;
-        }
-        
-        /* Dark mode flatpickr styling */
-        .dark .flatpickr-calendar {
-            background: #0a0a0a;
-            border-color: #3f3f46;
-            color: #e5e7eb;
-        }
-        
-        .dark .flatpickr-calendar .flatpickr-months {
-            background: #111827;
-            border-bottom: 1px solid #374151;
-        }
-        
-        .dark .flatpickr-calendar .flatpickr-weekdays {
-            background: #111827;
-            border-bottom: 1px solid #374151;
-        }
-        
-        .dark .flatpickr-calendar .flatpickr-weekday {
-            color: #e5e7eb;
-        }
-        
-        .dark .flatpickr-calendar .flatpickr-day {
-            color: #e5e7eb;
-            border-radius: 8px;
-        }
-        
-        .dark .flatpickr-calendar .flatpickr-day.today {
-            border-color: #60a5fa;
-        }
-        
-        .dark .flatpickr-calendar .flatpickr-day.selected,
-        .dark .flatpickr-calendar .flatpickr-day:hover {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: #fff;
-        }
-        
-        /* Enhanced dark mode styling for accounting vouchers modal */
-        [data-bs-theme="dark"] #accountingVouchersModal .card {
-            background-color: #1e1f27;
-            border-color: #293036;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .card-header {
-            background-color: #272832;
-            border-color: #293036;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .card-body {
-            background-color: #1e1f27;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .form-label {
-            color: #aab8c5;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .form-control,
-        [data-bs-theme="dark"] #accountingVouchersModal .form-select {
-            background-color: #272832;
-            border-color: #293036;
-            color: #aab8c5;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .form-control:focus,
-        [data-bs-theme="dark"] #accountingVouchersModal .form-select:focus {
-            background-color: #272832;
-            border-color: #1ab394;
-            color: #aab8c5;
-            box-shadow: 0 0 0 0.25rem rgba(26, 179, 148, 0.25);
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .form-control::placeholder {
-            color: #8391a2;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .input-group-text {
-            background-color: #272832;
-            border-color: #293036;
-            color: #aab8c5;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .date-picker-input {
-            background-color: #272832;
-            border-color: #293036;
-            color: #aab8c5;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .date-picker-input:focus {
-            background-color: #272832;
-            border-color: #1ab394;
-            color: #aab8c5;
-            box-shadow: 0 0 0 0.25rem rgba(26, 179, 148, 0.25);
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .is-invalid {
-            border-color: #f499a3 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .is-invalid:focus {
-            box-shadow: 0 0 0 0.25rem rgba(244, 153, 163, 0.25) !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .modal-header {
-            background-color: #1ab394;
-            border-color: #16987e;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .modal-footer {
-            background-color: #272832;
-            border-color: #293036;
-        }
-        
-        [data-bs-theme="dark"] .text-muted {
-            color: #8391a2 !important;
-        }
-        
-        [data-bs-theme="dark"] .text-danger {
-            color: #f499a3 !important;
-        }
-        
-        /* Additional dark mode styling for form elements in accounting vouchers modal */
-        [data-bs-theme="dark"] #accountingVouchersModal .border {
-            border-color: #293036 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .bg-white\/70 {
-            background-color: rgba(39, 40, 50, 0.7) !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .border-slate-300 {
-            border-color: #293036 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .text-gray-500 {
-            color: #8391a2 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .text-gray-900 {
-            color: #aab8c5 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .border-gray-300 {
-            border-color: #293036 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .bg-white {
-            background-color: #272832 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .placeholder-gray-400::-webkit-input-placeholder {
-            color: #8391a2 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .placeholder-gray-400::-moz-placeholder {
-            color: #8391a2 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .placeholder-gray-400:-ms-input-placeholder {
-            color: #8391a2 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .placeholder-gray-400::-ms-input-placeholder {
-            color: #8391a2 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .placeholder-gray-400::placeholder {
-            color: #8391a2 !important;
-        }
-        
-        /* Light mode styling for edit modal form controls */
-        #editCustomerModal .form-control,
-        #editCustomerModal .form-select {
-            background-color: #ffffff;
-            border-color: #d1d5db;
-            color: #374151;
-        }
-        
-        #editCustomerModal .form-control:focus,
-        #editCustomerModal .form-select:focus {
-            background-color: #ffffff;
-            border-color: #1ab394;
-            color: #374151;
-            box-shadow: 0 0 0 0.25rem rgba(26, 179, 148, 0.25);
-        }
-        
-        #editCustomerModal .form-control::placeholder {
-            color: #9ca3af;
-        }
-        
-        #editCustomerModal .form-label {
-            color: #4b5563;
-        }
-        
-        /* Dark mode styling for edit modal form controls */
-        [data-bs-theme="dark"] #editCustomerModal .form-control,
-        [data-bs-theme="dark"] #editCustomerModal .form-select {
-            background-color: #272832;
-            border-color: #293036;
-            color: #aab8c5;
-        }
-        
-        [data-bs-theme="dark"] #editCustomerModal .form-control:focus,
-        [data-bs-theme="dark"] #editCustomerModal .form-select:focus {
-            background-color: #272832;
-            border-color: #1ab394;
-            color: #aab8c5;
-            box-shadow: 0 0 0 0.25rem rgba(26, 179, 148, 0.25);
-        }
-        
-        [data-bs-theme="dark"] #editCustomerModal .form-control::placeholder {
-            color: #8391a2;
-        }
-        
-        [data-bs-theme="dark"] #editCustomerModal .form-label {
-            color: #aab8c5;
-        }
-        
-        [data-bs-theme="dark"] #editCustomerModal .text-muted {
-            color: #8391a2 !important;
-        }
-        
-        [data-bs-theme="dark"] #editCustomerModal .text-danger {
-            color: #f499a3 !important;
-        }
-        
-        /* Light mode table styles */
-        .table-dark-card {
-            background: #fff;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid #e5e7eb;
-            box-shadow: 0 4px 20px rgba(0,0,0,.05);
-        }
+    /* ===========================
+       تنسيقات الحقول الأساسية
+       =========================== */
 
-        .table-dark-card table {
-            width: 100%;
-            border-collapse: collapse;
-            color: #374151;
-            font-size: 14px;
-        }
+    .mlabel {
+        display: block;
+        margin: 8px 0 4px;
+        font-weight: bold;
+        color: #333;
+    }
 
-        .table-dark-card thead {
-            background: linear-gradient(180deg, #f3f4f6, #e5e7eb);
-        }
-        
-        .table-dark-card thead th {
-            padding: 12px 14px;
-            text-align: center;
-            font-weight: 600;
-            color: #111827;
-            border-bottom: 1px solid #d1d5db;
-            white-space: nowrap;
-        }
+    .msr {
+        color: red;
+        font-weight: bold;
+    }
 
-        .table-dark-card tbody tr {
-            background: #fff;
-            transition: background 0.2s;
-        }
-        
-        .table-dark-card tbody tr:nth-child(even) {
-            background: #f9fafb;
-        }
-        
-        .table-dark-card tbody tr:hover {
-            background: #f3f4f6;
-        }
-        
-        .table-dark-card td {
-            padding: 12px 14px;
-            text-align: center;
-            border-bottom: 1px solid #e5e7eb;
-        }
+    .form-group {
+        margin-bottom: 12px;
+    }
 
-        .btn-more {
-            border: 1px solid #d1d5db;
-            background: transparent;
-            color: #3b82f6;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 13px;
-            cursor: pointer;
-        }
-        
-        .btn-more:hover {
-            background: #2563eb;
-            color: #fff;
-            border-color: #2563eb;
-        }
+    .txt-r {
+        text-align: right;
+    }
 
-        /* Dark mode table styles */
-        [data-bs-theme="dark"] .table-dark-card {
-            background: #111827;
-            border: 1px solid #1f2937;
-            box-shadow: 0 4px 20px rgba(0,0,0,.4);
-        }
+    .tmw {
+        width: 100% !important;
+    }
 
-        [data-bs-theme="dark"] .table-dark-card table {
-            color: #e5e7eb;
-        }
+    /* ===========================
+       Account Nature Info
+       =========================== */
+    
+    .account-nature-info {
+        margin-bottom: 8px;
+        font-size: 13px;
+        color: #666;
+    }
+    
+    /* ===========================
+       Radio Label Spacing
+       =========================== */
+       
+    .form-check {
+        margin-bottom: 4px;
+    }
+    
+    .form-check-inline {
+        margin-left: 15px;
+    }
+    
+    /* Modal header styling - using project's primary color */
+    .modal-header {
+        background-color: #1ab394; /* Project's primary color */
+        color: white;
+        border-bottom: 1px solid #16987e;
+    }
+    /* عكس أماكن العنوان وزر الإغلاق */
+    .modal-header.header-swap{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        direction: rtl;
+    }
+    /* نضمن أن الزر ما ينزاح بسبب ms-auto أو غيره */
+    .modal-header.header-swap .btn-close{
+        margin: 0 !important;
+    }
+    /* نضمن أن العنوان يبقى في الطرف الآخر */
+    .modal-header.header-swap .modal-title{
+        margin: 0;
+        white-space: nowrap;
+    }
+    
+    /* Modal title styling */
+    .modal-header .modal-title {
+        font-weight: 500;
+        color: white;
+    }
+    
+    /* Close button styling for modal headers */
+    .modal-header .btn-close {
+        filter: invert(1) grayscale(100%) brightness(200%);
+    }
+    
+    /* Modal footer styling - using a lighter shade */
+    .modal-footer {
+        background-color: #f0f8f8; /* Light teal background */
+        border-top: 1px solid #d1e8e8;
+    }
+    
+    /* Primary buttons in modals */
+    .modal-footer .btn-primary {
+        background-color: #1ab394;
+        border-color: #1ab394;
+    }
+    
+    .modal-footer .btn-primary:hover {
+        background-color: #16987e;
+        border-color: #16987e;
+    }
+    
+    /* Consistent button styling across all modals */
+    .btn-info {
+        background-color: #23c6c8;
+        border-color: #23c6c8;
+    }
+    
+    .btn-info:hover {
+        background-color: #1ea8aa;
+        border-color: #1ea8aa;
+    }
+    
+    /* Alert styling for better visibility */
+    .alert-warning {
+        background-color: #fff3cd;
+        border-color: #ffeaa7;
+        color: #856404;
+    }
+    
+    .alert-info {
+        background-color: #e8f6ff;
+        border-color: #b8daff;
+        color: #084298;
+    }
+    
+    /* Popup menu card styles */
+    
+    /* تنسيق عرض الأعمدة عبر CSS فقط */
+    #fixed-header-data th,
+    #fixed-header-data td {
+        text-align: center;
+        vertical-align: middle;
+    }
 
-        [data-bs-theme="dark"] .table-dark-card thead {
-            background: linear-gradient(180deg, #1e293b, #111827);
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card thead th {
-            color: #f9fafb;
-            border-bottom: 1px solid #374151;
-        }
+    /* عرض الأعمدة */
+    #fixed-header-data th:nth-child(1),
+    #fixed-header-data td:nth-child(1) {
+        width: 40px; /* عمود checkbox */
+    }
 
-        [data-bs-theme="dark"] .table-dark-card tbody tr {
-            background: #111827;
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card tbody tr:nth-child(even) {
-            background: #1a2234;
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card tbody tr:hover {
-            background: #1f2937;
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card td {
-            border-bottom: 1px solid #1f2937;
-        }
+    #fixed-header-data th:nth-child(2),
+    #fixed-header-data td:nth-child(2) {
+        width: 60px; /* الرقم */
+    }
 
-        [data-bs-theme="dark"] .btn-more {
-            border: 1px solid #374151;
-            color: #93c5fd;
-        }
-        
-        [data-bs-theme="dark"] .btn-more:hover {
-            background: #2563eb;
-            color: #fff;
-            border-color: #2563eb;
-        }
+    #fixed-header-data th:nth-child(3),
+    #fixed-header-data td:nth-child(3) {
+        width: 150px; /* الموظف */
+    }
 
-        /* Light mode pagination */
-        .pagination-dark {
-            display: flex;
-            justify-content: center;
-            margin-top: 12px;
-            gap: 4px;
-        }
-        
-        .pagination-dark button {
-            background: #f9fafb;
-            border: 1px solid #e5e7eb;
-            color: #111827;
-            padding: 6px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-        
-        .pagination-dark button.active {
-            background: #10b981;
-            border-color: #10b981;
-            color: #fff;
-        }
-        
-        .pagination-dark button:hover:not(.active) {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: #fff;
-        }
+    #fixed-header-data th:nth-child(4),
+    #fixed-header-data td:nth-child(4) {
+        width: 100px; /* دائن */
+    }
 
-        /* Dark mode pagination */
-        [data-bs-theme="dark"] .pagination-dark button {
-            background: #1e293b;
-            border: 1px solid #374151;
-            color: #f9fafb;
-        }
-        
-        [data-bs-theme="dark"] .pagination-dark button.active {
-            background: #10b981;
-            border-color: #10b981;
-        }
-        
-        [data-bs-theme="dark"] .pagination-dark button:hover:not(.active) {
-            background: #2563eb;
-            border-color: #2563eb;
-        }
+    #fixed-header-data th:nth-child(5),
+    #fixed-header-data td:nth-child(5) {
+        width: 100px; /* مدين */
+    }
 
-        /* اجعل التقويم فوق أي عناصر أخرى */
-        .flatpickr-calendar{z-index:200000 !important;direction:ltr}
-        /* لو واجهت الصفحة RTL وأردت تقويم RTL فعّل التالي: */
-        [dir="rtl"] .flatpickr-calendar{direction:rtl}
+    #fixed-header-data th:nth-child(6),
+    #fixed-header-data td:nth-child(6) {
+        width: 100px; /* الفارق */
+    }
 
-        [dir="rtl"] .flatpickr-calendar{direction:rtl}
-        
-        /* Ensure Flatpickr calendar is visible and properly positioned */
-        .flatpickr-calendar.open {
-            display: block !important;
-            visibility: visible !important;
-        }
-        
-        /* Additional positioning for modal calendars */
-        .modal .flatpickr-calendar {
-            position: absolute !important;
-        }
-        
-        /* Searchable dropdown styles */
-        /* الحاوية */
-        .search-picker-panel {
-          position: absolute;
-          background: #fff;
-          border: 1px solid #ddd;
-          border-radius: 6px;
-          box-shadow: 0 4px 12px rgba(0,0,0,.15);
-          width: 100%;
-          max-height: 250px;
-          overflow: auto;
-          z-index: 20000;
-        }
+    #fixed-header-data th:nth-child(7),
+    #fixed-header-data td:nth-child(7) {
+        width: 120px; /* التأريخ */
+    }
 
-        /* حقل البحث داخل البانل */
-        .search-picker-panel .search-picker-search {
-          width: 100%;
-          border: none;
-          border-bottom: 1px solid #ddd;
-          padding: 8px 10px;
-          outline: none;
-        }
+    #fixed-header-data th:nth-child(8),
+    #fixed-header-data td:nth-child(8) {
+        width: 200px; /* البيان */
+    }
 
-        /* قائمة العناصر */
-        .search-picker-panel .search-picker-list {
-          list-style: none;
-          margin: 0;
-          padding: 0;
-        }
+    #fixed-header-data th:nth-child(9),
+    #fixed-header-data td:nth-child(9) {
+        width: 100px; /* المزيد */
+    }
+    
+    /* Fix for filter section shaking issue */
+    #filterSection { display: none; }
+    #filterSection.show { display: block; }
+    
 
-        .search-picker-panel .search-picker-item {
-          padding: 8px 10px;
-          cursor: pointer;
-        }
+    .modal-content {
+        max-height: 90vh;
+        background-color: #272832;
+        color: #aab8c5;
+    }
+    .modal-dialog-scrollable .modal-body {
+        max-height: 80vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    .modal-content .form-control,
+    .modal-content .form-select,
+    #editVoucherModal .bootstrap-select .dropdown-toggle,
+    #addVoucherModal .bootstrap-select .dropdown-toggle {
+        background-color: #ffffff;
+        border-color: #d1d5db;
+        color: #374151;
+        border: 1px solid #d1d5db;
+        border-radius: .375rem;
+    }
+    .modal-content .form-control:focus,
+    .modal-content .form-select:focus,
+    #editVoucherModal .bootstrap-select .dropdown-toggle:focus,
+    #addVoucherModal .bootstrap-select .dropdown-toggle:focus {
+        border-color: #1ab394;
+        box-shadow: 0 0 0 0.25rem rgba(26, 179, 148, 0.25);
+        outline: 0;
+    }
+    .bootstrap-select .dropdown-menu {
+        z-index: 9999 !important;
+        position: absolute !important;
+    }
+    .bootstrap-select .dropdown-menu .inner {
+        max-height: 240px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+    /* Pagination styling */
+    .pagination-compact .pagination {
+        gap: 4px;
+    }
 
-        .search-picker-panel .search-picker-item:hover,
-        .search-picker-panel .search-picker-item.active {
-          background: #2563eb;
-          color: #fff;
-        }
+    .pagination-compact .page-link {
+        border-radius: 6px !important;
+        padding: 4px 10px;
+        font-size: 0.75rem;
+        color: #0d6efd;
+        background-color: transparent;
+        border: 1px solid #dee2e6;
+    }
 
-        /* Dark mode styles for searchable dropdown */
-        [data-bs-theme="dark"] .search-picker-panel {
-          background: #1e1f27;
-          border: 1px solid #293036;
-        }
+    .pagination-compact .page-item.active .page-link {
+        background-color: #0d6efd;
+        border-color: #0d6efd;
+        color: #fff;
+        font-weight: bold;
+    }
 
-        [data-bs-theme="dark"] .search-picker-panel .search-picker-search {
-          background: #272832;
-          border-bottom: 1px solid #293036;
-          color: #aab8c5;
-        }
+    .pagination-compact .page-item.disabled .page-link {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
 
-        [data-bs-theme="dark"] .search-picker-panel .search-picker-item {
-          color: #aab8c5;
-        }
+    .pagination-compact .page-link:hover {
+        background-color: rgba(13,110,253,.1);
+    }
 
-        [data-bs-theme="dark"] .search-picker-panel .search-picker-item:hover,
-        [data-bs-theme="dark"] .search-picker-panel .search-picker-item.active {
-          background: #2563eb;
-          color: #fff;
-        }
+    /* Dark mode */
+    [data-bs-theme="dark"] .pagination-compact .page-link {
+        color: #9ec5fe;
+        border-color: #334155;
+    }
+
+    [data-bs-theme="dark"] .pagination-compact .page-item.active .page-link {
+        background-color: #2563eb;
+        border-color: #2563eb;
+        color: #fff;
+    }
+
+    [data-bs-theme="dark"] .pagination-compact .page-link:hover {
+        background-color: rgba(37,99,235,.2);
+    }
+
+    .bootstrap-select {
+        position: relative;
+    }
+    .section-box {
+        border: 1px solid #293036;
+        border-radius: 5px;
+        padding: 15px;
+        margin-bottom: 20px;
+        background-color: #272832;
+    }
+    .section-title {
+        font-weight: bold;
+        color: #1ab394;
+        margin-bottom: 15px;
+        padding-bottom: 5px;
+        border-bottom: 1px solid #e0e0e0;
+    }
     </style>
 }
 
-<!-- Action buttons -->
-<div class="mb-3">
-    <div class="d-flex gap-2 flex-wrap">
-        <a href="#" class="btn btn-sm btn-outline-danger" title="حذف">
-            <i class="ti ti-trash"></i>
-        </a>
-        <a href="#" class="btn btn-sm btn-outline-success" title="إضافة" data-bs-toggle="modal" data-bs-target="#addVoucherModal">
-            <i class="ti ti-plus"></i>
-        </a>
-        <a href="#" class="btn btn-sm btn-outline-primary" title="تعديل" id="topEditButton">
-            <i class="ti ti-pencil"></i>
-        </a>
-        <a href="#" class="btn btn-sm btn-outline-info" title="مشاهدة" id="topViewButton">
-            <i class="ti ti-eye"></i>
-        </a>
-        <!-- New Popup Menu Button -->
-        <a href="#" class="btn btn-sm btn-outline-dark" title="قائمة الإجراءات" data-bs-toggle="modal" data-bs-target="#popupMenuModal">
-            <i class="ti ti-menu-2"></i>
-        </a>
-    </div>
-</div>
+<div class="container-fluid">
 
-<div class="card">
-    <div class="card-header">
-        <div class="d-flex align-items-center">
-            <h5 class="card-title mb-0 fw-bold">@ViewData["Title"]</h5>
-            <div class="me-auto">
-                <!-- Refresh button -->
-                <button type="button" class="btn btn-sm btn-outline-secondary ms-2" id="refreshBtn" title="تحديث">
-                    <i class="ti ti-refresh"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-    <div class="card-body">
-        <div class="table-responsive">
-            <table id="myTable" class="table table-striped table-bordered dt-responsive nowrap w-100">
-                <thead>
-                    <tr>
-                        <th class="text-center" width="40px">
-                            <div class="form-check">
-                                <input type="checkbox" class="form-check-input" id="selectAll">
-                            </div>
-                        </th>
-                        <th>الرقم</th>
-                        <th>الموظف</th>
-                        <th>دائن</th>
-                        <th>مدين</th>
-                        <th>الفرق</th>
-                        <th>التاريخ</th>
-                        <th>البيان</th>
-                        <th style="width: 100px; text-align: center;">المزيد</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input employee-checkbox" value="1"></div>
-                        </td>
-                        <td>1</td>
-                        <td>محمد أحمد</td>
-                        <td>5000.00</td>
-                        <td>-</td>
-                        <td>5000.00</td>
-                        <td>2025-09-14</td>
-                        <td>بيان القيد</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="ti ti-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="ti ti-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="ti ti-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input employee-checkbox" value="2"></div>
-                        </td>
-                        <td>2</td>
-                        <td>علي محمد</td>
-                        <td>-</td>
-                        <td>3000.00</td>
-                        <td>-3000.00</td>
-                        <td>2025-09-15</td>
-                        <td>بيان القيد 2</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="ti ti-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="ti ti-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="ti ti-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
+    @await Html.PartialAsync("~/Views/Shared/Partials/_PageTitle.cshtml")
 
-<!-- New Popup Menu Modal -->
-<div class="modal fade" id="popupMenuModal" tabindex="-1" aria-labelledby="popupMenuModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" style="max-width: 1200px;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="popupMenuModalLabel">قائمة الإجراءات</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <!-- Popup Menu Content -->
-                <div class="container-fluid">
-                    <div class="row">
-                        <div class="col-md-12 mb-3">
-                            <h6 class="text-primary">الإجراءات المتاحة</h6>
-                            <p>اختر الإجراء الذي ترغب في تنفيذه من القائمة التالية:</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Action Buttons Grid -->
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <div class="card h-100">
-                                <div class="card-body text-center">
-                                    <i class="ti ti-file-plus fs-1 text-primary mb-2"></i>
-                                    <h6 class="card-title">إضافة سند</h6>
-                                    <p class="card-text">إضافة قيد محاسبي جديد</p>
-                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addVoucherModal">
-                                        <i class="ti ti-plus"></i> إضافة
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-4">
-                            <div class="card h-100">
-                                <div class="card-body text-center">
-                                    <i class="ti ti-file-export fs-1 text-success mb-2"></i>
-                                    <h6 class="card-title">تصدير البيانات</h6>
-                                    <p class="card-text">تصدير بيانات السندات إلى ملف</p>
-                                    <button type="button" class="btn btn-success">
-                                        <i class="ti ti-download"></i> تصدير
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-4">
-                            <div class="card h-100">
-                                <div class="card-body text-center">
-                                    <i class="ti ti-printer fs-1 text-info mb-2"></i>
-                                    <h6 class="card-title">طباعة التقارير</h6>
-                                    <p class="card-text">طباعة تقارير السندات</p>
-                                    <button type="button" class="btn btn-info">
-                                        <i class="ti ti-printer"></i> طباعة
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-4">
-                            <div class="card h-100">
-                                <div class="card-body text-center">
-                                    <i class="ti ti-search fs-1 text-warning mb-2"></i>
-                                    <h6 class="card-title">بحث متقدم</h6>
-                                    <p class="card-text">إجراء بحث متقدم في بيانات السندات</p>
-                                    <button type="button" class="btn btn-warning">
-                                        <i class="ti ti-filter"></i> بحث
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-4">
-                            <div class="card h-100">
-                                <div class="card-body text-center">
-                                    <i class="ti ti-settings fs-1 text-secondary mb-2"></i>
-                                    <h6 class="card-title">إعدادات النظام</h6>
-                                    <p class="card-text">ضبط إعدادات السندات</p>
-                                    <button type="button" class="btn btn-secondary">
-                                        <i class="ti ti-settings"></i> إعدادات
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-4">
-                            <div class="card h-100">
-                                <div class="card-body text-center">
-                                    <i class="ti ti-help fs-1 text-danger mb-2"></i>
-                                    <h6 class="card-title">المساعدة</h6>
-                                    <p class="card-text">عرض دليل المستخدم ومساعدة النظام</p>
-                                    <button type="button" class="btn btn-danger">
-                                        <i class="ti ti-help"></i> مساعدة
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header justify-content-between">
+                    <h4 class="card-title"></h4>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
-            </div>
+
+                <!-- Filter toggle button -->
+                <div class="mb-2">
+                    <button id="toggleFilters" type="button" class="btn btn-primary">
+                        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
+                    </button>
+                </div>
+
+                <!-- ✅ قسم الفلاتر الكامل -->
+                <div class="card shadow-sm mb-3" id="filterSection">
+                  <div class="card-body p-4">
+                    <form id="filtersForm" class="row g-3 align-items-center">
+                      <div class="col-md-3">
+                        <label for="filter-date" class="form-label mb-1">التاريخ</label>
+                        <div class="input-group input-group-sm">
+                          <input type="text" id="filter-date" class="form-control" placeholder="يوم / شهر / سنة" autocomplete="off">
+                          <span class="input-group-text" id="filter-date-btn"><i class="bi bi-calendar-date"></i></span>
+                        </div>
+                      </div>
+                      
+                      <div class="col-md-3">
+                        <label for="filter-amount" class="form-label mb-1">المبلغ</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-amount" placeholder="المبلغ">
+                      </div>
+                      
+                      <div class="col-md-3">
+                        <label for="filter-from-account" class="form-label mb-1">من حساب</label>
+                        <select id="filter-from-account" class="selectpicker form-control"
+                                data-live-search="true" title="من حساب" data-width="100%">
+                          <option value="">من حساب</option>
+                          <option>حساب 1</option>
+                          <option>حساب 2</option>
+                          <option>حساب 3</option>
+                          <option>حساب 4</option>
+                          <option>حساب 5</option>
+                        </select>
+                      </div>
+                      
+                      <div class="col-md-3">
+                        <label for="filter-to-account" class="form-label mb-1">إلى حساب</label>
+                        <select id="filter-to-account" class="selectpicker form-control"
+                                data-live-search="true" title="إلى حساب" data-width="100%">
+                          <option value="">إلى حساب</option>
+                          <option>حساب 1</option>
+                          <option>حساب 2</option>
+                          <option>حساب 3</option>
+                          <option>حساب 4</option>
+                          <option>حساب 5</option>
+                        </select>
+                      </div>
+
+                      <!-- 🔹 أزرار التحكم -->
+                      <div class="col-12 d-flex justify-content-end gap-2 mt-3">
+                        <button type="button" class="btn btn-primary btn-sm" id="applyFilters"><i class="fa fa-search me-1"></i> بحث</button>
+                        <button type="button" class="btn btn-success btn-sm" id="printResults"><i class="fa fa-print me-1"></i> طباعة</button>
+                        <button type="button" class="btn btn-info btn-sm" id="exportExcel"><i class="fa fa-file-excel me-1"></i> تصدير إكسل</button>
+                        <button type="reset" class="btn btn-secondary btn-sm" id="resetFilters"><i class="fa fa-rotate-left me-1"></i> إعادة تعيين</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
+                <!-- شريط الأيقونات -->
+                <div class="icon-toolbar d-flex flex-wrap gap-2 p-2 border rounded bg-light shadow-sm">
+                  <button class="btn btn-info btn-sm" title="عرض"><i class="ti ti-eye"></i></button>
+                  <button class="btn btn-warning btn-sm" title="تعديل"><i class="ti ti-pencil"></i></button>
+                  <button class="btn btn-success btn-sm" title="إضافة"><i class="ti ti-plus"></i></button>
+                  <button class="btn btn-danger btn-sm" title="حذف"><i class="ti ti-trash"></i></button>
+                </div>
+
+                <div class="card-body">
+                    <table id="fixed-header-data" class="table table-striped dt-responsive align-middle mb-0 table-condensed">
+                        <thead class="thead-sm text-uppercase fs-xxs">
+                            <tr>
+                                <th class="text-center" width="40px">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="selectAll">
+                                    </div>
+                                </th>
+                                <th>الرقم</th>
+                                <th>الموظف</th>
+                                <th>دائن</th>
+                                <th>مدين</th>
+                                <th>الفارق</th>
+                                <th>التأريخ</th>
+                                <th>البيان</th>
+                                <th style="width: 100px; text-align: center;">المزيد</th>
+                            </tr>
+                        </thead>
+                        <tbody>                        </tbody>
+                    </table>
+                    </div>
+                    <div class="row align-items-center mt-2 w-100 mx-0">
+                        <div class="col-md-12 text-center">
+                            <nav id="pagination" class="pagination-compact" dir="ltr"></nav>
+                        </div>
+                    </div>
+                </div> <!-- end card-body-->
+            </div> <!-- end card-->
         </div>
     </div>
+
 </div>
 
-<!-- ===== نافذة إضافة سند جديد ===== -->
-<div class="modal fade voucher-modal" id="addVoucherModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-xl">
-    <div class="modal-content" dir="rtl">
-      <div class="modal-header">
-        <h5 class="modal-title">السندات المالية > يوميات الموظفين</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+<!-- Modal for Adding Voucher -->
+<div class="modal fade app-modal" id="addVoucherModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false" dir="rtl">
+  <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+    <div class="modal-content voucher-modal">
+
+      <div class="modal-header header-swap" dir="rtl">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h5 class="modal-title mb-0">السندات المالية &gt; يوميات الموظفين</h5>
       </div>
 
       <form id="voucherForm">
+        @Html.AntiForgeryToken()
         <div class="modal-body">
 
-          <!-- (السند) -->
-          <div class="v-section">
-            <div class="v-cap">(السند)</div>
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label class="v-label">الموظف <span class="v-req">*</span></label>
-                <div class="searchable-field">
-                  <input type="text" class="form-control form-control-sm v-select" placeholder="اختر الموظف" id="employee" readonly required>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <label class="v-label">التأريخ <span class="v-req">*</span></label>
-                <div class="date-field" dir="rtl">
-                  <div class="d-wrap">
-                    <span class="d-ic" id="openCalendar">📅</span>
-                    <input id="v-date" class="d-input date-filter" type="text" placeholder="YYYY-MM-DD" required>
+          <div class="section-box">
+              <div class="section-title">(يومية الموظف)</div>
+              <input type="hidden" id="addIsEdit" value="false" />
+              <input type="hidden" id="addId" value="" />
+              <div class="row g-3">
+                  <div class="col-md-6">
+                      <label for="employeeId" class="form-label">الموظف <span class="req">*</span></label>
+                      <select id="employeeId" class="selectpicker form-control" data-live-search="true" title="اختر الموظف" data-width="100%" required></select>
                   </div>
-                </div>
+                  <div class="col-md-6">
+                      <label for="date" class="form-label">التأريخ <span class="req">*</span></label>
+                      <input type="text" class="form-control date-filter" id="date" placeholder="يوم / شهر / سنة" required>
+                  </div>
+                  <div class="col-md-6">
+                      <label for="creditAmount" class="form-label">لكم <span class="req">*</span></label>
+                      <input type="text" class="form-control" id="creditAmount" placeholder="المبلغ">
+                  </div>
+                  <div class="col-md-6">
+                      <label for="debitAmount" class="form-label">عليكم <span class="req">*</span></label>
+                      <input type="text" class="form-control" id="debitAmount" placeholder="المبلغ">
+                  </div>
+                  <div class="col-12">
+                      <label for="note" class="form-label">البيان <span class="req">*</span></label>
+                      <textarea class="form-control" id="note" rows="3" placeholder="أدخل البيان" required></textarea>
+                  </div>
+                  <div class="col-12">
+                      <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="hasDeposit">
+                          <label class="form-check-label" for="hasDeposit">لكم مبلغ تأمين؟</label>
+                      </div>
+                  </div>
+                  <div class="col-md-6" id="depositAmountGroup" style="display:none;">
+                      <label for="depositAmount" class="form-label">مبلغ التأمين</label>
+                      <input type="text" class="form-control" id="depositAmount" placeholder="المبلغ">
+                  </div>
+                  <div class="col-md-6 d-none">
+                      <label for="currencyId" class="form-label">العملة</label>
+                      <select id="currencyId" class="selectpicker form-control" data-live-search="true" title="اختر العملة" data-width="100%"></select>
+                  </div>
+                  <div class="col-md-6 d-none">
+                      <label for="sourceId" class="form-label">المصدر</label>
+                      <select id="sourceId" class="selectpicker form-control" data-live-search="true" title="اختر المصدر" data-width="100%"></select>
+                  </div>
               </div>
-            </div>
-          </div>
-
-          <!-- (الحسابات) -->
-          <div class="v-section">
-            <div class="v-cap">(الحسابات)</div>
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label class="v-label">لكم <span class="v-req">*</span></label>
-                <input class="v-input" id="to-account" placeholder="لكم" required>
-              </div>
-
-              <div class="col-md-6">
-                <label class="v-label">عليكم <span class="v-req">*</span></label>
-                <input class="v-input" id="from-account" placeholder="عليكم" required>
-              </div>
-
-              <div class="col-md-12">
-                <label class="v-label">البيان <span class="v-req">*</span></label>
-                <input class="v-input" id="note" placeholder="البيان" required>
-              </div>
-
-              <div class="col-md-12">
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="insuranceCheck">
-                  <label class="form-check-label" for="insuranceCheck">
-                    لكم مبلغ تأمين؟
-                  </label>
-                </div>
-              </div>
-            </div>
           </div>
 
         </div>
 
         <div class="modal-footer">
-          <small class="text-muted me-auto">الحقول بعلامة <span class="v-req">*</span> مطلوبة</small>
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
-          <button type="submit" class="btn btn-primary">حفظ السند</button>
+          <button class="btn btn-primary" type="submit">حفظ</button>
         </div>
       </form>
+
+      <!-- Modal footer with entry info -->
+      <div class="modal-footer d-flex justify-content-between border-top py-2 bg-light">
+        <p class="mb-0 text-muted">
+          مدخل السجل: <span class="fw-bold">mmmlll</span>
+        </p>
+        <p class="mb-0 text-muted">
+          تاريخ الإدخال: <span class="fw-bold">2025/11/16 12:00:00 AM</span>
+        </p>
+      </div>
+
     </div>
   </div>
 </div>
 
-<!-- ===== نافذة تعديل يوميات الموظفين ===== -->
-<div class="modal fade voucher-modal" id="editVoucherModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-xl">
-    <div class="modal-content" dir="rtl">
-      <div class="modal-header">
-        <h5 class="modal-title">السندات المالية > يوميات الموظفين</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+<!-- Modal for Editing Voucher -->
+<div class="modal fade app-modal" id="editVoucherModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false" dir="rtl">
+  <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+    <div class="modal-content voucher-modal">
+
+      <div class="modal-header header-swap" dir="rtl">
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        <h5 class="modal-title mb-0">السندات المالية &gt; يوميات الموظفين</h5>
       </div>
 
       <form id="editVoucherForm">
+        @Html.AntiForgeryToken()
         <div class="modal-body">
 
-          <!-- (السند) -->
-          <div class="v-section">
-            <div class="v-cap">(السند)</div>
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label class="v-label">الموظف <span class="v-req">*</span></label>
-                <div class="searchable-field">
-                  <input type="text" class="form-control form-control-sm v-select" placeholder="اختر الموظف" id="edit-employee" readonly required>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <label class="v-label">التأريخ <span class="v-req">*</span></label>
-                <div class="date-field" dir="rtl">
-                  <div class="d-wrap">
-                    <span class="d-ic" id="openEditCalendar">📅</span>
-                    <input id="edit-v-date" class="d-input date-filter" type="text" placeholder="YYYY-MM-DD" required>
+          <div class="section-box">
+              <div class="section-title">(تعديل يومية الموظف)</div>
+              <input type="hidden" id="editIsEdit" value="true" />
+              <input type="hidden" id="editId" value="" />
+              <div class="row g-3">
+                  <div class="col-md-6">
+                      <label for="editEmployeeId" class="form-label">الموظف <span class="req">*</span></label>
+                      <select id="editEmployeeId" class="selectpicker form-control" data-live-search="true" title="اختر الموظف" data-width="100%" required></select>
                   </div>
-                </div>
+                  <div class="col-md-6">
+                      <label for="editTransactionType" class="form-label">نوع الحركة <span class="req">*</span></label>
+                      <select id="editTransactionType" class="selectpicker form-control" data-live-search="true" title="اختر نوع الحركة" data-width="100%" required>
+                          <option value="Debit">مدين</option>
+                          <option value="Credit">دائن</option>
+                      </select>
+                  </div>
+                  <div class="col-md-6">
+                      <label for="editAmount" class="form-label">المبلغ <span class="req">*</span></label>
+                      <input type="text" class="form-control" id="editAmount" placeholder="أدخل المبلغ" required>
+                  </div>
+                  <div class="col-md-6">
+                      <label for="editDate" class="form-label">التأريخ <span class="req">*</span></label>
+                      <input type="text" class="form-control date-filter" id="editDate" placeholder="يوم / شهر / سنة" required>
+                  </div>
+                  <div class="col-12">
+                      <div class="form-check">
+                          <input class="form-check-input" type="checkbox" id="editHasDeposit">
+                          <label class="form-check-label" for="editHasDeposit">لكم مبلغ تأمين؟</label>
+                      </div>
+                  </div>
+                  <div class="col-md-6" id="editDepositAmountGroup" style="display:none;">
+                      <label for="editDepositAmount" class="form-label">مبلغ التأمين</label>
+                      <input type="text" class="form-control" id="editDepositAmount" placeholder="المبلغ">
+                  </div>
+                  <div class="col-12">
+                      <label for="editNote" class="form-label">البيان</label>
+                      <textarea class="form-control" id="editNote" rows="3" placeholder="أدخل البيان"></textarea>
+                  </div>
               </div>
-            </div>
-          </div>
-
-          <!-- (الحسابات) -->
-          <div class="v-section">
-            <div class="v-cap">(الحسابات)</div>
-            <div class="row g-3">
-              <div class="col-md-6">
-                <label class="v-label">لكم <span class="v-req">*</span></label>
-                <input class="v-input" id="edit-to-account" placeholder="لكم" required>
-              </div>
-
-              <div class="col-md-6">
-                <label class="v-label">عليكم <span class="v-req">*</span></label>
-                <input class="v-input" id="edit-from-account" placeholder="عليكم" required>
-              </div>
-
-              <div class="col-md-12">
-                <label class="v-label">البيان <span class="v-req">*</span></label>
-                <input class="v-input" id="edit-note" placeholder="البيان" required>
-              </div>
-
-              <div class="col-md-12">
-                <div class="form-check">
-                  <input class="form-check-input" type="checkbox" id="edit-insuranceCheck">
-                  <label class="form-check-label" for="edit-insuranceCheck">
-                    لكم مبلغ تأمين؟
-                  </label>
-                </div>
-              </div>
-            </div>
           </div>
 
         </div>
 
         <div class="modal-footer">
-          <small class="text-muted me-auto">الحقول بعلامة <span class="v-req">*</span> مطلوبة</small>
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
-          <button type="submit" class="btn btn-primary">حفظ التعديلات</button>
+          <button class="btn btn-primary" type="submit">حفظ</button>
         </div>
       </form>
+
+      <!-- Modal footer with entry info -->
+      <div class="modal-footer d-flex justify-content-between border-top py-2 bg-light">
+        <p class="mb-0 text-muted">
+          مدخل السجل: <span class="fw-bold">mmmlll</span>
+        </p>
+        <p class="mb-0 text-muted">
+          تاريخ الإدخال: <span class="fw-bold">2025/11/16 12:00:00 AM</span>
+        </p>
+      </div>
+
     </div>
   </div>
 </div>
 
-<!-- ===== نافذة مشاهدة السند ===== -->
-<div class="modal fade voucher-modal" id="viewVoucherModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-xl">
-    <div class="modal-content" dir="rtl">
-      <div class="modal-header">
-        <h5 class="modal-title">السندات المالية > يوميات الموظفين</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
-      </div>
+@section scripts
+{
+ <!-- Datatables js -->
+    <script src="~/plugins/datatables/dataTables.min.js"></script>
+    <script src="~/plugins/datatables/dataTables.bootstrap5.min.js"></script>
+    <script src="~/plugins/datatables/dataTables.responsive.min.js"></script>
+    <script src="~/plugins/datatables/responsive.bootstrap5.min.js"></script>
+    <script src="~/plugins/datatables/dataTables.fixedHeader.min.js"></script>
+    <script src="~/plugins/datatables/fixedHeader.bootstrap5.min.js"></script>
 
-      <div class="modal-body">
+    <!-- Bootstrap Select -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
 
-        <!-- (السند) -->
-        <div class="v-section">
-          <div class="v-cap">(السند)</div>
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label class="v-label">الموظف</label>
-              <div class="view-field" id="view-employee"></div>
-            </div>
-            <div class="col-md-6">
-              <label class="v-label">التأريخ</label>
-              <div class="view-field" id="view-v-date"></div>
-            </div>
-          </div>
-        </div>
+    <!-- Datepicker -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/locales/bootstrap-datepicker.ar.min.js"></script>
 
-        <!-- (الحسابات) -->
-        <div class="v-section">
-          <div class="v-cap">(الحسابات)</div>
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label class="v-label">لكم</label>
-              <div class="view-field" id="view-to-account"></div>
-            </div>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 
-            <div class="col-md-6">
-              <label class="v-label">عليكم</label>
-              <div class="view-field" id="view-from-account"></div>
-            </div>
-
-            <div class="col-md-12">
-              <label class="v-label">البيان</label>
-              <div class="view-field" id="view-note"></div>
-            </div>
-
-            <div class="col-md-12">
-              <div class="form-check">
-                <input class="form-check-input" type="checkbox" id="view-insuranceCheck" disabled>
-                <label class="form-check-label" for="view-insuranceCheck">
-                  لكم مبلغ تأمين؟
-                </label>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
-        <button type="button" class="btn btn-primary" id="editFromViewBtn">تعديل</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-@section scripts {
-    <!-- flatpickr Js -->
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ar.js"></script>
-
+    <!-- Page js -->
     <script>
-        $(document).ready(function() {
-            // Initialize DataTable with search enabled since we're removing the custom filter
-            const dt = $("#myTable").DataTable({
-                paging: true, lengthChange: false, searching: true, ordering: true, info: true, autoWidth: false, responsive: true,
-                language: {
-                    emptyTable: "لا توجد بيانات",
-                    info: "إظهار _START_ إلى _END_ من _TOTAL_ سجل",
-                    infoEmpty: "إظهار 0 إلى 0 من 0",
-                    paginate: { first:"الأولى", last:"الأخيرة", next:"التالي", previous:"السابق" }
-                }
+        var employeesApiUrl = '@Url.Action("GetEmployees", "Employees")?activeOnly=true';
+    </script>
+    <!-- Filter functionality -->
+    <script>
+$(function () {
+        // تهيئة selectpicker للعناصر غير حقل الموظف
+        $('#filter-from-account, #filter-to-account, #currencyId, #sourceId, #editTransactionType').selectpicker({
+            liveSearch: true,
+            container: 'body',
+            style: 'btn-outline-primary btn-sm text-start'
+        });
+        function normalizeEmployeesResponse(res) {
+          if (Array.isArray(res)) return res;
+          if (res && Array.isArray(res.data)) return res.data;
+          if (res && Array.isArray(res.employees)) return res.employees;
+          if (res && Array.isArray(res.rows)) return res.rows;
+          return [];
+        }
+        function rebuildEmployeeSelect($el, list, modalSelector, placeholder) {
+          if (!$el.length) return;
+          try { $el.selectpicker('destroy'); } catch (e) {}
+          $el.empty();
+          if (list.length) {
+            list.forEach(function (e) {
+              var id = e.id ?? e.Id ?? e.employeeId ?? e.EmployeeId;
+              var name = e.name ?? e.Name ?? e.fullName ?? e.FullName ?? e.employeeName ?? e.EmployeeName;
+              if (id != null && name) {
+                $el.append('<option value="' + id + '">' + name + '</option>');
+              }
             });
+          }
+          if (!$el.children().length) {
+            $el.append('<option value="">' + (placeholder || 'لا يوجد موظفين') + '</option>');
+          }
+          $el.selectpicker({
+            liveSearch: true,
+            container: modalSelector,
+            style: 'btn-outline-primary btn-sm text-start'
+          });
+          $el.selectpicker('refresh');
+        }
+        function loadEmployeesToDropdowns() {
+          var $add = $('#employeeId');
+          var $edit = $('#editEmployeeId');
+          if (!$add.length && !$edit.length) return $.Deferred().resolve().promise();
+          return $.ajax({
+            url: employeesApiUrl,
+            method: 'GET',
+            dataType: 'json',
+            cache: false
+          })
+          .done(function (res) {
+            var list = normalizeEmployeesResponse(res);
+            rebuildEmployeeSelect($add,  list, '#addVoucherModal',  'اختر الموظف');
+            rebuildEmployeeSelect($edit, list, '#editVoucherModal', 'اختر الموظف');
+          })
+          .fail(function (xhr) {
+            console.error('GetEmployees failed:', xhr.status, xhr.responseText);
+            var isHtml = (xhr.responseText || '').trim().startsWith('<');
+            rebuildEmployeeSelect($('#employeeId'), [], '#addVoucherModal',
+              isHtml ? 'صلاحيات الوصول تمنع تحميل الموظفين' : 'تعذر تحميل الموظفين');
+            rebuildEmployeeSelect($('#editEmployeeId'), [], '#editVoucherModal',
+              isHtml ? 'صلاحيات الوصول تمنع تحميل الموظفين' : 'تعذر تحميل الموظفين');
+          });
+        }
+        $('#addVoucherModal').on('shown.bs.modal', loadEmployeesToDropdowns);
+        $('#editVoucherModal').on('shown.bs.modal', loadEmployeesToDropdowns);
+        loadEmployeesToDropdowns();
+        
+        // Initialize datepickers
+        $('.date-filter').datepicker({
+            format: 'dd/mm/yyyy',
+            todayHighlight: true,
+            autoclose: true,
+            language: 'ar'
+        });
+
+        // التقويم
+        $('#filter-date').datepicker({
+            format: 'dd/mm/yyyy',
+            todayHighlight: true,
+            autoclose: true,
+            language: 'ar'
+        });
+
+        $('#filter-date-btn').on('click', function () {
+            $('#filter-date').datepicker('show');
+        });
+
+        // إعادة تعيين
+        $('#resetFilters').on('click', function () {
+            $('#filtersForm')[0].reset();
+            $('.selectpicker').selectpicker('refresh');
+            window.currentPage = 1;
+            window.lastFilters = {};
+            loadEmployeeJournalTable();
+        });
+
+        // طباعة
+        $('#printResults').on('click', function () {
+            window.print();
+        });
+
+        // تصدير CSV
+        $('#exportExcel').on('click', function () {
+            Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم إضافة التصدير لاحقًا' });
+        });
+
+        // تطبيق الفلاتر
+        $('#applyFilters').on('click', function () {
+            var filters = {
+                employee: $('#filter-employee').val(),
+                date: $('#filter-date').val(),
+                amount: $('#filter-amount').val()
+            };
+            window.currentPage = 1;
+            window.lastFilters = filters;
+            loadEmployeeJournalTable(filters);
+        });
+        
+        // تفعيل زر إظهار/إخفاء الفلاتر
+        $('#toggleFilters').on('click', function() {
+            const filterSection = $('#filterSection');
+            const toggleText = $('#toggleFiltersText');
             
-            // Initialize Flatpickr for date filter fields
-            flatpickr(".date-filter", {
-                dateFormat: "Y-m-d",     // الشكل: 2025-09-19
-                allowInput: true,        // يسمح بكتابة التاريخ يدوي
-                locale: "ar",            // لغة عربية
-                position: "auto right",  // يفتح على اليمين في RTL
-                disableMobile: true      // يخلي Flatpickr يشتغل حتى بالجوال
-            });
-            
-            // Initialize Flatpickr for the new voucher modal date field
-            flatpickr("#v-date", {
-                dateFormat: "m/d/Y",     // الشكل: 09/20/2025
-                allowInput: true,        // يسمح بكتابة التاريخ يدوي
-                locale: "ar",            // لغة عربية
-                position: "auto right",  // يفتح على اليمين في RTL
-                disableMobile: true      // يخلي Flatpickr يشتغل حتى بالجوال
-            });
-            
-            // Initialize Flatpickr for the edit voucher modal date field
-            flatpickr("#edit-v-date", {
-                dateFormat: "m/d/Y",     // الشكل: 09/20/2025
-                allowInput: true,        // يسمح بكتابة التاريخ يدوي
-                locale: "ar",            // لغة عربية
-                position: "auto right",  // يفتح على اليمين في RTL
-                disableMobile: true      // يخلي Flatpickr يشتغل حتى بالجوال
-            });
-            
-            // Handle form submission for the new voucher modal
-            $('#voucherForm').on('submit', function(e) {
-                e.preventDefault();
-                
-                // Get form values
-                const employee = $('#employee').val();
-                const date = $('#v-date').val();
-                const toAccount = $('#to-account').val();
-                const fromAccount = $('#from-account').val();
-                const note = $('#note').val();
-                const insuranceCheck = $('#insuranceCheck').prop('checked');
-                
-                // Validate required fields
-                if (!employee || !date || !toAccount || !fromAccount || !note) {
-                    alert('الرجاء ملء جميع الحقول المطلوبة');
-                    return;
-                }
-                
-                // In a real application, you would submit the data to the server here
-                console.log('New voucher data:', { employee, date, toAccount, fromAccount, note, insuranceCheck });
-                
-                // Close the modal
-                $('#addVoucherModal').modal('hide');
-                
-                // Show success message
-                alert('تم إضافة السند بنجاح');
-                
-                // Reset form
-                $('#voucherForm')[0].reset();
-            });
-            
-            // Handle form submission for the edit voucher modal
-            $('#editVoucherForm').on('submit', function(e) {
-                e.preventDefault();
-                
-                // Get form values
-                const employee = $('#edit-employee').val();
-                const date = $('#edit-v-date').val();
-                const toAccount = $('#edit-to-account').val();
-                const fromAccount = $('#edit-from-account').val();
-                const note = $('#edit-note').val();
-                const insuranceCheck = $('#edit-insuranceCheck').prop('checked');
-                
-                // Validate required fields
-                if (!employee || !date || !toAccount || !fromAccount || !note) {
-                    alert('الرجاء ملء جميع الحقول المطلوبة');
-                    return;
-                }
-                
-                // In a real application, you would submit the data to the server here
-                console.log('Edit voucher data:', { employee, date, toAccount, fromAccount, note, insuranceCheck });
-                
-                // Close the modal
-                $('#editVoucherModal').modal('hide');
-                
-                // Show success message
-                alert('تم حفظ التعديلات بنجاح');
-            });
-            
-            // Search button click handler
-            $('#searchButton').click(function() {
-                // Get filter values
-                var filterDescription = $('#filter-description').val();
-                var filterAllEmployees = $('#filter-all-employees').val();
-                var filterPageSize = $('#filter-page-size').val();
-                var filterYear = $('#filter-year').val();
-                var filterDateFrom = $('#filter-date-from').val();
-                var filterDateTo = $('#filter-date-to').val();
-                
-                // In a real application, you would apply the filters here
-                alert('سيتم تطبيق الفلاتر المحددة:\n' +
-                      'البيان: ' + filterDescription + '\n' +
-                      'كل الموظفين: ' + filterAllEmployees + '\n' +
-                      'عدد الصفوف: ' + filterPageSize + '\n' +
-                      'السنة: ' + filterYear + '\n' +
-                      'من تاريخ: ' + filterDateFrom + '\n' +
-                      'إلى تاريخ: ' + filterDateTo);
-            });
-            
-            // Refresh table
-            $('#refreshBtn').click(function() {
-                // In a real application, you would refresh the table data
-                alert('سيتم تحديث بيانات الجدول');
-            });
-            
-            // Add hidden input to store selected columns
-            if ($('#filter-print-columns').length === 0) {
-                $('<input type="hidden" id="filter-print-columns" />').appendTo('body');
-            }
-            
-            // Function to update the hidden input with selected columns
-            function updateHiddenSelectedColumns() {
-                if (window.getSelectedPrintColumns) {
-                    const selectedColumns = window.getSelectedPrintColumns();
-                    $('#filter-print-columns').val(selectedColumns.join(', '));
-                }
-            }
-            
-            // Print button click handler
-            $('#printButton').click(function() {
-                updateHiddenSelectedColumns();
-                var printColumns = $('#filter-print-columns').val();
-                alert('سيتم طباعة الجدول\n' +
-                      (printColumns ? 'باستخدام الحقول: ' + printColumns : 'باستخدام جميع الحقول'));
-                // In a real application, you would implement the print functionality
-            });
-            
-            // Export Excel button click handler
-            $('#exportExcelButton').click(function() {
-                updateHiddenSelectedColumns();
-                var exportColumns = $('#filter-print-columns').val();
-                alert('سيتم تصدير البيانات إلى ملف اكسل\n' +
-                      (exportColumns ? 'باستخدام الحقول: ' + exportColumns : 'باستخدام جميع الحقول'));
-                // In a real application, you would implement the export to Excel functionality
-            });
-            
-            // Handle select all columns button click if it exists
-            if ($('#selectAllColumnsButton').length) {
-                $('#selectAllColumnsButton').click(function() {
-                    // This button might be redundant with our new implementation
-                    // but we'll keep it working for backwards compatibility
-                    if (window.setupPrintColumnsSelector) {
-                        // Select all columns through our new implementation
-                        $('#btn-select-all-columns').click();
-                    }
-                });
-            }
-            
-            // Select all checkboxes
-            $('#selectAll').click(function() {
-                $('.employee-checkbox').prop('checked', this.checked);
-            });
-            
-            // Handle individual checkbox changes
-            $('.employee-checkbox').change(function() {
-                if ($('.employee-checkbox:checked').length === $('.employee-checkbox').length) {
-                    $('#selectAll').prop('checked', true);
-                } else {
-                    $('#selectAll').prop('checked', false);
-                }
-            });
-            
-            // Handle view action from dropdown menu
-            $('tbody').on('click', '[data-action="view"]', function(e) {
-                e.preventDefault();
-                
-                // Get the voucher data from the row
-                var row = $(this).closest('tr');
-                var voucherId = row.find('td:nth-child(2)').text();
-                var employee = row.find('td:nth-child(3)').text();
-                var credit = row.find('td:nth-child(4)').text();
-                var debit = row.find('td:nth-child(5)').text();
-                var difference = row.find('td:nth-child(6)').text();
-                var date = row.find('td:nth-child(7)').text();
-                var description = row.find('td:nth-child(8)').text();
-                
-                // Populate the view modal with voucher data
-                $('#view-employee').text(employee);
-                $('#view-v-date').text(date);
-                $('#view-to-account').text('الصندوق'); // Sample data
-                $('#view-from-account').text('حساب موظف'); // Sample data
-                $('#view-note').text(description);
-                $('#view-insuranceCheck').prop('checked', true); // Sample data
-                
-                // Show the view modal
-                $('#viewVoucherModal').modal('show');
-            });
-            
-            // Handle edit action from dropdown menu
-            $('tbody').on('click', '[data-action="edit"]', function(e) {
-                e.preventDefault();
-                
-                // Get the voucher data from the row
-                var row = $(this).closest('tr');
-                var voucherId = row.find('td:nth-child(2)').text();
-                var employee = row.find('td:nth-child(3)').text();
-                var credit = row.find('td:nth-child(4)').text();
-                var debit = row.find('td:nth-child(5)').text();
-                var difference = row.find('td:nth-child(6)').text();
-                var date = row.find('td:nth-child(7)').text();
-                var description = row.find('td:nth-child(8)').text();
-                
-                // Populate the edit modal with voucher data
-                $('#edit-employee').val(employee);
-                $('#edit-v-date').val(date);
-                $('#edit-to-account').val('الصندوق'); // Sample data
-                $('#edit-from-account').val('حساب موظف'); // Sample data
-                $('#edit-note').val(description);
-                $('#edit-insuranceCheck').prop('checked', true); // Sample data
-                
-                // Show the edit modal
-                $('#editVoucherModal').modal('show');
-            });
-            
-            // Handle edit button from view modal
-            $('#editFromViewBtn').click(function() {
-                // Get the voucher data from the view modal
-                var employee = $('#view-employee').text();
-                var date = $('#view-v-date').text();
-                var toAccount = $('#view-to-account').text();
-                var fromAccount = $('#view-from-account').text();
-                var description = $('#view-note').text();
-                var insurance = $('#view-insuranceCheck').prop('checked');
-                
-                // Populate the edit modal with voucher data
-                $('#edit-employee').val(employee);
-                $('#edit-v-date').val(date);
-                $('#edit-to-account').val(toAccount);
-                $('#edit-from-account').val(fromAccount);
-                $('#edit-note').val(description);
-                $('#edit-insuranceCheck').prop('checked', insurance);
-                
-                // Show the edit modal
-                $('#editVoucherModal').modal('show');
-            });
-            
-            // بيانات الموظفين
-            const employees = [
-                "محمد علي / 2001",
-                "عبد الله حسن / 2002",
-                "سالم عبد الرحمن / 2003",
-                "فاطمة يوسف / 2004",
-                "أحمد محمد / 2005"
-            ];
-
-            // بيانات عدد الصفوف
-            const pageSizes = ["10", "20", "30", "50", "100"];
-
-            // بيانات السنوات
-            const years = ["2020", "2021", "2022", "2023", "2024", "2025", "2026"];
-
-            // تفعيل القائمة المنسدلة لحقل "كل الموظفين"
-            initSearchPicker('#filter-all-employees', employees);
-
-            // تفعيل القائمة المنسدلة لحقل "عدد الصفوف"
-            initSearchPicker('#filter-page-size', pageSizes);
-
-            // تفعيل القائمة المنسدلة لحقل "السنة"
-            initSearchPicker('#filter-year', years);
-
-            // تفعيل القائمة المنسدلة لحقل "الموظف" في نافذة الإضافة
-            initSearchPicker('#employee', employees);
-
-            // تفعيل القائمة المنسدلة لحقل "الموظف" في نافذة التعديل
-            initSearchPicker('#edit-employee', employees);
-
-            // إعداد نظام اختيار حقول الطباعة المباشر
-            setupPrintColumnsSelector();
-
-            function setupPrintColumnsSelector() {
-                const $btnSelectAllColumns = $('#btn-select-all-columns');
-                
-                // تعريف حقول الجدول مع حالة الاختيار
-                const tableColumns = [
-                    { id: 'id', name: 'الرقم', selected: true },
-                    { id: 'employee', name: 'الموظف', selected: true },
-                    { id: 'creditor', name: 'دائن', selected: true },
-                    { id: 'debtor', name: 'مدين', selected: true },
-                    { id: 'difference', name: 'الفرق', selected: true },
-                    { id: 'date', name: 'التاريخ', selected: true },
-                    { id: 'statement', name: 'البيان', selected: true }
-                ];
-
-                // زر اختيار جميع الحقول
-                $btnSelectAllColumns.on('click', function() {
-                    // تحديد جميع الحقول
-                    tableColumns.forEach(column => {
-                        column.selected = true;
-                    });
-                    
-                    // تحديث العلامات على أعمدة الجدول
-                    updateTableColumnSelection();
-                    
-                    // عرض رسالة تأكيد
-                    alert('تم تحديد جميع أعمدة الجدول');
-                });
-
-                // تحديث علامات الاختيار على أعمدة الجدول
-                function updateTableColumnSelection() {
-                    // الحصول على جميع أعمدة الجدول
-                    $('#myTable thead th').each(function() {
-                        const $th = $(this);
-                        const columnText = $th.text().trim();
-                        
-                        // تجاهل العمود الأول (تحديد الكل) والعمود الأخير (المزيد)
-                        if (columnText === '' || columnText === 'المزيد') return;
-                        
-                        // البحث عن الحقل المطابق
-                        const columnObj = tableColumns.find(col => col.name === columnText);
-                        
-                        if (columnObj) {
-                            // إزالة أي علامة موجودة سابقًا
-                            $th.find('.selected-column-mark').remove();
-                            
-                            // إضافة علامة إذا كانت الموجودة مختارة
-                            if (columnObj.selected) {
-                                // Ensure we're using the correct icon class that exists in the project
-                                $th.append(' <span class="selected-column-mark text-success"><i class="ti ti-check-circle"></i></span>');
-                            }
-                        }
-                    });
-                }
-
-                // إضافة حدث النقر على أعمدة الجدول للمباشر
-                $('#myTable thead th').each(function() {
-                    const $th = $(this);
-                    const columnText = $th.text().trim();
-                    
-                    // تجاهل العمود الأول (تحديد الكل) والعمود الأخير (المزيد)
-                    if (columnText === '' || columnText === 'المزيد') return;
-                    
-                    // تحويل العمود إلى قابل للنقر
-                    $th.css('cursor', 'pointer');
-                    $th.attr('title', 'انقر للاختيار/الغاء الاختيار');
-                    
-                    // إضافة حدث النقر
-                    $th.on('click', function() {
-                        // البحث عن الحقل المطابق
-                        const columnObj = tableColumns.find(col => col.name === columnText);
-                        
-                        if (columnObj) {
-                            // تبديل حالة الاختيار
-                            columnObj.selected = !columnObj.selected;
-                            
-                            // تحديث العلامات
-                            updateTableColumnSelection();
-                        }
-                    });
-                });
-
-                // تهيئة العلامات الأولية
-                updateTableColumnSelection();
-
-                // حفظ الاختيارات في متغير مخفي لحساب الطباعة
-                function getSelectedColumns() {
-                    return tableColumns.filter(col => col.selected).map(col => col.id);
-                }
-
-                // عند الضغط على زر الطباعة، يمكنك الحصول على الأعمدة المختارة
-                // هذه الدالة يمكن استخدامها عند تنفيذ عملية الطباعة
-                window.getSelectedPrintColumns = getSelectedColumns;
-            }
-
-            function initSearchPicker(inputSelector, items) {
-                const $input = $(inputSelector);
-
-                $input.on('focus click', function () {
-                    openPanel($input, items);
-                });
-
-                function openPanel($anchor, items) {
-                    closeAnyPanel();
-
-                    const $panel = $(`
-                        <div class="search-picker-panel">
-                            <input type="text" class="search-picker-search" placeholder="بحث...">
-                            <ul class="search-picker-list"></ul>
-                        </div>
-                    `);
-
-                    const $list = $panel.find('.search-picker-list');
-                    function renderList(filter = '') {
-                        $list.empty();
-                        const q = filter.trim().toLowerCase();
-                        const filtered = !q ? items : items.filter(x => x.toLowerCase().includes(q));
-                        if (filtered.length === 0) {
-                            $list.append(`<li class="px-3 py-2 text-muted">لا نتائج</li>`);
-                            return;
-                        }
-                        filtered.forEach(txt => {
-                            const li = $(`<li class="search-picker-item">${txt}</li>`);
-                            li.on('click', function () {
-                                $anchor.val(txt);
-                                closeAnyPanel();
-                            });
-                            $list.append(li);
-                        });
-                    }
-                    renderList();
-
-                    // تحديد مكان ظهور البانل أسفل الحقل
-                    const rect = $anchor[0].getBoundingClientRect();
-                    const top = window.scrollY + rect.top + $anchor.outerHeight();
-                    const left = window.scrollX + rect.left;
-                    $panel.css({
-                        top: top + "px",
-                        left: left + "px",
-                        width: rect.width + "px"
-                    });
-
-                    $('body').append($panel);
-
-                    // البحث الحي
-                    const $search = $panel.find('.search-picker-search');
-                    $search.on('input', function () {
-                        renderList(this.value);
-                    });
-
-                    // إغلاق عند الضغط خارج
-                    setTimeout(() => {
-                        $(document).on('mousedown.searchpicker', function (ev) {
-                            if ($(ev.target).closest('.search-picker-panel').length) return;
-                            if ($(ev.target).is($anchor)) return;
-                            closeAnyPanel();
-                        });
-                    }, 0);
-                }
-
-                function closeAnyPanel() {
-                    $('.search-picker-panel').remove();
-                    $(document).off('mousedown.searchpicker');
-                }
+            if (filterSection.hasClass('show')) {
+                filterSection.removeClass('show');
+                toggleText.text('إظهار الفلترة');
+                $(this).html('<i class="ti ti-filter-off me-1"></i>إظهار الفلترة');
+            } else {
+                filterSection.addClass('show');
+                toggleText.text('إخفاء الفلترة');
+                $(this).html('<i class="ti ti-filter-off me-1"></i>إخفاء الفلترة');
             }
         });
+        
+        window.currentPage = 1;
+        window.pageSize = 30;
+        
+        function esc(v){ return v == null ? '' : $('<div>').text(v).html(); }
+        
+        // يرسم الترقيم: « السابق  1  2  3  التالي »
+        function renderFooter(totalCount, pageSize, page) {
+            var totalPages = Math.max(1, Math.ceil((totalCount || 0) / (pageSize || 30)));
+
+            var html = '<ul class="pagination pagination-sm justify-content-center mb-0">';
+
+            // السابق
+            html += `
+              <li class="page-item ${page <= 1 ? 'disabled' : ''}">
+                <a class="page-link page-prev" href="#" aria-label="السابق">
+                  <span aria-hidden="true">&laquo;</span>
+                  <span class="d-none d-sm-inline ms-1">السابق</span>
+                </a>
+              </li>
+            `;
+
+            // أرقام الصفحات
+            var start = Math.max(1, page - 2);
+            var end = Math.min(totalPages, page + 2);
+
+            for (var i = start; i <= end; i++) {
+                html += `
+                  <li class="page-item ${i === page ? 'active' : ''}">
+                    <a class="page-link page-number" href="#" data-page="${i}">
+                      ${i}
+                    </a>
+                  </li>
+                `;
+            }
+
+            // التالي
+            html += `
+              <li class="page-item ${page >= totalPages ? 'disabled' : ''}">
+                <a class="page-link page-next" href="#" aria-label="التالي">
+                  <span class="d-none d-sm-inline me-1">التالي</span>
+                  <span aria-hidden="true">&raquo;</span>
+                </a>
+              </li>
+            `;
+
+            html += '</ul>';
+
+            $('#pagination').html(html);
+        }
+        
+        function loadEmployeeJournalTable(filters) {
+            filters = filters || {};
+            $.getJSON('/EmployeeJournal/GetEmployeeJournals', { _: Date.now() })
+            .done(function(resp) {
+                var data = (resp && Array.isArray(resp.data)) ? resp.data : [];
+                
+                // Client-side filtering
+                if(filters) {
+                    if(filters.employee) data = data.filter(d => String(d.EmployeeName || '').includes(filters.employee));
+                    if(filters.date) {
+                        var filterDate = filters.date;
+                        data = data.filter(d => String(d.Date || '').includes(filterDate));
+                    }
+                    if(filters.amount) {
+                        var amount = parseFloat(filters.amount);
+                        if(!isNaN(amount)) {
+                            data = data.filter(d => parseFloat(d.Amount || 0) === amount);
+                        }
+                    }
+                }
+                
+                var totalCount = data.length;
+                window.lastTotalCount = totalCount;
+                var pageSize = window.pageSize || 30;
+                var page = window.currentPage || 1;
+                var start = Math.max(0, (page - 1) * pageSize);
+                var end = Math.min(totalCount, start + pageSize);
+                var pageData = data.slice(start, end);
+                
+                var rowsHtml = '';
+                if (pageData.length > 0) {
+                    pageData.forEach(function(j) {
+                        var diff = parseFloat(j.Difference || 0);
+                        var diffText = (diff > 0 ? '+ ' : (diff < 0 ? '- ' : '')) + Math.abs(diff).toLocaleString();
+                        rowsHtml += '<tr>' +
+                            '<td><div class="form-check"><input class="form-check-input row-check" type="checkbox" value="'+ esc(j.Id) +'"></div></td>' +
+                            '<td>' + esc(j.Id ?? '') + '</td>' +
+                            '<td>' + esc(j.EmployeeName ?? '') + '</td>' +
+                            '<td>' + esc(j.Credit ?? 0) + '</td>' +
+                            '<td>' + esc(j.Debit ?? 0) + '</td>' +
+                            '<td>' + esc(diffText) + '</td>' +
+                            '<td>' + esc(j.Date ?? '') + '</td>' +
+                            '<td>' + esc(j.Note ?? '') + '</td>' +
+                            '<td><div class="dropdown">' + 
+                            '<button class="btn btn-sm btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">المزيد</button>' +
+                            '<ul class="dropdown-menu">' +
+                            '<li><a class="dropdown-item" href="#"><i class="ti ti-eye"></i> مشاهدة</a></li>' +
+                            '<li><a class="dropdown-item edit-voucher" href="#" ' +
+                            'data-id="' + esc(j.Id) + '" ' +
+                            'data-employee-id="' + esc(j.EmployeeId) + '" ' +
+                            'data-date="' + esc(j.Date) + '" ' +
+                            'data-amount="' + esc(j.Amount) + '" ' +
+                            'data-transaction-type="' + esc(j.TransactionType) + '" ' +
+                            'data-is-deposit="' + esc(j.IsDeposit) + '" ' +
+                            'data-deposit-amount="' + esc(j.DepositAmount) + '" ' +
+                            'data-note="' + esc(j.Note ? j.Note.replace(/"/g, '&quot;') : '') + '"' +
+                            '><i class="ti ti-pencil"></i> تعديل</a></li>' +
+                            '<li><a class="dropdown-item delete-voucher" href="#" data-voucher-id="' + esc(j.Id) + '"><i class="ti ti-trash"></i> حذف</a></li>' +
+                            '</ul></div></td>' +
+                        '</tr>';
+                    });
+                }
+                
+                if(rowsHtml === ''){
+                    rowsHtml = '<tr><td colspan="9" class="text-center text-muted py-3">لا توجد بيانات</td></tr>';
+                }
+                
+                $('#fixed-header-data tbody').html(rowsHtml);
+                
+                // Reinitialize Bootstrap dropdowns
+                var dropdownToggles = document.querySelectorAll('#fixed-header-data .dropdown .dropdown-toggle');
+                dropdownToggles.forEach(function(toggle) {
+                    if (bootstrap.Dropdown.getInstance(toggle)) {
+                        bootstrap.Dropdown.getInstance(toggle).dispose();
+                    }
+                    new bootstrap.Dropdown(toggle);
+                });
+                
+                renderFooter(totalCount, pageSize, page);
+            }).fail(function() {
+                $('#fixed-header-data tbody').html('<tr><td colspan="9" class="text-center text-danger py-3">تعذر تحميل البيانات</td></tr>');
+                renderFooter(0, window.pageSize || 30, 1);
+            });
+        }
+        
+        // Load table on page load
+        loadEmployeeJournalTable();
+        
+        $('#selectAll').on('change', function(){
+            const on = this.checked;
+            $('#fixed-header-data tbody input[type="checkbox"]').prop('checked', on);
+        });
+
+        $('.icon-toolbar .btn-success').on('click', function() {
+            loadEmployeesToDropdowns();
+            var addEl = document.getElementById('addVoucherModal'); if (addEl) bootstrap.Modal.getOrCreateInstance(addEl).show();
+        });
+
+        // Initialize dropdowns when page loads
+        // loadEmployees(); // Removed to prevent double loading
+        loadCurrencies();
+        loadSources();
+        function showEditModal(data) {
+            $('#editId').val(data.id || '');
+            $('#editDate').val(data.date || '');
+            $('#editAmount').val(data.amount || 0);
+            $('#editNote').val(data.note || '');
+            var targetEmployeeId = data.employeeId || '';
+            $('#editTransactionType').val(data.transactionType || 'Debit');
+            
+            var isDep = (data.isDeposit === 'true' || data.isDeposit === true);
+            $('#editHasDeposit').prop('checked', isDep);
+            $('#editDepositAmount').val(data.depositAmount || 0);
+            $('#editDepositAmountGroup').toggle(isDep);
+            loadEmployeesToDropdowns().done(function () {
+                $('#editEmployeeId').val(targetEmployeeId);
+                try { $('#editEmployeeId').selectpicker('refresh'); } catch(e){}
+                var editEl = document.getElementById('editVoucherModal'); if (editEl) bootstrap.Modal.getOrCreateInstance(editEl).show();
+            });
+        }
+
+        
+        // Load currencies
+        function loadCurrencies() {
+            $.getJSON('/CustomerJournal/GetCurrencies', function (res) {
+                var $currency = $('#currencyId');
+                $currency.empty();
+                $currency.append('<option disabled selected>اختر العملة</option>');
+                if (res && res.success && Array.isArray(res.data)) {
+                    res.data.forEach(function (c) {
+                        var text = (c.name || c.code || '');
+                        if (c.code) text += ' (' + c.code + ')';
+                        $currency.append('<option value="' + c.id + '">' + text + '</option>');
+                    });
+                }
+                $('.selectpicker').selectpicker('refresh');
+            }).fail(function () {
+                console.error('Failed to load currencies');
+            });
+        }
+        
+        // Load sources
+        function loadSources() {
+            $.getJSON('/CustomerJournal/GetSources', function (res) {
+                var $source = $('#sourceId');
+                $source.empty();
+                $source.append('<option disabled selected>اختر المصدر</option>');
+                if (res && res.success && Array.isArray(res.data)) {
+                    res.data.forEach(function (s) {
+                        var label = (s.number ? (s.number + ' / ') : '') + (s.name || '');
+                        $source.append('<option value="' + s.id + '">' + label + '</option>');
+                    });
+                }
+                $('.selectpicker').selectpicker('refresh');
+            }).fail(function () {
+                console.error('Failed to load sources');
+            });
+        }
+        
+        // Save voucher button
+        $('#voucherForm').on('submit', function(e) {
+            e.preventDefault();
+            if ($('#creditAmount').prop('disabled')) $('#creditAmount').val('');
+            if ($('#debitAmount').prop('disabled')) $('#debitAmount').val('');
+            var token = $('#voucherForm input[name="__RequestVerificationToken"]').val();
+
+            var creditVal = parseNumber($('#creditAmount').val());
+            var debitVal = parseNumber($('#debitAmount').val());
+            var hasDeposit = $('#hasDeposit').is(':checked');
+            var depositVal = parseNumber($('#depositAmount').val());
+
+            var journalData = {
+                employeeId: parseInt($('#employeeId').val()),
+                date: $('#date').val(),
+                note: $('#note').val(),
+                credit: creditVal,
+                debit: debitVal,
+                isDeposit: hasDeposit,
+                depositAmount: hasDeposit ? depositVal : 0
+            };
+            
+            // Validate required fields
+            if (!journalData.employeeId || !journalData.date || !journalData.note) {
+                Swal.fire({ icon: 'warning', title: 'تنبيه', text: 'الرجاء ملء جميع الحقول المطلوبة' });
+                return;
+            }
+            if ((journalData.credit > 0 && journalData.debit > 0) || (journalData.credit <= 0 && journalData.debit <= 0)) {
+                Swal.fire({ icon: 'warning', title: 'تنبيه', text: 'يرجى إدخال قيمة في (لكم) أو (عليكم) فقط' });
+                return;
+            }
+            if (hasDeposit && journalData.depositAmount <= 0) {
+                Swal.fire({ icon: 'warning', title: 'تنبيه', text: 'أدخل مبلغ التأمين' });
+                return;
+            }
+            
+            // Send data to server
+            $.ajax({
+                url: '/EmployeeJournal/Create',
+                type: 'POST',
+                contentType: 'application/json',
+                headers: token ? { 'RequestVerificationToken': token } : {},
+                data: JSON.stringify(journalData),
+                success: function(response) {
+                    if (response.success) {
+                        Swal.fire({ icon: 'success', title: 'نجح', text: 'تم حفظ اليومية الجديدة!' });
+                        var addEl = document.getElementById('addVoucherModal'); if (addEl) { var m = bootstrap.Modal.getInstance(addEl); if (m) m.hide(); }
+                        $('#voucherForm')[0].reset();
+                        // Refresh the table data
+                        loadEmployeeJournalTable(window.lastFilters);
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'فشل', text: response.message || 'حدث خطأ أثناء الحفظ' });
+                    }
+                },
+                error: function() {
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل الاتصال بالخادم' });
+                }
+            });
+        });
+        
+        function parseNumber(v){
+          v = String(v ?? '').trim();
+          if (!v) return 0;
+          const arabic = ['٠','١','٢','٣','٤','٥','٦','٧','٨','٩'];
+          const latin  = ['0','1','2','3','4','5','6','7','8','9'];
+          for (let i = 0; i < arabic.length; i++) v = v.split(arabic[i]).join(latin[i]);
+          v = v.replace(/,/g,'').replace(/٬/g,'').replace(/٫/g,'.');
+          v = v.replace(/[^\d.]/g,'');
+          const n = parseFloat(v);
+          return isNaN(n) ? 0 : n;
+        }
+        function setDisabled($el, disabled){
+          if (disabled) {
+            $el.prop('disabled', true).addClass('disabled');
+          } else {
+            $el.prop('disabled', false).removeClass('disabled');
+          }
+        }
+        var defaultNoteBase = 'إثبات حركة يومية على حساب الموظف';
+        var defaultNoteCredit = 'إثبات مبلغ مستحق للموظف';
+        var defaultNoteDebit = 'إثبات مبلغ مستلم من الموظف';
+        var defaultNoteDeposit = 'إثبات مبلغ تأمين على الموظف';
+        function getAutoNote(credit, debit, hasDeposit){
+          if (hasDeposit) return defaultNoteDeposit;
+          if (credit > 0 && debit <= 0) return defaultNoteCredit;
+          if (debit > 0 && credit <= 0) return defaultNoteDebit;
+          return defaultNoteBase;
+        }
+        function shouldAutoFillNote(current){
+          var c = (current || '').trim();
+          if (!c) return true;
+          return c === defaultNoteBase ||
+                 c === defaultNoteCredit ||
+                 c === defaultNoteDebit ||
+                 c === defaultNoteDeposit;
+        }
+        function updateAutoNote(){
+          var $note = $('#note');
+          if (!$note.length) return;
+          if (!shouldAutoFillNote($note.val())) return;
+          var credit = parseNumber($('#creditAmount').val());
+          var debit = parseNumber($('#debitAmount').val());
+          var hasDeposit = $('#hasDeposit').is(':checked');
+          $note.val(getAutoNote(credit, debit, hasDeposit));
+        }
+        function enforceOneSide(){
+          const $credit = $('#creditAmount');
+          const $debit  = $('#debitAmount');
+          const credit = parseNumber($credit.val());
+          const debit  = parseNumber($debit.val());
+          if (credit > 0 && debit <= 0){
+            $debit.val('');
+            setDisabled($debit, true);
+            setDisabled($credit, false);
+            return;
+          }
+          if (debit > 0 && credit <= 0){
+            $credit.val('');
+            setDisabled($credit, true);
+            setDisabled($debit, false);
+            return;
+          }
+          if (credit <= 0 && debit <= 0){
+            setDisabled($credit, false);
+            setDisabled($debit, false);
+            updateAutoNote();
+            return;
+          }
+          setDisabled($credit, false);
+          setDisabled($debit, false);
+          updateAutoNote();
+        }
+        $('#creditAmount').on('input', enforceOneSide);
+        $('#debitAmount').on('input', enforceOneSide);
+        $('#hasDeposit').on('change', function () { 
+          const on = this.checked; 
+          $('#depositAmountGroup').toggle(on); 
+          $('#depositAmount').prop('required', on); 
+          if (!on) $('#depositAmount').val(''); 
+          updateAutoNote();
+        });
+        $('#editHasDeposit').on('change', function () { 
+          const on = this.checked; 
+          $('#editDepositAmountGroup').toggle(on); 
+          if (!on) $('#editDepositAmount').val(''); 
+        });
+        // Handle edit voucher form submission
+        $('#editVoucherForm').on('submit', function(e) {
+            e.preventDefault();
+            
+            // Prepare employee journal data for edit
+            var amt = parseNumber($('#editAmount').val());
+            var hasDeposit = $('#editHasDeposit').is(':checked');
+            var depositVal = parseNumber($('#editDepositAmount').val());
+            var tokenEdit = $('#editVoucherForm input[name="__RequestVerificationToken"]').val();
+            var journalData = {
+                id: parseInt($('#editId').val()),
+                employeeId: parseInt($('#editEmployeeId').val()),
+                date: $('#editDate').val(),
+                amount: amt,
+                note: $('#editNote').val(),
+                credit: ($('#editTransactionType').val() === 'Credit') ? amt : 0,
+                debit: ($('#editTransactionType').val() === 'Debit') ? amt : 0,
+                isDeposit: hasDeposit,
+                depositAmount: hasDeposit ? depositVal : 0
+            };
+            
+            // Validate required fields
+            if (!journalData.id || !journalData.employeeId || !journalData.date || !journalData.amount) {
+                Swal.fire({ icon: 'warning', title: 'تنبيه', text: 'الرجاء ملء جميع الحقول المطلوبة' });
+                return;
+            }
+            
+            // Send data to server
+            $.ajax({
+                url: '/EmployeeJournal/Edit/' + journalData.id,
+                type: 'POST',
+                contentType: 'application/json',
+                headers: tokenEdit ? { 'RequestVerificationToken': tokenEdit } : {},
+                data: JSON.stringify(journalData),
+                success: function(response) {
+                    if (response.success) {
+                        Swal.fire({ icon: 'success', title: 'نجح', text: 'تم تعديل اليومية!' });
+                        var editEl = document.getElementById('editVoucherModal'); if (editEl) { var m = bootstrap.Modal.getInstance(editEl); if (m) m.hide(); }
+                        // Refresh the table data
+                        loadEmployeeJournalTable(window.lastFilters);
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'فشل', text: response.message || 'حدث خطأ أثناء التعديل' });
+                    }
+                },
+                error: function() {
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل الاتصال بالخادم' });
+                }
+            });
+        });
+        
+        // Delete voucher functionality
+        $(document).on('click', '.dropdown-item.delete-voucher', function(e) {
+            e.preventDefault();
+            var voucherId = $(this).data('voucher-id') || $(this).closest('tr').find('td').eq(1).text().trim();
+            Swal.fire({
+                icon: 'warning',
+                title: 'تأكيد الحذف',
+                text: 'هل أنت متأكد من حذف هذا السند؟',
+                showCancelButton: true,
+                confirmButtonText: 'نعم، احذف',
+                cancelButtonText: 'إلغاء',
+                confirmButtonColor: '#d33',
+                cancelButtonColor: '#3085d6'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    var tokenDel = $('#voucherForm input[name="__RequestVerificationToken"]').val() || $('#editVoucherForm input[name="__RequestVerificationToken"]').val();
+                    $.ajax({
+                        url: '/EmployeeJournal/Delete/' + voucherId,
+                        type: 'POST',
+                        headers: tokenDel ? { 'RequestVerificationToken': tokenDel } : {},
+                        success: function(response) {
+                            if (response.success) {
+                                Swal.fire({ icon: 'success', title: 'نجح', text: 'تم حذف اليومية!' });
+                                // Refresh the table data
+                                loadEmployeeJournalTable(window.lastFilters);
+                            } else {
+                                Swal.fire({ icon: 'error', title: 'فشل', text: response.message || 'حدث خطأ أثناء الحذف' });
+                            }
+                        },
+                        error: function() {
+                            Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل الاتصال بالخادم' });
+                        }
+                    });
+                }
+            });
+        });
+        
+        $(document).on('click', '.edit-voucher', function(e) {
+            e.preventDefault();
+            var $link = $(this);
+            var data = {
+                id: parseInt($link.attr('data-id')) || 0,
+                employeeId: parseInt($link.attr('data-employee-id')) || 0,
+                date: $link.attr('data-date') || '',
+                amount: parseFloat($link.attr('data-amount')) || 0,
+                transactionType: $link.attr('data-transaction-type') || 'Debit',
+                isDeposit: $link.attr('data-is-deposit'),
+                depositAmount: parseFloat($link.attr('data-deposit-amount')) || 0,
+                note: $link.attr('data-note') || ''
+            };
+            showEditModal(data);
+        });
+        
+        // زر التعديل في شريط الأيقونات (الزر الأصفر)
+        $(document).on('click', '.icon-toolbar .btn-warning', function () {
+            let selected = $('#fixed-header-data tbody input[type="checkbox"]:checked');
+
+            if (selected.length === 0) {
+                Swal.fire({ icon: 'warning', title: 'تنبيه', text: 'الرجاء اختيار سند أولاً' });
+                return;
+            }
+
+            if (selected.length > 1) {
+                Swal.fire({ icon: 'warning', title: 'تنبيه', text: 'الرجاء اختيار سند واحد فقط' });
+                return;
+            }
+
+            let row = selected.closest('tr');
+            let link = row.find('.edit-voucher').first();
+            if (!link.length) { 
+                Swal.fire({ icon: 'warning', title: 'تنبيه', text: 'لا يوجد رابط تعديل في الصف' }); 
+                return; 
+            }
+            var data = {
+                id: parseInt(link.attr('data-id')) || 0,
+                employeeId: parseInt(link.attr('data-employee-id')) || 0,
+                date: link.attr('data-date') || '',
+                amount: parseFloat(link.attr('data-amount')) || 0,
+                transactionType: link.attr('data-transaction-type') || 'Debit',
+                isDeposit: link.attr('data-is-deposit'),
+                depositAmount: parseFloat(link.attr('data-deposit-amount')) || 0,
+                note: link.attr('data-note') || ''
+            };
+            showEditModal(data);
+        });
+        
+        // أحداث الترقيم
+        $('#pagination').on('click', '.page-number', function(e){
+            e.preventDefault();
+            window.currentPage = parseInt($(this).data('page'), 10);
+            loadEmployeeJournalTable(window.lastFilters);
+        });
+        $('#pagination').on('click', '.page-prev', function(e){
+            e.preventDefault();
+            if (window.currentPage > 1){
+                window.currentPage--;
+                loadEmployeeJournalTable(window.lastFilters);
+            }
+        });
+        $('#pagination').on('click', '.page-next', function(e){
+            e.preventDefault();
+            var totalCount = window.lastTotalCount || 0;
+            var pageSize = window.pageSize || 30;
+            var totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+            if (window.currentPage < totalPages){
+                window.currentPage++;
+                loadEmployeeJournalTable(window.lastFilters);
+            }
+        });
+    });
     </script>
 }

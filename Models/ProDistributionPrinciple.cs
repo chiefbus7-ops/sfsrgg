@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 
 namespace Inspinia.Models
 {
@@ -12,5 +13,7 @@ namespace Inspinia.Models
         public DateTime UpdateDate { get; set; }
         public int Status { get; set; }
         public string Notes { get; set; }
+        
+        public ICollection<ProDistributionProvider> Providers { get; set; } = new List<ProDistributionProvider>();
     }
 }

@@ -11,9 +11,21 @@ namespace Inspinia.Controllers
     {
         public IActionResult Index()
         {
-            // For now, just return the view without any specific model data
-            // The PricingGroups page is primarily client-side rendered
             return View();
+        }
+
+        /// <summary>
+        /// Returns list of pricing groups for the table (GET for client-side pagination/filtering).
+        /// </summary>
+        [HttpGet]
+        public IActionResult List()
+        {
+            var mockData = new List<PricingGroup>
+            {
+                new PricingGroup { Id = 1, GroupName = "مجموعة تسعيرة 1", Mobile = 1.02m, YOU = 1.05m, YOUPackages = 0.98m, Safafon = 1.01m, WiFi = 0.99m, MobileWholesale = 1.03m, YOUWholesale = 1.00m, SafafonWholesale = 0.97m, Internet = 1.04m, Landline = 1.02m, MobileRecharge = 0.98m, MoneyTransfer = 1.01m },
+                new PricingGroup { Id = 2, GroupName = "مجموعة تسعيرة 2", Mobile = 0.98m, YOU = 1.02m, YOUPackages = 1.00m, Safafon = 0.99m, WiFi = 1.01m, MobileWholesale = 0.97m, YOUWholesale = 1.03m, SafafonWholesale = 1.02m, Internet = 0.98m, Landline = 1.04m, MobileRecharge = 1.00m, MoneyTransfer = 0.99m }
+            };
+            return Json(mockData);
         }
         
         [HttpPost]
@@ -45,6 +57,13 @@ namespace Inspinia.Controllers
             };
             
             return Json(response);
+        }
+
+        [HttpPost]
+        public IActionResult Delete([FromForm] int id)
+        {
+            // TODO: Delete from database when implemented
+            return Json(new { success = true, message = "تم الحذف" });
         }
     }
     

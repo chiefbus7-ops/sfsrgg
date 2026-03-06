@@ -1,18 +1,14 @@
 using System;
-using System.Collections.Generic;
 
-namespace Inspinia.Models
+namespace Glory77.Models
 {
     public class EmployeeDevice
     {
-        public int Id { get; set; }
-        public int EmployeeId { get; set; }
-        public string EmployeeName { get; set; }
-        public int DeviceTypeId { get; set; }
-        public string DeviceType { get; set; }
-        public string SerialNumber { get; set; }
-        public DateTime DeliveryDate { get; set; }
-        public int Status { get; set; }
-        public string Notes { get; set; }
+        public long Id { get; set; }
+        public long EmployeeId { get; set; }
+        public string DeviceNumber { get; set; } = "";
+        public long? CreatedByEmployeeId { get; set; }
+        public DateTime CreatedAtUtc { get; set; } = DateTime.UtcNow;
+        public string? EmployeeName { get; set; }
     }
 }

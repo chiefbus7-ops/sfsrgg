@@ -1,0 +1,188 @@
+@{
+    ViewData["Title"] = "إعداد النظام";
+}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-sm-0">إعداد النظام</h4>
+                <div class="page-title-right">
+                    <ol class="breadcrumb m-0">
+                        <li class="breadcrumb-item"><a href="javascript: void(0);">النظام</a></li>
+                        <li class="breadcrumb-item active">إعداد النظام</li>
+                    </ol>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- رسائل التنبيه -->
+    @if (TempData["Message"] != null)
+    {
+        var messageType = TempData["MessageType"]?.ToString() ?? "info";
+        var alertClass = messageType switch
+        {
+            "success" => "alert-success",
+            "error" => "alert-danger",
+            "warning" => "alert-warning",
+            _ => "alert-info"
+        };
+
+        <div class="row">
+            <div class="col-12">
+                <div class="alert @alertClass alert-dismissible fade show" role="alert">
+                    <strong>@TempData["Message"]</strong>
+                    @if (TempData["AdminEmail"] != null)
+                    {
+                        <hr>
+                        <div class="mt-3">
+                            <h6>بيانات تسجيل الدخول:</h6>
+                            <p><strong>البريد الإلكتروني:</strong> <code>@TempData["AdminEmail"]</code></p>
+                            <p><strong>كلمة المرور:</strong> <code>@TempData["AdminPassword"]</code></p>
+                            <a href="/Auth2/SignIn" class="btn btn-sm btn-outline-primary">
+                                <i class="ri-login-box-line me-1"></i> الذهاب لصفحة تسجيل الدخول
+                            </a>
+                        </div>
+                    }
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            </div>
+        </div>
+    }
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title mb-0">إنشاء حساب مدير النظام</h4>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <h5 class="alert-heading">معلومات مهمة</h5>
+                        <p>سيتم إنشاء حساب مدير النظام بالبيانات التالية:</p>
+                        <ul>
+                            <li><strong>الاسم الكامل:</strong> مدير النظام</li>
+                            <li><strong>البريد الإلكتروني:</strong> admin@glory77.com</li>
+                            <li><strong>كلمة المرور:</strong> Admin@123456</li>
+                            <li><strong>رقم الهاتف:</strong> 777000000</li>
+                            <li><strong>نوع المستخدم:</strong> مدير</li>
+                        </ul>
+                        <hr>
+                        <p class="mb-0"><strong>تنبيه:</strong> يُنصح بتغيير كلمة المرور بعد أول تسجيل دخول لضمان الأمان.</p>
+                    </div>
+
+                    <form method="post" action="@Url.Action("CreateSystemAdmin", "SystemSetup")" id="adminForm">
+                        @Html.AntiForgeryToken()
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-lg" id="createAdminBtn">
+                                <i class="ri-user-add-line me-2"></i>
+                                إنشاء حساب مدير النظام
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title mb-0">حالة النظام</h4>
+                </div>
+                <div class="card-body">
+                    <div id="systemStatus">
+                        <div class="text-center">
+                            <div class="spinner-border text-primary" role="status">
+                                <span class="visually-hidden">جاري التحميل...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h4 class="card-title mb-0">صلاحيات مدير النظام</h4>
+                </div>
+                <div class="card-body">
+                    <ul class="list-unstyled mb-0">
+                        <li class="py-1"><i class="ri-check-line text-success me-2"></i>إدارة جميع المستخدمين</li>
+                        <li class="py-1"><i class="ri-check-line text-success me-2"></i>إدارة الصلاحيات</li>
+                        <li class="py-1"><i class="ri-check-line text-success me-2"></i>إدارة النظام</li>
+                        <li class="py-1"><i class="ri-check-line text-success me-2"></i>الوصول لجميع التقارير</li>
+                        <li class="py-1"><i class="ri-check-line text-success me-2"></i>إدارة قاعدة البيانات</li>
+                        <li class="py-1"><i class="ri-check-line text-success me-2"></i>النسخ الاحتياطي والاستعادة</li>
+                        <li class="py-1"><i class="ri-check-line text-success me-2"></i>إدارة الأمان</li>
+                        <li class="py-1"><i class="ri-check-line text-success me-2"></i>تكوين النظام</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        $(document).ready(function() {
+            // تحميل حالة النظام
+            loadSystemStatus();
+
+            // معالج النموذج
+            $('#adminForm').on('submit', function(e) {
+                if (!confirm('هل أنت متأكد من إنشاء حساب مدير النظام؟')) {
+                    e.preventDefault();
+                    return false;
+                }
+                
+                var btn = $('#createAdminBtn');
+                btn.html('<i class="ri-loader-2-line me-2 spinner-border spinner-border-sm"></i> جاري الإنشاء...');
+                btn.prop('disabled', true);
+            });
+        });
+
+        function loadSystemStatus() {
+            $.get('@Url.Action("CheckSystemStatus", "SystemSetup")')
+                .done(function(data) {
+                    var statusHtml = '';
+                    var adminForm = $('#adminForm');
+                    
+                    if (data.hasSystemAdmin) {
+                        statusHtml = `
+                            <div class="alert alert-success">
+                                <h6 class="alert-heading"><i class="ri-check-circle-line me-2"></i>مدير النظام موجود</h6>
+                                <p class="mb-1"><strong>البريد الإلكتروني:</strong> ${data.adminEmail}</p>
+                                <p class="mb-0"><strong>إجمالي المستخدمين:</strong> ${data.totalUsers}</p>
+                                <hr>
+                                <a href="/Auth2/SignIn" class="btn btn-sm btn-outline-primary">
+                                    <i class="ri-login-box-line me-1"></i> تسجيل الدخول
+                                </a>
+                            </div>
+                        `;
+                        adminForm.hide();
+                    } else {
+                        statusHtml = `
+                            <div class="alert alert-warning">
+                                <h6 class="alert-heading"><i class="ri-alert-line me-2"></i>لا يوجد مدير نظام</h6>
+                                <p class="mb-0">يجب إنشاء حساب مدير النظام أولاً</p>
+                            </div>
+                            <div class="text-muted">
+                                <small><i class="ri-user-line me-1"></i>إجمالي المستخدمين: ${data.totalUsers}</small>
+                            </div>
+                        `;
+                        adminForm.show();
+                    }
+                    
+                    $('#systemStatus').html(statusHtml);
+                })
+                .fail(function() {
+                    $('#systemStatus').html(`
+                        <div class="alert alert-danger">
+                            <h6 class="alert-heading"><i class="ri-error-warning-line me-2"></i>خطأ في النظام</h6>
+                            <p class="mb-0">خطأ في تحميل حالة النظام</p>
+                        </div>
+                    `);
+                });
+        }
+    </script>
+}

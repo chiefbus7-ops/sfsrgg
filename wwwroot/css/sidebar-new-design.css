@@ -1,0 +1,104 @@
+/* Sidebar New Design - تطابق تصميم القائمة الجانبية */
+.sidenav-menu {
+    --sidebar-new-bg: #3D566E;
+    --sidebar-new-separator: #142638;
+    --sidebar-new-badge: #ff3d56;
+    --sidebar-new-hover: rgba(255, 255, 255, 0.06);
+    --sidebar-new-active: rgba(255, 255, 255, 0.10);
+    --sidebar-new-icon: #5dd0c2;
+}
+
+.sidenav-menu {
+    background: var(--sidebar-new-bg) !important;
+    border-left: 1px solid var(--sidebar-new-separator) !important;
+}
+
+.sidenav-menu .side-nav,
+.sidenav-menu .side-nav .sub-menu {
+    border: none !important;
+}
+
+.sidenav-menu .side-nav > .side-nav-item {
+    border-bottom: 1px solid var(--sidebar-new-separator) !important;
+}
+
+.sidenav-menu .side-nav .sub-menu .side-nav-item {
+    border-bottom: 1px solid var(--sidebar-new-separator) !important;
+}
+
+.sidenav-menu .side-nav-item .side-nav-link {
+    color: #fff !important;
+    font-weight: 600 !important;
+    padding: 10px 12px !important;
+}
+
+.sidenav-menu .side-nav-item .side-nav-link:hover {
+    background: var(--sidebar-new-hover) !important;
+    color: #fff !important;
+}
+
+.sidenav-menu .side-nav-item.active > .side-nav-link,
+.sidenav-menu .side-nav-item.has-active-child > .side-nav-link {
+    background: var(--sidebar-new-active) !important;
+    color: #fff !important;
+}
+
+.sidenav-menu .side-nav-item .menu-icon i,
+.sidenav-menu .side-nav-item .menu-icon .fa,
+.sidenav-menu .side-nav-item .menu-icon .fas,
+.sidenav-menu .side-nav-item .menu-icon .far {
+    color: var(--sidebar-new-icon) !important;
+    opacity: 0.95;
+}
+
+.sidenav-menu .side-nav-item.active > .side-nav-link .menu-icon i,
+.sidenav-menu .side-nav-item.active > .side-nav-link .menu-icon .fa {
+    color: #fff !important;
+}
+
+.sidenav-menu .side-nav-title {
+    color: rgba(255, 255, 255, 0.6) !important;
+    border-bottom: 1px solid var(--sidebar-new-separator) !important;
+    padding: 10px 12px !important;
+}
+
+/* Badge styling */
+.sidenav-menu .menu-badge {
+    min-width: 22px;
+    height: 18px;
+    padding: 0 6px;
+    border-radius: 4px;
+    background: var(--sidebar-new-badge) !important;
+    color: #fff !important;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    margin-inline-start: 8px;
+}
+
+/* Ensure side-nav-link displays badge and arrow properly */
+.sidenav-menu .side-nav-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+}
+
+.sidenav-menu .side-nav-link .menu-icon,
+.sidenav-menu .side-nav-link .menu-text {
+    flex-shrink: 0;
+}
+
+.sidenav-menu .menu-arrow::before {
+    opacity: 0.9;
+}
+
+/* Submenu background */
+.sidenav-menu .sub-menu {
+    background: rgba(0, 0, 0, 0.08) !important;
+}
+
+.sidenav-menu .sub-menu .side-nav-link {
+    padding: 9px 12px 9px 24px !important;
+}

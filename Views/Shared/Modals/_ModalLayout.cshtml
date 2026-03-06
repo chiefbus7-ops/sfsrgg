@@ -1,0 +1,48 @@
+@model dynamic
+<div class="modal fade app-modal"
+     id="@Model.Id"
+     tabindex="-1"
+     aria-hidden="true"
+     dir="rtl">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content @(Model?.UseVoucherStyle == true ? "voucher-modal" : "")">
+
+            <div class="modal-header @(Model?.SwapHeader == true ? "swap-header" : "")">
+                @if (Model?.SwapHeader == true)
+                {
+                    <h5 class="modal-title">@Model.Title</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                }
+                else
+                {
+                    <h5 class="modal-title">@Model.Title</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                }
+            </div>
+
+            <div class="modal-body">
+                @RenderBody()
+            </div>
+
+            <div class="modal-footer">
+                @if (Model.ShowSave ?? true)
+                {
+                    if (!string.IsNullOrEmpty(Model?.FormId as string))
+                    {
+                        <button type="submit" class="btn btn-primary" form="@Model.FormId">حفظ</button>
+                    }
+                    else
+                    {
+                        <button type="submit" class="btn btn-primary">حفظ</button>
+                    }
+                }
+                @if (Model.ShowClose ?? true)
+                {
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+                }
+            </div>
+
+        </div>
+    </div>
+</div>

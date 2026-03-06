@@ -1,0 +1,101 @@
+@model ASP.Net_Core_MVC.Full.Models.BranchDetailsVm
+
+<div class="modal fade app-modal modal-mdx" id="branchViewModal" tabindex="-1" role="dialog" aria-labelledby="branchViewModalLabel" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header d-flex justify-content-between align-items-center">
+                <h5 class="modal-title mb-0" id="branchViewModalLabel">عرض تفاصيل الفرع</h5>
+                <button type="button" class="btn-close m-0" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">اسم الفرع او الوكيل كامل*</label>
+                            <div class="form-control-plaintext">@Model.Name</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">رقم التلفون*</label>
+                            <div class="form-control-plaintext">@Model.PhoneNumber</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">عنوان الفرع او الوكيل*</label>
+                            <div class="form-control-plaintext">@Model.Address</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">اسم المدير الثلاثي*</label>
+                            <div class="form-control-plaintext">@Model.ManagerName</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">ملاحظات</label>
+                    <div class="form-control-plaintext">@Model.Description</div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">بيانات التحويل</label>
+                            <div class="form-control-plaintext">@Model.BankDetails</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">الشروط</label>
+                            <div class="form-control-plaintext">@Model.Terms</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">التعليمات</label>
+                            <div class="form-control-plaintext">@Model.Instructions</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">الترويسة يمين للطباعة</label>
+                            <div class="form-control-plaintext">@Model.HeaderRight</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-3">
+                    <label class="form-label fw-bold">الترويسة شمال للطباعة</label>
+                    <div class="form-control-plaintext">@Model.HeaderLeft</div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">تاريخ الإنشاء</label>
+                            <div class="form-control-plaintext">@Model.CreatedAt</div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label fw-bold">تاريخ التعديل</label>
+                            <div class="form-control-plaintext">@Model.UpdatedAt</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+            </div>
+        </div>
+    </div>
+</div>

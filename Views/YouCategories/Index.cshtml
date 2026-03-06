@@ -1,0 +1,1521 @@
+@{
+    ViewBag.Title = " فئات يو-YOU";
+    ViewBag.SubTitle = "";
+}
+
+@section styles
+{
+    <!-- Inline styles for YouCategories -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <style>
+        :root {
+            --bg-page: #f4f6f9;
+            --bg-card: #ffffff;
+            --border-normal: #d0d5dd;
+            --border-focus: #2563eb;
+            --border-required: #dc2626;
+            --text-label: #374151;
+            --text-muted: #6b7280;
+            --text-input: #111827;
+            --bg-input: #ffffff;
+            --bg-input-disabled: #f3f4f6;
+        }
+        [data-bs-theme="dark"] {
+            --bg-page: #1e293b;
+            --bg-card: #2d3748;
+            --border-normal: #4a5568;
+            --border-focus: #60a5fa;
+            --border-required: #ef4444;
+            --text-label: #aab8c5;
+            --text-muted: #93a1b6;
+            --text-input: #e2e8f0;
+            --bg-input: #2d3748;
+            --bg-input-disabled: #1f2937;
+        }
+        /* Custom styles for YouCategories page */
+        #filterSection {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
+        
+        [data-bs-theme="dark"] #filterSection {
+            background-color: #1e293b;
+        }
+        
+        #filterSection .form-label {
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+        
+        #filterSection .form-control-sm,
+        #filterSection .selectpicker {
+            font-size: 0.8rem !important;
+            padding: 0.25rem 0.5rem !important;
+            height: 30px !important;
+            line-height: 1.2 !important;
+        }
+        
+        #filterSection .input-group-sm .form-control,
+        #filterSection .input-group-sm .input-group-text {
+            height: 30px !important;
+            line-height: 1.2 !important;
+        }
+        
+        #filterSection .btn-sm {
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.6rem !important;
+        }
+        
+        #filterSection .input-group-sm .form-control,
+        #filterSection .input-group-sm .input-group-text {
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.4rem !important;
+            height: 30px !important;
+        }
+        
+        #filterSection .btn-sm {
+            font-size: 0.7rem !important;
+            padding: 0.15rem 0.5rem !important;
+            height: 26px !important;
+        }
+        
+        /* أزرار الفلترة - أصفر ونص أسود بنفس تنسيق InternetPackages */
+        #filterSection .filter-action-btns .btn {
+            background-color: #ffc107 !important;
+            border-color: #ffc107 !important;
+            color: #000000 !important;
+            font-size: 0.95rem !important;
+            font-weight: 600 !important;
+            padding: 0.5rem 1.25rem !important;
+            min-height: 38px !important;
+        }
+        #filterSection .filter-action-btns .btn:hover {
+            background-color: #e6ac00 !important;
+            border-color: #e6ac00 !important;
+            color: #000000 !important;
+        }
+        #filterSection .filter-action-btns .btn i {
+            font-size: 1rem !important;
+        }
+        [data-bs-theme="dark"] #filterSection .filter-action-btns .btn {
+            background-color: #ffc107 !important;
+            border-color: #ffc107 !important;
+            color: #000000 !important;
+        }
+        [data-bs-theme="dark"] #filterSection .filter-action-btns .btn:hover {
+            background-color: #e6ac00 !important;
+            border-color: #e6ac00 !important;
+            color: #000000 !important;
+        }
+        
+        #filterSection .d-flex.justify-content-end.gap-2.mt-3 {
+            justify-content: flex-start !important;
+            margin-top: 0.25rem !important;
+            gap: 0.3rem !important;
+        }
+        
+        /* ترتيب الأزرار والفلاتر بشكل مضغوط */
+        #filterSection .btn i {
+            margin-inline-end: 0.2rem !important;
+        }
+        
+        /* تنسيق الخلفية للتماشي مع الثيم الداكن */
+        #filterSection {
+            border-radius: 6px;
+        }
+        
+        /* Filter account tree dropdown - match form control size */
+        #filterSection .filter-account-tree .tree-dropdown .btn {
+            font-size: 0.875rem !important;
+            padding: 0.25rem 0.5rem !important;
+            min-height: 31px !important;
+        }
+        #filterSection .filter-account-tree .dropdown-menu {
+            max-height: 320px !important;
+        }
+        
+        /* Dark mode filter section */
+        [data-bs-theme="dark"] #filterSection {
+            background-color: #1e293b !important;
+            color: #fff !important;
+        }
+        
+        /* Light mode filter section */
+        [data-bs-theme="light"] #filterSection {
+            background-color: #f8f9fa !important;
+            color: #333 !important;
+        }
+        
+        /* Form controls in dark mode */
+        [data-bs-theme="dark"] #filterSection .form-control,
+        [data-bs-theme="dark"] #filterSection .selectpicker,
+        [data-bs-theme="dark"] #filterSection .input-group-text {
+            background-color: #2d3748 !important;
+            color: #e2e8f0 !important;
+            border-color: #4a5568 !important;
+        }
+        
+        /* Form controls in light mode */
+        [data-bs-theme="light"] #filterSection .form-control,
+        [data-bs-theme="light"] #filterSection .selectpicker,
+        [data-bs-theme="light"] #filterSection .input-group-text {
+            background-color: #fff !important;
+            color: #333 !important;
+            border-color: #d1d5db !important;
+        }
+        
+        /* Icon toolbar */
+        .icon-toolbar {
+            padding: 0.5rem;
+            background-color: #f8f9fa;
+            border-radius: 0.375rem;
+            margin-bottom: 1rem;
+        }
+        
+        [data-bs-theme="dark"] .icon-toolbar {
+            background-color: #1e293b;
+        }
+        
+        /* Table header styling to match Data page */
+        .table thead.thead-sm th {
+            background-color: #f8f9fa;
+            color: #495057;
+            font-weight: 600;
+            padding: 0.5rem 0.75rem;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        [data-bs-theme="dark"] .table thead.thead-sm th {
+            background-color: #1e293b;
+            color: #e9ecef;
+            border-bottom: 2px solid #293036;
+        }
+        
+        /* طباعة: إخفاء أدوات التحكم والفلاتر */
+        @@media print {
+            .icon-toolbar,
+            #filterSection { display: none !important; }
+        }
+
+        .v-fieldset {
+            border: 1.5px dashed #4dabf7;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .v-fieldset legend {
+            background-color: transparent;
+            width: auto;
+            padding: 0 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1c7ed6;
+            border: 1px dashed #4dabf7;
+            border-radius: 6px;
+            float: right;
+        }
+        [data-bs-theme="dark"] .v-fieldset {
+            border-color: #293036;
+        }
+        [data-bs-theme="dark"] .v-fieldset legend {
+            color: #aab8c5;
+            border-color: #293036;
+        }
+
+        .v-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px 16px;
+        }
+
+        .v-group label {
+            font-size: 0.75rem;
+            margin-bottom: 4px;
+            display: block;
+            color: var(--text-label);
+            font-weight: 600;
+        }
+        .v-group { position: relative; }
+        [data-bs-theme="dark"] .v-group label {
+            color: #aab8c5;
+        }
+
+        .v-group label span { color: var(--border-required); font-weight: 700; margin-inline-start: 2px; }
+        .v-inline { display: flex; gap: 6px; }
+
+        .v-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #495057;
+            margin-top: 10px;
+        }
+
+        /* nz-select mock styles */
+        .nz-select-mock { display: flex; align-items: center; justify-content: space-between; padding-inline: 12px; cursor: pointer; }
+
+        .nz-select-mock:hover {
+            border-color: #4096ff;
+        }
+
+        .nz-select-mock .nz-placeholder { color: var(--text-muted); }
+        .nz-select-mock.selected .nz-placeholder { color: var(--text-input); font-weight: 500; }
+
+        .nz-select-mock i {
+            font-size: 0.7rem;
+        }
+
+        [data-bs-theme="dark"] .nz-select-mock { background-color: #2d3748; border-color: #4a5568; color: #aab8c5; }
+        .voucher-modal .form-control:focus,
+        .voucher-modal .form-select:focus,
+        .nz-select-mock:focus,
+        .nz-select-mock.selected { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+        .voucher-modal .form-control:disabled,
+        .voucher-modal .form-select:disabled { background-color: var(--bg-input-disabled); color: var(--text-muted); border-color: #e5e7eb; cursor: not-allowed; }
+        .v-fieldset { border: 1.5px solid #c7d2fe; background-color: #f8fafc; }
+        .v-fieldset legend { background-color: #eef2ff; color: #1e40af; font-weight: 600; }
+
+        .nz-dropdown {
+            position: absolute;
+            width: 100%;
+            max-height: 260px;
+            background: #fff;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            margin-top: 4px;
+            z-index: 1055;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .nz-search {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #eee;
+            padding: 8px 10px;
+            font-size: 13px;
+            outline: none;
+        }
+        .nz-options {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .nz-options li {
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .nz-options li:hover {
+            background: #e6f4ff;
+        }
+        .nz-options li.active {
+            background: #bae0ff;
+        }
+        .nz-empty {
+            padding: 16px;
+            text-align: center;
+            font-size: 13px;
+            color: #999;
+        }
+        .voucher-modal .nz-dropdown {
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+            left: 0;
+            right: 0;
+            box-sizing: border-box;
+        }
+        .voucher-modal .v-group label {
+            font-size: 0.85rem !important;
+            font-weight: 700 !important;
+            color: #111827 !important;
+            margin-bottom: 6px;
+        }
+        [data-bs-theme="dark"] .voucher-modal .v-group label {
+            color: #f1f5f9 !important;
+        }
+        [data-bs-theme="dark"] .nz-dropdown {
+            background-color: var(--bg-card);
+            border-color: var(--border-normal);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+        }
+        [data-bs-theme="dark"] .nz-search {
+            background-color: var(--bg-input);
+            color: var(--text-input);
+            border-bottom-color: var(--border-normal);
+        }
+        [data-bs-theme="dark"] .nz-options li:hover {
+            background: #334155;
+        }
+        [data-bs-theme="dark"] .nz-empty {
+            color: var(--text-muted);
+        }
+        [data-bs-theme="dark"] .v-fieldset {
+            background-color: #1f2937;
+            border-color: var(--border-normal);
+        }
+        [data-bs-theme="dark"] .v-fieldset legend {
+            background-color: #0f172a;
+            color: var(--text-label);
+        }
+        
+        /* ===============================
+           Fix bootstrap-select dark mode
+           =============================== */
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle {
+            background-color: #2d3748 !important;   /* نفس خلفية input */
+            color: #e5e7eb !important;              /* لون النص */
+            border: 1.5px solid #4a5568 !important; /* نفس حدود input */
+            border-radius: 8px;
+        }
+        
+        /* النص placeholder */
+        [data-bs-theme="dark"] 
+        .bootstrap-select .filter-option-placeholder {
+            color: #9ca3af !important;
+        }
+        
+        /* عند التركيز */
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle:focus,
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle.show {
+            border-color: #60a5fa !important;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
+        }
+        
+        /* القائمة المنسدلة */
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu {
+            background-color: #1f2937;
+            color: #e5e7eb;
+            border: 1px solid #374151;
+        }
+        
+        /* عناصر القائمة */
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li a {
+            color: #e5e7eb;
+        }
+        
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li a:hover,
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li.active a {
+            background-color: #334155;
+            color: #ffffff;
+        }
+        
+        /* Pagination styling */
+        .pagination-compact .pagination {
+            gap: 4px;
+        }
+
+        .pagination-compact .page-link {
+            border-radius: 6px !important;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            color: #0d6efd;
+            background-color: transparent;
+            border: 1px solid #dee2e6;
+        }
+
+        .pagination-compact .page-item.active .page-link {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .pagination-compact .page-item.disabled .page-link {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination-compact .page-link:hover {
+            background-color: rgba(13,110,253,.1);
+        }
+
+        /* Dark mode */
+        [data-bs-theme="dark"] .pagination-compact .page-link {
+            color: #9ec5fe;
+            border-color: #334155;
+        }
+
+        [data-bs-theme="dark"] .pagination-compact .page-item.active .page-link {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
+        }
+
+        [data-bs-theme="dark"] .pagination-compact .page-link:hover {
+            background-color: rgba(37,99,235,.2);
+        }
+
+        /* نافذة إضافة فئات يو - تكبير وتنسيق */
+        #addCategoryModal .modal-dialog {
+            max-width: 95%;
+            width: 1200px;
+            min-height: 580px;
+        }
+        #addCategoryModal .modal-content {
+            min-height: 580px;
+        }
+        #addCategoryModal .modal-body {
+            padding: 1.5rem 2rem;
+            min-height: 420px;
+        }
+        #addCategoryModal .v-fieldset {
+            border: none;
+            background: transparent;
+            padding: 0;
+        }
+        #addCategoryModal .v-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem 1.5rem;
+        }
+        @@media (min-width: 992px) {
+            #addCategoryModal .v-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        #addCategoryModal .v-group {
+            margin-bottom: 0;
+        }
+        #addCategoryModal .v-group label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-label);
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+        #addCategoryModal .v-group input,
+        #addCategoryModal .v-group select,
+        #addCategoryModal .v-group .bootstrap-select {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.9rem;
+        }
+        #addCategoryModal .v-group small.text-muted {
+            font-size: 0.75rem;
+            margin-top: 0.25rem;
+            display: block;
+        }
+        #addCategoryModal .v-group[style*="grid-column: 1 / -1"] {
+            margin-top: 0.25rem;
+        }
+        #addCategoryModal .modal-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(0,0,0,.08);
+        }
+        [data-bs-theme="dark"] #addCategoryModal .modal-header {
+            border-bottom-color: rgba(255,255,255,.08);
+        }
+        #addCategoryModal .modal-footer {
+            padding: 1rem 1.5rem;
+        }
+
+        /* حقول بعرض محدود - نفس ضبط حدد المزودين */
+        #addCategoryModal .adjust-prices-wrap,
+        #addCategoryModal .excluded-providers-wrap {
+            max-width: 420px;
+        }
+        #addCategoryModal .excluded-providers-wrap .bootstrap-select,
+        #addCategoryModal .excluded-providers-wrap .dropdown-toggle {
+            max-width: 100%;
+        }
+        #addCategoryModal .excluded-providers-wrap .dropdown-menu {
+            max-width: 420px;
+        }
+    </style>
+}
+ 
+
+<div class="container-fluid">
+
+    @await Html.PartialAsync("~/Views/Shared/Partials/_PageTitle.cshtml")
+
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header justify-content-between">
+                    <h4 class="card-title"></h4>
+                </div>
+
+                <!-- Filter toggle button -->
+<div class="mb-2">
+    <button id="toggleFilters" type="button" class="btn btn-primary">
+        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
+    </button>
+</div>
+
+                <!-- قسم الفلاتر -->
+                <div class="card shadow-sm mb-3" id="filterSection" style="display: none;">
+                  <div class="card-body p-4">
+        <form id="filtersForm" class="row g-3 align-items-center">
+                      @Html.AntiForgeryToken()
+                      <div class="col-md-4">
+                        <label for="filter-category" class="form-label mb-1">الفئة</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-category" placeholder="اسم الفئة">
+            </div>
+            <div class="col-md-3">
+                        <label for="filter-price-min" class="form-label mb-1">السعر من</label>
+                        <input type="number" class="form-control form-control-sm" id="filter-price-min" placeholder="0" step="0.01">
+            </div>
+            <div class="col-md-3">
+                        <label for="filter-price-max" class="form-label mb-1">السعر إلى</label>
+                        <input type="number" class="form-control form-control-sm" id="filter-price-max" placeholder="0" step="0.01">
+            </div>
+                      <div class="col-md-2">
+                        <label for="filter-id" class="form-label mb-1">الرقم</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-id" placeholder="الرقم">
+                      </div>
+                      <div class="col-md-2">
+                        <label for="filter-records" class="form-label mb-1">عدد السجلات</label>
+                        <select id="filter-records" class="selectpicker form-control" data-live-search="true" title="عدد السجلات" data-width="100%">
+                          <option value="10">10</option>
+                          <option value="20">20</option>
+                          <option value="30" selected>30</option>
+                          <option value="50">50</option>
+                          <option value="100">100</option>
+                        </select>
+                      </div>
+                      <div class="col-12 mt-3 pt-3 border-top border-secondary">
+                        <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 filter-action-btns">
+                          <button type="button" class="btn px-4 py-2" id="applyFilters"><i class="fa fa-search me-1"></i>بحث</button>
+                          <button type="button" class="btn px-4 py-2" id="printResults"><i class="fa fa-print me-1"></i>طباعة</button>
+                          <button type="button" class="btn px-4 py-2" id="exportExcel"><i class="fa fa-file-excel me-1"></i>تصدير إكسل</button>
+                          <button type="reset" class="btn px-4 py-2" id="resetFilters"><i class="fa fa-rotate-left me-1"></i>إعادة تعيين</button>
+            </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- شريط الأيقونات -->
+<div class="icon-toolbar d-flex flex-wrap gap-2 p-2 border rounded bg-light shadow-sm">
+
+                  <button class="btn btn-secondary btn-sm" title="تحديد الكل"><i class="fa fa-square-check"></i></button>
+
+                  <button class="btn btn-danger btn-sm" title="حذف"><i class="fa fa-trash"></i></button>
+
+                  <button class="btn btn-success btn-sm" title="إضافة" data-bs-toggle="modal" data-bs-target="#addCategoryModal"><i class="fa fa-circle-plus"></i></button>
+
+                  <button class="btn btn-primary btn-sm" title="مشاهدة"><i class="fa fa-eye"></i></button>
+
+                  <button class="btn btn-warning btn-sm" title="تحديث"><i class="fa fa-pencil"></i></button>
+
+    </div>
+
+    <div class="card-body">
+                    <div class="table-wrapper">
+                    <table id="categoriesTable" class="table table-striped align-middle mb-0 table-condensed" style="width:100%" dir="rtl">
+                <thead class="thead-sm text-uppercase fs-xxs">
+                    <tr>
+                                <th class="text-center" width="40px">
+                                    <div class="form-check d-flex justify-content-center mb-0">
+                                        <input type="checkbox" class="form-check-input" id="selectAll" title="تحديد الكل">
+                                        <label class="form-check-label" for="selectAll">&nbsp;</label>
+                                    </div>
+                                </th>
+                        <th>الرقم</th>
+                                <th>الفئة</th>
+                        <th>السعر</th>
+                                <th style="width: 100px; text-align: center;">المزيد</th>
+                    </tr>
+                </thead>
+                        <tbody></tbody>
+            </table>
+        </div>
+                    <div class="row align-items-center mt-2 w-100 mx-0">
+                        <div class="col-md-12 text-center">
+                            <nav id="pagination" class="pagination-compact" dir="ltr"></nav>
+    </div>
+                    </div>
+                </div> <!-- end card-body-->
+            </div> <!-- end card-->
+    </div>
+</div>
+
+</div>
+
+<!-- Add Category Modal - ظبط سعر الوحدة والسعر لكافة الباقات والشحن الفوري -->
+<div class="modal fade app-modal" id="addCategoryModal" tabindex="-1" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <h5 class="modal-title">التسديدات &gt; فئات يو-YOU</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+        <form id="addCategoryForm">
+        <div class="modal-body">
+          <fieldset class="v-fieldset">
+            <div class="v-grid">
+              <div class="v-group" style="grid-column: 1 / -1;">
+                <label>ظبط سعر الوحدة والسعر لكافة الباقات والشحن الفوري</label>
+                <div class="adjust-prices-wrap">
+                  <div class="input-group">
+                    <input type="text" class="form-control" id="add-adjust-prices-input" placeholder="" dir="rtl">
+                    <button type="button" class="btn btn-success" id="add-adjust-prices-btn">ظبط</button>
+      </div>
+      </div>
+    </div>
+              <div class="v-group">
+                <label>الفئة <span>*</span></label>
+                <input type="text" class="form-control" id="add-category" placeholder="الفئة" required>
+  </div>
+              <div class="v-group">
+                <label>السعر <span>*</span></label>
+                <input type="number" class="form-control" id="add-price" placeholder="السعر" step="0.01" required>
+</div>
+              <div class="v-group">
+                <label>مبلغ الربط6 (يجب اخذ مبلغ الربط من المزود)*</label>
+                <input type="number" class="form-control" id="add-binding-amount" placeholder="مبلغ الربط" step="0.01" required>
+      </div>
+              <div class="v-group">
+                <label>رقم ربطf المزود</label>
+                <input type="text" class="form-control" id="add-provider-binding-number" placeholder="رقم ربطf المزود">
+                <small class="text-muted">ملاحظة: يجب اخذ رقم الربط من المزود</small>
+      </div>
+              <div class="v-group">
+                <label>تحويل الفئة الى روبوت؟ (اكتب 1 إذا نعم.) <span>*</span></label>
+                <input type="text" class="form-control" id="add-robot-flag" placeholder="0 أو 1" required>
+      </div>
+              <div class="v-group">
+                <label>الكمية <span>*</span></label>
+                <input type="number" class="form-control" id="add-quantity" placeholder="الكمية" required>
+    </div>
+              <div class="v-group">
+                <label>سعر الوحدة <span>*</span></label>
+                <input type="number" class="form-control" id="add-unit-price" placeholder="سعر الوحدة" step="0.01" required>
+  </div>
+              <div class="v-group excluded-providers-group" style="grid-column: 1 / -1;">
+                <label>حدد المزودين لاستثناء تسديد الفئة</label>
+                <div class="excluded-providers-wrap">
+                <select class="form-select selectpicker" id="add-excluded-providers" multiple data-live-search="true" title="اختر المزودين" data-actions-box="true">
+                  <option value="0">بدون موظف</option>
+                  <option value="1">المدير</option>
+                  <option value="2">محمد عبدالرحمن يحيى الوشلي</option>
+                  <option value="3">جراندكول</option>
+                  <option value="4">صنعاء كاش</option>
+                  <option value="5">اتصالاتي</option>
+                  <option value="6">المياس الاتصالات</option>
+                  <option value="7">المجد كاش</option>
+                  <option value="8">توايس تيليكوم</option>
+                  <option value="9">ركن الامين تيليكوم</option>
+                  <option value="10">مازن الوشلي</option>
+                </select>
+</div>
+                <small class="text-muted">ملاحظة: عند تحديد موظف المزود، يعني ذلك ان النظام يستثني المزود لتسديد هذه الفئة، ويتم تسديدها من مزودين اخرين!</small>
+      </div>
+            </div>
+          </fieldset>
+            </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary" id="saveCategoryBtn" type="button">حفظ</button>
+            </div>
+      </form>
+            </div>
+          </div>
+        </div>
+        
+@section scripts
+{
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+    // Ensure bootstrap namespace is available
+    if (typeof bootstrap === 'undefined') {
+        console.error('Bootstrap JavaScript library is required but not loaded');
+    }
+    
+    $(function(){
+        window.lastFilters = null;
+        window.categoriesData = [];
+        
+        function esc(v){ return v == null ? '' : $('<div>').text(v).html(); }
+        
+        // يرسم الترقيم: « السابق  1  2  3  التالي »
+        function renderFooter(totalCount, pageSize, page) {
+            var totalPages = Math.max(1, Math.ceil((totalCount || 0) / (pageSize || 30)));
+
+            var html = '<ul class="pagination pagination-sm justify-content-center mb-0">';
+
+            // السابق
+            html += `
+              <li class="page-item ${page <= 1 ? 'disabled' : ''}">
+                <a class="page-link page-prev" href="#" aria-label="السابق">
+                  <span aria-hidden="true">&laquo;</span>
+                  <span class="d-none d-sm-inline ms-1">السابق</span>
+                </a>
+              </li>
+            `;
+
+            // أرقام الصفحات
+            var start = Math.max(1, page - 2);
+            var end = Math.min(totalPages, page + 2);
+
+            for (var i = start; i <= end; i++) {
+                html += `
+                  <li class="page-item ${i === page ? 'active' : ''}">
+                    <a class="page-link page-number" href="#" data-page="${i}">
+                      ${i}
+                    </a>
+                  </li>
+                `;
+            }
+
+            // التالي
+            html += `
+              <li class="page-item ${page >= totalPages ? 'disabled' : ''}">
+                <a class="page-link page-next" href="#" aria-label="التالي">
+                  <span class="d-none d-sm-inline me-1">التالي</span>
+                  <span aria-hidden="true">&raquo;</span>
+                </a>
+              </li>
+            `;
+
+            html += '</ul>';
+
+            $('#pagination').html(html);
+        }
+        
+        function loadCategoriesTable(filters){
+            var pageSize = window.pageSize || 30;
+            var page = window.currentPage || 1;
+            
+            // Build query parameters
+            var params = {
+                page: page,
+                pageSize: pageSize
+            };
+            
+            if(filters) {
+                if(filters.category) params.category = filters.category;
+                if(filters.priceMin) params.priceMin = filters.priceMin;
+                if(filters.priceMax) params.priceMax = filters.priceMax;
+                if(filters.id) params.id = filters.id;
+            }
+            
+            // Show loading
+            $('#categoriesTable tbody').html('<tr><td colspan="5" class="text-center py-3"><i class="fa fa-spinner fa-spin"></i> جاري التحميل...</td></tr>');
+            
+            $.ajax({
+                url: '/api/YouCategories/List',
+                method: 'GET',
+                data: params,
+                success: function(response) {
+                    if(response.success && response.data) {
+                        var data = response.data;
+                        var totalCount = response.totalCount || 0;
+                        window.lastTotalCount = totalCount;
+                        
+                        var rows = '';
+                        if(data.length === 0) {
+                            rows = '<tr><td colspan="5" class="text-center text-muted py-3">لا توجد بيانات</td></tr>';
+                        } else {
+                            for(var i=0; i<data.length; i++){
+                                var d = data[i] || {};
+                                rows += '<tr>'+
+                                    '<td class="text-center"><input type="checkbox" value="'+ esc(d.id) +'"></td>'+
+                                    '<td>'+ esc(d.id || '') +'</td>'+
+                                    '<td>'+ esc(d.category || '') +'</td>'+
+                                    '<td>'+ esc(d.price != null ? d.price : '') +'</td>'+
+                                    '<td class="text-center">'+
+                                      '<div class="dropdown">'+
+                                        '<button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">المزيد</button>'+
+                                        '<ul class="dropdown-menu">'+
+                                          '<li><a class="dropdown-item row-action-view" href="#" data-id="'+ esc(d.id) +'">مشاهدة</a></li>'+
+                                          '<li><a class="dropdown-item row-action-edit" href="#" data-id="'+ esc(d.id) +'">تحديث</a></li>'+
+                                          '<li><a class="dropdown-item text-danger row-action-delete" href="#" data-id="'+ esc(d.id) +'">حذف</a></li>'+
+                                        '</ul>'+
+                                      '</div>'+
+                                    '</td>'+
+                                '</tr>';
+                            }
+                        }
+                        $('#categoriesTable tbody').html(rows);
+                        var dropdownToggles = document.querySelectorAll('#categoriesTable .dropdown .dropdown-toggle');
+                        dropdownToggles.forEach(function(toggle) {
+                            if (bootstrap.Dropdown.getInstance(toggle)) bootstrap.Dropdown.getInstance(toggle).dispose();
+                            new bootstrap.Dropdown(toggle);
+                        });
+                        renderFooter(totalCount, pageSize, page);
+                    } else {
+                        $('#categoriesTable tbody').html('<tr><td colspan="5" class="text-center text-danger py-3">خطأ في تحميل البيانات</td></tr>');
+                    }
+                },
+                error: function(xhr, status, error) {
+                    console.error('Error loading categories:', error);
+                    var errorMsg = 'خطأ في تحميل البيانات';
+                    if(xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMsg = xhr.responseJSON.message;
+                    }
+                    $('#categoriesTable tbody').html('<tr><td colspan="5" class="text-center text-danger py-3">'+ errorMsg +'</td></tr>');
+                }
+            });
+        }
+        loadCategoriesTable();
+        
+        // Select all checkbox in header
+        $('#selectAll').on('change', function() {
+            var isChecked = $(this).prop('checked');
+            $('#categoriesTable tbody input[type="checkbox"]').prop('checked', isChecked);
+        });
+        
+        // Update header checkbox when individual checkboxes change
+        $('#categoriesTable tbody').on('change', 'input[type="checkbox"]', function() {
+            var totalCheckboxes = $('#categoriesTable tbody input[type="checkbox"]').length;
+            var checkedCheckboxes = $('#categoriesTable tbody input[type="checkbox"]:checked').length;
+            $('#selectAll').prop('checked', totalCheckboxes > 0 && totalCheckboxes === checkedCheckboxes);
+        });
+        
+        $('.icon-toolbar .btn-secondary[title="تحديد الكل"]').on('click', function() {
+            var checkboxes = $('#categoriesTable tbody input[type="checkbox"]');
+            var allChecked = checkboxes.length > 0 && checkboxes.length === checkboxes.filter(':checked').length;
+            checkboxes.prop('checked', !allChecked);
+            $('#selectAll').prop('checked', !allChecked);
+        });
+        
+        $('.icon-toolbar .btn-danger[title="حذف"]').on('click', function() {
+            var selectedCheckboxes = $('#categoriesTable tbody input[type="checkbox"]:checked');
+            var selectedIds = selectedCheckboxes.map(function() { return $(this).val(); }).get();
+            
+            if (selectedIds.length === 0) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء تحديد سجل واحد على الأقل' });
+                return;
+            }
+            
+            Swal.fire({ 
+                icon: 'warning', 
+                title: 'تأكيد الحذف', 
+                text: 'هل أنت متأكد من حذف ' + selectedIds.length + ' سجل(ات) المحددة؟',
+                showCancelButton: true, 
+                confirmButtonText: 'حذف', 
+                cancelButtonText: 'إلغاء',
+                confirmButtonColor: '#dc3545'
+            }).then(function(result){
+                if(result && result.isConfirmed){
+                    Swal.fire({
+                        title: 'جاري الحذف...',
+                        allowOutsideClick: false,
+                        didOpen: () => { Swal.showLoading(); }
+                    });
+                    
+                    if(selectedIds.length === 1) {
+                        // Delete single item
+                        $.ajax({
+                            url: '/api/YouCategories/Delete',
+                            method: 'POST',
+                            contentType: 'application/json',
+                            data: JSON.stringify(selectedIds[0]),
+                            success: function(response) {
+                                if(response.success) {
+                                    Swal.fire({ icon: 'success', title: 'نجح', text: response.message || 'تم حذف الفئة بنجاح' });
+                                    loadCategoriesTable(window.lastFilters);
+                                } else {
+                                    Swal.fire({ icon: 'error', title: 'خطأ', text: response.message || 'فشل حذف الفئة' });
+                                }
+                            },
+                            error: function(xhr) {
+                                var errorMsg = 'خطأ في حذف الفئة';
+                                if(xhr.responseJSON && xhr.responseJSON.message) {
+                                    errorMsg = xhr.responseJSON.message;
+                                }
+                                Swal.fire({ icon: 'error', title: 'خطأ', text: errorMsg });
+                            }
+                        });
+                    } else {
+                        // Delete multiple items
+                        $.ajax({
+                            url: '/api/YouCategories/DeleteMultiple',
+                            method: 'POST',
+                            contentType: 'application/json',
+                            data: JSON.stringify(selectedIds),
+                            success: function(response) {
+                                if(response.success) {
+                                    Swal.fire({ icon: 'success', title: 'نجح', text: response.message || 'تم حذف الفئات بنجاح' });
+                                    loadCategoriesTable(window.lastFilters);
+                                } else {
+                                    Swal.fire({ icon: 'error', title: 'خطأ', text: response.message || 'فشل حذف الفئات' });
+                                }
+                            },
+                            error: function(xhr) {
+                                var errorMsg = 'خطأ في حذف الفئات';
+                                if(xhr.responseJSON && xhr.responseJSON.message) {
+                                    errorMsg = xhr.responseJSON.message;
+                                }
+                                Swal.fire({ icon: 'error', title: 'خطأ', text: errorMsg });
+                            }
+                        });
+                    }
+                }
+            });
+        });
+        
+        $('.icon-toolbar .btn-success[title="إضافة"]').on('click', function() {
+            // Show add modal
+            // ✅ الطريقة الصحيحة لفتح المودال في Bootstrap 5
+            const addModalEl = document.getElementById('addCategoryModal');
+            const addModal = bootstrap.Modal.getOrCreateInstance(addModalEl);
+            addModal.show();
+        });
+        
+        function loadCategoryForView(id) {
+            $.ajax({
+                url: '/api/YouCategories/Get/' + id,
+                method: 'GET',
+                success: function(response) {
+                    if(response.success && response.data) {
+                        var d = response.data;
+                        var excludedProviders = '';
+                        if(d.excludedProviders) {
+                            try {
+                                var providers = JSON.parse(d.excludedProviders);
+                                excludedProviders = Array.isArray(providers) ? providers.join(', ') : '';
+                            } catch(e) {
+                                excludedProviders = d.excludedProviders;
+                            }
+                        }
+                        
+                        Swal.fire({
+                            title: 'تفاصيل الفئة',
+                            html: '<div dir="rtl" class="text-start">' +
+                                '<p><strong>الرقم:</strong> ' + esc(d.id) + '</p>' +
+                                '<p><strong>الفئة:</strong> ' + esc(d.category) + '</p>' +
+                                '<p><strong>السعر:</strong> ' + esc(d.price) + '</p>' +
+                                '<p><strong>مبلغ الربط:</strong> ' + esc(d.bindingAmount) + '</p>' +
+                                '<p><strong>رقم ربط المزود:</strong> ' + esc(d.providerBindingNumber || '') + '</p>' +
+                                '<p><strong>تحويل الفئة الى روبوت:</strong> ' + (d.robotFlag == 1 ? 'نعم' : 'لا') + '</p>' +
+                                '<p><strong>الكمية:</strong> ' + esc(d.quantity) + '</p>' +
+                                '<p><strong>سعر الوحدة:</strong> ' + esc(d.unitPrice) + '</p>' +
+                                '<p><strong>المزودين المستثنون:</strong> ' + esc(excludedProviders || 'لا يوجد') + '</p>' +
+                                '<p><strong>تاريخ الإنشاء:</strong> ' + (d.createdAt ? new Date(d.createdAt).toLocaleString('ar-SA') : '') + '</p>' +
+                                (d.updatedAt ? '<p><strong>تاريخ التحديث:</strong> ' + new Date(d.updatedAt).toLocaleString('ar-SA') + '</p>' : '') +
+                                '</div>',
+                            width: '600px',
+                            confirmButtonText: 'حسنًا'
+                        });
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل تحميل بيانات الفئة' });
+                    }
+                },
+                error: function(xhr) {
+                    var errorMsg = 'خطأ في تحميل بيانات الفئة';
+                    if(xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMsg = xhr.responseJSON.message;
+                    }
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: errorMsg });
+                }
+            });
+        }
+        
+        function loadCategoryForEdit(id) {
+            $.ajax({
+                url: '/api/YouCategories/Get/' + id,
+                method: 'GET',
+                success: function(response) {
+                    if(response.success && response.data) {
+                        var d = response.data;
+                        $('#add-category').val(d.category);
+                        $('#add-price').val(d.price);
+                        $('#add-binding-amount').val(d.bindingAmount);
+                        $('#add-provider-binding-number').val(d.providerBindingNumber || '');
+                        $('#add-robot-flag').val(d.robotFlag);
+                        $('#add-quantity').val(d.quantity);
+                        $('#add-unit-price').val(d.unitPrice);
+                        
+                        // Set excluded providers
+                        if(d.excludedProviders) {
+                            try {
+                                var providers = JSON.parse(d.excludedProviders);
+                                if(Array.isArray(providers)) {
+                                    $('#add-excluded-providers').selectpicker('val', providers.map(String));
+                                }
+                            } catch(e) {
+                                // Ignore parse error
+                            }
+                        } else {
+                            $('#add-excluded-providers').selectpicker('val', '');
+                        }
+                        
+                        // Store edit mode
+                        window.editingCategoryId = id;
+                        $('#addCategoryModal .modal-title').text('التسديدات > فئات يو-YOU (تحديث)');
+                        
+                        // Show modal
+                        const addModalEl = document.getElementById('addCategoryModal');
+                        const addModal = bootstrap.Modal.getOrCreateInstance(addModalEl);
+                        addModal.show();
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل تحميل بيانات الفئة' });
+                    }
+                },
+                error: function(xhr) {
+                    var errorMsg = 'خطأ في تحميل بيانات الفئة';
+                    if(xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMsg = xhr.responseJSON.message;
+                    }
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: errorMsg });
+                }
+            });
+        }
+        
+        $('.icon-toolbar .btn-primary[title="مشاهدة"]').on('click', function() {
+            var selectedCheckboxes = $('#categoriesTable tbody input[type="checkbox"]:checked');
+            if (selectedCheckboxes.length === 0 || selectedCheckboxes.length > 1) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: selectedCheckboxes.length === 0 ? 'الرجاء تحديد سجل واحد' : 'الرجاء تحديد سجل واحد فقط' });
+                return;
+            }
+            var id = selectedCheckboxes.first().val();
+            loadCategoryForView(id);
+        });
+        
+        $('.icon-toolbar .btn-warning[title="تحديث"]').on('click', function() {
+            var selectedCheckboxes = $('#categoriesTable tbody input[type="checkbox"]:checked');
+            if (selectedCheckboxes.length === 0 || selectedCheckboxes.length > 1) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: selectedCheckboxes.length === 0 ? 'الرجاء تحديد سجل واحد' : 'الرجاء تحديد سجل واحد فقط' });
+                return;
+            }
+            var id = selectedCheckboxes.first().val();
+            loadCategoryForEdit(id);
+        });
+
+        $('#categoriesTable').on('click', '.row-action-view', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var id = $(this).data('id');
+            loadCategoryForView(id);
+        });
+
+        $('#categoriesTable').on('click', '.row-action-edit', function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            var id = $(this).data('id');
+            loadCategoryForEdit(id);
+        });
+
+        $('#categoriesTable').on('click', '.row-action-delete', function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            var id = $(this).data('id');
+            Swal.fire({ 
+                icon: 'warning', 
+                title: 'تأكيد الحذف', 
+                text: 'هل أنت متأكد من حذف هذه الفئة؟',
+                showCancelButton: true, 
+                confirmButtonText: 'حذف', 
+                cancelButtonText: 'إلغاء',
+                confirmButtonColor: '#dc3545'
+            }).then(function(result){
+                if(result && result.isConfirmed){
+                    Swal.fire({
+                        title: 'جاري الحذف...',
+                        allowOutsideClick: false,
+                        didOpen: () => { Swal.showLoading(); }
+                    });
+                    
+                    $.ajax({
+                        url: '/api/YouCategories/Delete',
+                        method: 'POST',
+                        contentType: 'application/json',
+                        data: JSON.stringify(id),
+                        success: function(response) {
+                            if(response.success) {
+                                Swal.fire({ icon: 'success', title: 'نجح', text: response.message || 'تم حذف الفئة بنجاح' });
+                                loadCategoriesTable(window.lastFilters);
+                            } else {
+                                Swal.fire({ icon: 'error', title: 'خطأ', text: response.message || 'فشل حذف الفئة' });
+                            }
+                        },
+                        error: function(xhr) {
+                            var errorMsg = 'خطأ في حذف الفئة';
+                            if(xhr.responseJSON && xhr.responseJSON.message) {
+                                errorMsg = xhr.responseJSON.message;
+                            }
+                            Swal.fire({ icon: 'error', title: 'خطأ', text: errorMsg });
+                        }
+                    });
+                }
+            });
+        });
+    });
+    </script>
+
+    <!-- Filter functionality -->
+    <script>
+    $(function(){
+        window.currentPage = 1;
+        window.pageSize = 30;
+
+        $('#toggleFilters').on('click', function(){
+            var s = $('#filterSection');
+            var t = $('#toggleFiltersText');
+            if(s.is(':visible')){
+                s.stop(true, true).css('display', 'none');
+                t.text('إظهار الفلترة');
+                $(this).html('<i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>');
+                } else {
+                s.stop(true, true).css('display', 'block');
+                t.text('إخفاء الفلترة');
+                $(this).html('<i class="ti ti-filter me-1"></i><span id="toggleFiltersText">إخفاء الفلترة</span>');
+            }
+        });
+
+        
+
+        if ($.fn.selectpicker && $.fn.selectpicker.Constructor) {
+            $.fn.selectpicker.Constructor.BootstrapVersion = '5';
+        }
+        if ($('#filter-records').length && $.fn.selectpicker) {
+            $('#filter-records').selectpicker({ liveSearch: true, width: '100%', container: 'body' });
+            $('#filter-records').selectpicker('val', '30');
+            $('#filter-records').selectpicker('refresh');
+        }
+
+        $('#applyFilters').on('click', function(){
+            var filters = {
+                category: $('#filter-category').val()?.trim() || null,
+                priceMin: $('#filter-price-min').val() ? parseFloat($('#filter-price-min').val()) : null,
+                priceMax: $('#filter-price-max').val() ? parseFloat($('#filter-price-max').val()) : null,
+                id: $('#filter-id').val()?.trim() || null
+            };
+            var records = $('#filter-records').val();
+            if (records) {
+                window.pageSize = parseInt(records, 10);
+            }
+            window.currentPage = 1;
+            window.lastFilters = filters;
+            loadCategoriesTable(filters);
+        });
+
+        $('#resetFilters').on('click', function() {
+            setTimeout(function() {
+                $('#filter-category').val('');
+                $('#filter-price-min').val('');
+                $('#filter-price-max').val('');
+                $('#filter-id').val('');
+                if ($('#filter-records').length && $('#filter-records').data('selectpicker')) {
+                    $('#filter-records').selectpicker('val', '30');
+                    $('#filter-records').selectpicker('refresh');
+                }
+                window.pageSize = 30;
+                loadCategoriesTable(null);
+            }, 100);
+        });
+        
+        $('#printResults').on('click', function(){
+            var filters = window.lastFilters || {};
+            var pageSize = 10000; // Get all records for printing
+            var params = {
+                page: 1,
+                pageSize: pageSize
+            };
+            
+            if(filters) {
+                if(filters.category) params.category = filters.category;
+                if(filters.priceMin) params.priceMin = filters.priceMin;
+                if(filters.priceMax) params.priceMax = filters.priceMax;
+                if(filters.id) params.id = filters.id;
+            }
+            
+            Swal.fire({
+                title: 'جاري تحميل البيانات...',
+                allowOutsideClick: false,
+                didOpen: () => { Swal.showLoading(); }
+            });
+            
+            $.ajax({
+                url: '/api/YouCategories/List',
+                method: 'GET',
+                data: params,
+                success: function(response) {
+                    if(response.success && response.data) {
+                        var data = response.data;
+                        var html = '<html><head><title>طباعة فئات يو-YOU</title><meta charset="utf-8"><style>table{width:100%;border-collapse:collapse;direction:rtl}th,td{border:1px solid #ddd;padding:8px;text-align:center}th{background:#f3f4f6;font-weight:600}</style></head><body>';
+                        html += '<h2 style="text-align:center;direction:rtl">فئات يو-YOU</h2>';
+                        html += '<table><thead><tr><th>الرقم</th><th>الفئة</th><th>السعر</th><th>مبلغ الربط</th><th>الكمية</th><th>سعر الوحدة</th></tr></thead><tbody>';
+                        for(var i=0; i<data.length; i++){
+                            var d = data[i] || {};
+                            html += '<tr><td>'+ esc(d.id || '') +'</td><td>'+ esc(d.category || '') +'</td><td>'+ esc(d.price || '') +'</td><td>'+ esc(d.bindingAmount || '') +'</td><td>'+ esc(d.quantity || '') +'</td><td>'+ esc(d.unitPrice || '') +'</td></tr>';
+                        }
+                        html += '</tbody></table></body></html>';
+                        var w = window.open('', '_blank');
+                        if (w) {
+                            w.document.write(html);
+                            w.document.close();
+                            w.focus();
+                            setTimeout(function() { w.print(); }, 500);
+                        }
+                        Swal.close();
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل تحميل البيانات للطباعة' });
+                    }
+                },
+                error: function(xhr) {
+                    var errorMsg = 'خطأ في تحميل البيانات';
+                    if(xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMsg = xhr.responseJSON.message;
+                    }
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: errorMsg });
+                }
+            });
+        });
+        
+        $('#exportExcel').on('click', function(){
+            var filters = window.lastFilters || {};
+            var pageSize = 10000; // Get all records for export
+            var params = {
+                page: 1,
+                pageSize: pageSize
+            };
+            
+            if(filters) {
+                if(filters.category) params.category = filters.category;
+                if(filters.priceMin) params.priceMin = filters.priceMin;
+                if(filters.priceMax) params.priceMax = filters.priceMax;
+                if(filters.id) params.id = filters.id;
+            }
+            
+            Swal.fire({
+                title: 'جاري تحميل البيانات...',
+                allowOutsideClick: false,
+                didOpen: () => { Swal.showLoading(); }
+            });
+            
+            $.ajax({
+                url: '/api/YouCategories/List',
+                method: 'GET',
+                data: params,
+                success: function(response) {
+                    if(response.success && response.data) {
+                        var data = response.data;
+                        var rows = [['الرقم','الفئة','السعر','مبلغ الربط','رقم ربط المزود','تحويل الى روبوت','الكمية','سعر الوحدة']];
+                        for(var i=0; i<data.length; i++){
+                            var d = data[i] || {};
+                            rows.push([
+                                d.id || '',
+                                d.category || '',
+                                d.price || '',
+                                d.bindingAmount || '',
+                                d.providerBindingNumber || '',
+                                d.robotFlag == 1 ? 'نعم' : 'لا',
+                                d.quantity || '',
+                                d.unitPrice || ''
+                            ]);
+                        }
+                        var csv = rows.map(function(r){ return r.map(function(c){
+                            var s = String(c == null ? '' : c).replace(/"/g,'""');
+                            return '"'+ s +'"';
+                        }).join(','); }).join('\r\n');
+                        var blob = new Blob(['\ufeff' + csv], { type: 'text/csv;charset=utf-8;' }); // BOM for Excel UTF-8
+                        var url = URL.createObjectURL(blob);
+                        var a = document.createElement('a');
+                        a.href = url;
+                        a.download = 'you-categories-' + new Date().toISOString().split('T')[0] + '.csv';
+                        document.body.appendChild(a);
+                        a.click();
+                        document.body.removeChild(a);
+                        URL.revokeObjectURL(url);
+                        Swal.close();
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل تحميل البيانات للتصدير' });
+                    }
+                },
+                error: function(xhr) {
+                    var errorMsg = 'خطأ في تحميل البيانات';
+                    if(xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMsg = xhr.responseJSON.message;
+                    }
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: errorMsg });
+                }
+            });
+        });
+        
+        $('#saveCategoryBtn').on('click', function() {
+            var category = $('#add-category').val()?.trim();
+            var price = parseFloat($('#add-price').val());
+            var bindingAmount = parseFloat($('#add-binding-amount').val());
+            var providerBindingNumber = $('#add-provider-binding-number').val()?.trim();
+            var robotFlag = parseInt($('#add-robot-flag').val());
+            var quantity = parseInt($('#add-quantity').val());
+            var unitPrice = parseFloat($('#add-unit-price').val());
+            var excludedProviders = $('#add-excluded-providers').selectpicker('val');
+            
+            // Validation
+            if (!category) {
+                Swal.fire({ icon: 'error', title: 'بيانات ناقصة', text: 'اسم الفئة مطلوب', confirmButtonText: 'حسنًا' });
+                return;
+            }
+            if (!price || price <= 0) {
+                Swal.fire({ icon: 'error', title: 'بيانات ناقصة', text: 'السعر مطلوب ويجب أن يكون أكبر من الصفر', confirmButtonText: 'حسنًا' });
+                return;
+            }
+            if (!bindingAmount || bindingAmount <= 0) {
+                Swal.fire({ icon: 'error', title: 'بيانات ناقصة', text: 'مبلغ الربط مطلوب ويجب أن يكون أكبر من الصفر', confirmButtonText: 'حسنًا' });
+                return;
+            }
+            if (robotFlag !== 0 && robotFlag !== 1) {
+                Swal.fire({ icon: 'error', title: 'بيانات ناقصة', text: 'قيمة تحويل الفئة الى روبوت يجب أن تكون 0 أو 1', confirmButtonText: 'حسنًا' });
+                return;
+            }
+            if (!quantity || quantity <= 0) {
+                Swal.fire({ icon: 'error', title: 'بيانات ناقصة', text: 'الكمية مطلوبة ويجب أن تكون أكبر من الصفر', confirmButtonText: 'حسنًا' });
+                return;
+            }
+            if (!unitPrice || unitPrice <= 0) {
+                Swal.fire({ icon: 'error', title: 'بيانات ناقصة', text: 'سعر الوحدة مطلوب ويجب أن يكون أكبر من الصفر', confirmButtonText: 'حسنًا' });
+                return;
+            }
+            
+            // Prepare data
+            var data = {
+                category: category,
+                price: price,
+                bindingAmount: bindingAmount,
+                providerBindingNumber: providerBindingNumber || null,
+                robotFlag: robotFlag,
+                quantity: quantity,
+                unitPrice: unitPrice,
+                excludedProviders: excludedProviders && excludedProviders.length > 0 ? excludedProviders.map(function(v) { return parseInt(v); }) : null
+            };
+            
+            // Check if editing
+            var isEdit = window.editingCategoryId;
+            if(isEdit) {
+                data.id = isEdit;
+            }
+            
+            Swal.fire({
+                title: isEdit ? 'جاري التحديث...' : 'جاري الحفظ...',
+                allowOutsideClick: false,
+                didOpen: () => { Swal.showLoading(); }
+            });
+            
+            var url = isEdit ? '/api/YouCategories/Update' : '/api/YouCategories/Create';
+            
+            $.ajax({
+                url: url,
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(data),
+                success: function(response) {
+                    if(response.success) {
+                        Swal.fire({ 
+                            icon: 'success', 
+                            title: 'نجح', 
+                            text: response.message || (isEdit ? 'تم تحديث الفئة بنجاح' : 'تم إضافة الفئة بنجاح'),
+                            confirmButtonText: 'حسنًا'
+                        }).then(function() {
+                            // Close modal and reset form
+                            const addModalEl = document.getElementById('addCategoryModal');
+                            const addModal = bootstrap.Modal.getInstance(addModalEl);
+                            if(addModal) addModal.hide();
+                            
+                            $('#addCategoryForm')[0].reset();
+                            if ($('#add-excluded-providers').data('selectpicker')) {
+                                $('#add-excluded-providers').selectpicker('val', '');
+                            }
+                            window.editingCategoryId = null;
+                            $('#addCategoryModal .modal-title').text('التسديدات > فئات يو-YOU');
+                            
+                            // Reload table
+                            loadCategoriesTable(window.lastFilters);
+                        });
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'خطأ', text: response.message || 'فشل العملية' });
+                    }
+                },
+                error: function(xhr) {
+                    var errorMsg = isEdit ? 'خطأ في تحديث الفئة' : 'خطأ في إضافة الفئة';
+                    if(xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMsg = xhr.responseJSON.message;
+                    }
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: errorMsg });
+                }
+            });
+        });
+
+        $('#addCategoryModal').on('shown.bs.modal', function () {
+            if ($('#add-excluded-providers').length && $.fn.selectpicker) {
+                $('#add-excluded-providers').selectpicker({ liveSearch: true, width: '100%', container: 'body' });
+                $('#add-excluded-providers').selectpicker('refresh');
+            }
+        });
+        
+        // وظيفة ظبط سعر الوحدة والسعر
+        $('#add-adjust-prices-btn').on('click', function() {
+            var adjustValue = $('#add-adjust-prices-input').val()?.trim();
+            
+            if(!adjustValue) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء إدخال قيمة للظبط' });
+                return;
+            }
+            
+            var value = parseFloat(adjustValue);
+            if(isNaN(value) || value <= 0) {
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'القيمة يجب أن تكون رقماً موجباً' });
+                return;
+            }
+            
+            // Apply to unit price and price fields
+            $('#add-unit-price').val(value);
+            $('#add-price').val(value);
+            
+            Swal.fire({ 
+                icon: 'success', 
+                title: 'تم', 
+                text: 'تم تطبيق القيمة على سعر الوحدة والسعر',
+                timer: 1500,
+                showConfirmButton: false
+            });
+        });
+        
+        $('#addCategoryModal').on('hidden.bs.modal', function () {
+            $('#addCategoryForm')[0].reset();
+            if ($('#add-excluded-providers').length && $('#add-excluded-providers').data('selectpicker')) {
+                $('#add-excluded-providers').selectpicker('val', '');
+            }
+            window.editingCategoryId = null;
+            $('#addCategoryModal .modal-title').text('التسديدات > فئات يو-YOU');
+        });
+        
+        // Final check to ensure all dropdowns are properly initialized after page load
+        $(document).ready(function() {
+            // Ensure any existing dropdowns are properly initialized
+            $('#categoriesTable .dropdown-toggle').each(function() {
+                if (bootstrap.Dropdown.getInstance(this)) {
+                    bootstrap.Dropdown.getInstance(this).dispose();
+                }
+                new bootstrap.Dropdown(this);
+            });
+        });
+        $('#pagination').on('click', '.page-number', function(e){
+            e.preventDefault();
+            window.currentPage = parseInt($(this).data('page'), 10);
+            loadCategoriesTable(window.lastFilters);
+        });
+        $('#pagination').on('click', '.page-prev', function(e){
+            e.preventDefault();
+            if (window.currentPage > 1){
+                window.currentPage--;
+                loadCategoriesTable(window.lastFilters);
+            }
+        });
+        $('#pagination').on('click', '.page-next', function(e){
+            e.preventDefault();
+            var totalCount = window.lastTotalCount || 0;
+            var pageSize = window.pageSize || 30;
+            var totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+            if (window.currentPage < totalPages){
+                window.currentPage++;
+                loadCategoriesTable(window.lastFilters);
+            }
+        });
+        
+        });
+    </script>
+    
+}

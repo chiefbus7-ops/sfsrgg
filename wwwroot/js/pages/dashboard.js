@@ -5,19 +5,7 @@
  * Version: 4.2.0
  */
 
-// Make sure all Bootstrap dropdowns are properly initialized
-document.addEventListener('DOMContentLoaded', function() {
-    // Re-initialize all dropdowns on this page
-    document.querySelectorAll('[data-bs-toggle="dropdown"]').forEach((el) => {
-        // Check if dropdown is already initialized
-        if (!bootstrap.Dropdown.getInstance(el)) {
-            new bootstrap.Dropdown(el);
-        }
-    });
-
-    // Header dropdowns are now handled by the dedicated header-dropdowns.js file
-    // This section has been removed to avoid duplicate initialization
-});
+// Bootstrap dropdowns are now handled by the common dropdown-init.js file
 
 const xLabels = Array.from({length: 15}, (_, i) => `Day ${i + 1}`);
 
@@ -169,7 +157,7 @@ function generateRandomData() {
     return randomData;
 }
 
-function initDonutChart(element) {
+function initDashboardDonutChart(element) {
 
     const charityData = generateRandomData();
 
@@ -178,7 +166,7 @@ function initDonutChart(element) {
         options: () => ({
             tooltip: {show: false}, series: [{
                 type: 'pie',
-                radius: ['60%', '100%'],
+                radius: ['65%', '100%'],
                 hoverAnimation: false,
                 label: {show: false},
                 labelLine: {show: false},
@@ -192,7 +180,7 @@ function initDonutChart(element) {
     })
 }
 
-const donutCharts = document.querySelectorAll('.donut-chart');
-if (donutCharts) {
-    donutCharts.forEach(initDonutChart)
+const dashboardDonutCharts = document.querySelectorAll('.donut-chart');
+if (dashboardDonutCharts) {
+    dashboardDonutCharts.forEach(initDashboardDonutChart)
 }

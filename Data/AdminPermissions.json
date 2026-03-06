@@ -1,0 +1,124 @@
+[
+  {
+    "pageKey": "dashboard",
+    "pageTitle": "لوحة التحكم",
+    "options": [
+      { "key": "selectDashboardAll", "displayName": "تحديد الكل", "isSelected": true },
+      { "key": "viewDashboard", "displayName": "مشاهدة", "isSelected": true },
+      { "key": "manageDashboard", "displayName": "إدارة", "isSelected": true },
+      { "key": "configureDashboard", "displayName": "تكوين", "isSelected": true }
+    ]
+  },
+  {
+    "pageKey": "users",
+    "pageTitle": "إدارة المستخدمين",
+    "options": [
+      { "key": "selectUsersAll", "displayName": "تحديد الكل", "isSelected": true },
+      { "key": "viewUsers", "displayName": "مشاهدة", "isSelected": true },
+      { "key": "addUsers", "displayName": "إضافة", "isSelected": true },
+      { "key": "updateUsers", "displayName": "تحديث", "isSelected": true },
+      { "key": "deleteUsers", "displayName": "حذف", "isSelected": true },
+      { "key": "manageUserRoles", "displayName": "إدارة الأدوار", "isSelected": true },
+      { "key": "resetUserPasswords", "displayName": "إعادة تعيين كلمات المرور", "isSelected": true },
+      { "key": "activateDeactivateUsers", "displayName": "تفعيل/إلغاء تفعيل المستخدمين", "isSelected": true }
+    ]
+  },
+  {
+    "pageKey": "employees",
+    "pageTitle": "الموظفين",
+    "options": [
+      { "key": "selectEmployeesAll", "displayName": "تحديد الكل", "isSelected": true },
+      { "key": "viewEmployees", "displayName": "مشاهدة", "isSelected": true },
+      { "key": "addEmployees", "displayName": "إضافة", "isSelected": true },
+      { "key": "updateEmployees", "displayName": "تحديث", "isSelected": true },
+      { "key": "deleteEmployees", "displayName": "حذف", "isSelected": true },
+      { "key": "manageEmployeePermissions", "displayName": "إدارة صلاحيات الموظفين", "isSelected": true },
+      { "key": "defineEmployeesPrintFields", "displayName": "تحديد الحقول للطباعة", "isSelected": true }
+    ]
+  },
+  {
+    "pageKey": "customers",
+    "pageTitle": "العملاء",
+    "options": [
+      { "key": "selectCustomersAll", "displayName": "تحديد الكل", "isSelected": true },
+      { "key": "viewCustomers", "displayName": "مشاهدة", "isSelected": true },
+      { "key": "addCustomers", "displayName": "إضافة", "isSelected": true },
+      { "key": "updateCustomers", "displayName": "تحديث", "isSelected": true },
+      { "key": "deleteCustomers", "displayName": "حذف", "isSelected": true },
+      { "key": "manageCustomerAccounts", "displayName": "إدارة حسابات العملاء", "isSelected": true },
+      { "key": "defineCustomersPrintFields", "displayName": "تحديد الحقول للطباعة", "isSelected": true }
+    ]
+  },
+  {
+    "pageKey": "services",
+    "pageTitle": "الخدمات",
+    "options": [
+      { "key": "selectServicesAll", "displayName": "تحديد الكل", "isSelected": true },
+      { "key": "viewServices", "displayName": "مشاهدة", "isSelected": true },
+      { "key": "addServices", "displayName": "إضافة", "isSelected": true },
+      { "key": "updateServices", "displayName": "تحديث", "isSelected": true },
+      { "key": "deleteServices", "displayName": "حذف", "isSelected": true },
+      { "key": "configureServices", "displayName": "تكوين الخدمات", "isSelected": true },
+      { "key": "defineServicesPrintFields", "displayName": "تحديد الحقول للطباعة", "isSelected": true }
+    ]
+  },
+  {
+    "pageKey": "reports",
+    "pageTitle": "التقارير",
+    "options": [
+      { "key": "selectReportsAll", "displayName": "تحديد الكل", "isSelected": true },
+      { "key": "viewReports", "displayName": "مشاهدة", "isSelected": true },
+      { "key": "generateReports", "displayName": "إنشاء التقارير", "isSelected": true },
+      { "key": "exportReports", "displayName": "تصدير", "isSelected": true },
+      { "key": "deleteReports", "displayName": "حذف", "isSelected": true },
+      { "key": "scheduleReports", "displayName": "جدولة التقارير", "isSelected": true }
+    ]
+  },
+  {
+    "pageKey": "settings",
+    "pageTitle": "الإعدادات",
+    "options": [
+      { "key": "selectSettingsAll", "displayName": "تحديد الكل", "isSelected": true },
+      { "key": "viewSettings", "displayName": "مشاهدة", "isSelected": true },
+      { "key": "updateSettings", "displayName": "تحديث", "isSelected": true },
+      { "key": "backupSettings", "displayName": "نسخ احتياطي", "isSelected": true },
+      { "key": "restoreSettings", "displayName": "استعادة", "isSelected": true },
+      { "key": "systemConfiguration", "displayName": "تكوين النظام", "isSelected": true }
+    ]
+  },
+  {
+    "pageKey": "permissions",
+    "pageTitle": "إدارة الصلاحيات",
+    "options": [
+      { "key": "selectPermissionsAll", "displayName": "تحديد الكل", "isSelected": true },
+      { "key": "viewPermissions", "displayName": "مشاهدة", "isSelected": true },
+      { "key": "updatePermissions", "displayName": "تحديث", "isSelected": true },
+      { "key": "assignPermissions", "displayName": "تعيين الصلاحيات", "isSelected": true },
+      { "key": "createPermissionGroups", "displayName": "إنشاء مجموعات الصلاحيات", "isSelected": true }
+    ]
+  },
+  {
+    "pageKey": "financial",
+    "pageTitle": "الإدارة المالية",
+    "options": [
+      { "key": "selectFinancialAll", "displayName": "تحديد الكل", "isSelected": true },
+      { "key": "viewFinancial", "displayName": "مشاهدة", "isSelected": true },
+      { "key": "manageAccounts", "displayName": "إدارة الحسابات", "isSelected": true },
+      { "key": "processTransactions", "displayName": "معالجة المعاملات", "isSelected": true },
+      { "key": "generateFinancialReports", "displayName": "إنشاء التقارير المالية", "isSelected": true },
+      { "key": "auditFinancial", "displayName": "مراجعة مالية", "isSelected": true }
+    ]
+  },
+  {
+    "pageKey": "system",
+    "pageTitle": "إدارة النظام",
+    "options": [
+      { "key": "selectSystemAll", "displayName": "تحديد الكل", "isSelected": true },
+      { "key": "viewSystemLogs", "displayName": "مشاهدة سجلات النظام", "isSelected": true },
+      { "key": "manageDatabase", "displayName": "إدارة قاعدة البيانات", "isSelected": true },
+      { "key": "systemMaintenance", "displayName": "صيانة النظام", "isSelected": true },
+      { "key": "securityManagement", "displayName": "إدارة الأمان", "isSelected": true },
+      { "key": "backupRestore", "displayName": "النسخ الاحتياطي والاستعادة", "isSelected": true }
+    ]
+  }
+]

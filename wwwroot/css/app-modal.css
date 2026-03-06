@@ -1,0 +1,244 @@
+/* =====================================
+   UNIFIED MODAL SYSTEM (Based on addAccountPopup)
+===================================== */
+.app-modal .modal-dialog {
+    margin-bottom: 3vh;
+}
+#addJournalModal .modal-content {
+    min-height: 88vh;
+}
+.app-modal .modal-content {
+    border-radius: 6px;
+    border: 1px solid #d5dee6;
+    box-shadow: 0 0 12px rgba(0,0,0,0.25);
+}
+/* Header */
+.app-modal .modal-header {
+    background-color: #1ab394;
+    color: #ffffff;
+    border-bottom: 1px solid #16987e;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-align: initial;
+}
+.app-modal .modal-title {
+    color: #ffffff !important;
+    font-weight: 600;
+}
+.app-modal .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+    margin-inline-start: 0 !important;
+    margin-inline-end: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+/* RTL: ضع العنوان يمين وزر الإغلاق يسار */
+.app-modal[dir="rtl"] .modal-header {
+    flex-direction: row-reverse;
+}
+/* Swap header: put title on the opposite side and close icon opposite */
+.app-modal .modal-header.swap-header {
+    flex-direction: row;
+}
+.app-modal .modal-header.swap-header .modal-title {
+    order: 1;
+}
+.app-modal .modal-header.swap-header .btn-close {
+    order: 2;
+}
+/* Body */
+.app-modal .modal-body {
+    padding: 18px;
+    max-height: calc(94vh - 120px);
+    overflow-y: auto;
+    background-color: var(--modal-bg, #ffffff);
+}
+/* Footer */
+.app-modal .modal-footer {
+    border-top: 1px solid #d5dee6;
+    padding: 8px 12px;
+    background-color: #f8f9fa;
+}
+.app-modal .form-control,
+.app-modal .form-select {
+    background-color: var(--input-bg, #ffffff) !important;
+    color: var(--input-text, #333333) !important;
+    border: 1px solid var(--tree-border, #d5dee6) !important;
+    border-radius: 6px !important;
+    height: auto;
+}
+.app-modal .input-group-text {
+    background-color: var(--input-bg, #ffffff) !important;
+    color: var(--input-text, #333333) !important;
+    border: 1px solid var(--tree-border, #d5dee6) !important;
+}
+.app-modal .bootstrap-select .btn {
+    background-color: var(--input-bg, #ffffff) !important;
+    color: var(--input-text, #333333) !important;
+    border: 1px solid var(--tree-border, #d5dee6) !important;
+}
+[data-bs-theme="dark"] .app-modal .form-control,
+[data-bs-theme="dark"] .app-modal .form-select,
+[data-bs-theme="dark"] .app-modal .input-group-text,
+[data-bs-theme="dark"] .app-modal .bootstrap-select .btn {
+    background-color: #2d3748 !important;
+    color: #e2e8f0 !important;
+    border-color: #374151 !important;
+}
+/* RTL */
+.app-modal[dir="rtl"] {
+    direction: rtl;
+    text-align: right;
+}
+/* Bootstrap Select fix */
+.app-modal .bootstrap-select .dropdown-menu {
+    max-height: 350px;
+    overflow-y: auto;
+    z-index: 2055;
+}
+/* Dark mode */
+[data-bs-theme="dark"] .app-modal .modal-content {
+    background-color: #1c1f26;
+    color: #ffffff;
+    border: 1px solid #374151;
+}
+[data-bs-theme="dark"] .app-modal .modal-body {
+    background-color: #1c1f26;
+}
+[data-bs-theme="dark"] .app-modal .modal-footer {
+    background-color: #1f2937;
+    border-top: 1px solid #374151;
+}
+
+/* =========================
+   Voucher Modal (shared style to match CustomerJournal)
+   ========================= */
+.voucher-modal {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+.voucher-modal .modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #1ab394;
+    border-bottom: 1px solid #16987e;
+    color: #fff;
+}
+.voucher-modal .modal-header .modal-title { color: #fff; margin: 0; }
+.voucher-modal .modal-header .btn-close { filter: invert(1) grayscale(100%) brightness(200%); margin: 0; }
+.voucher-modal .modal-footer {
+    background-color: #1ab394;
+    border-top: 1px solid #16987e;
+    color: #fff;
+    padding: 6px 12px;
+    min-height: 40px;
+}
+.voucher-modal .modal-footer .btn {
+    padding: 6px 12px;
+    font-size: 0.85rem;
+}
+.voucher-modal .modal-body {
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    max-height: calc(100vh - 160px) !important; /* يحسب مساحة الهيدر والفتير */
+    background-color: var(--bg-page, #f8f9fa);
+    padding: 20px;
+}
+.voucher-modal .modal-content {
+    height: auto !important;
+    background-color: var(--bg-card, #ffffff);
+    border-radius: 14px;
+}
+[data-bs-theme="dark"] .voucher-modal .modal-content {
+    background-color: #2d3748;
+}
+[data-bs-theme="dark"] .voucher-modal .modal-body {
+    background-color: #1c1f26;
+}
+
+/* دعم إضافي مع كلاس Bootstrap للتمرير داخل المودال */
+.voucher-modal.modal-dialog-scrollable .modal-body,
+.voucher-modal .modal-dialog-scrollable .modal-body {
+    max-height: calc(100vh - 160px) !important;
+    overflow-y: auto !important;
+}
+
+/* ========================= 
+   App Modals - Unified sizing 
+   ========================= */
+/* العرض الافتراضي للمودال */
+.app-modal .modal-dialog {
+  max-width: min(960px, calc(100% - 24px)) !important;
+  width: 100% !important;
+  margin: 12px auto;
+}
+/* أحجام اختيارية */
+.app-modal.modal-smx .modal-dialog { max-width: min(520px, calc(100% - 24px)) !important; width: 100% !important; }
+.app-modal.modal-mdx .modal-dialog { max-width: min(720px, calc(100% - 24px)) !important; width: 100% !important; }
+.app-modal.modal-lgx .modal-dialog { max-width: min(1080px, calc(100% - 24px)) !important; width: 100% !important; }
+.app-modal.modal-xlx .modal-dialog { max-width: min(1280px, calc(100% - 24px)) !important; width: 100% !important; }
+#addAccountModal.modal-xlx .modal-content,
+#viewCustomerModal.modal-xlx .modal-content { min-height: clamp(600px, 80vmin, 1000px); max-height: calc(100vh - 100px); }
+#addAccountModal.modal-xlx .modal-body,
+#viewCustomerModal.modal-xlx .modal-body { max-height: calc(80vmin - 140px); overflow-y: auto; }
+/* ارتفاع مناسب وتمرير داخلي */
+.app-modal .modal-content {
+  max-height: calc(100vh - 24px);
+  overflow: hidden;
+}
+.app-modal .modal-body {
+  overflow: auto;
+  max-height: calc(100vh - 170px);
+}
+.app-modal .modal-header .btn-close { margin: 0; }
+/* موبايل */
+@media (max-width: 576px) {
+  .app-modal .modal-dialog { width: calc(100% - 16px); margin: 8px auto; }
+  .app-modal .modal-body { max-height: calc(100vh - 150px); }
+}
+
+/* =========================
+   Fix: Hide page footer when any modal is open
+   ========================= */
+.modal-open .footer {
+  display: none !important;
+}
+
+/* =========================
+   تخصيص نافذة إضافة عميل
+   ========================= */
+#addAccountModal .modal-dialog {
+  max-width: min(80vmin, calc(100% - 24px)) !important;
+  width: min(80vmin, calc(100% - 24px)) !important;
+}
+#addAccountModal .modal-content {
+  max-width: 80vmin;
+  width: 80vmin;
+  max-height: 80vmin;
+  height: 80vmin;
+  display: flex;
+  flex-direction: column;
+}
+#addAccountModal .modal-body {
+  flex: 1 1 auto;
+  max-height: none;
+  overflow: hidden;
+}
+
+/* =========================
+   Employees Modals (match Customers XL)
+   ========================= */
+#addEmployeeModal.modal-xlx .modal-content,
+#viewEmployeeModal.modal-xlx .modal-content,
+#editEmployeeModal.modal-xlx .modal-content {
+  min-height: clamp(600px, 80vmin, 1000px);
+  max-height: calc(100vh - 100px);
+}
+#addEmployeeModal.modal-xlx .modal-body,
+#viewEmployeeModal.modal-xlx .modal-body,
+#editEmployeeModal.modal-xlx .modal-body {
+  max-height: calc(80vmin - 140px);
+  overflow-y: auto;
+}

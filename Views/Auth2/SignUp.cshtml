@@ -1,0 +1,175 @@
+@{
+    ViewBag.Title = "إنشاء حساب";
+    Layout = "~/Views/Shared/_BaseLayout.cshtml";
+}
+
+@section styles
+{
+    <style>
+        .user-type-group {
+            display: flex;
+            align-items: center;
+            gap: .5rem;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            padding-bottom: .25rem;
+        }
+
+        .user-type-group .btn {
+            white-space: nowrap;
+            padding: .4rem .8rem;
+        }
+
+        .user-type-group .input-group-text {
+            flex: 0 0 auto;
+            padding: .35rem .6rem;
+            border-radius: .5rem;
+        }
+    </style>
+}
+
+<partial name="~/Views/Shared/Partials/_AuthHeader.cshtml" />
+
+<div class="auth-box classic-theme d-flex align-items-center">
+    <div class="container-xxl">
+        <div class="row align-items-center justify-content-center">
+            <div class="col-xl-10">
+                <div class="card rounded-4">
+                    <div class="row justify-content-between g-0">
+                        <div class="col-lg-6">
+                            <div class="card-body">
+                                <div class="auth-brand text-center mb-4">
+                                    <a href="/" class="logo-dark">
+                                        <img src="~/images/logo-black.png" alt="dark logo" height="32">
+                                    </a>
+                                    <a href="/" class="logo-light">
+                                        <img src="~/images/logo.png" alt="logo" height="32">
+                                    </a>
+                                    <h4 class="fw-bold mt-4 text-dark">مرحباً بك في المجد ستار لتقنية المعلومات والأنظمة الذكية</h4>
+                                    <p class="text-muted w-lg-75 mx-auto">لإنشاء حساب جديد. أدخل بياناتك الأساسية للمتابعة.</p>
+                                </div>
+
+                                <form asp-action="SignUp" asp-controller="Auth2" method="post" enctype="multipart/form-data">
+                                    @Html.AntiForgeryToken()
+                                    <div class="mb-3">
+                                        <label for="FullName" class="form-label">الاسم <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light"><i class="ti ti-user text-muted fs-xl"></i></span>
+                                            <input type="text" class="form-control" id="FullName" name="FullName" placeholder="أحمد محمد" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="Email" class="form-label">البريد الإلكتروني <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light"><i class="ti ti-mail text-muted fs-xl"></i></span>
+                                            <input type="email" class="form-control" id="Email" name="Email" placeholder="you@example.com" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="PhoneNumber" class="form-label">رقم الهاتف <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light"><i class="ti ti-phone text-muted fs-xl"></i></span>
+                                            <input type="text" class="form-control" id="PhoneNumber" name="PhoneNumber" placeholder="77xxxxxxx" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="BusinessType" class="form-label">نوع النشاط <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light"><i class="ti ti-briefcase text-muted fs-xl"></i></span>
+                                            <input type="text" class="form-control" id="BusinessType" name="BusinessType" placeholder="شركة/تاجر/فرد" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3" data-password="bar">
+                                        <label for="Password" class="form-label">كلمة المرور <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light"><i class="ti ti-lock-password text-muted fs-xl"></i></span>
+                                            <input type="password" class="form-control" id="Password" name="Password" placeholder="••••••••" required>
+                                        </div>
+                                        <div class="password-bar my-2"></div>
+                                        <p class="text-muted fs-xs mb-0">استخدم 8 أحرف أو أكثر مع الحروف والأرقام والرموز.</p>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="ConfirmPassword" class="form-label">تأكيد كلمة المرور <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light"><i class="ti ti-lock text-muted fs-xl"></i></span>
+                                            <input type="password" class="form-control" id="ConfirmPassword" name="ConfirmPassword" placeholder="••••••••" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="DocumentType" class="form-label">نوع الوثيقة <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light"><i class="ti ti-id text-muted fs-xl"></i></span>
+                                            <select class="form-select" id="DocumentType" name="DocumentType" required>
+                                                <option value="">اختر نوع الوثيقة</option>
+                                                <option value="بطاقة شخصية">بطاقة شخصية</option>
+                                                <option value="جواز سفر">جواز سفر</option>
+                                            </select>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <label for="DocumentImage" class="form-label">صورة الوثيقة <span class="text-danger">*</span></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text bg-light"><i class="ti ti-file-image text-muted fs-xl"></i></span>
+                                            <input type="file" class="form-control" id="DocumentImage" name="DocumentImage" accept=".jpg,.jpeg,.png,.pdf" required>
+                                        </div>
+                                    </div>
+
+                                    <div class="mb-3">
+                                        <div class="form-check">
+                                            <input class="form-check-input form-check-input-light fs-14" type="checkbox" checked id="termAndPolicy">
+                                            <label class="form-check-label" for="termAndPolicy">أوافق على الشروط والأحكام</label>
+                                        </div>
+                                    </div>
+
+                                    <div class="d-grid">
+                                        <button type="submit" class="btn btn-primary fw-semibold py-2">إنشاء حساب</button>
+                                    </div>
+                                </form>
+
+                                <p class="text-muted text-center mt-4 mb-0">
+                                    لديك حساب بالفعل؟ <a href=@Url.Action("SignIn", "Auth2") class="text-decoration-underline link-offset-3 fw-semibold">تسجيل الدخول</a>
+                                </p>
+
+                                <p class="text-center text-muted mt-4 mb-0">
+                                    © 2014 -
+                                    <script>document.write(new Date().getFullYear())</script> إعداد وتصميم <span class="fw-semibold">ميتاء تك</span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-6 d-none d-lg-block">
+                            <div class="h-100 position-relative card-side-img rounded-end-4 rounded-end rounded-0 overflow-hidden">
+                                <img src="~/images/auth.png" alt="إنشاء حساب" class="w-100 h-100 object-fit-cover">
+                                <div class="p-4 card-img-overlay rounded-4 rounded-start-0 auth-overlay d-flex align-items-end justify-content-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts
+{
+<!-- Password Suggestion Js -->
+    <script src="~/js/pages/auth-password.js"></script>
+    <script>
+        $(function(){
+            $('form').on('submit', function(e){
+                var f = $('#DocumentImage')[0].files[0];
+                if(!f){ e.preventDefault(); return; }
+                var okTypes = ['image/jpeg','image/png','application/pdf'];
+                if(okTypes.indexOf(f.type) === -1){ e.preventDefault(); alert('نوع الملف غير مدعوم'); return; }
+                if(f.size > 5 * 1024 * 1024){ e.preventDefault(); alert('حجم الملف كبير جداً (5MB حد أقصى)'); return; }
+            });
+        });
+    </script>
+}

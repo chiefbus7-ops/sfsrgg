@@ -23,7 +23,7 @@
                                     <div class="p-3 rounded m-1 border border-dashed">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div>
-                                                <h3 class="mb-1"><span data-target="12.45">0</span>م³ <span class="text-success fs-base">+2.1% <i class="ti ti-trending-up"></i></span></h3>
+                                                <h3 class="mb-1"><span id="waterConsumption">0</span>م³ <span class="text-success fs-base">+2.1% <i class="ti ti-trending-up"></i></span></h3>
                                                 <p class="mb-0 text-muted">استهلاك المياه</p>
                                             </div>
                                             <div class="avatar-xl">
@@ -40,7 +40,7 @@
                                     <div class="p-3 rounded m-1 mt-xxl-0 border border-dashed">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div>
-                                                <h3 class="mb-1"><span data-target="42.3">0</span>psi <span class="text-success fs-base">+1.2% <i class="ti ti-gauge"></i></span></h3>
+                                                <h3 class="mb-1"><span id="waterPressure">0</span>psi <span class="text-success fs-base">+1.2% <i class="ti ti-gauge"></i></span></h3>
                                                 <p class="mb-0 text-muted">ضغط المياه</p>
                                             </div>
                                             <div class="avatar-xl">
@@ -57,7 +57,7 @@
                                     <div class="p-3 rounded m-1 mt-xxl-0 border border-dashed">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div>
-                                                <h3 class="mb-1"><span data-target="3">0</span> <span class="text-danger fs-base">+1 <i class="ti ti-alert-triangle"></i></span></h3>
+                                                <h3 class="mb-1"><span id="waterLeaks">0</span> <span class="text-danger fs-base">+1 <i class="ti ti-alert-triangle"></i></span></h3>
                                                 <p class="mb-0 text-muted">التسريبات</p>
                                             </div>
                                             <div class="avatar-xl">
@@ -74,7 +74,7 @@
                                     <div class="p-3 rounded m-1 mt-xxl-0 border border-dashed">
                                         <div class="d-flex justify-content-between align-items-center">
                                             <div>
-                                                <h3 class="mb-1"><span data-target="24">0</span>/28 <span class="text-success fs-base">+4 <i class="ti ti-devices"></i></span></h3>
+                                                <h3 class="mb-1"><span id="waterActivePanelsCount">0</span>/28 <span class="text-success fs-base">+4 <i class="ti ti-devices"></i></span></h3>
                                                 <p class="mb-0 text-muted">الألواح النشطة</p>
                                             </div>
                                             <div class="avatar-xl">
@@ -133,7 +133,7 @@
                                             <th class="text-muted text-end">آخر تحديث</th>
                                         </tr>
                                     </thead>
-                                    <tbody>
+                                    <tbody id="water-panels-tbody">
                                         <tr>
                                             <td>WP-101</td>
                                             <td><span class="badge bg-success">نشط</span></td>
@@ -370,7 +370,7 @@
                                             <th data-table-sort class="text-muted">الإجراء</th>
                                         </tr>
                                     </thead>
-                                    <tbody class="text-sm">
+                                    <tbody class="text-sm" id="water-alerts-tbody">
                                         <tr>
                                             <td>10:25 صباحاً</td>
                                             <td>WP-104</td>
@@ -671,4 +671,82 @@
 
     <!-- Dashboard 3 Page Js-->
     <script src="~/js/pages/dashboard-3.js"></script>
+    <script>
+        (function(){
+            function fmt(n){ try{ return Number(n||0).toLocaleString('ar-EG'); }catch(e){ return n||0; } }
+            function fmtDate(dt){ try{ var d=new Date(dt); return d.toLocaleString('ar-EG'); } catch(e){ return dt; } }
+            function toM3(amount){ try{ return (Number(amount||0)).toFixed(2); } catch(e){ return amount||0; } }
+
+            function refreshWaterSummary(){
+                fetch('/api/dashboard-metrics/water/summary')
+                    .then(function(r){return r.json()})
+                    .then(function(d){
+                        var cons = document.getElementById('waterConsumption');
+                        var press = document.getElementById('waterPressure');
+                        var leaks = document.getElementById('waterLeaks');
+                        var act = document.getElementById('waterActivePanelsCount');
+                        if (cons) cons.textContent = toM3(d.consumption||0);
+                        if (press) press.textContent = (d.pressurePsi||0);
+                        if (leaks) leaks.textContent = fmt(d.leaksCount||0);
+                        if (act) act.textContent = fmt(d.activePanelsCount||0);
+                    })
+                    .catch(function(){})
+            }
+
+            function refreshWaterPanels(){
+                var tbody = document.getElementById('water-panels-tbody');
+                if (!tbody) return;
+                fetch('/api/dashboard-metrics/water/panels?take=5')
+                    .then(function(r){return r.json()})
+                    .then(function(list){
+                        if (!Array.isArray(list)) return;
+                        var html = '';
+                        list.forEach(function(x){
+                            var statusBadge = (''+x.status).toLowerCase().includes('error') ? 'bg-danger' : ((''+x.status).toLowerCase().includes('warn') ? 'bg-warning' : 'bg-success');
+                            html += '<tr>'+
+                                '<td>'+ (x.panel||('WP-'+x.id)) +'</td>'+
+                                '<td><span class="badge '+ statusBadge +'">'+ (x.status||'نشط') +'</span></td>'+
+                                '<td>'+ (x.ip||'-') +'</td>'+
+                                '<td class="text-end">'+ fmtDate(x.lastUpdate) +'</td>'+
+                            '</tr>';
+                        });
+                        tbody.innerHTML = html;
+                    })
+                    .catch(function(){})
+            }
+
+            function refreshWaterAlerts(){
+                var tbody = document.getElementById('water-alerts-tbody');
+                if (!tbody) return;
+                fetch('/api/dashboard-metrics/water/alerts?take=5')
+                    .then(function(r){return r.json()})
+                    .then(function(list){
+                        if (!Array.isArray(list)) return;
+                        var html = '';
+                        list.forEach(function(x){
+                            var typeBadge = (''+x.type).toLowerCase().includes('error') ? '<span class="badge bg-danger">خطأ</span>' : ((''+x.type).toLowerCase().includes('warn') ? '<span class="badge bg-warning">تحذير</span>' : '<span class="badge bg-success">جيد</span>');
+                            html += '<tr>'+
+                                '<td>'+ fmtDate(x.time) +'</td>'+
+                                '<td>'+ (x.panel||'-') +'</td>'+
+                                '<td>'+ typeBadge +'</td>'+
+                                '<td>'+ (x.description||'') +'</td>'+
+                                '<td><span class="badge bg-success">تم الحل</span></td>'+
+                                '<td><button class="btn btn-sm btn-secondary">عرض</button></td>'+
+                            '</tr>';
+                        });
+                        tbody.innerHTML = html;
+                    })
+                    .catch(function(){})
+            }
+
+            document.addEventListener('DOMContentLoaded', function(){
+                refreshWaterSummary();
+                refreshWaterPanels();
+                refreshWaterAlerts();
+                setInterval(refreshWaterSummary, 30000);
+                setInterval(refreshWaterPanels, 30000);
+                setInterval(refreshWaterAlerts, 30000);
+            });
+        })();
+    </script>
 }

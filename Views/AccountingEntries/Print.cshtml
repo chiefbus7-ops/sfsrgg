@@ -1,0 +1,149 @@
+@{ Layout = null; } 
+ <!DOCTYPE html> 
+ <html lang="ar" dir="rtl"> 
+ <head> 
+ <meta charset="utf-8" /> 
+ <title>طباعة القيود المحاسبية</title> 
+ <style> 
+ @@page { size: A4 portrait; margin: 10mm; } 
+ *{margin:0;padding:0;box-sizing:border-box; -webkit-print-color-adjust:exact; print-color-adjust:exact;} 
+ body{font-family:"Segoe UI",Tahoma,Arial; background:#fff; color:#000; direction:rtl; font-size:11px;} /* تصغير الخط العام */
+ .container{width:100%; max-width:190mm; min-height:277mm; margin:0 auto;} 
+.header{display:flex; flex-direction:column; align-items:center; justify-content:center; padding:5px 0;} 
+ .header .logo img{height:22mm; max-width:60mm; object-fit:contain;} 
+ .meta-line{font-weight:700; font-size:13px; text-align:center; margin-top:2px;} 
+ .black-line{border-top:2px solid #000; margin:5px 0;} 
+ 
+ .table{width:100%; border-collapse:collapse; table-layout:fixed; margin-top:0;} 
+ 
+ .table thead th{ 
+   background:#d7e8f7; color:#000; font-weight:700; font-size:11px; /* تصغير خط الترويسة */
+   text-align:center; padding:5px 2px; border:1px solid #c9d8e6; /* حدود كاملة */
+   white-space: nowrap; 
+   overflow: hidden; /* قص الزائد */
+   text-overflow: ellipsis; 
+ } 
+ 
+ .table tbody td{ 
+   font-size:11px; text-align:center; padding:5px 2px; border:1px solid #e9edf2; /* حدود كاملة */
+   white-space: nowrap; 
+   overflow: hidden; 
+   text-overflow: ellipsis; 
+ } 
+ 
+ /* السماح بالالتفاف للأعمدة النصية */ 
+ .table tbody td.wrap-text { 
+   white-space: normal; 
+   word-break: break-word; 
+   overflow: visible; 
+ }
+ 
+ .table tbody tr{page-break-inside:avoid; break-inside:avoid;} 
+ 
+ @@media print {.no-print{display:none!important;}} 
+ </style> 
+ </head> 
+ <body> 
+<div class="container"> 
+  <div class="header"> 
+    <div class="logo"><img src="@Url.Content("~/images/logo.png")" alt="logo"></div> 
+    <div class="meta-line" id="p-date-time"></div> 
+  </div> 
+  <div class="black-line"></div> 
+ 
+   <table class="table"> 
+     <colgroup> 
+       <!-- الرقم --> 
+       <col style="width:6%"> 
+       <!-- المبلغ --> 
+       <col style="width:11%"> 
+       <!-- العملة --> 
+       <col style="width:6%"> 
+       <!-- من حساب --> 
+       <col style="width:14%"> 
+       <!-- إلى حساب --> 
+       <col style="width:14%"> 
+       <!-- البيان --> 
+       <col style="width:25%"> 
+       <!-- التاريخ --> 
+       <col style="width:10%"> 
+       <!-- تاريخ الإضافة --> 
+       <col style="width:7%"> 
+       <!-- رقم الموظف --> 
+       <col style="width:7%"> 
+     </colgroup> 
+ 
+     <thead> 
+       <tr> 
+         <th>الرقم</th> 
+         <th>المبلغ</th> 
+         <th>العملة</th> 
+         <th>من حساب</th> 
+         <th>إلى حساب</th> 
+         <th>البيان</th> 
+         <th>التاريخ</th> 
+         <th>تاريخ الإضافة</th> 
+         <th>رقم الموظف</th> 
+       </tr> 
+     </thead> 
+ 
+     <tbody id="p-rows"></tbody> 
+   </table> 
+ </div> 
+ 
+ <script> 
+ function pad(n){return String(n).padStart(2,'0')} 
+ function getNow(){ 
+   const d=new Date(); 
+   return "الوقت : " + 
+     pad(d.getHours())+":"+pad(d.getMinutes())+":"+pad(d.getSeconds())+ 
+     " , " + pad(d.getDate())+"/"+pad(d.getMonth()+1)+"/"+d.getFullYear(); 
+ } 
+ function esc(t){ 
+   return String(t??'') 
+     .replaceAll('&','&amp;') 
+     .replaceAll('<','&lt;') 
+     .replaceAll('>','&gt;') 
+     .replaceAll('"','&quot;') 
+     .replaceAll("'","&#039;"); 
+ } 
+ function renderRows(rows){ 
+   const tbody=document.getElementById('p-rows'); let html=''; 
+   rows.forEach(r=>{ 
+     html += '<tr>' 
+       +'<td>'+esc(r.id)+'</td>' 
+       +'<td>'+esc(r.amount)+'</td>' 
+       +'<td>'+esc(r.currency)+'</td>' 
+       +'<td class="wrap-text">'+esc(r.fromAccount)+'</td>' 
+       +'<td class="wrap-text">'+esc(r.toAccount)+'</td>' 
+       +'<td class="wrap-text">'+esc(r.statement)+'</td>' 
+       +'<td>'+esc(r.date)+'</td>' 
+       +'<td>'+esc(r.createdAt)+'</td>' 
+       +'<td>'+esc(r.employeeNumber)+'</td>' 
+       +'</tr>'; 
+   }); 
+   tbody.innerHTML=html; 
+ } 
+ function collectParams(){ 
+   const p=new URLSearchParams(window.location.search); 
+   const o={}; 
+   ['date','fromAccount','toAccount','minAmount','maxAmount'].forEach(k=>{ 
+     const v=p.get(k); if(v && v.trim()) o[k]=v; 
+   }); 
+   return o; 
+ } 
+ function loadAndPrint(){ 
+   document.getElementById('p-date-time').textContent=getNow(); 
+   const qs=new URLSearchParams(collectParams()).toString(); 
+   fetch('/AccountingEntries/List'+(qs?('?'+qs):'')) 
+     .then(r=>r.json()) 
+     .then(j=>{ 
+       if(j && j.success && Array.isArray(j.data)) renderRows(j.data); 
+       setTimeout(()=>window.print(),200); 
+     }) 
+     .catch(()=>setTimeout(()=>window.print(),200)); 
+ } 
+ window.onload=loadAndPrint; 
+ </script> 
+ </body> 
+ </html>

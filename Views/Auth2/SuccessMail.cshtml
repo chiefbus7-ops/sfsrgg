@@ -1,0 +1,73 @@
+@{
+    ViewBag.Title = "SuccessMail";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+    // Set direction to RTL for Arabic
+    ViewData["Direction"] = "rtl";
+}
+
+
+@section styles
+{
+}
+
+    <partial name="~/Views/Shared/Partials/_AuthHeader.cshtml" />
+    
+    <div class="auth-box p-0 w-100">
+        <div class="row w-100 g-0">
+            <!-- Move the form column to the right for RTL -->
+            <div class="col-xl-auto order-xl-last">
+                <!--Auth Box content -->
+                <div class="card auth-box-form border-0 mb-0">
+                    <div class="card-body min-vh-100 d-flex flex-column justify-content-center">
+                        <div class="auth-brand mb-0 text-center">
+                            <a href="/">
+                                <img src="~/images/logo.png" alt="logo" height="32">
+                            </a>
+                        </div>
+
+                        <div class="mt-auto text-center">
+                            <form>
+                                <div class="mb-4">
+                                    <div class="avatar-xxl mx-auto mt-2">
+                                        <div class="avatar-title bg-light-subtle border border-light border-dashed rounded-circle">
+                                            <img src="~/images/checkmark.png" alt="dark logo" height="64">
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h4 class="fw-bold text-center mb-4">做得好! تمت إعادة تعيين البريد بنجاح | منصة المجد للخدمات الالكترونية</h4>
+
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary fw-semibold py-2">العودة إلى لوحة التحكم</button>
+                                </div>
+                            </form>
+                        </div>
+
+                        <p class="text-muted text-center mt-4 mb-0">
+                            العودة إلى <a href=@Url.Action("SignIn", "Auth2") class="text-decoration-underline link-offset-3 fw-semibold">تسجيل الدخول</a>
+                        </p>
+
+                        <p class="text-center text-muted mt-auto mb-0">
+                            © 2014 -
+                            <script>document.write(new Date().getFullYear())</script> إعداد وتصميم <span class="fw-semibold">ميتاء تك</span>
+                        </p>
+                    </div>
+                </div>
+                <!-- End Auth Box Content -->
+            </div>
+            <!-- Move the image column to the left for RTL -->
+            <div class="col order-xl-first">
+                <div class="h-100 position-relative card-side-img rounded-0 overflow-hidden" style="min-height: 100vh;">
+                    <div class="p-4 card-img-overlay auth-overlay d-flex align-items-end justify-content-center">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+
+@section scripts
+{
+}

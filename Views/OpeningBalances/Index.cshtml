@@ -1,1263 +1,431 @@
 @{
-    ViewData["Title"] = "الأرصدة الافتتاحية ";
-    ViewData["Direction"] = "rtl";
-    Layout = "_VerticalLayout";
+    ViewData["Title"] = " الأرصدة الافتتاحية ";
 }
 
 @section styles
 {
-    <!-- date range picker css -->
-    <link href="~/plugins/daterangepicker/daterangepicker.css" rel="stylesheet" type="text/css">
-    <!-- flatpickr css -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
-    <link rel="stylesheet" type="text/css" href="https://npmcdn.com/flatpickr/dist/themes/material_blue.css">
+    <link href="~/css/app-modal.css" rel="stylesheet" type="text/css">
     
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
-
-    <!-- UI Polish CSS -->
-    <link href="~/css/ui-polish.css" rel="stylesheet" type="text/css">
+    <!-- Bootstrap Select -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css">
     
-    <!-- Voucher Modal CSS -->
-    <link href="~/css/voucher-modal.css" rel="stylesheet" type="text/css">
-
+    <!-- Datepicker -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css" />
+    
+    <!-- Bootstrap Icons css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    
     <style>
-        body[dir="rtl"] * {
-            font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-        }
-        
-        /* تعديل الجدول لإزالة المسافة بين الرأس والمحتوى */
-        .table-bordered thead th {
-            border-bottom-width: 1px;
-        }
-        
-        .table-bordered tbody tr:first-child td {
-            border-top: none;
-        }
-        
-        .table {
-            margin-bottom: 0;
-        }
-        
-        /* Select all checkboxes styling */
-        .form-check-input:checked {
-            background-color: #1ab394;
-            border-color: #1ab394;
-        }
-        
-        /* Alert styling for better visibility */
-        .alert-warning {
-            background-color: #fff3cd;
-            border-color: #ffeaa7;
-            color: #856404;
-        }
-        
-        .alert-danger {
-            background-color: #f8d7da;
-            border-color: #f5c6cb;
-            color: #721c24;
-        }
-        
-        /* Dark mode alert adjustments */
-        [data-bs-theme="dark"] .alert-warning {
-            background-color: #664d03;
-            border-color: #7d5f04;
-            color: #ffecb5;
-        }
-        
-        [data-bs-theme="dark"] .alert-danger {
-            background-color: #721c24;
-            border-color: #842029;
-            color: #f8d7da;
-        }
-        
-        /* Calendar icon positioning */
-        .date-input-wrapper {
-            position: relative;
-            width: 100%;
-        }
-        
-        .calendar-icon {
-            position: absolute;
-            left: 0.75rem;
-            top: 50%;
-            transform: translateY(-50%);
-            pointer-events: none;
-            z-index: 2;
-            color: #6b7280;
-        }
-        
-        [data-bs-theme="dark"] .calendar-icon {
-            color: #9ca3af;
-        }
-        
-        /* اجعل التقويم فوق المودال */
-        .flatpickr-calendar { z-index: 200000 !important; }
-        
-        /* Popup menu card styles */
-        #popupMenuModal .card {
-            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
-            border: 1px solid rgba(0, 0, 0, 0.125);
-        }
-        
-        #popupMenuModal .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
-        }
-        
-        #popupMenuModal .card i {
-            font-size: 2rem;
-        }
-        
-        #popupMenuModal .card .btn {
-            transition: all 0.2s ease-in-out;
-        }
-        
-        #popupMenuModal .card .btn:hover {
-            transform: scale(1.05);
-        }
-        
-        /* Modal header styling - using project's primary color */
-        .modal-header {
-            background-color: #1ab394; /* Project's primary color */
-            color: white;
-            border-bottom: 1px solid #16987e;
-        }
-        
-        /* Modal title styling */
-        .modal-header .modal-title {
-            font-weight: 500;
-            color: white;
-        }
-        
-        /* Close button styling for modal headers */
-        .modal-header .btn-close {
-            filter: invert(1) grayscale(100%) brightness(200%);
-        }
-        
-        /* Modal footer styling - using a lighter shade */
-        .modal-footer {
-            background-color: #f0f8f8; /* Light teal background */
-            border-top: 1px solid #d1e8e8;
-        }
-        
-        /* Primary buttons in modals */
-        .modal-footer .btn-primary {
-            background-color: #1ab394;
-            border-color: #1ab394;
-        }
-        
-        .modal-footer .btn-primary:hover {
-            background-color: #16987e;
-            border-color: #16987e;
-        }
-        
-        /* View account modal specific styles */
-        #viewCustomerModal .form-control-plaintext {
-            background-color: #f8f9fa;
-            border: 1px solid #dee2e6;
-            min-height: 38px;
-            display: flex;
-            align-items: center;
-            font-weight: 500;
-        }
-        
-        /* Dark mode adjustments for view modal */
-        [data-bs-theme="dark"] #viewCustomerModal .form-control-plaintext {
-            background-color: #272832;
-            border-color: #293036;
-            color: #aab8c5;
-        }
-        
-        /* Consistent button styling across all modals */
-        .btn-info {
-            background-color: #23c6c8;
-            border-color: #23c6c8;
-        }
-        
-        .btn-info:hover {
-            background-color: #1ea8aa;
-            border-color: #1ea8aa;
-        }
-        
-        /* Dark mode button adjustments */
-        [data-bs-theme="dark"] .btn-info {
-            background-color: #23c6c8;
-            border-color: #23c6c8;
-        }
-        
-        [data-bs-theme="dark"] .btn-info:hover {
-            background-color: #1ea8aa;
-            border-color: #1ea8aa;
-        }
-        
-        /* RTL adjustments for input group */
-        [dir="rtl"] .input-group > :not(:first-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
-            margin-left: -1px;
-            border-top-left-radius: 0.375rem;
-            border-bottom-left-radius: 0.375rem;
-        }
-        
-        [dir="rtl"] .input-group > :not(:last-child):not(.dropdown-menu):not(.valid-tooltip):not(.valid-feedback):not(.invalid-tooltip):not(.invalid-feedback) {
-            border-top-right-radius: 0.375rem;
-            border-bottom-right-radius: 0.375rem;
-        }
-        
-        /* RTL adjustments for date picker */
-        [dir="rtl"] .daterangepicker {
-            direction: rtl;
-            text-align: right;
-        }
-        
-        [dir="rtl"] .daterangepicker .calendar-table {
-            direction: rtl;
-        }
-        
-        [dir="rtl"] .daterangepicker .drp-calendar.left {
-            float: right;
-        }
-        
-        [dir="rtl"] .daterangepicker .drp-calendar.right {
-            float: left;
-        }
-        
-        [dir="rtl"] .daterangepicker .ranges ul {
-            direction: rtl;
-            text-align: right;
-        }
-        
-        [dir="rtl"] .daterangepicker .ranges li {
-            text-align: right;
-        }
-        
-        [dir="rtl"] .daterangepicker .drp-buttons {
-            direction: rtl;
-            text-align: left;
-        }
-        
-        /* Custom flatpickr calendar styling to match React component */
-        .flatpickr-calendar {
-            direction: rtl;
-            display: block !important; /* Ensure calendar is always displayed */
-        }
-        
-        .flatpickr-calendar .flatpickr-months {
-            background: #111827;
-            border-bottom: 1px solid #374151;
-        }
-        
-        .flatpickr-calendar .flatpickr-weekdays {
-            background: #111827;
-            border-bottom: 1px solid #374151;
-        }
-        
-        .flatpickr-calendar .flatpickr-weekday {
-            color: #e5e7eb;
-        }
-        
-        .flatpickr-calendar .flatpickr-day {
-            color: #e5e7eb;
-            border-radius: 8px;
-        }
-        
-        .flatpickr-calendar .flatpickr-day.today {
-            border-color: #60a5fa;
-        }
-        
-        .flatpickr-calendar .flatpickr-day.selected {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: #fff;
-        }
-        
-        .flatpickr-calendar .flatpickr-day:hover {
-            background: #3b82f6;
-            border-color: #3b82f6;
-            color: #fff;
-        }
-        
-        /* Light mode flatpickr styling */
-        .flatpickr-calendar:not(.dark) {
-            background: #ffffff;
-            border: 1px solid #d1d5db;
-        }
-        
-        .flatpickr-calendar:not(.dark) .flatpickr-months {
-            background: #f3f4f6;
-            border-bottom: 1px solid #d1d5db;
-        }
-        
-        .flatpickr-calendar:not(.dark) .flatpickr-weekdays {
-            background: #f3f4f6;
-            border-bottom: 1px solid #d1d5db;
-        }
-        
-        .flatpickr-calendar:not(.dark) .flatpickr-weekday {
-            color: #4b5563;
-        }
-        
-        .flatpickr-calendar:not(.dark) .flatpickr-day {
-            color: #374151;
-        }
-        
-        .flatpickr-calendar:not(.dark) .flatpickr-day.today {
-            border-color: #60a5fa;
-        }
-        
-        .flatpickr-calendar:not(.dark) .flatpickr-day.selected {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: #fff;
-        }
-        
-        .flatpickr-calendar:not(.dark) .flatpickr-day:hover {
-            background: #3b82f6;
-            border-color: #3b82f6;
-            color: #fff;
-        }
-        
-        /* Dark mode flatpickr styling */
-        .dark .flatpickr-calendar {
-            background: #0a0a0a;
-            border-color: #3f3f46;
-            color: #e5e7eb;
-        }
-        
-        .dark .flatpickr-calendar .flatpickr-months {
-            background: #111827;
-            border-bottom: 1px solid #374151;
-        }
-        
-        .dark .flatpickr-calendar .flatpickr-weekdays {
-            background: #111827;
-            border-bottom: 1px solid #374151;
-        }
-        
-        .dark .flatpickr-calendar .flatpickr-weekday {
-            color: #e5e7eb;
-        }
-        
-        .dark .flatpickr-calendar .flatpickr-day {
-            color: #e5e7eb;
-            border-radius: 8px;
-        }
-        
-        .dark .flatpickr-calendar .flatpickr-day.today {
-            border-color: #60a5fa;
-        }
-        
-        .dark .flatpickr-calendar .flatpickr-day.selected,
-        .dark .flatpickr-calendar .flatpickr-day:hover {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: #fff;
-        }
-        
-        /* Enhanced dark mode styling for accounting vouchers modal */
-        [data-bs-theme="dark"] #accountingVouchersModal .card {
-            background-color: #1e1f27;
-            border-color: #293036;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .card-header {
-            background-color: #272832;
-            border-color: #293036;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .card-body {
-            background-color: #1e1f27;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .form-label {
-            color: #aab8c5;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .form-control,
-        [data-bs-theme="dark"] #accountingVouchersModal .form-select {
-            background-color: #272832;
-            border-color: #293036;
-            color: #aab8c5;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .form-control:focus,
-        [data-bs-theme="dark"] #accountingVouchersModal .form-select:focus {
-            background-color: #272832;
-            border-color: #1ab394;
-            color: #aab8c5;
-            box-shadow: 0 0 0 0.25rem rgba(26, 179, 148, 0.25);
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .form-control::placeholder {
-            color: #8391a2;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .input-group-text {
-            background-color: #272832;
-            border-color: #293036;
-            color: #aab8c5;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .date-picker-input {
-            background-color: #272832;
-            border-color: #293036;
-            color: #aab8c5;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .date-picker-input:focus {
-            background-color: #272832;
-            border-color: #1ab394;
-            color: #aab8c5;
-            box-shadow: 0 0 0 0.25rem rgba(26, 179, 148, 0.25);
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .is-invalid {
-            border-color: #f499a3 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .is-invalid:focus {
-            box-shadow: 0 0 0 0.25rem rgba(244, 153, 163, 0.25) !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .modal-header {
-            background-color: #1ab394;
-            border-color: #16987e;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .modal-footer {
-            background-color: #272832;
-            border-color: #293036;
-        }
-        
-        [data-bs-theme="dark"] .text-muted {
-            color: #8391a2 !important;
-        }
-        
-        [data-bs-theme="dark"] .text-danger {
-            color: #f499a3 !important;
-        }
-        
-        /* Additional dark mode styling for form elements in accounting vouchers modal */
-        [data-bs-theme="dark"] #accountingVouchersModal .border {
-            border-color: #293036 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .bg-white\/70 {
-            background-color: rgba(39, 40, 50, 0.7) !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .border-slate-300 {
-            border-color: #293036 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .text-gray-500 {
-            color: #8391a2 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .text-gray-900 {
-            color: #aab8c5 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .border-gray-300 {
-            border-color: #293036 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .bg-white {
-            background-color: #272832 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .placeholder-gray-400::-webkit-input-placeholder {
-            color: #8391a2 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .placeholder-gray-400::-moz-placeholder {
-            color: #8391a2 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .placeholder-gray-400:-ms-input-placeholder {
-            color: #8391a2 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .placeholder-gray-400::-ms-input-placeholder {
-            color: #8391a2 !important;
-        }
-        
-        [data-bs-theme="dark"] #accountingVouchersModal .placeholder-gray-400::placeholder {
-            color: #8391a2 !important;
-        }
-        
-        /* Light mode styling for edit modal form controls */
-        #editCustomerModal .form-control,
-        #editCustomerModal .form-select {
-            background-color: #ffffff;
-            border-color: #d1d5db;
-            color: #374151;
-        }
-        
-        #editCustomerModal .form-control:focus,
-        #editCustomerModal .form-select:focus {
-            background-color: #ffffff;
-            border-color: #1ab394;
-            color: #374151;
-            box-shadow: 0 0 0 0.25rem rgba(26, 179, 148, 0.25);
-        }
-        
-        #editCustomerModal .form-control::placeholder {
-            color: #9ca3af;
-        }
-        
-        #editCustomerModal .form-label {
-            color: #4b5563;
-        }
-        
-        /* Dark mode styling for edit modal form controls */
-        [data-bs-theme="dark"] #editCustomerModal .form-control,
-        [data-bs-theme="dark"] #editCustomerModal .form-select {
-            background-color: #272832;
-            border-color: #293036;
-            color: #aab8c5;
-        }
-        
-        [data-bs-theme="dark"] #editCustomerModal .form-control:focus,
-        [data-bs-theme="dark"] #editCustomerModal .form-select:focus {
-            background-color: #272832;
-            border-color: #1ab394;
-            color: #aab8c5;
-            box-shadow: 0 0 0 0.25rem rgba(26, 179, 148, 0.25);
-        }
-        
-        [data-bs-theme="dark"] #editCustomerModal .form-control::placeholder {
-            color: #8391a2;
-        }
-        
-        [data-bs-theme="dark"] #editCustomerModal .form-label {
-            color: #aab8c5;
-        }
-        
-        [data-bs-theme="dark"] #editCustomerModal .text-muted {
-            color: #8391a2 !important;
-        }
-        
-        [data-bs-theme="dark"] #editCustomerModal .text-danger {
-            color: #f499a3 !important;
-        }
-        
-        /* Light mode table styles */
-        .table-dark-card {
-            background: #fff;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid #e5e7eb;
-            box-shadow: 0 4px 20px rgba(0,0,0,.05);
-        }
+    /* ===========================
+       تنسيقات الحقول الأساسية
+       =========================== */
 
-        .table-dark-card table {
-            width: 100%;
-            border-collapse: collapse;
-            color: #374151;
-            font-size: 14px;
-        }
+    .mlabel {
+        display: block;
+        margin: 8px 0 4px;
+        font-weight: bold;
+        color: #333;
+    }
 
-        .table-dark-card thead {
-            background: linear-gradient(180deg, #f3f4f6, #e5e7eb);
-        }
-        
-        .table-dark-card thead th {
-            padding: 12px 14px;
-            text-align: center;
-            font-weight: 600;
-            color: #111827;
-            border-bottom: 1px solid #d1d5db;
-            white-space: nowrap;
-        }
+    .msr {
+        color: red;
+        font-weight: bold;
+    }
 
-        .table-dark-card tbody tr {
-            background: #fff;
-            transition: background 0.2s;
-        }
-        
-        .table-dark-card tbody tr:nth-child(even) {
-            background: #f9fafb;
-        }
-        
-        .table-dark-card tbody tr:hover {
-            background: #f3f4f6;
-        }
-        
-        .table-dark-card td {
-            padding: 12px 14px;
-            text-align: center;
-            border-bottom: 1px solid #e5e7eb;
-        }
+    .form-group {
+        margin-bottom: 12px;
+    }
 
-        .btn-more {
-            border: 1px solid #d1d5db;
-            background: transparent;
-            color: #3b82f6;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 13px;
-            cursor: pointer;
-        }
-        
-        .btn-more:hover {
-            background: #2563eb;
-            color: #fff;
-            border-color: #2563eb;
-        }
+    .txt-r {
+        text-align: right;
+    }
 
-        /* Dark mode table styles */
-        [data-bs-theme="dark"] .table-dark-card {
-            background: #111827;
-            border: 1px solid #1f2937;
-            box-shadow: 0 4px 20px rgba(0,0,0,.4);
-        }
+    .tmw {
+        width: 100% !important;
+    }
 
-        [data-bs-theme="dark"] .table-dark-card table {
-            color: #e5e7eb;
-        }
+    /* ===========================
+       Account Nature Info
+       =========================== */
+    
+    .account-nature-info {
+        margin-bottom: 8px;
+        font-size: 13px;
+        color: #666;
+    }
+    
+    /* ===========================
+       Radio Label Spacing
+       =========================== */
+       
+    .form-check {
+        margin-bottom: 4px;
+    }
+    
+    .form-check-inline {
+        margin-left: 15px;
+    }
+    
+    /* Modal header styling - using project's primary color */
+    .modal-header {
+        background-color: #1ab394; /* Project's primary color */
+        color: white;
+        border-bottom: 1px solid #16987e;
+    }
+    
+    /* Modal title styling */
+    .modal-header .modal-title {
+        font-weight: 500;
+        color: white;
+    }
+    
+    /* Close button styling for modal headers */
+    .modal-header .btn-close {
+        filter: invert(1) grayscale(100%) brightness(200%);
+    }
+    
+    /* Modal footer styling - using a lighter shade */
+    .modal-footer {
+        background-color: #f0f8f8; /* Light teal background */
+        border-top: 1px solid #d1e8e8;
+    }
+    
+    /* Primary buttons in modals */
+    .modal-footer .btn-primary {
+        background-color: #1ab394;
+        border-color: #1ab394;
+    }
+    
+    .modal-footer .btn-primary:hover {
+        background-color: #16987e;
+        border-color: #16987e;
+    }
+    
+    /* Consistent button styling across all modals */
+    .btn-info {
+        background-color: #23c6c8;
+        border-color: #23c6c8;
+    }
+    
+    .btn-info:hover {
+        background-color: #1ea8aa;
+        border-color: #1ea8aa;
+    }
+    
+    /* Alert styling for better visibility */
+    .alert-warning {
+        background-color: #fff3cd;
+        border-color: #ffeaa7;
+        color: #856404;
+    }
+    
+    .alert-info {
+        background-color: #e8f6ff;
+        border-color: #b8daff;
+        color: #084298;
+    }
+    
+    /* Popup menu card styles */
+    #popupMenuModal .card {
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+        border: 1px solid rgba(0, 0, 0, 0.125);
+    }
+    
+    #popupMenuModal .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+    }
+    
+    #popupMenuModal .card i {
+        font-size: 2rem;
+    }
+    
+    #popupMenuModal .card .btn {
+        transition: all 0.2s ease-in-out;
+    }
+    
+    #popupMenuModal .card .btn:hover {
+        transform: scale(1.05);
+    }
+    
+    /* تنسيق عرض الأعمدة عبر CSS فقط */
+    #fixed-header-data th,
+    #fixed-header-data td {
+        text-align: center;
+        vertical-align: middle;
+    }
 
-        [data-bs-theme="dark"] .table-dark-card thead {
-            background: linear-gradient(180deg, #1e293b, #111827);
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card thead th {
-            color: #f9fafb;
-            border-bottom: 1px solid #374151;
-        }
+    /* عرض الأعمدة (مطابقة لتخطيط الصفحة الأساسية) */
+    #fixed-header-data th:nth-child(1),
+    #fixed-header-data td:nth-child(1) { width: 60px; }        /* Checkbox */
+    #fixed-header-data th:nth-child(2),
+    #fixed-header-data td:nth-child(2) { width: 120px; }       /* رقم السند */
+    #fixed-header-data th:nth-child(3),
+    #fixed-header-data td:nth-child(3) { width: 220px; }       /* الحساب */
+    #fixed-header-data th:nth-child(4),
+    #fixed-header-data td:nth-child(4) { width: 140px; }       /* مدين */
+    #fixed-header-data th:nth-child(5),
+    #fixed-header-data td:nth-child(5) { width: 140px; }       /* دائن */
+    #fixed-header-data th:nth-child(6),
+    #fixed-header-data td:nth-child(6) { width: 120px; }       /* العملة */
+    #fixed-header-data th:nth-child(7),
+    #fixed-header-data td:nth-child(7) { width: 160px; }       /* التاريخ */
+    #fixed-header-data th:nth-child(8),
+    #fixed-header-data td:nth-child(8) { width: 120px; }       /* المزيد */
+    
+    /* Fix for filter section shaking issue */
+    #filterSection {
+        visibility: hidden;
+        opacity: 0;
+        height: 0;
+        overflow: hidden;
+        transition: all 0.3s ease-in-out;
+    }
+    
+    #filterSection.show {
+        visibility: visible;
+        opacity: 1;
+        height: auto;
+        overflow: visible;
+    }
+    
+    /* Custom modal header styling */
+    .custom-modal-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        direction: rtl;
+    }
+    
+    /* Custom close button styling */
+    .custom-close {
+        margin-right: auto;
+        margin-left: 0;
+    }
 
-        [data-bs-theme="dark"] .table-dark-card tbody tr {
-            background: #111827;
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card tbody tr:nth-child(even) {
-            background: #1a2234;
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card tbody tr:hover {
-            background: #1f2937;
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card td {
-            border-bottom: 1px solid #1f2937;
-        }
+    .modal-footer {
+        background-color: #f0f8f8;
+        border-top: 1px solid #d1e8e8;
+    }
+    .modal-footer .btn-primary {
+        background-color: #1ab394;
+        border-color: #1ab394;
+    }
+    .modal-footer .btn-primary:hover {
+        background-color: #16987e;
+        border-color: #16987e;
+    }
+    .modal-dialog-scrollable .modal-body {
+        max-height: 80vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    .modal-content {
+        max-height: 90vh;
+    }
+    .modal-dialog-scrollable .modal-body {
+        max-height: 82vh;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    .bootstrap-select .dropdown-menu {
+        z-index: 2147483647 !important;
+    }
+    .bootstrap-select {
+        width: 100% !important;
+    }
+    #addVoucherModal .bootstrap-select > .dropdown-menu{
+        width: auto !important;
+        min-width: unset !important;
+        max-width: 100vw !important;
+        --bs-dropdown-min-width: auto;
+    }
 
-        [data-bs-theme="dark"] .btn-more {
-            border: 1px solid #374151;
-            color: #93c5fd;
-        }
-        
-        [data-bs-theme="dark"] .btn-more:hover {
-            background: #2563eb;
-            color: #fff;
-            border-color: #2563eb;
-        }
-
-        /* Light mode pagination */
-        .pagination-dark {
-            display: flex;
-            justify-content: center;
-            margin-top: 12px;
-            gap: 4px;
-        }
-        
-        .pagination-dark button {
-            background: #f9fafb;
-            border: 1px solid #e5e7eb;
-            color: #111827;
-            padding: 6px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-        
-        .pagination-dark button.active {
-            background: #10b981;
-            border-color: #10b981;
-            color: #fff;
-        }
-        
-        .pagination-dark button:hover:not(.active) {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: #fff;
-        }
-
-        /* Dark mode pagination */
-        [data-bs-theme="dark"] .pagination-dark button {
-            background: #1e293b;
-            border: 1px solid #374151;
-            color: #f9fafb;
-        }
-        
-        [data-bs-theme="dark"] .pagination-dark button.active {
-            background: #10b981;
-            border-color: #10b981;
-        }
-        
-        [data-bs-theme="dark"] .pagination-dark button:hover:not(.active) {
-            background: #2563eb;
-            border-color: #2563eb;
-        }
-
-        /* اجعل التقويم فوق أي عناصر أخرى */
-        .flatpickr-calendar{z-index:200000 !important;direction:ltr}
-        /* لو واجهت الصفحة RTL وأردت تقويم RTL فعّل التالي: */
-        [dir="rtl"] .flatpickr-calendar{direction:rtl}
-
-        [dir="rtl"] .flatpickr-calendar{direction:rtl}
-        
-        /* Ensure Flatpickr calendar is visible and properly positioned */
-        .flatpickr-calendar.open {
-            display: block !important;
-            visibility: visible !important;
-        }
-        
-        /* Additional positioning for modal calendars */
-        .modal .flatpickr-calendar {
-            position: absolute !important;
-        }
-        
-        /* Searchable dropdown styles */
-        /* الحاوية */
-        .search-picker-panel {
-          position: absolute;
-          background: #fff;
-          border: 1px solid #ddd;
-          border-radius: 6px;
-          box-shadow: 0 4px 12px rgba(0,0,0,.15);
-          width: 100%;
-          max-height: 250px;
-          overflow: auto;
-          z-index: 20000;
-        }
-        
-        /* Account search field positioning */
-        .searchable-field {
-          position: relative;
-        }
-        
-        /* Account picker dropdown z-index adjustment */
-        .account-picker-dropdown {
-          z-index: 200000 !important; /* Above all other elements */
-        }
-
-        /* حقل البحث داخل البانل */
-        .search-picker-panel .search-picker-search {
-          width: 100%;
-          border: none;
-          border-bottom: 1px solid #ddd;
-          padding: 8px 10px;
-          outline: none;
-        }
-
-        /* قائمة العناصر */
-        .search-picker-panel .search-picker-list {
-          list-style: none;
-          margin: 0;
-          padding: 0;
-        }
-
-        .search-picker-panel .search-picker-item {
-          padding: 8px 10px;
-          cursor: pointer;
-        }
-
-        .search-picker-panel .search-picker-item:hover,
-        .search-picker-panel .search-picker-item.active {
-          background: #2563eb;
-          color: #fff;
-        }
-
-        /* Dark mode styles for searchable dropdown */
-        [data-bs-theme="dark"] .search-picker-panel {
-          background: #1e1f27;
-          border: 1px solid #293036;
-        }
-
-        [data-bs-theme="dark"] .search-picker-panel .search-picker-search {
-          background: #272832;
-          border-bottom: 1px solid #293036;
-          color: #aab8c5;
-        }
-
-        [data-bs-theme="dark"] .search-picker-panel .search-picker-item {
-          color: #aab8c5;
-        }
-
-        [data-bs-theme="dark"] .search-picker-panel .search-picker-item:hover,
-        [data-bs-theme="dark"] .search-picker-panel .search-picker-item.active {
-          background: #2563eb;
-          color: #fff;
-        }
-        
-        /* Account picker dropdown styles */
-        .account-picker-dropdown {
-          position: absolute;
-          background: #fff;
-          border: 1px solid #ddd;
-          border-radius: 6px;
-          box-shadow: 0 4px 12px rgba(0,0,0,.15);
-          width: 100%;
-          max-height: 250px;
-          overflow: auto;
-          z-index: 200000;
-        }
-        
-        [data-bs-theme="dark"] .account-picker-dropdown {
-          background: #1e1f27;
-          border: 1px solid #293036;
-        }
-        
-        .account-picker-dropdown .account-search-input {
-          width: 100%;
-          border: none;
-          border-bottom: 1px solid #ddd;
-          padding: 8px 10px;
-          outline: none;
-        }
-        
-        [data-bs-theme="dark"] .account-picker-dropdown .account-search-input {
-          background: #272832;
-          border-bottom: 1px solid #293036;
-          color: #aab8c5;
-        }
-        
-        .account-picker-dropdown .account-list {
-          list-style: none;
-          margin: 0;
-          padding: 0;
-        }
-        
-        .account-picker-dropdown .account-item {
-          padding: 8px 10px;
-          cursor: pointer;
-        }
-        
-        .account-picker-dropdown .account-item:hover {
-          background: #2563eb;
-          color: #fff;
-        }
-        
-        [data-bs-theme="dark"] .account-picker-dropdown .account-item {
-          color: #aab8c5;
-        }
-        
-        [data-bs-theme="dark"] .account-picker-dropdown .account-item:hover {
-          background: #2563eb;
-          color: #fff;
-        }
-        
-        /* Ensure account picker appears above all elements including modals */
-        .account-picker-dropdown {
-          z-index: 200000 !important;
-        }
-        
-        /* Ensure Flatpickr calendar is visible and properly positioned */
-        .flatpickr-calendar.open {
-            display: block !important;
-            visibility: visible !important;
-        }
-        
-        /* Additional positioning for modal calendars */
-        .modal .flatpickr-calendar {
-            position: absolute !important;
-        }
-        
-        /* Searchable dropdown styles */
-        /* الحاوية */
-        .search-picker-panel {
-          position: absolute;
-          background: #fff;
-          border: 1px solid #ddd;
-          border-radius: 6px;
-          box-shadow: 0 4px 12px rgba(0,0,0,.15);
-          width: 100%;
-          max-height: 250px;
-          overflow: auto;
-          z-index: 20000;
-        }
+    
+    #addVoucherModal .tree-dropdown > .dropdown-menu{
+        width: auto !important;
+        min-width: unset !important;
+        max-width: 100vw !important;
+        --bs-dropdown-min-width: auto;
+    }
+    #addVoucherModal .table-responsive,
+    #addVoucherModal .modal-body,
+    #editVoucherModal .table-responsive,
+    #editVoucherModal .modal-body {
+        overflow: visible !important;
+    }
+    .account-picker-dropdown {
+        position: fixed !important;
+        z-index: 2147483647 !important;
+        background: #fff;
+    }
+    
+    /* Animation for loading spinner */
+    @@keyframes spin {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+    
+    .spin {
+        animation: spin 1s linear infinite;
+        display: inline-block;
+    }
+    
+    /* تمت إزالة تأثيرات الحركة لضمان الاتساق مع الجداول الأساسية */
+    
+    /* إزالة أنماط الصفوف الخاصة لضمان اعتماد الجدول على أنماط Bootstrap الأساسية */
+    
+    
+    
+    
+    .print-only{ display: none; }
+    .print-page{ width: 148mm; max-width: 148mm; margin: 0 auto; font-family: Tahoma, Arial, sans-serif; color: #111; direction: rtl; }
+    .print-header{ position: relative; height: 95px; border-bottom: 4px solid #8b5a2b; padding: 8px 12px; }
+    .print-header-ar{ position: absolute; top: 6px; right: 10px; text-align: right; line-height: 1.6; font-size: 12.5px; }
+    .print-header-en{ position: absolute; top: 6px; left: 10px; text-align: left; direction: ltr; line-height: 1.6; font-size: 12.5px; }
+    .print-header-logo{ position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); }
+    .print-header-logo img{ height: 72px; max-width: 170px; display: block; }
+    .print-titlebar{ display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 8px; margin-top: 12px; }
+    .print-box{ border: 2px solid #000; padding: 8px; text-align: center; background: #fff; color: #000; border-radius: 12px; font-weight: 700; font-size: 12px; }
+    .print-box.main{ background: #8b5a2b; color: #fff; font-size: 16px; font-weight: 900; border-color: #8b5a2b; }
+    .print-memo{ margin-top: 10px; padding: 8px 10px; border: 2px dashed #8b5a2b; border-radius: 10px; font-size: 12px; }
+    .print-table-wrap{ margin-top: 10px; background: #eef3f8; overflow: hidden; border-radius: 10px; border: 1px solid #cfe0f2; }
+    .print-table{ width: 100%; border-collapse: collapse; table-layout: fixed; direction: rtl; }
+    .print-table thead th{ background: #d7e7f6; border: 1px solid #c3d8ee; padding: 6px 5px; font-size: 10px; font-weight: 900; text-align: center; white-space: nowrap; }
+    .print-table tbody td{ border: 1px solid #e2e8f0; padding: 6px 5px; font-size: 10px; text-align: center; background: #fff; vertical-align: middle; word-break: break-word; }
+    .print-table tfoot th{ border: 1px solid #e2e8f0; padding: 6px 5px; font-size: 10px; background: #fff; text-align: center; font-weight: 900; }
+    .print-signatures{ display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .sig-box{ border: 2px solid #000; border-radius: 12px; padding: 10px; min-height: 70px; }
+    .sig-title{ font-weight: 900; font-size: 12px; margin-bottom: 10px; text-align: center; }
+    .sig-line{ border-bottom: 2px dashed #666; height: 20px; margin-top: 18px; }
+    .print-footnote{ text-align: center; font-size: 12px; color: #444; margin-top: 10px; }
+    @@media print{
+      @@page{ size: A5; margin: 0; }
+      html, body{ margin: 0 !important; padding: 0 !important; background: #fff !important; direction: rtl; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      body *{ visibility: hidden !important; }
+      body.print-mode-ob-list #print-ob-list,
+      body.print-mode-ob-list #print-ob-list *{ visibility: visible !important; }
+      body.print-mode-ob-list #print-ob-list{ display: block !important; padding: 8px !important; }
+      body.print-mode-ob-voucher #print-ob-voucher,
+      body.print-mode-ob-voucher #print-ob-voucher *{ visibility: visible !important; }
+      body.print-mode-ob-voucher #print-ob-voucher{ display: block !important; padding: 8px !important; }
+      body.print-mode-ob-acc #print-ob-acc,
+      body.print-mode-ob-acc #print-ob-acc *{ visibility: visible !important; }
+      body.print-mode-ob-acc #print-ob-acc{ display: block !important; padding: 8px !important; }
+      body.print-mode-ob-list #print-ob-voucher{ display: none !important; }
+      body.print-mode-ob-voucher #print-ob-list{ display: none !important; }
+      body.print-mode-ob-acc #print-ob-list{ display: none !important; }
+      body.print-mode-ob-acc #print-ob-voucher{ display: none !important; }
+    }
+    .text-danger{ color: #d12c2c; font-weight: 900; }
     </style>
 }
 
-<!-- Filter toggle button -->
-<div class="mb-2">
-    <button id="toggleFilters" type="button" class="btn btn-primary">
-        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
-    </button>
-</div>
+<div class="container-fluid">
 
-<!-- Filter section -->
-<div class="card mb-3" id="filterSection" style="display: none;">
-    <div class="card-body p-2">
-        <!-- Filter row -->
-        <div class="row g-2 mb-2">
-            <div class="col-md-2">
-                <div class="searchable-field">
-                    <input type="text" class="form-control form-control-sm" placeholder="كل الحسابات" id="filter-all-accounts" readonly>
+    @await Html.PartialAsync("~/Views/Shared/Partials/_PageTitle.cshtml")
+
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header justify-content-between">
+                    <h4 class="card-title"></h4>
                 </div>
-            </div>
-            <div class="col-md-2">
-                <div class="searchable-field">
-                    <input type="text" class="form-control form-control-sm" placeholder="30" id="filter-page-size" readonly>
+
+                <!-- Filter toggle button -->
+                <div class="mb-2">
+                    <button id="toggleFilters" type="button" class="btn btn-primary">
+                        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
+                    </button>
                 </div>
-            </div>
-            <div class="col-md-2">
-                <div class="searchable-field">
-                    <input type="text" class="form-control form-control-sm" placeholder="2025" id="filter-year" readonly>
+
+                <!-- ✅ قسم الفلاتر الكامل -->
+                <div class="card shadow-sm mb-3" id="filterSection">
+                  <div class="card-body p-4">
+                    <form id="filtersForm" class="row g-3 align-items-center">
+                      <div class="col-md-3">
+                        <label for="filter-date" class="form-label mb-1">التاريخ</label>
+                        <div class="input-group input-group-sm">
+                          <input type="text" id="filter-date" class="form-control" placeholder="يوم / شهر / سنة" autocomplete="off">
+                          <span class="input-group-text" id="filter-date-btn"><i class="bi bi-calendar-date"></i></span>
+                        </div>
+                      </div>
+                      
+                      <div class="col-md-3">
+                        <label for="filter-amount" class="form-label mb-1">المبلغ</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-amount" placeholder="المبلغ">
+                      </div>
+                      
+                      <div class="col-md-3">
+                        <label class="form-label mb-1">الحساب</label>
+                        <div id="filterAccountAccdd" class="accdd-container"></div>
+                      </div>
+
+                      <!-- 🔹 أزرار التحكم -->
+                      <div class="col-12 d-flex justify-content-end gap-2 mt-3">
+                        <button type="button" class="btn btn-primary btn-sm" id="applyFilters"><i class="fa fa-search me-1"></i> بحث</button>
+                        <button type="button" class="btn btn-success btn-sm" id="printResults"><i class="fa fa-print me-1"></i> طباعة القائمة</button>
+                        <button type="button" class="btn btn-info btn-sm" id="exportExcel"><i class="fa fa-file-excel me-1"></i> تصدير إكسل</button>
+                        <button type="reset" class="btn btn-secondary btn-sm" id="resetFilters"><i class="fa fa-rotate-left me-1"></i> إعادة تعيين</button>
+                      </div>
+                    </form>
+                  </div>
                 </div>
-            </div>
-            <div class="col-md-2">
-                <button type="button" class="btn btn-primary btn-sm" id="searchButton">بحث</button>
-            </div>
-            <div class="col-md-2">
-                <button type="button" class="btn btn-info btn-sm" id="selectColumnsButton">تحديد الحقول</button>
-            </div>
-            <div class="col-md-2">
-                <button type="button" class="btn btn-success btn-sm" id="printButton">طباعة</button>
-            </div>
-        </div>
-        <div class="row g-2">
-            <div class="col-md-12">
-                <button type="button" class="btn btn-secondary btn-sm" id="exportExcelButton">تصدير اكسل</button>
-                <button type="button" class="btn btn-secondary btn-sm" id="resetFilters">إعادة تعيين</button>
-            </div>
-        </div>
-    </div>
-</div>
 
-<!-- Action buttons -->
-<div class="mb-3">
-    <div class="d-flex gap-2 flex-wrap">
-        <a href="#" class="btn btn-sm btn-outline-danger" title="حذف">
-            <i class="ti ti-trash"></i>
-        </a>
-        <a href="#" class="btn btn-sm btn-outline-success" title="إضافة" data-bs-toggle="modal" data-bs-target="#addVoucherModal">
-            <i class="ti ti-plus"></i>
-        </a>
-        <a href="#" class="btn btn-sm btn-outline-primary" title="تعديل" id="topEditButton">
-            <i class="ti ti-pencil"></i>
-        </a>
-        <a href="#" class="btn btn-sm btn-outline-info" title="مشاهدة" id="topViewButton">
-            <i class="ti ti-eye"></i>
-        </a>
-        <!-- New Popup Menu Button -->
-        <a href="#" class="btn btn-sm btn-outline-dark" title="قائمة الإجراءات" data-bs-toggle="modal" data-bs-target="#popupMenuModal">
-            <i class="ti ti-menu-2"></i>
-        </a>
-    </div>
-</div>
-
-<div class="card">
-    <div class="card-header">
-        <div class="d-flex align-items-center">
-            <h5 class="card-title mb-0 fw-bold">@ViewData["Title"]</h5>
-            <div class="me-auto">
-                <!-- Refresh button -->
-                <button type="button" class="btn btn-sm btn-outline-secondary ms-2" id="refreshBtn" title="تحديث">
-                    <i class="ti ti-refresh"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-    <div class="card-body">
-        <div class="table-responsive">
-            <table id="myTable" class="table table-striped table-bordered dt-responsive nowrap w-100">
-                <thead>
-                    <tr>
-                        <th class="text-center" width="40px">
-                            <div class="form-check">
-                                <input type="checkbox" class="form-check-input" id="selectAll">
-                            </div>
-                        </th>
-                        <th>الرقم</th>
-                        <th>الحساب</th>
-                        <th>مدين</th>
-                        <th>دائن</th>
-                        <th>العملة</th>
-                        <th style="width: 100px; text-align: center;">المزيد</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input employee-checkbox" value="1"></div>
-                        </td>
-                        <td>1</td>
-                        <td>حساب عميل</td>
-                        <td>5000.00</td>
-                        <td></td>
-                        <td>USD</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="ti ti-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="ti ti-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="ti ti-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input employee-checkbox" value="2"></div>
-                        </td>
-                        <td>2</td>
-                        <td>حساب مورد</td>
-                        <td></td>
-                        <td>3000.00</td>
-                        <td>EUR</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="ti ti-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="ti ti-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="ti ti-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
-
-<!-- New Popup Menu Modal -->
-<div class="modal fade" id="popupMenuModal" tabindex="-1" aria-labelledby="popupMenuModalLabel" aria-hidden="true">
-    <div class="modal-dialog modal-dialog-centered" style="max-width: 1200px;">
-        <div class="modal-content">
-            <div class="modal-header">
-                <h5 class="modal-title" id="popupMenuModalLabel">قائمة الإجراءات</h5>
-                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
-            </div>
-            <div class="modal-body">
-                <!-- Popup Menu Content -->
-                <div class="container-fluid">
-                    <div class="row">
-                        <div class="col-md-12 mb-3">
-                            <h6 class="text-primary">الإجراءات المتاحة</h6>
-                            <p>اختر الإجراء الذي ترغب في تنفيذه من القائمة التالية:</p>
-                        </div>
-                    </div>
-                    
-                    <!-- Action Buttons Grid -->
-                    <div class="row g-3">
-                        <div class="col-md-4">
-                            <div class="card h-100">
-                                <div class="card-body text-center">
-                                    <i class="ti ti-file-plus fs-1 text-primary mb-2"></i>
-                                    <h6 class="card-title">إضافة سند</h6>
-                                    <p class="card-text">إضافة قيد محاسبي جديد</p>
-                                    <button type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#addVoucherModal">
-                                        <i class="ti ti-plus"></i> إضافة
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-4">
-                            <div class="card h-100">
-                                <div class="card-body text-center">
-                                    <i class="ti ti-file-export fs-1 text-success mb-2"></i>
-                                    <h6 class="card-title">تصدير البيانات</h6>
-                                    <p class="card-text">تصدير بيانات السندات إلى ملف</p>
-                                    <button type="button" class="btn btn-success">
-                                        <i class="ti ti-download"></i> تصدير
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-4">
-                            <div class="card h-100">
-                                <div class="card-body text-center">
-                                    <i class="ti ti-printer fs-1 text-info mb-2"></i>
-                                    <h6 class="card-title">طباعة التقارير</h6>
-                                    <p class="card-text">طباعة تقارير السندات</p>
-                                    <button type="button" class="btn btn-info">
-                                        <i class="ti ti-printer"></i> طباعة
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-4">
-                            <div class="card h-100">
-                                <div class="card-body text-center">
-                                    <i class="ti ti-search fs-1 text-warning mb-2"></i>
-                                    <h6 class="card-title">بحث متقدم</h6>
-                                    <p class="card-text">إجراء بحث متقدم في بيانات السندات</p>
-                                    <button type="button" class="btn btn-warning">
-                                        <i class="ti ti-filter"></i> بحث
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-4">
-                            <div class="card h-100">
-                                <div class="card-body text-center">
-                                    <i class="ti ti-settings fs-1 text-secondary mb-2"></i>
-                                    <h6 class="card-title">إعدادات النظام</h6>
-                                    <p class="card-text">ضبط إعدادات السندات</p>
-                                    <button type="button" class="btn btn-secondary">
-                                        <i class="ti ti-settings"></i> إعدادات
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-4">
-                            <div class="card h-100">
-                                <div class="card-body text-center">
-                                    <i class="ti ti-help fs-1 text-danger mb-2"></i>
-                                    <h6 class="card-title">المساعدة</h6>
-                                    <p class="card-text">عرض دليل المستخدم ومساعدة النظام</p>
-                                    <button type="button" class="btn btn-danger">
-                                        <i class="ti ti-help"></i> مساعدة
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <!-- شريط الأيقونات -->
+                <div class="icon-toolbar d-flex flex-wrap gap-2 p-2 border rounded bg-light shadow-sm">
+                  <button class="btn btn-info btn-sm" title="عرض"><i class="ti ti-eye"></i></button>
+                  <button class="btn btn-warning btn-sm" title="تعديل"><i class="ti ti-pencil"></i></button>
+                  <button class="btn btn-success btn-sm" title="إضافة"><i class="ti ti-plus"></i></button>
+                  <button class="btn btn-danger btn-sm" title="حذف"><i class="ti ti-trash"></i></button>
                 </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
-            </div>
+
+                <div class="card-body">
+                        <table id="fixed-header-data" class="table table-striped align-middle mb-0 table-condensed">
+                            <thead class="thead-sm text-uppercase fs-xxs">
+                                <tr>
+                                    <th class="text-center" width="40px">
+                                        <div class="form-check">
+                                            <input type="checkbox" class="form-check-input" id="selectAll">
+                                        </div>
+                                    </th>
+                                    <th>رقم السند</th>
+                                    <th>الحساب</th>
+                                    <th>مدين</th>
+                                    <th>دائن</th>
+                                    <th>العملة</th>
+                                    <th>التاريخ</th>
+                                    <th style="width: 100px; text-align: center;">المزيد</th>
+                                </tr>
+                            </thead>
+                            <tbody></tbody>
+                        </table>
+                </div>
+            </div> <!-- end card-->
         </div>
     </div>
+
 </div>
 
-<!-- ===== نافذة إضافة سند جديد ===== -->
-<div class="modal fade voucher-modal" id="addVoucherModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-xl">
-    <div class="modal-content" dir="rtl">
-      <div class="modal-header">
-        <h5 class="modal-title">السندات المالية > الأرصدة الافتتاحية</h5>
+<!-- ===== نافذة إضافة رصيد افتتاحي ===== -->
+<div class="modal fade app-modal" id="addVoucherModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false" dir="rtl">
+  <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+    <div class="modal-content voucher-modal">
+      <div class="modal-header swap-header" dir="rtl">
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        <h5 class="modal-title mb-0">السندات المالية &gt; الأرصدة الافتتاحية</h5>
       </div>
 
-      <form id="voucherForm">
-        <div class="modal-body">
-
-          <!-- (رصيد) -->
-          <div class="v-section">
-            <div class="v-cap">(رصيد)</div>
-            <div class="row g-3">
-              <div class="col-md-12">
-                <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                  <strong>ملاحظة هامة:</strong> الارصدة الافتتاحية يجب ان تكون بشكل عام اجمالي المدين يساوي اجمالي الدائن لكل حسابات الارصدة الافتتاحية التي ستقوم باضافتها!
-                  <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-                </div>
-              </div>
-              
-              <div class="col-md-12">
-                <div class="table-responsive">
-                  <table class="table table-bordered table-sm" id="voucherTable">
-                    <thead class="table-light">
-                      <tr>
-                        <th style="width: 30%">الحساب</th>
-                        <th style="width: 15%">العملة</th>
-                        <th style="width: 20%">مدين</th>
-                        <th style="width: 20%">دائن</th>
-                        <th style="width: 15%">إجراءات</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      <tr>
-                        <td>
-                          <div class="searchable-field position-relative">
-                            <input type="text" class="form-control form-control-sm account-search" placeholder="اختر الحساب" readonly>
-                            <!-- Account picker dropdown -->
-                            <div class="account-picker-dropdown" style="display: none; position: absolute; z-index: 200000; background: white; border: 1px solid #ddd; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,.15); width: 100%; max-height: 250px; overflow: auto;">
-                              <input type="text" class="form-control account-search-input" placeholder="ابحث عن حساب..." style="border: none; border-bottom: 1px solid #ddd; padding: 8px 10px; outline: none;">
-                              <div class="account-list" style="list-style: none; margin: 0; padding: 0;"></div>
-                            </div>
-                          </div>
-                        </td>
-                        <td>
-                          <select class="form-control form-control-sm">
-                            <option value="YER">ريال يمني (YER)</option>
-                            <option value="SAR">ريال سعودي (SAR)</option>
-                            <option value="USD">دولار أمريكي (USD)</option>
-                            <option value="NYR">ريال يمني جديد (NYR)</option>
-                          </select>
-                        </td>
-                        <td><input type="number" class="form-control form-control-sm debit-field" placeholder="0.00" step="0.01" min="0"></td>
-                        <td><input type="number" class="form-control form-control-sm credit-field" placeholder="0.00" step="0.01" min="0"></td>
-                        <td><button type="button" class="btn btn-danger btn-sm remove-row"><i class="ti ti-trash"></i></button></td>
-                      </tr>
-                    </tbody>
-                  </table>
-                </div>
-              </div>
-              
-              <div class="col-md-12">
-                <button type="button" class="btn btn-success btn-sm" id="addRowBtn">
-                  <i class="ti ti-plus"></i> إضافة حساب
-                </button>
-              </div>
-
-              <div class="col-md-6">
-                <div class="d-flex justify-content-between fw-bold p-2 bg-light rounded">
-                  <span>إجمالي المدين:</span>
-                  <span id="total-debit">0.00</span>
-                </div>
-              </div>
-              <div class="col-md-6">
-                <div class="d-flex justify-content-between fw-bold p-2 bg-light rounded">
-                  <span>إجمالي الدائن:</span>
-                  <span id="total-credit">0.00</span>
-                </div>
-              </div>
-              
-              <div class="col-md-12">
-                <div class="d-flex justify-content-between fw-bold p-2 bg-info bg-opacity-10 rounded">
-                  <span>الفرق:</span>
-                  <span id="total-difference" class="text-danger">0.00</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-        </div>
-
-        <div class="modal-footer">
-          <small class="text-muted me-auto">الحقول بعلامة <span class="v-req">*</span> مطلوبة</small>
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
-          <button type="submit" class="btn btn-primary">حفظ</button>
-        </div>
-      </form>
-    </div>
-  </div>
-</div>
-
-<!-- ===== نافذة اختيار الحساب ===== -->
-<div class="modal fade" id="accountPickerModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-sm">
-    <div class="modal-content" dir="rtl">
-      <div class="modal-header">
-        <h5 class="modal-title">اختر حساب</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
-      </div>
       <div class="modal-body">
-        <!-- حقل البحث -->
-        <div class="mb-3">
-          <input type="text" class="form-control" id="accountSearchInput" placeholder="ابحث عن حساب...">
-        </div>
-        
-        <!-- قائمة الحسابات -->
-        <div class="list-group" id="accountList" style="max-height: 300px; overflow-y: auto;">
-          <!-- سيتم ملء القائمة dynamicaly -->
-        </div>
+        @await Html.PartialAsync("~/Views/OpeningBalances/_AddOpeningBalanceModal.cshtml")
       </div>
+
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+          <button type="submit" class="btn btn-primary" form="voucherForm">حفظ</button>
       </div>
     </div>
   </div>
@@ -1265,11 +433,11 @@
 
 <!-- ===== نافذة تعديل يوميات الموظفين ===== -->
 <div class="modal fade voucher-modal" id="editVoucherModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-xl">
-    <div class="modal-content" dir="rtl">
-      <div class="modal-header">
-        <h5 class="modal-title">السندات المالية > الأرصدة الافتتاحية</h5>
+  <div class="modal-dialog modal-dialog-centered modal-xl modal-dialog-scrollable">
+    <div class="modal-content voucher-modal" dir="rtl">
+      <div class="modal-header swap-header" dir="rtl">
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        <h5 class="modal-title mb-0">السندات المالية &gt; الأرصدة الافتتاحية</h5>
       </div>
 
       <form id="editVoucherForm">
@@ -1292,26 +460,19 @@
                     <thead class="table-light">
                       <tr>
                         <th style="width: 30%">الحساب</th>
-                        <th style="width: 15%">العملة</th>
-                        <th style="width: 20%">مدين</th>
-                        <th style="width: 20%">دائن</th>
-                        <th style="width: 15%">إجراءات</th>
+                        <th style="width: 20%">العملة</th>
+                        <th style="width: 18%">مدين</th>
+                        <th style="width: 18%">دائن</th>
+                        <th style="width: 14%">إجراءات</th>
                       </tr>
                     </thead>
                     <tbody>
                       <tr>
                         <td>
-                          <div class="searchable-field position-relative">
-                            <input type="text" class="form-control form-control-sm account-search" placeholder="اختر الحساب" readonly>
-                            <!-- Account picker dropdown -->
-                            <div class="account-picker-dropdown" style="display: none; position: absolute; z-index: 200000; background: white; border: 1px solid #ddd; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,.15); width: 100%; max-height: 250px; overflow: auto;">
-                              <input type="text" class="form-control account-search-input" placeholder="ابحث عن حساب..." style="border: none; border-bottom: 1px solid #ddd; padding: 8px 10px; outline: none;">
-                              <div class="account-list" style="list-style: none; margin: 0; padding: 0;"></div>
-                            </div>
-                          </div>
+                          <div class="accdd-container"></div>
                         </td>
                         <td>
-                          <select class="form-control form-control-sm">
+                          <select class="form-select form-select-sm currency-select selectpicker" data-live-search="true" data-container="body" data-width="100%" title="اختر العملة">
                             <option value="YER">ريال يمني (YER)</option>
                             <option value="SAR">ريال سعودي (SAR)</option>
                             <option value="USD">دولار أمريكي (USD)</option>
@@ -1339,6 +500,7 @@
                   <span id="edit-total-debit">0.00</span>
                 </div>
               </div>
+
               <div class="col-md-6">
                 <div class="d-flex justify-content-between fw-bold p-2 bg-light rounded">
                   <span>إجمالي الدائن:</span>
@@ -1352,15 +514,14 @@
                   <span id="edit-total-difference" class="text-danger">0.00</span>
                 </div>
               </div>
+
             </div>
           </div>
 
         </div>
 
         <div class="modal-footer">
-          <small class="text-muted me-auto">الحقول بعلامة <span class="v-req">*</span> مطلوبة</small>
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
-          <button type="submit" class="btn btn-primary">حفظ التعديلات</button>
+          <button type="submit" class="btn btn-primary">حفظ</button>
         </div>
       </form>
     </div>
@@ -1370,10 +531,10 @@
 <!-- ===== نافذة مشاهدة السند ===== -->
 <div class="modal fade voucher-modal" id="viewVoucherModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered modal-xl">
-    <div class="modal-content" dir="rtl">
-      <div class="modal-header">
-        <h5 class="modal-title">السندات المالية > الأرصدة الافتتاحية</h5>
+    <div class="modal-content voucher-modal" dir="rtl">
+      <div class="modal-header swap-header" dir="rtl">
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        <h5 class="modal-title mb-0">السندات المالية &gt; الأرصدة الافتتاحية</h5>
       </div>
 
       <div class="modal-body">
@@ -1395,10 +556,10 @@
                   <thead class="table-light">
                     <tr>
                       <th style="width: 30%">الحساب</th>
-                      <th style="width: 15%">العملة</th>
-                      <th style="width: 20%">مدين</th>
-                      <th style="width: 20%">دائن</th>
-                      <th style="width: 15%">إجراءات</th>
+                      <th style="width: 20%">العملة</th>
+                      <th style="width: 18%">مدين</th>
+                      <th style="width: 18%">دائن</th>
+                      <th style="width: 14%">إجراءات</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1414,6 +575,7 @@
                 <span id="view-total-debit">0.00</span>
               </div>
             </div>
+
             <div class="col-md-6">
               <div class="d-flex justify-content-between fw-bold p-2 bg-light rounded">
                 <span>إجمالي الدائن:</span>
@@ -1427,836 +589,1405 @@
                 <span id="view-total-difference" class="text-danger">0.00</span>
               </div>
             </div>
+
           </div>
         </div>
 
       </div>
 
       <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
         <button type="button" class="btn btn-primary" id="editFromViewBtn">تعديل</button>
       </div>
     </div>
   </div>
 </div>
 
-@section scripts {
-    <!-- flatpickr Js -->
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr/dist/l10n/ar.js"></script>
+<!-- ======================= 
+     PRINT TEMPLATES 
+     ======================= --> 
 
+<!-- (A) طباعة القائمة (نتائج الجدول/الفلترة) --> 
+<div id="print-ob-list" class="print-only"> 
+  <div class="print-page"> 
+    <div class="print-header"> 
+      <div class="print-header-ar"> 
+        <div><b>السندات المالية</b></div> 
+        <div>الأرصدة الافتتاحية</div> 
+      </div> 
+
+      <div class="print-header-logo"> 
+        <img src="@Url.Content("~/images/logo.png")" alt="logo" /> 
+      </div> 
+
+      <div class="print-header-en"> 
+        <div><b>Financial Vouchers</b></div> 
+        <div>Opening Balances</div> 
+      </div> 
+    </div> 
+
+    <div class="print-titlebar"> 
+      <div class="print-box print-date">التاريخ: <strong id="pol-date">—</strong></div> 
+      <div class="print-box main">كشف الأرصدة الافتتاحية</div> 
+      <div class="print-box print-count">عدد السطور: <strong id="pol-count">0</strong></div> 
+    </div> 
+
+    <div class="print-table-wrap"> 
+      <table class="print-table"> 
+        <thead> 
+          <tr> 
+            <th style="width:70px">الرقم</th> 
+            <th>الحساب</th> 
+            <th style="width:95px">مدين</th> 
+            <th style="width:95px">دائن</th> 
+            <th style="width:90px">العملة</th> 
+          </tr> 
+        </thead> 
+        <tbody id="pol-rows"></tbody> 
+        <tfoot> 
+          <tr> 
+            <th colspan="2" style="text-align:right">الإجمالي</th> 
+            <th id="pol-total-debit">0.00</th> 
+            <th id="pol-total-credit">0.00</th> 
+            <th>—</th> 
+          </tr> 
+        </tfoot> 
+      </table> 
+    </div> 
+
+    <div class="print-footnote"> 
+      تمت الطباعة بواسطة النظام 
+    </div> 
+  </div> 
+</div> 
+
+<!-- (B) طباعة سند واحد (Voucher) --> 
+<div id="print-ob-voucher" class="print-only"> 
+  <div class="print-page"> 
+    <div class="print-header"> 
+      <div class="print-header-ar"> 
+        <div><b>السندات المالية</b></div> 
+        <div>الأرصدة الافتتاحية</div> 
+      </div> 
+
+      <div class="print-header-logo"> 
+        <img src="@Url.Content("~/images/logo.png")" alt="logo" /> 
+      </div> 
+
+      <div class="print-header-en"> 
+        <div><b>Financial Vouchers</b></div> 
+        <div>Opening Balances</div> 
+      </div> 
+    </div> 
+
+    <div class="print-titlebar"> 
+      <div class="print-box">رقم السند: <strong id="pov-number">—</strong></div> 
+      <div class="print-box main">سند أرصدة افتتاحية</div> 
+      <div class="print-box">التاريخ: <strong id="pov-date">—</strong></div> 
+    </div> 
+
+    <div class="print-memo"> 
+      البيان: <strong id="pov-memo">—</strong> 
+    </div> 
+
+    <div class="print-table-wrap"> 
+      <table class="print-table"> 
+        <thead> 
+          <tr> 
+            <th>الحساب</th> 
+            <th style="width:90px">العملة</th> 
+            <th style="width:95px">مدين</th> 
+            <th style="width:95px">دائن</th> 
+            <th style="width:150px">ملاحظة</th> 
+          </tr> 
+        </thead> 
+        <tbody id="pov-rows"></tbody> 
+        <tfoot> 
+          <tr> 
+            <th colspan="2" style="text-align:right">الإجمالي</th> 
+            <th id="pov-total-debit">0.00</th> 
+            <th id="pov-total-credit">0.00</th> 
+            <th id="pov-diff" class="text-danger">الفرق: 0.00</th> 
+          </tr> 
+        </tfoot> 
+      </table> 
+    </div> 
+
+    <div class="print-signatures"> 
+      <div class="sig-box"> 
+        <div class="sig-title">المحاسب</div> 
+        <div class="sig-line"></div> 
+      </div> 
+      <div class="sig-box"> 
+        <div class="sig-title">المدير</div> 
+        <div class="sig-line"></div> 
+      </div> 
+      <div class="sig-box"> 
+        <div class="sig-title">الختم</div> 
+        <div class="sig-line"></div> 
+      </div> 
+    </div> 
+
+    <div class="print-footnote"> 
+      تمت الطباعة بواسطة النظام 
+    </div> 
+  </div> 
+</div>
+
+
+@section scripts
+{
+ <!-- Datatables js -->
+    <script src="~/plugins/datatables/dataTables.min.js"></script>
+    <script src="~/plugins/datatables/dataTables.bootstrap5.min.js"></script>
+    <script src="~/plugins/datatables/dataTables.responsive.min.js"></script>
+    <script src="~/plugins/datatables/responsive.bootstrap5.min.js"></script>
+    <script src="~/plugins/datatables/dataTables.fixedHeader.min.js"></script>
+    <script src="~/plugins/datatables/fixedHeader.bootstrap5.min.js"></script>
+
+    <!-- Bootstrap Select -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
+
+    <!-- Datepicker -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/locales/bootstrap-datepicker.ar.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.js"></script>
+    <script src="~/js/app-modal.js"></script>
+    <script src="~/js/account-tree.js"></script>
+    <script src="~/js/account-dropdown.js"></script>
+
+    <!-- Page js -->
+
+    <!-- Filter functionality -->
     <script>
-        // تعريف المتغيرات العامة
-        const employees = ["أحمد محمد", "محمد علي", "فاطمة عبدالله", "يوسف أحمد", "سارة حسن"];
-        const accounts = [
-            "الصندوق الرئيسي / 101",
-            "البنك الأهلي / 102", 
-            "حساب المبيعات / 103",
-            "حساب المصروفات / 104",
-            "العملاء / 105",
-            "الموردين / 106"
-        ];
+        $(function () {
+        const currencyDisplayNames = {
+            YER: 'ريال يمني',
+            YER_OLD: 'ريال يمني (قديم)',
+            NYR: 'ريال يمني جديد',
+            SAR: 'ريال سعودي',
+            USD: 'دولار أمريكي'
+        };
 
-        $(document).ready(function() {
-            // Initialize DataTable مع إصلاحات
-            initializeDataTable();
-            
-            // تهيئة Flatpickr لحقول التاريخ
-            initializeDatePickers();
-            
-            // إعداد معالجات الأحداث
-            setupEventHandlers();
-            
-            // إعداد نظام اختيار حقول الطباعة
-            setupPrintColumnsSelector();
-            
-            // تهيئة القوائم المنسدلة للبحث
-            initializeSearchPickers();
-            
-            // تهيئة نظام اختيار الحسابات
-            initializeAccountPickers();
-            
-            // تهيئة أحداث القوائم المنسدلة
-            setupDropdownEvents();
-        });
-
-        function initializeDataTable() {
-            const dt = $("#myTable").DataTable({
-                paging: true, 
-                lengthChange: false, 
-                searching: false, // تم تعطيل البحث
-                ordering: true, 
-                info: true, 
-                autoWidth: false, 
-                responsive: true,
-                language: {
-                    emptyTable: "لا توجد بيانات",
-                    info: "إظهار _START_ إلى _END_ من _TOTAL_ سجل",
-                    infoEmpty: "إظهار 0 إلى 0 من 0",
-                    infoFiltered: "(تمت تصفية من أصل _MAX_ سجل)",
-                    paginate: { 
-                        first: "الأولى", 
-                        last: "الأخيرة", 
-                        next: "التالي", 
-                        previous: "السابق" 
-                    }
-                },
-                dom: '<"row"<"col-sm-12 col-md-6"l><"col-sm-12 col-md-6">>rt<"row"<"col-sm-12 col-md-5"i><"col-sm-12 col-md-7"p>>'
-            });
-            
-            return dt;
+        function registerCurrencyName(code, name) {
+            if (!code) return;
+            const normalized = code.toString().trim().toUpperCase();
+            if (!normalized) return;
+            currencyDisplayNames[normalized] = name || normalized;
         }
 
-        function initializeDatePickers() {
-            // تهيئة Flatpickr لحقول الفلترة - مع معالجة أفضل
-            try {
-                $(".date-filter").each(function() {
-                    const $this = $(this);
-                    if ($this.length && !$this.hasClass('flatpickr-input')) {
-                        flatpickr(this, {
-                            dateFormat: "Y-m-d",
-                            allowInput: true,
-                            locale: "ar",
-                            disableMobile: true,
-                            position: "auto right",
-                            clickOpens: true,
-                            onOpen: function(selectedDates, dateStr, instance) {
-                                // تأكد من أن التقويم فوق كل العناصر
-                                instance.calendarContainer.style.zIndex = '200000';
-                            }
-                        });
-                    }
+        function currencyLabel(code){
+            const c = (code || '').toString().trim().toUpperCase();
+            return currencyDisplayNames[c] || (c || '—');
+        }
+        // تهيئة انتقائية للـ selectpicker
+        function initSelectPickers($root) {
+            $root.find('select.selectpicker').each(function () {
+                const $s = $(this);
+                if ($s.data('selectpicker')) $s.selectpicker('destroy');
+                $s.selectpicker({
+                    liveSearch: true,
+                    container: 'body',
+                    dropupAuto: false,
+                    style: 'btn-outline-primary btn-sm text-start',
+                    width: '100%'
                 });
-                
-                console.log('تم تهيئة Flatpickr بنجاح');
-            } catch (error) {
-                console.error('خطأ في تهيئة Flatpickr:', error);
+            });
+        }
+        initSelectPickers($(document));
+        
+        // ===========================
+        // تموضع قائمة العملة المنقولة إلى body
+        // ===========================
+        let $activeCurrencySelect = null;
+        function positionActiveCurrencyMenu() {
+            if (!$activeCurrencySelect) return;
+            const sp = $activeCurrencySelect.data('selectpicker');
+            if (!sp || !sp.$newElement || !sp.$menu) return;
+            const $btn = sp.$newElement.find('.dropdown-toggle');
+            if (!$btn.length) return;
+            const rect = $btn[0].getBoundingClientRect();
+            sp.$menu.css({
+                position: 'fixed',
+                top: (rect.bottom + 6) + 'px',
+                left: rect.left + 'px',
+                width: (rect.width + 8) + 'px',
+                zIndex: 2147483647
+            });
+        }
+        $(document).on('shown.bs.select', 'select.currency-select', function () {
+            $activeCurrencySelect = $(this);
+            positionActiveCurrencyMenu();
+            const $btn = $(this).parent('.bootstrap-select').find('button.dropdown-toggle');
+            const $menu = $(this).parent('.bootstrap-select').find('.dropdown-menu');
+            const w = $btn.outerWidth();
+            $menu.css({ width: (w + 8) + 'px', minWidth: (w + 8) + 'px', maxWidth: (w + 8) + 'px' });
+        });
+        
+        function fillCurrencySelect($row, currencies) {
+            const $sel = $row.find('select.currency-select');
+            $sel.empty();
+            $sel.append('<option value="">اختر العملة</option>');
+            (currencies || []).forEach(function (c) {
+                const code = (c.code || '').toString().trim().toUpperCase();
+                const name = c.name || code || '—';
+                registerCurrencyName(code, name);
+                $sel.append(`<option value="${code}">${name} (${code})</option>`);
+            });
+            $sel.prop('disabled', false);
+            if ($sel.data('selectpicker')) $sel.selectpicker('refresh');
+            else $sel.addClass('selectpicker').selectpicker({ liveSearch: true, container: 'body', width: '100%' });
+        }
+        
+        function setAmountsEnabled($row, enabled) {
+            $row.find('.debit-field, .credit-field').prop('disabled', !enabled);
+        }
+        $(document).on('hide.bs.select', 'select.currency-select', function () {
+            $activeCurrencySelect = null;
+        });
+        $(document).on('scroll', '.modal', function () {
+            positionActiveCurrencyMenu();
+        });
+        $(window).on('resize', function () {
+            positionActiveCurrencyMenu();
+        });
+        
+        $('#printResults').on('click', function () {
+            printOpeningBalancesListOB();
+        });
+        
+        function printOpeningBalancesListOB(){
+            if(!openingBalancesTable){
+                Swal.fire({ icon:'warning', title:'تحذير', text:'الجدول غير جاهز بعد' });
+                return;
+            }
+            const indexes = openingBalancesTable.rows({ search: 'applied' }).data().toArray().map(r => r[7]);
+            if(!indexes.length){
+                Swal.fire({ icon:'warning', title:'تحذير', text:'لا توجد بيانات للطباعة' });
+                return;
+            }
+            let html = '';
+            let totalDebit = 0;
+            let totalCredit = 0;
+            let rowCount = 0;
+            indexes.forEach(function(i){
+                const ob = originalData[i];
+                if(!ob) return;
+                const number = ob.voucherNumber ?? ob.voucherId ?? ob.id ?? '—';
+                const account = (ob.account ?? '').toString().trim();
+                const debit = parseFloat(ob.debit ?? 0) || 0;
+                const credit = parseFloat(ob.credit ?? 0) || 0;
+                const currency = currencyLabel(ob.currency);
+                if(!account && debit === 0 && credit === 0) return;
+                rowCount++;
+                totalDebit += debit;
+                totalCredit += credit;
+                html += '<tr>' +
+                    '<td>' + (number) + '</td>' +
+                    '<td>' + (account ? account : '—') + '</td>' +
+                    '<td>' + debit.toFixed(2) + '</td>' +
+                    '<td>' + credit.toFixed(2) + '</td>' +
+                    '<td>' + (currency || '—') + '</td>' +
+                    '</tr>';
+            });
+            if(!html){
+                Swal.fire({ icon:'warning', title:'تحذير', text:'لا توجد بيانات صالحة للطباعة' });
+                return;
+            }
+            $('#pol-date').text(arDateTimeNow());
+            $('#pol-count').text(rowCount);
+            $('#pol-rows').html(html);
+            $('#pol-total-debit').text(totalDebit.toFixed(2));
+            $('#pol-total-credit').text(totalCredit.toFixed(2));
+            document.body.classList.add('print-mode-ob-list');
+            setTimeout(function(){ window.print(); }, 80);
+        }
+        
+        function arDateTimeNow(){ try{ return new Date().toLocaleString('ar-SA'); } catch{ return new Date().toLocaleString(); } }
+        function escapeHtmlPrint(s){ return (s ?? '').toString().replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;'); }
+        async function printOpeningBalanceAccounting(voucherId){
+            if(!voucherId){
+                Swal.fire({ icon:'warning', title:'تحذير', text:'اختر سند أولاً' });
+                return;
+            }
+            try{
+                const resp = await $.getJSON('/OpeningBalances/GetVoucher', { voucherId });
+                if(!resp || !resp.success || !resp.data){
+                    Swal.fire({ icon:'error', title:'خطأ', text:(resp && resp.message) || 'لم يتم العثور على بيانات السند' });
+                    return;
+                }
+                const voucher = resp.data.voucher || {};
+                const entries = resp.data.entries || [];
+                $('#pa-printed-at').text(arDateTimeNow());
+                $('#pa-voucher-no').text(voucher.id ?? voucher.voucherNumber ?? voucherId);
+                $('#pa-voucher-date').text(voucher.voucherDate || voucher.date || '—');
+                $('#pa-fiscal').text(voucher.fiscal || voucher.fiscalYear || '—');
+                $('#pa-branch').text(voucher.branch || voucher.branchName || '—');
+                $('#pa-memo').text(voucher.statement || voucher.memo || '—');
+                let td = 0, tc = 0;
+                let rowsHtml = '';
+                entries.forEach(function(e, idx){
+                    const account = e.account || e.accountName || '—';
+                    const cur = e.currency || '—';
+                    const d = parseFloat(e.debit || 0) || 0;
+                    const c = parseFloat(e.credit || 0) || 0;
+                    const memo = e.memo || '';
+                    td += d; tc += c;
+                    rowsHtml += '<tr>' +
+                        '<td>' + (idx + 1) + '</td>' +
+                        '<td>' + escapeHtmlPrint(account) + '</td>' +
+                        '<td>' + escapeHtmlPrint(cur) + '</td>' +
+                        '<td>' + d.toFixed(2) + '</td>' +
+                        '<td>' + c.toFixed(2) + '</td>' +
+                        '<td>' + escapeHtmlPrint(memo) + '</td>' +
+                        '</tr>';
+                });
+                if(!rowsHtml){ rowsHtml = '<tr><td colspan="6">لا توجد تفاصيل</td></tr>'; }
+                $('#pa-rows').html(rowsHtml);
+                $('#pa-total-debit').text(td.toFixed(2));
+                $('#pa-total-credit').text(tc.toFixed(2));
+                $('#pa-diff').text('الفرق: ' + (td - tc).toFixed(2));
+                document.body.classList.add('print-mode-ob-acc');
+                setTimeout(function(){ window.print(); }, 80);
+            } catch(e){
+                console.error(e);
+                Swal.fire({ icon:'error', title:'خطأ', text:'فشل تحميل بيانات السند للطباعة' });
             }
         }
+        window.addEventListener('afterprint', function(){ 
+            document.body.classList.remove('print-mode-ob-acc'); 
+            document.body.classList.remove('print-mode-ob-list'); 
+            document.body.classList.remove('print-mode-ob-voucher'); 
+        });
+        $(document).on('click', '.print-voucher', function(e){
+            e.preventDefault();
+            const voucherId = $(this).data('voucher-id') || $(this).closest('tr').data('voucher-id');
+            printOpeningBalanceAccounting(voucherId);
+        });
+        $('#addVoucherModal').on('scroll', function () {
+            $('#addVoucherModal .currency-select').each(function () {
+                const $btn = $(this).parent('.bootstrap-select').find('button.dropdown-toggle');
+                const $menu = $(this).parent('.bootstrap-select').find('.dropdown-menu');
+                const w = $btn.outerWidth();
+                $menu.css({ width: (w + 8) + 'px', minWidth: (w + 8) + 'px', maxWidth: (w + 8) + 'px' });
+            });
+        });
+        
+        $(document).on('shown.bs.dropdown', '#addVoucherModal .tree-dropdown .dropdown-toggle', function(){
+            const $btn = $(this);
+            const $menu = $btn.parent('.tree-dropdown').find('.dropdown-menu');
+            const w = $btn.outerWidth();
+            $menu.css({ width: (w + 8) + 'px', minWidth: (w + 8) + 'px', maxWidth: (w + 8) + 'px' });
+        });
+        $(document).on('shown.bs.dropdown', '#editVoucherModal .tree-dropdown .dropdown-toggle', function(){
+            const $btn = $(this);
+            const $menu = $btn.parent('.tree-dropdown').find('.dropdown-menu');
+            const w = $btn.outerWidth();
+            $menu.css({ width: (w + 8) + 'px', minWidth: (w + 8) + 'px', maxWidth: (w + 8) + 'px' });
+        });
+        $('#addVoucherModal').on('scroll', function () {
+            $('#addVoucherModal .tree-dropdown .dropdown-toggle').each(function () {
+                const $btn = $(this);
+                const $menu = $btn.parent('.tree-dropdown').find('.dropdown-menu');
+                const w = $btn.outerWidth();
+                $menu.css({ width: (w + 8) + 'px', minWidth: (w + 8) + 'px', maxWidth: (w + 8) + 'px' });
+            });
+        });
+        $('#editVoucherModal').on('scroll', function () {
+            $('#editVoucherModal .tree-dropdown .dropdown-toggle').each(function () {
+                const $btn = $(this);
+                const $menu = $btn.parent('.tree-dropdown').find('.dropdown-menu');
+                const w = $btn.outerWidth();
+                $menu.css({ width: (w + 8) + 'px', minWidth: (w + 8) + 'px', maxWidth: (w + 8) + 'px' });
+            });
+        });
 
-        function setupEventHandlers() {
-            // معالجة إرسال نموذج السند الجديد
-            $('#voucherForm').on('submit', function(e) {
-                e.preventDefault();
-                handleVoucherSubmit($(this), '#addVoucherModal', 'تم إضافة السند بنجاح');
-            });
-            
-            // معالجة إرسال نموذج التعديل
-            $('#editVoucherForm').on('submit', function(e) {
-                e.preventDefault();
-                handleVoucherSubmit($(this), '#editVoucherModal', 'تم حفظ التعديلات بنجاح');
-            });
-            
-            // إضافة صف جديد في نموذج الإضافة
-            $('#addRowBtn').on('click', function() {
-                addVoucherRow('#voucherTable tbody');
-            });
-            
-            // إضافة صف جديد في نموذج التعديل
-            $('#editAddRowBtn').on('click', function() {
-                addVoucherRow('#editVoucherTable tbody');
-            });
-            
-            // إزالة صف من الجداول
-            $(document).on('click', '.remove-row', function() {
-                removeVoucherRow($(this));
-            });
-            
-            // حساب الإجماليات عند إدخال البيانات
-            $(document).on('input', '.debit-field, .credit-field', function() {
-                calculateTotals($(this).closest('form'));
-            });
-            
-            // تحديد/إلغاء تحديد الكل
-            $('#selectAll').click(function() {
-                $('.employee-checkbox').prop('checked', this.checked);
-            });
-            
-            // معالجة تغيير التحديد الفردي
-            $(document).on('change', '.employee-checkbox', function() {
-                updateSelectAllCheckbox();
-            });
-            
-            // أحداث الفلترة
-            setupFilterHandlers();
-            
-            // أحداث الأزرار العلوية
-            setupTopButtonsHandlers();
-            
-            // أحداث القوائم المنسدلة في الجدول
-            setupTableDropdownHandlers();
+        // التقويم
+        $('#filter-date').datepicker({
+            format: 'dd/mm/yyyy',
+            todayHighlight: true,
+            autoclose: true,
+            language: 'ar'
+        });
+
+        $('#filter-date-btn').on('click', function () {
+            $('#filter-date').datepicker('show');
+        });
+
+        // إعادة تعيين
+        $('#resetFilters').on('click', function () {
+            $('#filtersForm')[0].reset();
+            if (filterAccountDD) filterAccountDD.clear();
+            $('.selectpicker').selectpicker('refresh');
+            window.lastFilters = {};
+            loadOpeningBalancesTable();
+        });
+
+        
+        /** حماية بسيطة من HTML */ 
+        function escapeHtml(s) { 
+            return (s ?? '').toString() 
+                .replace(/&/g, '&amp;') 
+                .replace(/</g, '&lt;') 
+                .replace(/>/g, '&gt;') 
+                .replace(/"/g, '&quot;') 
+                .replace(/'/g, '&#039;'); 
         }
 
-        function handleVoucherSubmit($form, modalId, successMessage) {
-            const voucherData = [];
-            let isValid = true;
-            let hasData = false;
+        // تصدير CSV/Excel
+        $('#exportExcel').on('click', function () {
+            exportToCSV();
+        });
+        
+        // دالة لتصدير البيانات إلى CSV
+        function exportToCSV() {
+            // الحصول على البيانات من الجدول الحالي
+            var $table = $('#fixed-header-data');
+            var $rows = $table.find('tbody tr:visible');
             
-            $form.find('tbody tr').each(function() {
-                const $row = $(this);
-                const account = $row.find('.account-search').val();
-                const currency = $row.find('select').val();
-                const debit = parseFloat($row.find('.debit-field').val()) || 0;
-                const credit = parseFloat($row.find('.credit-field').val()) || 0;
+            if ($rows.length === 0 || ($rows.length === 1 && $rows.find('td').text().trim() === 'لا توجد بيانات')) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'لا توجد بيانات للتصدير' });
+                return;
+            }
+            
+            // رؤوس الأعمدة
+            var csvContent = '\uFEFF'; // BOM for UTF-8 Excel support
+            csvContent += 'الرقم,الحساب,مدين,دائن,العملة\n';
+            
+            // البيانات
+            var totalDebit = 0;
+            var totalCredit = 0;
+            var lastVoucherId = null;
+            var hasData = false;
+            
+            $rows.each(function() {
+                var $row = $(this);
                 
-                // التحقق من وجود بيانات في الصف
-                if (account || debit > 0 || credit > 0) {
-                    hasData = true;
-                    
-                    if (!account) {
-                        isValid = false;
-                        $row.find('.account-search').addClass('is-invalid');
-                    } else {
-                        $row.find('.account-search').removeClass('is-invalid');
-                    }
-                    voucherData.push({ account, currency, debit, credit });
+                // تخطي صف "لا توجد بيانات" أو الصفوف المخفية
+                var rowText = $row.text().trim();
+                if (rowText === 'لا توجد بيانات' || rowText === 'جارٍ التحميل...' || !$row.is(':visible')) {
+                    return;
                 }
+                
+                var $cells = $row.find('td');
+                if ($cells.length < 7) return;
+                
+                var voucherId = $row.data('voucher-id');
+                var voucherNumber = $cells.eq(1).text().trim().replace(/\s+/g, ' ');
+                var account = $cells.eq(2).text().trim();
+                var debitText = $cells.eq(3).text().trim().replace(/,/g, '');
+                var creditText = $cells.eq(4).text().trim().replace(/,/g, '');
+                var debit = parseFloat(debitText) || 0;
+                var credit = parseFloat(creditText) || 0;
+                var currency = $cells.eq(5).text().trim();
+                
+                // تخطي الصفوف التي لا تحتوي على بيانات صالحة
+                if (!account && debit === 0 && credit === 0) {
+                    return;
+                }
+                
+                hasData = true;
+                
+                // عرض رقم القيد فقط في الصف الأول من كل قيد
+                var displayVoucherNumber = (lastVoucherId !== voucherId) ? voucherNumber : '';
+                lastVoucherId = voucherId;
+                
+                totalDebit += debit;
+                totalCredit += credit;
+                
+                // تنظيف البيانات للـ CSV (معالجة الفواصل والاقتباس)
+                var cleanValue = function(val) {
+                    if (!val) return '';
+                    val = String(val).replace(/"/g, '""'); // Escape quotes
+                    if (val.indexOf(',') !== -1 || val.indexOf('\n') !== -1 || val.indexOf('"') !== -1) {
+                        val = '"' + val + '"';
+                    }
+                    return val;
+                };
+                
+                csvContent += cleanValue(displayVoucherNumber) + ',';
+                csvContent += cleanValue(account) + ',';
+                csvContent += debit.toFixed(2) + ',';
+                csvContent += credit.toFixed(2) + ',';
+                csvContent += cleanValue(currency) + '\n';
             });
             
             if (!hasData) {
-                alert('الرجاء إضافة حساب واحد على الأقل');
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'لا توجد بيانات صالحة للتصدير' });
                 return;
             }
             
-            if (!isValid) {
-                alert('الرجاء اختيار الحساب لجميع الصفوف التي تحتوي على قيم');
-                return;
-            }
+            // إضافة صف الإجمالي
+            csvContent += 'الإجمالي,,';
+            csvContent += totalDebit.toFixed(2) + ',';
+            csvContent += totalCredit.toFixed(2) + ',';
+            csvContent += '—\n';
             
-            // التحقق من توازن المدين والدائن
-            const totals = calculateFormTotals($form);
-            if (Math.abs(totals.debit - totals.credit) > 0.01) {
-                if (!confirm('الإجمالي المدين لا يساوي الإجمالي الدائن. هل تريد المتابعة؟')) {
-                    return;
-                }
-            }
+            // إنشاء ملف وتنزيله
+            var blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            var link = document.createElement('a');
+            var url = URL.createObjectURL(blob);
+            link.setAttribute('href', url);
             
-            // في التطبيق الحقيقي، هنا يتم إرسال البيانات للخادم
-            console.log('Voucher data:', voucherData);
+            // اسم الملف مع التاريخ والوقت
+            var now = new Date();
+            var dateStr = now.getFullYear() + '-' + 
+                         String(now.getMonth() + 1).padStart(2, '0') + '-' + 
+                         String(now.getDate()).padStart(2, '0') + '_' +
+                         String(now.getHours()).padStart(2, '0') + '-' +
+                         String(now.getMinutes()).padStart(2, '0');
+            link.setAttribute('download', 'الأرصدة_الافتتاحية_' + dateStr + '.csv');
+            link.style.visibility = 'hidden';
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
             
-            $(modalId).modal('hide');
-            alert(successMessage);
-            
-            // إعادة تعيين النموذج
-            resetVoucherForm($form);
+            Swal.fire({ 
+                icon: 'success', 
+                title: 'نجح', 
+                text: 'تم تصدير البيانات بنجاح',
+                timer: 2000,
+                showConfirmButton: false
+            });
         }
 
-        function addVoucherRow(tbodySelector) {
-            const newRow = `
+        // تطبيق الفلاتر
+        var filterAccountDD = window.createAccountDropdown({
+            container: $('#filterAccountAccdd'),
+            placeholder: 'الحساب',
+            selectParents: true,
+            endpoint: '/AccountTree/GetAccountTree'
+        });
+        $('#applyFilters').on('click', function () {
+            var filters = {
+                accountId: filterAccountDD ? filterAccountDD.getValue() : '',
+                amount: $('#filter-amount').val(),
+                date: $('#filter-date').val()
+            };
+            window.currentPage = 1;
+            window.lastFilters = filters;
+            loadOpeningBalancesTable(filters);
+        });
+        
+        // تفعيل زر إظهار/إخفاء الفلاتر
+        $('#toggleFilters').on('click', function() {
+            const filterSection = $('#filterSection');
+            const toggleText = $('#toggleFiltersText');
+            
+            if (filterSection.hasClass('show')) {
+                filterSection.removeClass('show');
+                toggleText.text('إظهار الفلترة');
+                $(this).html('<i class="ti ti-filter-off me-1"></i>إظهار الفلترة');
+            } else {
+                filterSection.addClass('show');
+                toggleText.text('إخفاء الفلترة');
+                $(this).html('<i class="ti ti-filter-off me-1"></i>إخفاء الفلترة');
+            }
+        });
+        
+        $(document).on('click', '.icon-toolbar .btn-success[title="إضافة"]', function () {
+            if (window.AppModal) {
+                window.AppModal.open('addVoucherModal');
+            } else {
+                $('#addVoucherModal').modal('show');
+            }
+        });
+        
+        // تحميل جميع العملات النشطة
+        async function loadAllCurrencies($row) {
+            const $sel = $row.find('select.currency-select');
+            try {
+                const resp = await $.getJSON('/OpeningBalances/GetCurrencies');
+                if (resp && resp.success && Array.isArray(resp.data) && resp.data.length > 0) {
+                    fillCurrencySelect($row, resp.data);
+                } else {
+                    fillCurrencySelect($row, []);
+                }
+            } catch (e) {
+                console.error('فشل تحميل العملات:', e);
+                fillCurrencySelect($row, []);
+            }
+        }
+        
+        async function initRowAccountDropdown($row) {
+            var $container = $row.find('.accdd-container');
+            if (!$container.length) return null;
+            
+            // تحميل العملات أولاً وانتظار اكتمالها
+            await loadAllCurrencies($row);
+            
+            // تفعيل/تعطيل الحقول بناءً على وجود عملة محددة
+            const $sel = $row.find('select.currency-select');
+            const hasCurrency = !!$sel.val();
+            setAmountsEnabled($row, hasCurrency);
+            
+            var instance = window.createAccountDropdown({
+                container: $container,
+                placeholder: 'اختر الحساب',
+                selectParents: false,
+                endpoint: '/AccountTree/GetAccountTree',
+                onSelected: async function(node){
+                    const accountId = node && node.id ? parseInt(node.id) : 0;
+                    const $sel = $row.find('select.currency-select');
+                    // محاولة اختيار عملة الحساب الافتراضية إن وجدت
+                    try {
+                        const accResp = await $.getJSON('/AccountTree/GetAccount', { id: accountId });
+                        const acc = accResp && accResp.success ? accResp.data : null;
+                        const defCode = (acc && acc.currency) ? (acc.currency || '').toUpperCase() : '';
+                        if (defCode) {
+                            $sel.val(defCode);
+                            if ($sel.data('selectpicker')) $sel.selectpicker('refresh');
+                            setAmountsEnabled($row, true);
+                        }
+                    } catch {}
+                    paintRowState($row);
+                }
+            });
+            $row.data('accdd', instance);
+            return instance;
+        }
+        
+        $('#addVoucherModal').on('shown.bs.modal', function(){
+            // تهيئة selectpicker للصف الأول أولاً
+            initSelectPickers($('#voucherTable'));
+            // ثم تهيئة الحسابات والعملات
+            $('#voucherTable tbody tr').each(function(){ initRowAccountDropdown($(this)); });
+            $('#ob-date').datepicker({
+                format: 'dd/mm/yyyy',
+                todayHighlight: true,
+                autoclose: true,
+                language: 'ar'
+            });
+        });
+        $('#editVoucherModal').on('shown.bs.modal', function(){
+            $('#editVoucherTable tbody tr').each(function(){ initRowAccountDropdown($(this)); });
+        });
+        $('#editAddRowBtn').on('click', function () {
+            const $row = $(makeRowHtml());
+            $('#editVoucherTable tbody').append($row);
+            initSelectPickers($row);
+            initRowAccountDropdown($row);
+        });
+        
+        // متغير لحفظ البيانات الأصلية
+        var originalData = [];
+        
+        window.lastFilters = {};
+        
+        function esc(v){ return v == null ? '' : $('<div>').text(v).html(); }
+        
+        // تمت إزالة الترقيم نهائياً
+        
+        function loadOpeningBalancesTable(filters) {
+            filters = filters || {};
+            $.getJSON('/OpeningBalances/List', { _: Date.now() })
+            .done(function(resp) {
+                var data = (resp && resp.success && Array.isArray(resp.data)) ? resp.data : [];
+                originalData = data;
+                
+                // Client-side filtering
+                if(filters) {
+                    if(filters.accountId) {
+                        data = data.filter(d => d.accountId == filters.accountId);
+                    }
+                    if(filters.amount) {
+                        var amount = parseFloat(filters.amount);
+                        data = data.filter(d => {
+                            var debit = parseFloat(d.debit || 0);
+                            var credit = parseFloat(d.credit || 0);
+                            return debit === amount || credit === amount;
+                        });
+                    }
+                    if(filters.date) {
+                        var filterDate = filters.date.split('/').reverse().join('-');
+                        data = data.filter(d => {
+                            var obDate = d.date ? d.date.split('/').reverse().join('-') : '';
+                            return obDate === filterDate;
+                        });
+                    }
+                }
+                
+                // Sort by voucher number descending
+                data.sort(function(a, b) {
+                    var aNum = parseInt(a.voucherNumber || a.id || 0);
+                    var bNum = parseInt(b.voucherNumber || b.id || 0);
+                    return bNum - aNum;
+                });
+                
+                var rowsHtml = '';
+                if (data.length > 0) {
+                    var lastVoucherId = null;
+                    data.forEach(function(ob, idx) {
+                        var isFirstRow = (lastVoucherId !== ob.voucherId);
+                        lastVoucherId = ob.voucherId;
+                        var voucherNumber = ob.voucherNumber ?? ob.id ?? '';
+                        rowsHtml += '<tr class="voucher-row' + (isFirstRow ? ' voucher-first-row' : '') + '" data-voucher-id="' + esc(ob.voucherId ?? ob.id ?? '') + '">' +
+                            '<td class="text-center"><div class="form-check"><input class="form-check-input row-check" type="checkbox" value="'+ esc(ob.id) +'"></div></td>' +
+                            '<td class="text-center">' + (isFirstRow ? esc(voucherNumber) : '') + '</td>' +
+                            '<td>' + esc(ob.account ?? '') + '</td>' +
+                            '<td class="text-end">' + esc((parseFloat(ob.debit ?? 0)).toFixed(2)) + '</td>' +
+                            '<td class="text-end">' + esc((parseFloat(ob.credit ?? 0)).toFixed(2)) + '</td>' +
+                            '<td class="text-center">' + esc(currencyLabel(ob.currency)) + '</td>' +
+                            '<td class="text-center">' + esc(ob.date ?? ob.voucherDate ?? '') + '</td>' +
+                            '<td class="text-center"><div class="dropdown"><button class="btn btn-sm btn-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">المزيد</button><ul class="dropdown-menu"><li><a class="dropdown-item view-voucher" href="#" data-voucher-id="' + esc(ob.voucherId ?? ob.id ?? '') + '"><i class="ti ti-eye"></i> مشاهدة</a></li><li><a class="dropdown-item edit-voucher" href="#" data-voucher-id="' + esc(ob.voucherId ?? ob.id ?? '') + '"><i class="ti ti-pencil"></i> تعديل</a></li><li><a class="dropdown-item print-voucher" href="#" data-voucher-id="' + esc(ob.voucherId ?? ob.id ?? '') + '"><i class="fa fa-print"></i> طباعة</a></li><li><a class="dropdown-item delete-voucher" href="#" data-voucher-id="' + esc(ob.voucherId ?? ob.id ?? '') + '" data-entry-id="' + esc(ob.id ?? '') + '"><i class="ti ti-trash"></i> حذف</a></li></ul></div></td>' +
+                        '</tr>';
+                    });
+                } else {
+                    rowsHtml = '<tr><td colspan="7" class="text-center text-muted">لا توجد بيانات</td></tr>';
+                }
+                
+                $('#fixed-header-data tbody').html(rowsHtml);
+                
+                // Reinitialize Bootstrap dropdowns
+                var dropdownToggles = document.querySelectorAll('#fixed-header-data .dropdown .dropdown-toggle');
+                dropdownToggles.forEach(function(toggle) {
+                    if (bootstrap.Dropdown.getInstance(toggle)) {
+                        bootstrap.Dropdown.getInstance(toggle).dispose();
+                    }
+                    new bootstrap.Dropdown(toggle);
+                });
+            }).fail(function(xhr, error, thrown) {
+                console.error('فشل تحميل البيانات:', error, xhr);
+                var errorMsg = 'فشل تحميل البيانات';
+                if (xhr.responseJSON && xhr.responseJSON.message) {
+                    errorMsg += ': ' + xhr.responseJSON.message;
+                }
+                $('#fixed-header-data tbody').html('<tr><td colspan="7" class="text-center text-danger py-3">' + errorMsg + '</td></tr>');
+            });
+        }
+        
+        // دالة لتحميل البيانات (للتوافق مع الكود الموجود)
+        function loadOpeningBalances() {
+            loadOpeningBalancesTable(window.lastFilters);
+        }
+        
+        // تهيئة الجدول عند تحميل الصفحة
+        loadOpeningBalancesTable();
+        
+        // تمت إزالة أحداث الترقيم نهائياً
+
+        
+        // ===========================
+        // إضافة/حذف صف وحساب الإجماليات
+        // ===========================
+        function recalcAddTotals() {
+            let totalDebit = 0, totalCredit = 0;
+            const byCur = {};
+            $('#voucherTable tbody tr').each(function () {
+                const d = parseFloat($(this).find('.debit-field').val()) || 0;
+                const c = parseFloat($(this).find('.credit-field').val()) || 0;
+                const cur = ($(this).find('select.currency-select').val() || '—').toString().trim().toUpperCase();
+                totalDebit += d;
+                totalCredit += c;
+                byCur[cur] ??= { d: 0, c: 0 };
+                byCur[cur].d += d;
+                byCur[cur].c += c;
+            });
+            const diff = (totalDebit - totalCredit);
+            $('#total-debit').text(totalDebit.toFixed(2));
+            $('#total-credit').text(totalCredit.toFixed(2));
+            $('#total-difference').text(diff.toFixed(2)).toggleClass('text-danger', Math.abs(diff) > 0.0001).toggleClass('text-success', Math.abs(diff) <= 0.0001);
+            const ok = Math.abs(diff) <= 0.0001;
+            $('#ob-auto-balance-hint').toggle(!ok);
+            const lines = Object.keys(byCur).map(function(cur){
+                const x = byCur[cur];
+                const df = (x.d - x.c);
+                const ok = Math.abs(df) <= 0.0001;
+                return '<div>العملة <b>' + currencyLabel(cur) + '</b> : مدين ' + x.d.toFixed(2) + ' / دائن ' + x.c.toFixed(2) + ' / الفرق <span class="' + (ok ? 'text-success' : 'text-danger') + '">' + df.toFixed(2) + '</span></div>';
+            });
+            $('#currency-summary').html(lines.join(''));
+        }
+        
+        function paintRowState($row) {
+            const accdd = $row.data('accdd');
+            const accountId = accdd ? accdd.getValue() : null;
+            const currency = ($row.find('select.currency-select').val() || '').toString().trim() || null;
+            const d = parseFloat($row.find('.debit-field').val()) || 0;
+            const c = parseFloat($row.find('.credit-field').val()) || 0;
+            const bad = (!accountId || !currency || (d <= 0 && c <= 0) || (d > 0 && c > 0));
+            $row.toggleClass('table-danger', bad);
+        }
+        
+        function makeRowHtml() {
+            return `
                 <tr>
                     <td>
-                        <div class="searchable-field position-relative">
-                            <input type="text" class="form-control form-control-sm account-search" placeholder="اختر الحساب" readonly>
-                            <div class="account-picker-dropdown" style="display: none; position: absolute; z-index: 200000; background: white; border: 1px solid #ddd; border-radius: 6px; box-shadow: 0 4px 12px rgba(0,0,0,.15); width: 100%; max-height: 250px; overflow: auto;">
-                                <input type="text" class="form-control account-search-input" placeholder="ابحث عن حساب..." style="border: none; border-bottom: 1px solid #ddd; padding: 8px 10px; outline: none;">
-                                <div class="account-list" style="list-style: none; margin: 0; padding: 0;"></div>
-                            </div>
-                        </div>
+                        <div class="accdd-container"></div>
                     </td>
                     <td>
-                        <select class="form-control form-control-sm">
-                            <option value="YER">ريال يمني (YER)</option>
-                            <option value="SAR">ريال سعودي (SAR)</option>
-                            <option value="USD">دولار أمريكي (USD)</option>
-                            <option value="NYR">ريال يمني جديد (NYR)</option>
-                        </select>
+                        <select class="form-select form-select-sm currency-select selectpicker" disabled title="اختر العملة"></select>
                     </td>
                     <td><input type="number" class="form-control form-control-sm debit-field" placeholder="0.00" step="0.01" min="0"></td>
                     <td><input type="number" class="form-control form-control-sm credit-field" placeholder="0.00" step="0.01" min="0"></td>
                     <td><button type="button" class="btn btn-danger btn-sm remove-row"><i class="ti ti-trash"></i></button></td>
-                </tr>
-            `;
-            $(tbodySelector).append(newRow);
-        }
-
-        function removeVoucherRow($button) {
-            const $tableBody = $button.closest('tbody');
-            if ($tableBody.find('tr').length > 1) {
-                $button.closest('tr').remove();
-                calculateTotals($button.closest('form'));
-            } else {
-                alert('يجب أن يبقى صف واحد على الأقل');
-            }
-        }
-
-        function calculateTotals($form) {
-            const totals = calculateFormTotals($form);
-            const formId = $form.attr('id');
-            
-            if (formId === 'voucherForm') {
-                $('#total-debit').text(totals.debit.toFixed(2));
-                $('#total-credit').text(totals.credit.toFixed(2));
-                $('#total-difference').text(totals.difference.toFixed(2));
-                updateDifferenceColor('#total-difference', totals.difference);
-            } else if (formId === 'editVoucherForm') {
-                $('#edit-total-debit').text(totals.debit.toFixed(2));
-                $('#edit-total-credit').text(totals.credit.toFixed(2));
-                $('#edit-total-difference').text(totals.difference.toFixed(2));
-                updateDifferenceColor('#edit-total-difference', totals.difference);
-            }
-        }
-
-        function calculateFormTotals($form) {
-            let debit = 0, credit = 0;
-            $form.find('.debit-field').each(function() {
-                debit += parseFloat($(this).val()) || 0;
-            });
-            $form.find('.credit-field').each(function() {
-                credit += parseFloat($(this).val()) || 0;
-            });
-            const difference = Math.abs(debit - credit);
-            return { debit, credit, difference };
-        }
-
-        function updateDifferenceColor(selector, difference) {
-            const $element = $(selector);
-            if (difference > 0.01) {
-                $element.addClass('text-danger').removeClass('text-success');
-            } else {
-                $element.addClass('text-success').removeClass('text-danger');
-            }
-        }
-
-        function resetVoucherForm($form) {
-            $form[0].reset();
-            
-            // إعادة تعيين الإجماليات
-            const formId = $form.attr('id');
-            if (formId === 'voucherForm') {
-                $('#total-debit').text('0.00');
-                $('#total-credit').text('0.00');
-                $('#total-difference').text('0.00').removeClass('text-danger text-success');
-            } else if (formId === 'editVoucherForm') {
-                $('#edit-total-debit').text('0.00');
-                $('#edit-total-credit').text('0.00');
-                $('#edit-total-difference').text('0.00').removeClass('text-danger text-success');
-            }
-            
-            // إزالة علامات الخطأ
-            $form.find('.is-invalid').removeClass('is-invalid');
-        }
-
-        function updateSelectAllCheckbox() {
-            const $checkboxes = $('.employee-checkbox');
-            const $selectAll = $('#selectAll');
-            $selectAll.prop('checked', $checkboxes.length === $checkboxes.filter(':checked').length);
-        }
-
-        function initializeSearchPickers() {
-            // تهيئة القوائم المنسدلة للبحث في قسم الفلترة
-            initSearchPicker('#filter-all-accounts', [
-                'الصندوق الرئيسي', 
-                'البنك الأهلي', 
-                'حساب المبيعات', 
-                'حساب المصروفات', 
-                'العملاء', 
-                'الموردين'
-            ]);
-            
-            initSearchPicker('#filter-page-size', ['10', '20', '30', '50', '100']);
-            initSearchPicker('#filter-year', ['2020', '2021', '2022', '2023', '2024', '2025']);
-        }
-
-        function setupFilterHandlers() {
-            // تبديل الفلترة
-            $('#toggleFilters').on('click', function() {
-                const $filterSection = $('#filterSection');
-                const $icon = $(this).find('i');
-                const $text = $('#toggleFiltersText');
-                
-                if ($filterSection.is(':visible')) {
-                    $filterSection.slideUp(300);
-                    $icon.removeClass('ti-filter-off').addClass('ti-filter');
-                    $text.text('إظهار الفلترة');
-                } else {
-                    $filterSection.slideDown(300);
-                    $icon.removeClass('ti-filter').addClass('ti-filter-off');
-                    $text.text('إخفاء الفلترة');
-                }
-            });
-            
-            // إعادة تعيين الفلتر
-            $('#resetFilters').on('click', function() {
-                $('#filter-all-accounts').val('');
-                $('#filter-page-size').val('30');
-                $('#filter-year').val('2025');
-            });
-            
-            // البحث
-            $('#searchButton').on('click', function() {
-                performSearch();
-            });
-            
-            // تصدير Excel
-            $('#exportExcelButton').on('click', function() {
-                exportToExcel();
-            });
-            
-            // طباعة
-            $('#printButton').on('click', function() {
-                printTable();
-            });
-            
-            // تحديد الحقول
-            $('#selectColumnsButton').on('click', function() {
-                alert('فتح نافذة تحديد الحقول');
-                // في التطبيق الحقيقي، هنا يتم فتح نافذة تحديد الحقول
-            });
-        }
-
-        function performSearch() {
-            const filters = {
-                description: $('#filter-description').val(),
-                account: $('#filter-all-accounts').val(),
-                dateFrom: $('#filter-date-from').val(),
-                dateTo: $('#filter-date-to').val(),
-                pageSize: $('#filter-page-size').val(),
-                year: $('#filter-year').val()
-            };
-            
-            console.log('Search filters:', filters);
-            // في التطبيق الحقيقي، هنا يتم إرسال الفلاتر للخادم
-        }
-
-        function exportToExcel() {
-            console.log('Exporting to Excel');
-            // في التطبيق الحقيقي، هنا يتم تنفيذ تصدير Excel
-        }
-
-        function printTable() {
-            console.log('Printing table');
-            // في التطبيق الحقيقي، هنا يتم تنفيذ الطباعة
-        }
-
-        function setupTopButtonsHandlers() {
-            // معالجة زر التعديل العلوي
-            $('#topEditButton').on('click', function(e) {
-                e.preventDefault();
-                const checkedBoxes = $('.employee-checkbox:checked');
-                if (checkedBoxes.length === 0) {
-                    alert('الرجاء تحديد سجل واحد على الأقل للتعديل');
-                    return;
-                }
-                if (checkedBoxes.length > 1) {
-                    alert('الرجاء تحديد سجل واحد فقط للتعديل');
-                    return;
-                }
-                
-                // الحصول على بيانات السجل المحدد
-                const $row = checkedBoxes.closest('tr');
-                const voucherNumber = $row.find('td:nth-child(2)').text();
-                const accountName = $row.find('td:nth-child(3)').text();
-                const debit = $row.find('td:nth-child(4)').text();
-                const credit = $row.find('td:nth-child(5)').text();
-                const currency = $row.find('td:nth-child(6)').text();
-                
-                // ملء نموذج التعديل
-                const $editRow = $('#editVoucherTable tbody tr');
-                $editRow.find('.account-search').val(accountName);
-                $editRow.find('select').val(getCurrencyValue(currency));
-                $editRow.find('.debit-field').val(debit);
-                $editRow.find('.credit-field').val(credit);
-                
-                // تحديث الإجماليات
-                calculateTotals($('#editVoucherForm'));
-                
-                // إظهار نافذة التعديل
-                $('#editVoucherModal').modal('show');
-            });
-            
-            // معالجة زر المشاهدة العلوي
-            $('#topViewButton').on('click', function(e) {
-                e.preventDefault();
-                const checkedBoxes = $('.employee-checkbox:checked');
-                if (checkedBoxes.length === 0) {
-                    alert('الرجاء تحديد سجل واحد على الأقل للمشاهدة');
-                    return;
-                }
-                if (checkedBoxes.length > 1) {
-                    alert('الرجاء تحديد سجل واحد فقط للمشاهدة');
-                    return;
-                }
-                
-                // الحصول على بيانات السجل المحدد
-                const $row = checkedBoxes.closest('tr');
-                const voucherNumber = $row.find('td:nth-child(2)').text();
-                const accountName = $row.find('td:nth-child(3)').text();
-                const debit = $row.find('td:nth-child(4)').text();
-                const credit = $row.find('td:nth-child(5)').text();
-                const currency = $row.find('td:nth-child(6)').text();
-                
-                // ملء نموذج المشاهدة
-                const $viewTableBody = $('#viewVoucherTable tbody');
-                $viewTableBody.empty();
-                
-                const viewRow = `
-                    <tr>
-                        <td>${accountName}</td>
-                        <td>${currency}</td>
-                        <td>${debit}</td>
-                        <td>${credit}</td>
-                        <td></td>
-                    </tr>
-                `;
-                $viewTableBody.append(viewRow);
-                
-                // تحديث الإجماليات
-                $('#view-total-debit').text(debit);
-                $('#view-total-credit').text(credit);
-                const difference = Math.abs(parseFloat(debit || 0) - parseFloat(credit || 0));
-                $('#view-total-difference').text(difference.toFixed(2));
-                updateDifferenceColor('#view-total-difference', difference);
-                
-                // إظهار نافذة المشاهدة
-                $('#viewVoucherModal').modal('show');
-            });
-        }
-
-        function setupTableDropdownHandlers() {
-            // معالجة إجراءات القائمة المنسدلة للمزيد
-            $(document).on('click', '[data-action="edit"]', function(e) {
-                e.preventDefault();
-                
-                // الحصول على بيانات السجل
-                const $row = $(this).closest('tr');
-                const voucherNumber = $row.find('td:nth-child(2)').text();
-                const accountName = $row.find('td:nth-child(3)').text();
-                const debit = $row.find('td:nth-child(4)').text();
-                const credit = $row.find('td:nth-child(5)').text();
-                const currency = $row.find('td:nth-child(6)').text();
-                
-                // ملء نموذج التعديل
-                const $editRow = $('#editVoucherTable tbody tr');
-                $editRow.find('.account-search').val(accountName);
-                $editRow.find('select').val(getCurrencyValue(currency));
-                $editRow.find('.debit-field').val(debit);
-                $editRow.find('.credit-field').val(credit);
-                
-                // تحديث الإجماليات
-                calculateTotals($('#editVoucherForm'));
-                
-                // إظهار نافذة التعديل
-                $('#editVoucherModal').modal('show');
-            });
-            
-            $(document).on('click', '[data-action="view"]', function(e) {
-                e.preventDefault();
-                
-                // الحصول على بيانات السجل
-                const $row = $(this).closest('tr');
-                const voucherNumber = $row.find('td:nth-child(2)').text();
-                const accountName = $row.find('td:nth-child(3)').text();
-                const debit = $row.find('td:nth-child(4)').text();
-                const credit = $row.find('td:nth-child(5)').text();
-                const currency = $row.find('td:nth-child(6)').text();
-                
-                // ملء نموذج المشاهدة
-                const $viewTableBody = $('#viewVoucherTable tbody');
-                $viewTableBody.empty();
-                
-                const viewRow = `
-                    <tr>
-                        <td>${accountName}</td>
-                        <td>${currency}</td>
-                        <td>${debit}</td>
-                        <td>${credit}</td>
-                        <td></td>
-                    </tr>
-                `;
-                $viewTableBody.append(viewRow);
-                
-                // تحديث الإجماليات
-                $('#view-total-debit').text(debit);
-                $('#view-total-credit').text(credit);
-                const difference = Math.abs(parseFloat(debit || 0) - parseFloat(credit || 0));
-                $('#view-total-difference').text(difference.toFixed(2));
-                updateDifferenceColor('#view-total-difference', difference);
-                
-                // إظهار نافذة المشاهدة
-                $('#viewVoucherModal').modal('show');
-            });
+                </tr>`;
         }
         
-        // دالة مساعدة لتحويل اسم العملة إلى قيمة
-        function getCurrencyValue(currencyName) {
-            const currencyMap = {
-                'ريال يمني (YER)': 'YER',
-                'ريال سعودي (SAR)': 'SAR',
-                'دولار أمريكي (USD)': 'USD',
-                'ريال يمني جديد (NYR)': 'NYR',
-                'YER': 'YER',
-                'SAR': 'SAR',
-                'USD': 'USD',
-                'NYR': 'NYR'
-            };
-            return currencyMap[currencyName] || 'YER';
+        $('#addRowBtn').on('click', function () {
+            const $row = $(makeRowHtml());
+            $('#voucherTable tbody').append($row);
+            initSelectPickers($row);
+            initRowAccountDropdown($row);
+            recalcAddTotals();
+            paintRowState($row);
+        });
+        
+        $(document).on('click', '#voucherTable .remove-row', function () {
+            $(this).closest('tr').remove();
+            recalcAddTotals();
+        });
+        
+        $(document).on('input', '#voucherTable .debit-field', function () {
+            const $row = $(this).closest('tr');
+            const d = parseFloat($(this).val()) || 0;
+            if (d > 0) $row.find('.credit-field').val('');
+            recalcAddTotals();
+            paintRowState($row);
+        });
+        $(document).on('input', '#voucherTable .credit-field', function () {
+            const $row = $(this).closest('tr');
+            const c = parseFloat($(this).val()) || 0;
+            if (c > 0) $row.find('.debit-field').val('');
+            recalcAddTotals();
+            paintRowState($row);
+        });
+        $(document).on('input change', '#voucherTable input, #voucherTable select', function () {
+            const $row = $(this).closest('tr');
+            paintRowState($row);
+        });
+        // تفعيل المبالغ بعد اختيار العملة
+        $(document).on('changed.bs.select change', '#voucherTable select.currency-select', function () {
+            const $row = $(this).closest('tr');
+            const cur = $(this).val();
+            setAmountsEnabled($row, !!cur);
+            recalcAddTotals();
+            paintRowState($row);
+        });
+        $(document).on('focus click', '#ob-date', function () {
+            $(this).datepicker('show');
+        });
+        
+        // ===========================
+        // مُلتقط الحسابات القابل للبحث
+        // ===========================
+        async function loadAccounts(term, $list) {
+            try {
+                const resp = await $.getJSON('/AccountTree/GetAccounts', { name: term || '' });
+                $list.empty();
+                if (resp && resp.success && Array.isArray(resp.data)) {
+                    resp.data.forEach(function (a) {
+                        const text = (a.accountNumber ? a.accountNumber + ' / ' : '') + (a.name || '');
+                        $list.append(`<div class="account-item px-2 py-1" data-id="${a.id}" style="cursor:pointer">${text}</div>`);
+                    });
+                } else {
+                    $list.append('<div class="px-2 py-1 text-muted">لا توجد نتائج</div>');
+                }
+            } catch {
+                $list.empty().append('<div class="px-2 py-1 text-danger">فشل تحميل الحسابات</div>');
+            }
         }
+        
+        // تمت إزالة مُلتقط الحسابات القديم واستبداله بمكوّن القائمة الموحدة عبر account-dropdown.js
+        
+        // ===========================
+        // حفظ سند الأرصدة الافتتاحية
+        // ===========================
+        function validateOpeningBalanceRows() {
+            const errors = [];
+            const seenAccounts = new Set();
 
-        function initializeSearchPickers() {
-            // تهيئة القوائم المنسدلة للبحث في قسم الفلترة
-            initSearchPicker('#filter-all-accounts', ['الصندوق الرئيسي', 'البنك الأهلي', 'المبيعات', 'المصروفات', 'العملاء', 'الموردين']);
-            initSearchPicker('#filter-page-size', ['10', '20', '30', '50', '100']);
-            initSearchPicker('#filter-year', ['2020', '2021', '2022', '2023', '2024', '2025']);
-        }
+            $('#voucherTable tbody tr').each(function (idx) {
+                const i = idx + 1;
+                const $row = $(this);
 
-        function initializeAccountPickers() {
-            // تهيئة نظام اختيار الحسابات
-            // معالجة النقر على حقل اختيار الحساب
-            $(document).on('click', '.account-search', function(e) {
-                e.stopPropagation();
-                
-                // إغلاق أي نوافذ منبثقة مفتوحة
-                $('.account-picker-dropdown').hide();
-                
-                const $this = $(this);
-                const $dropdown = $this.siblings('.account-picker-dropdown');
-                
-                // إظهار القائمة المنسدلة أسفل الحقل
-                const height = $this.outerHeight();
-                
-                $dropdown.show().css({
-                    top: height + 'px', // Position directly below the input field
-                    left: 0,
-                    right: 0, // Ensure it spans the full width of the container
-                    position: 'absolute',
-                    zIndex: 200000 // Use a very high z-index to appear above all other elements
-                });
-                
-                // ملء قائمة الحسابات
-                renderAccountDropdown(accounts, $dropdown, $this);
-                
-                // التركيز على حقل البحث
-                $dropdown.find('.account-search-input').focus();
-            });
-            
-            // إغلاق القائمة المنسدلة عند النقر في أي مكان آخر
-            $(document).on('click', function(e) {
-                if (!$(e.target).closest('.account-search').length && 
-                    !$(e.target).closest('.account-picker-dropdown').length) {
-                    $('.account-picker-dropdown').hide();
+                const accdd = $row.data('accdd');
+                const accountId = accdd ? accdd.getValue() : null;
+
+                const debit = parseFloat($row.find('.debit-field').val()) || 0;
+                const credit = parseFloat($row.find('.credit-field').val()) || 0;
+                const currency = ($row.find('select.currency-select').val() || '').toString().trim();
+
+                const isEmptyRow = (!accountId && debit === 0 && credit === 0);
+                if (isEmptyRow) return;
+
+                if (!accountId) errors.push(`السطر ${i} : اختر الحساب`);
+                if (!currency) errors.push(`السطر ${i} : اختر العملة`);
+                if (debit > 0 && credit > 0) errors.push(`السطر ${i} : لا يجوز إدخال مدين ودائن معاً`);
+                if (debit <= 0 && credit <= 0) errors.push(`السطر ${i} : أدخل مبلغ مدين أو دائن`);
+
+                if (accountId) {
+                    const key = `${accountId}`;
+                    if (seenAccounts.has(key)) errors.push(`السطر ${i} : الحساب مكرر`);
+                    seenAccounts.add(key);
                 }
             });
-            
-            // البحث في نافذة اختيار الحساب
-            $(document).on('input', '.account-search-input', function() {
-                const $input = $(this);
-                const $dropdown = $input.closest('.account-picker-dropdown');
-                const $field = $dropdown.siblings('.account-search');
-                
-                const query = $input.val().toLowerCase();
-                const filtered = accounts.filter(acc => acc.toLowerCase().includes(query));
-                renderAccountDropdown(filtered, $dropdown, $field);
-            });
-        }
 
-        // عرض قائمة الحسابات في القائمة المنسدلة
-        function renderAccountDropdown(accountList, $dropdown, $field) {
-            if (!$dropdown || !$field) return;
+            return errors;
+        }
+        $('#voucherForm').on('submit', function (e) {
+            e.preventDefault();
             
-            const $list = $dropdown.find('.account-list');
-            $list.empty();
+            const header = {
+                date: $('#ob-date').val(),
+                fiscal: $('#ob-fiscal').val(),
+                branch: $('#ob-branch').val(),
+                memo: $('#ob-memo').val()
+            };
+            if (!header.date) { Swal.fire({ icon: 'warning', title: 'تحذير', text: 'اختر تاريخ الافتتاحية' }); return; }
+            if (!header.fiscal) { Swal.fire({ icon: 'warning', title: 'تحذير', text: 'اختر الفترة المالية' }); return; }
             
-            if (accountList.length === 0) {
-                $list.append(`<div class="account-item" style="padding: 8px 10px; color: #8391a2;">لا توجد نتائج</div>`);
+            const errors = validateOpeningBalanceRows();
+            if (errors.length) { Swal.fire({ icon: 'warning', title: 'تحذير', text: errors.join('\n') }); return; }
+            
+            const entries = [];
+            $('#voucherTable tbody tr').each(function () {
+                const $row = $(this);
+                const accdd = $row.data('accdd');
+                const accountId = accdd ? accdd.getValue() : null;
+                const debit = parseFloat($row.find('.debit-field').val()) || 0;
+                const credit = parseFloat($row.find('.credit-field').val()) || 0;
+                const memo = $row.find('.row-memo').val() || null;
+                const currency = ($row.find('select.currency-select').val() || '').toString().trim();
+                entries.push({ accountId, currency, debit, credit, memo });
+            });
+            
+            const td = entries.reduce(function(s,x){ return s + (x.debit || 0); }, 0);
+            const tc = entries.reduce(function(s,x){ return s + (x.credit || 0); }, 0);
+            
+            $.ajax({
+                url: '/OpeningBalances/Create',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ header, entries }),
+                success: function (response) {
+                    if (response && response.success) {
+                        // إغلاق المودال أولاً
+                        $('#addVoucherModal').modal('hide');
+                        
+                        // إعادة تحميل البيانات مباشرة (بدون إعادة تحميل الصفحة)
+                        loadOpeningBalances();
+                        
+                        // إعادة تعيين النموذج
+                        $('#voucherForm')[0].reset();
+                        $('#voucherTable tbody').html(makeRowHtml());
+                        initSelectPickers($('#addVoucherModal'));
+                        initRowAccountDropdown($('#voucherTable tbody tr:first'));
+                        recalcAddTotals();
+                        paintRowState($('#voucherTable tbody tr:first'));
+                        
+                        // إظهار رسالة النجاح بعد تحميل البيانات
+                        setTimeout(function() {
+                            Swal.fire({ 
+                                icon: 'success', 
+                                title: 'نجح', 
+                                text: 'تم حفظ الأرصدة الافتتاحية بنجاح',
+                                timer: 2000,
+                                showConfirmButton: false
+                            });
+                        }, 300);
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'فشل', text: (response && response.message) || 'حدث خطأ أثناء الحفظ' });
+                    }
+                },
+                error: function (xhr, status, error) {
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل الاتصال بالخادم' });
+                }
+            });
+        });
+        
+        // Handle edit voucher form submission
+        $('#editVoucherForm').on('submit', function(e) {
+            e.preventDefault();
+            
+            var voucherId = $('#editVoucherNumber').val();
+            if (!voucherId) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'معرّف السند غير موجود' });
                 return;
             }
             
-            accountList.forEach(acc => {
-                const $item = $(`<div class="account-item" style="padding: 8px 10px; cursor: pointer;">${acc}</div>`);
-                $item.on('click', function() {
-                    $field.val(acc);
-                    $dropdown.hide();
-                });
-                $item.on('mouseenter', function() {
-                    $(this).addClass('active');
-                });
-                $item.on('mouseleave', function() {
-                    $(this).removeClass('active');
-                });
-                $list.append($item);
+            // نفس بنية CreateOpeningBalanceDto
+            const header = {
+                date: $('#editVoucherDate').val(),
+                fiscal: $('#editFiscal').val() || '',
+                branch: $('#editBranch').val() || '',
+                memo: $('#editMemo').val() || ''
+            };
+            
+            if (!header.date) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'اختر تاريخ السند' });
+                return;
+            }
+            
+            // جمع القيود من الجدول
+            const entries = [];
+            $('#editVoucherTable tbody tr').each(function () {
+                const $row = $(this);
+                const accdd = $row.data('accdd');
+                const accountId = accdd ? accdd.getValue() : null;
+                const debit = parseFloat($row.find('.debit-field').val()) || 0;
+                const credit = parseFloat($row.find('.credit-field').val()) || 0;
+                const memo = $row.find('.row-memo').val() || null;
+                const currency = ($row.find('select.currency-select').val() || '').toString().trim();
+                
+                if (accountId && (debit > 0 || credit > 0)) {
+                    entries.push({ accountId, currency, debit, credit, memo });
+                }
             });
-        }
-
-        function initSearchPicker(inputSelector, items) {
-            const $input = $(inputSelector);
-
-            $input.on('focus click', function () {
-                openPanel($input, items);
-            });
-
-            function openPanel($anchor, items) {
-                closeAnyPanel();
-
-                const $panel = $(`
-                    <div class="search-picker-panel">
-                        <input type="text" class="search-picker-search" placeholder="بحث...">
-                        <ul class="search-picker-list"></ul>
-                    </div>
-                `);
-
-                const $list = $panel.find('.search-picker-list');
-                function renderList(filter = '') {
-                    $list.empty();
-                    const q = filter.trim().toLowerCase();
-                    const filtered = !q ? items : items.filter(x => x.toLowerCase().includes(q));
-                    if (filtered.length === 0) {
-                        $list.append(`<li class="px-3 py-2 text-muted">لا نتائج</li>`);
-                        return;
+            
+            if (entries.length === 0) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'أضف قيود على الأقل' });
+                return;
+            }
+            
+            // Send data to server
+            $.ajax({
+                url: '/OpeningBalances/Edit',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ voucherId: parseInt(voucherId), header, entries }),
+                success: function(response) {
+                    if (response && response.success) {
+                        Swal.fire({ icon: 'success', title: 'نجح', text: 'تم تعديل بيانات السند!' });
+                        $('#editVoucherModal').modal('hide');
+                        // Refresh the table data without page reload
+                        loadOpeningBalances();
+                    } else {
+                        Swal.fire({ icon: 'error', title: 'فشل', text: 'حدث خطأ: ' + (response.message || 'فشل التعديل') });
                     }
-                    filtered.forEach(txt => {
-                        const li = $(`<li class="search-picker-item">${txt}</li>`);
-                        li.on('click', function () {
-                            $anchor.val(txt);
-                            closeAnyPanel();
-                        });
-                        $list.append(li);
+                },
+                error: function(xhr) {
+                    var errorMsg = 'فشل الاتصال بالخادم';
+                    if (xhr.responseJSON && xhr.responseJSON.message) {
+                        errorMsg = xhr.responseJSON.message;
+                    }
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: errorMsg });
+                }
+            });
+        });
+        
+        // Delete voucher functionality
+        $(document).on('click', '.delete-voucher', function(e) {
+            e.preventDefault();
+            var entryId = $(this).data('entry-id'); // VoucherEntry.Id (المستخدم في Delete endpoint)
+            var voucherId = $(this).data('voucher-id'); // Voucher.Id (للعرض فقط)
+            
+            if (!entryId) {
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'لم يتم العثور على معرف السجل' });
+                return;
+            }
+            
+            Swal.fire({
+                icon: 'question',
+                title: 'تأكيد الحذف',
+                text: 'هل أنت متأكد من حذف هذا السند؟',
+                showCancelButton: true,
+                confirmButtonText: 'نعم، حذف',
+                cancelButtonText: 'إلغاء'
+            }).then(function(result){
+                if (result.isConfirmed) {
+                    $.ajax({
+                        url: '/OpeningBalances/Delete/' + entryId,
+                        type: 'POST',
+                        success: function(response) {
+                            if (response.success) {
+                                Swal.fire({ icon: 'success', title: 'نجح', text: 'تم حذف السند!' });
+                                // Refresh the table data without page reload
+                                loadOpeningBalances();
+                            } else {
+                                Swal.fire({ icon: 'error', title: 'فشل', text: 'حدث خطأ: ' + (response.message || 'فشل الحذف') });
+                            }
+                        },
+                        error: function(xhr) {
+                            var errorMsg = 'فشل الاتصال بالخادم';
+                            if (xhr.responseJSON && xhr.responseJSON.message) {
+                                errorMsg = xhr.responseJSON.message;
+                            }
+                            Swal.fire({ icon: 'error', title: 'خطأ', text: errorMsg });
+                        }
                     });
                 }
-                renderList();
-
-                // تحديد مكان ظهور البانل أسفل الحقل
-                const rect = $anchor[0].getBoundingClientRect();
-                const top = window.scrollY + rect.top + $anchor.outerHeight();
-                const left = window.scrollX + rect.left;
-                $panel.css({
-                    top: top + "px",
-                    left: left + "px",
-                    width: rect.width + "px"
-                });
-
-                $('body').append($panel);
-
-                // البحث الحي
-                const $search = $panel.find('.search-picker-search');
-                $search.on('input', function () {
-                    renderList(this.value);
-                });
-
-                // إغلاق عند الضغط خارج
-                setTimeout(() => {
-                    $(document).on('mousedown.searchpicker', function (ev) {
-                        if ($(ev.target).closest('.search-picker-panel').length) return;
-                        if ($(ev.target).is($anchor)) return;
-                        closeAnyPanel();
-                    });
-                }, 0);
-            }
-
-            function closeAnyPanel() {
-                $('.search-picker-panel').remove();
-                $(document).off('mousedown.searchpicker');
-            }
-        }
-
-        // إعداد نظام اختيار حقول الطباعة المباشر
-        function setupPrintColumnsSelector() {
-            const $btnSelectAllColumns = $('#btn-select-all-columns');
-            
-            // تعريف حقول الجدول مع حالة الاختيار
-            const tableColumns = [
-                { id: 'id', name: 'الرقم', selected: true },
-                { id: 'account', name: 'الحساب', selected: true },
-                { id: 'debit', name: 'مدين', selected: true },
-                { id: 'credit', name: 'دائن', selected: true },
-                { id: 'currency', name: 'العملة', selected: true }
-            ];
-
-            // زر اختيار جميع الحقول
-            if ($btnSelectAllColumns.length) {
-                $btnSelectAllColumns.on('click', function() {
-                    // تحديد جميع الحقول
-                    tableColumns.forEach(column => {
-                        column.selected = true;
-                    });
-                    
-                    // تحديث العلامات على أعمدة الجدول
-                    updateTableColumnSelection();
-                    
-                    // عرض رسالة تأكيد
-                    alert('تم تحديد جميع أعمدة الجدول');
-                });
-            }
-
-            // تحديث علامات الاختيار على أعمدة الجدول
-            function updateTableColumnSelection() {
-                // الحصول على جميع أعمدة الجدول
-                $('#myTable thead th').each(function() {
-                    const $th = $(this);
-                    const columnText = $th.text().trim();
-                    
-                    // تجاهل العمود الأول (تحديد الكل) والعمود الأخير (المزيد)
-                    if (columnText === '' || columnText === 'المزيد') return;
-                    
-                    // البحث عن الحقل المطابق
-                    const columnObj = tableColumns.find(col => col.name === columnText);
-                    
-                    if (columnObj) {
-                        // إزالة أي علامة موجودة سابقًا
-                        $th.find('.selected-column-mark').remove();
-                        
-                        // إضافة علامة إذا كانت موجودة مختارة
-                        if (columnObj.selected) {
-                            // Ensure we're using the correct icon class that exists in the project
-                            $th.append(' <span class="selected-column-mark text-success"><i class="ti ti-check-circle"></i></span>');
-                        }
-                    }
-                });
-            }
-
-            // إضافة حدث النقر على أعمدة الجدول للمباشر
-            $('#myTable thead th').each(function() {
-                const $th = $(this);
-                const columnText = $th.text().trim();
-                
-                // تجاهل العمود الأول (تحديد الكل) والعمود الأخير (المزيد)
-                if (columnText === '' || columnText === 'المزيد') return;
-                
-                // تحويل العمود إلى قابل للنقر
-                $th.css('cursor', 'pointer');
-                $th.attr('title', 'انقر للاختيار/الغاء الاختيار');
-                
-                // إضافة حدث النقر
-                $th.on('click', function() {
-                    // البحث عن الحقل المطابق
-                    const columnObj = tableColumns.find(col => col.name === columnText);
-                    
-                    if (columnObj) {
-                        // تبديل حالة الاختيار
-                        columnObj.selected = !columnObj.selected;
-                        
-                        // تحديث العلامات
-                        updateTableColumnSelection();
-                    }
-                });
             });
-
-            // تهيئة العلامات الأولية
-            updateTableColumnSelection();
-
-            // حفظ الاختيارات في متغير مخفي لحساب الطباعة
-            function getSelectedColumns() {
-                return tableColumns.filter(col => col.selected).map(col => col.id);
-            }
-
-            // عند الضغط على زر الطباعة، يمكنك الحصول على الأعمدة المختارة
-            // هذه الدالة يمكن استخدامها عند تنفيذ عملية الطباعة
-            window.getSelectedPrintColumns = getSelectedColumns;
-        }
+        });
         
-        // تهيئة أحداث القوائم المنسدلة
-        function setupDropdownEvents() {
-            // معالجة عرض/إخفاء القوائم المنسدلة
-            $(document).on('click', '.dropdown-toggle', function(e) {
-                e.stopPropagation();
-                const $dropdown = $(this).next('.dropdown-menu');
-                $('.dropdown-menu').not($dropdown).hide();
-                $dropdown.toggle();
-            });
+        // Handle edit voucher links from dropdown menu
+        $(document).on('click', '.edit-voucher', function(e) {
+            e.preventDefault();
             
-            // إغلاق القوائم المنسدلة عند النقر في أي مكان آخر
-            $(document).on('click', function() {
-                $('.dropdown-menu').hide();
+            // Get voucherId from data attribute
+            var voucherId = $(this).data('voucher-id');
+            if (!voucherId) {
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'لم يتم العثور على معرف السند' });
+                return;
+            }
+            
+            // جلب بيانات السند من السيرفر
+            $.getJSON('/OpeningBalances/GetVoucher?voucherId=' + voucherId, async function(resp) {
+                if (!resp || !resp.success || !resp.data) {
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: resp.message || 'لم يتم العثور على بيانات السند' });
+                    return;
+                }
+                
+                var voucher = resp.data.voucher;
+                var entries = resp.data.entries || [];
+                
+                // تحويل التاريخ من dd/MM/yyyy إلى yyyy-MM-dd
+                var formattedDate = '';
+                if (voucher.voucherDate) {
+                    var dateParts = voucher.voucherDate.split('/');
+                    if (dateParts.length === 3) {
+                        formattedDate = dateParts[2] + '-' + dateParts[1].padStart(2, '0') + '-' + dateParts[0].padStart(2, '0');
+                    }
+                }
+                
+                // تعبئة بيانات نموذج التعديل
+                $('#editVoucherNumber').val(voucher.id);
+                $('#editVoucherDate').val(formattedDate);
+                if ($('#editMemo')) {
+                    $('#editMemo').val(voucher.statement || '');
+                }
+                
+                // ملء الجدول بالقيود
+                $('#editVoucherTable tbody').empty();
+                for (const entry of entries) {
+                    var $row = $(makeRowHtml());
+                    var accdd = await initRowAccountDropdown($row);
+                    if (accdd && entry.accountId) {
+                        accdd.setValue(entry.accountId);
+                    }
+                    $row.find('.debit-field').val(entry.debit || 0);
+                    $row.find('.credit-field').val(entry.credit || 0);
+                    $row.find('.row-memo').val(entry.memo || '');
+                    $row.find('select.currency-select').val(entry.currency || '');
+                    $('#editVoucherTable tbody').append($row);
+                }
+                
+                // تهيئة selectpickers
+                initSelectPickers($('#editVoucherModal'));
+                recalcAddTotals();
+                
+                // عرض نافذة التعديل
+                $('#editVoucherModal').modal('show');
+            }).fail(function() {
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل تحميل بيانات السند' });
             });
-        }
+        });
+        
+        // زر التعديل في شريط الأيقونات (الزر الأصفر)
+        $(document).on('click', '.icon-toolbar .btn-warning', function () {
+            // اجلب كل checkboxes المحددة
+            let selected = $('#fixed-header-data tbody input[type="checkbox"]:checked');
+
+            if (selected.length === 0) {
+            Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء اختيار سند أولاً' });
+                return;
+            }
+
+            if (selected.length > 1) {
+            Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء اختيار سند واحد فقط' });
+                return;
+            }
+
+            // اجلب الصف المختار
+            let row = selected.closest('tr');
+
+            // قراءة voucherId من data attribute (الطريقة الصحيحة والثابتة)
+            let voucherId = row.data('voucher-id');
+            if (!voucherId) {
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'لم يتم العثور على معرف السند' });
+                return;
+            }
+            
+            // جلب بيانات السند من السيرفر
+            $.getJSON('/OpeningBalances/GetVoucher?voucherId=' + voucherId, async function(resp) {
+                if (!resp || !resp.success || !resp.data) {
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: resp.message || 'لم يتم العثور على بيانات السند' });
+                    return;
+                }
+                
+                var voucher = resp.data.voucher;
+                var entries = resp.data.entries || [];
+                
+                // تحويل التاريخ من dd/MM/yyyy إلى yyyy-MM-dd
+                var formattedDate = '';
+                if (voucher.voucherDate) {
+                    var dateParts = voucher.voucherDate.split('/');
+                    if (dateParts.length === 3) {
+                        formattedDate = dateParts[2] + '-' + dateParts[1].padStart(2, '0') + '-' + dateParts[0].padStart(2, '0');
+                    }
+                }
+                
+                // تعبئة بيانات نموذج التعديل
+                $('#editVoucherNumber').val(voucher.id);
+                $('#editVoucherDate').val(formattedDate);
+                if ($('#editMemo')) {
+                    $('#editMemo').val(voucher.statement || '');
+                }
+                
+                // ملء الجدول بالقيود
+                $('#editVoucherTable tbody').empty();
+                for (const entry of entries) {
+                    var $row = $(makeRowHtml());
+                    var accdd = await initRowAccountDropdown($row);
+                    if (accdd && entry.accountId) {
+                        accdd.setValue(entry.accountId);
+                    }
+                    $row.find('.debit-field').val(entry.debit || 0);
+                    $row.find('.credit-field').val(entry.credit || 0);
+                    $row.find('.row-memo').val(entry.memo || '');
+                    $row.find('select.currency-select').val(entry.currency || '');
+                    $('#editVoucherTable tbody').append($row);
+                }
+                
+                // تهيئة selectpickers
+                initSelectPickers($('#editVoucherModal'));
+                recalcAddTotals();
+                
+                // عرض نافذة التعديل
+                $('#editVoucherModal').modal('show');
+            }).fail(function() {
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل تحميل بيانات السند' });
+            });
+        });
+        
+        // Handle view voucher links from dropdown menu
+        $(document).on('click', '.view-voucher', function(e) {
+            e.preventDefault();
+            
+            // Get the row data
+            var row = $(this).closest('tr');
+            // قراءة voucherId من data attribute (الطريقة الصحيحة والثابتة)
+            var voucherId = row.data('voucher-id') || $(this).data('voucher-id');
+            if (!voucherId) {
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'لم يتم العثور على معرف السند' });
+                return;
+            }
+            
+            // جلب بيانات السند من السيرفر
+            $.getJSON('/OpeningBalances/GetVoucher?voucherId=' + voucherId, function(resp) {
+                if (!resp || !resp.success || !resp.data) {
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: resp.message || 'لم يتم العثور على بيانات السند' });
+                    return;
+                }
+                
+                var voucher = resp.data.voucher;
+                var entries = resp.data.entries || [];
+                
+                // Fill view modal with data
+                var $viewTableBody = $('#viewVoucherTable tbody');
+                $viewTableBody.empty();
+                
+                var totalDebit = 0;
+                var totalCredit = 0;
+                
+                entries.forEach(function(entry) {
+                    var debit = parseFloat(entry.debit || 0);
+                    var credit = parseFloat(entry.credit || 0);
+                    totalDebit += debit;
+                    totalCredit += credit;
+                    
+                    var viewRow = `
+                        <tr>
+                            <td>${entry.account || ''}</td>
+                            <td>${currencyLabel(entry.currency) || '—'}</td>
+                            <td>${debit.toFixed(2)}</td>
+                            <td>${credit.toFixed(2)}</td>
+                            <td>${entry.memo || ''}</td>
+                        </tr>
+                    `;
+                    $viewTableBody.append(viewRow);
+                });
+                
+                // Update totals
+                $('#view-total-debit').text(totalDebit.toFixed(2));
+                $('#view-total-credit').text(totalCredit.toFixed(2));
+                $('#view-total-difference').text((totalDebit - totalCredit).toFixed(2));
+                
+                // Show view modal
+                $('#viewVoucherModal').modal('show');
+            }).fail(function() {
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل تحميل بيانات السند' });
+            });
+        });
+        
+        // Handle print voucher from dropdown menu
+        
+        
+        // Handle edit from view button
+        $('#editFromViewBtn').on('click', function() {
+            // Close view modal
+            $('#viewVoucherModal').modal('hide');
+            
+            // Show edit modal (you would populate it with actual data)
+            $('#editVoucherModal').modal('show');
+        });
+        
+        // زر المشاهدة في شريط الأيقونات (الزر الأزرق)
+        $(document).on('click', '.icon-toolbar .btn-info', function () {
+            // اجلب كل checkboxes المحددة
+            let selected = $('#fixed-header-data tbody input[type="checkbox"]:checked');
+
+            if (selected.length === 0) {
+            Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء اختيار سند أولاً' });
+                return;
+            }
+
+            if (selected.length > 1) {
+            Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء اختيار سند واحد فقط' });
+                return;
+            }
+
+            // اجلب الصف المختار
+            let row = selected.closest('tr');
+
+            // قراءة voucherId من data attribute (الطريقة الصحيحة والثابتة)
+            let voucherId = row.data('voucher-id');
+            if (!voucherId) {
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'لم يتم العثور على معرف السند' });
+                return;
+            }
+            
+            // جلب بيانات السند من السيرفر
+            $.getJSON('/OpeningBalances/List?voucherId=' + voucherId, function(resp) {
+                if (!resp || !resp.success || !resp.data || resp.data.length === 0) {
+                    Swal.fire({ icon: 'error', title: 'خطأ', text: 'لم يتم العثور على بيانات السند' });
+                    return;
+                }
+                
+                // Fill view modal with data
+                var $viewTableBody = $('#viewVoucherTable tbody');
+                $viewTableBody.empty();
+                
+                var totalDebit = 0;
+                var totalCredit = 0;
+                
+                resp.data.forEach(function(entry) {
+                    var debit = parseFloat(entry.debit || 0);
+                    var credit = parseFloat(entry.credit || 0);
+                    totalDebit += debit;
+                    totalCredit += credit;
+                    
+                    var viewRow = `
+                        <tr>
+                            <td>${entry.account || ''}</td>
+                            <td>${currencyLabel(entry.currency) || '—'}</td>
+                            <td>${debit.toFixed(2)}</td>
+                            <td>${credit.toFixed(2)}</td>
+                            <td>${entry.memo || ''}</td>
+                        </tr>
+                    `;
+                    $viewTableBody.append(viewRow);
+                });
+                
+                // Update totals
+                $('#view-total-debit').text(totalDebit.toFixed(2));
+                $('#view-total-credit').text(totalCredit.toFixed(2));
+                $('#view-total-difference').text((totalDebit - totalCredit).toFixed(2));
+
+                // عرض نافذة المشاهدة
+                $('#viewVoucherModal').modal('show');
+            }).fail(function() {
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'فشل تحميل بيانات السند' });
+            });
+        });
+    });
     </script>
 }

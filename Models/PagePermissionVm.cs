@@ -5,8 +5,8 @@ namespace ASP.Net_Core_MVC.Full.Models
 {
     public class PagePermissionVm
     {
-        public string PageKey { get; set; }
-        public string PageTitle { get; set; }
-        public List<PermissionOptionVm> Options { get; set; }
+        public string PageKey { get; set; } = string.Empty;
+        public string PageTitle { get; set; } = string.Empty;
+        public List<PermissionOptionVm> Options { get; set; } = new List<PermissionOptionVm>();
     }
 }

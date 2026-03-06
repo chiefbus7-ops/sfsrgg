@@ -61,9 +61,6 @@
     let config = savedConfig ? JSON.parse(savedConfig) : htmlConfig;
     window.config = config;
 
-
-
-
     // Apply layout attributes immediately
     html.setAttribute("data-skin", config.skin);
     html.setAttribute("data-bs-theme", config.theme === 'system' ? getSystemTheme() : config.theme);

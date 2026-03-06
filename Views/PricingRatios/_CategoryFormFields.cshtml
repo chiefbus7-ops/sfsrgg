@@ -1,4 +1,10 @@
 @model dynamic
+@{
+    var prefix = ViewData["Prefix"]?.ToString() ?? "";
+    var isViewMode = prefix == "view";
+    var readonlyAttr = isViewMode ? "readonly" : "";
+    var disabledAttr = isViewMode ? "disabled" : "";
+}
 
 <div class="card" dir="rtl">
     <div class="card-header bg-light d-flex justify-content-between align-items-center">
@@ -14,10 +20,10 @@
         <div class="row g-3 mb-3">
             <!-- الخدمة -->
             <div class="col-md-6">
-                <label for="@(ViewData["Prefix"])-service" class="form-label fw-bold">
+                <label for="@prefix-service" class="form-label fw-bold">
                     الخدمة<span class="text-danger">*</span>
                 </label>
-                <select id="@(ViewData["Prefix"])-service" class="form-select selectpicker" data-live-search="true" required>
+                <select id="@prefix-service" class="form-select selectpicker" data-live-search="true" @disabledAttr @(isViewMode ? "" : "required")>
                     <option selected disabled>اختر الخدمة</option>
                     <option value="1">تسديد رصيد موبايل</option>
                     <option value="2">رصيد وباقة ( سعر الرصيد + نوع الباقة )</option>
@@ -31,10 +37,10 @@
 
             <!-- العملة -->
             <div class="col-md-6">
-                <label for="@(ViewData["Prefix"])-currency" class="form-label fw-bold">
+                <label for="@prefix-currency" class="form-label fw-bold">
                     العملة <span class="text-muted">(اختياري)</span>
                 </label>
-                <select id="@(ViewData["Prefix"])-currency" class="form-select selectpicker" data-live-search="true">
+                <select id="@prefix-currency" class="form-select selectpicker" data-live-search="true" @disabledAttr>
                     <option selected>اختر العملة</option>
                     <option value="1">ريال يمني</option>
                     <option value="2">سعودي</option>
@@ -45,10 +51,10 @@
 
             <!-- الشبكة -->
             <div class="col-md-6">
-                <label for="@(ViewData["Prefix"])-network" class="form-label fw-bold">
+                <label for="@prefix-network" class="form-label fw-bold">
                     أو اختر الشبكة <span class="text-danger">*</span>
                 </label>
-                <select id="@(ViewData["Prefix"])-network" class="form-select selectpicker" data-live-search="true" required>
+                <select id="@prefix-network" class="form-select selectpicker" data-live-search="true" @disabledAttr @(isViewMode ? "" : "required")>
                     <option selected disabled>اختر الشبكة</option>
                     <option value="1">يمن موبايل</option>
                     <option value="2">شحن فوري يمن موبايل</option>
@@ -62,10 +68,10 @@
 
             <!-- مجموعة التسعيرة -->
             <div class="col-md-6">
-                <label for="@(ViewData["Prefix"])-pricing-group" class="form-label fw-bold">
+                <label for="@prefix-pricing-group" class="form-label fw-bold">
                     مجموعة التسعيرة<span class="text-danger">*</span>
                 </label>
-                <select id="@(ViewData["Prefix"])-pricing-group" class="form-select selectpicker" data-live-search="true" required>
+                <select id="@prefix-pricing-group" class="form-select selectpicker" data-live-search="true" @disabledAttr @(isViewMode ? "" : "required")>
                     <option selected disabled>اختر المجموعة</option>
                     <option value="0">بدون مجموعة</option>
                     <option value="1">عميل مميز</option>
@@ -91,36 +97,34 @@
                 <tbody>
                     <!-- صفوف قابلة للإضافة -->
                     <tr>
-                        <td><input type="text" class="form-control form-control-sm" id="@(ViewData["Prefix"])-range1-min" placeholder="من مبلغ"></td>
-                        <td><input type="text" class="form-control form-control-sm" id="@(ViewData["Prefix"])-range1-max" placeholder="إلى مبلغ"></td>
-                        <td><input type="text" class="form-control form-control-sm" id="@(ViewData["Prefix"])-range1-ratio" placeholder="النسبة"></td>
+                        <td><input type="text" class="form-control form-control-sm" id="@prefix-range1-min" placeholder="من مبلغ" @readonlyAttr></td>
+                        <td><input type="text" class="form-control form-control-sm" id="@prefix-range1-max" placeholder="إلى مبلغ" @readonlyAttr></td>
+                        <td><input type="text" class="form-control form-control-sm" id="@prefix-range1-ratio" placeholder="النسبة" @readonlyAttr></td>
                     </tr>
                     <tr>
-                        <td><input type="text" class="form-control form-control-sm" id="@(ViewData["Prefix"])-range2-min" placeholder="من مبلغ"></td>
-                        <td><input type="text" class="form-control form-control-sm" id="@(ViewData["Prefix"])-range2-max" placeholder="إلى مبلغ"></td>
-                        <td><input type="text" class="form-control form-control-sm" id="@(ViewData["Prefix"])-range2-ratio" placeholder="النسبة"></td>
+                        <td><input type="text" class="form-control form-control-sm" id="@prefix-range2-min" placeholder="من مبلغ" @readonlyAttr></td>
+                        <td><input type="text" class="form-control form-control-sm" id="@prefix-range2-max" placeholder="إلى مبلغ" @readonlyAttr></td>
+                        <td><input type="text" class="form-control form-control-sm" id="@prefix-range2-ratio" placeholder="النسبة" @readonlyAttr></td>
                     </tr>
                     <tr>
-                        <td><input type="text" class="form-control form-control-sm" id="@(ViewData["Prefix"])-range3-min" placeholder="من مبلغ"></td>
-                        <td><input type="text" class="form-control form-control-sm" id="@(ViewData["Prefix"])-range3-max" placeholder="إلى مبلغ"></td>
-                        <td><input type="text" class="form-control form-control-sm" id="@(ViewData["Prefix"])-range3-ratio" placeholder="النسبة"></td>
+                        <td><input type="text" class="form-control form-control-sm" id="@prefix-range3-min" placeholder="من مبلغ" @readonlyAttr></td>
+                        <td><input type="text" class="form-control form-control-sm" id="@prefix-range3-max" placeholder="إلى مبلغ" @readonlyAttr></td>
+                        <td><input type="text" class="form-control form-control-sm" id="@prefix-range3-ratio" placeholder="النسبة" @readonlyAttr></td>
                     </tr>
                     <tr>
-                        <td><input type="text" class="form-control form-control-sm" id="@(ViewData["Prefix"])-range4-min" placeholder="من مبلغ"></td>
-                        <td><input type="text" class="form-control form-control-sm" id="@(ViewData["Prefix"])-range4-max" placeholder="إلى مبلغ"></td>
-                        <td><input type="text" class="form-control form-control-sm" id="@(ViewData["Prefix"])-range4-ratio" placeholder="النسبة"></td>
+                        <td><input type="text" class="form-control form-control-sm" id="@prefix-range4-min" placeholder="من مبلغ" @readonlyAttr></td>
+                        <td><input type="text" class="form-control form-control-sm" id="@prefix-range4-max" placeholder="إلى مبلغ" @readonlyAttr></td>
+                        <td><input type="text" class="form-control form-control-sm" id="@prefix-range4-ratio" placeholder="النسبة" @readonlyAttr></td>
                     </tr>
                     <tr>
-                        <td><input type="text" class="form-control form-control-sm" id="@(ViewData["Prefix"])-range5-min" placeholder="من مبلغ"></td>
-                        <td><input type="text" class="form-control form-control-sm" id="@(ViewData["Prefix"])-range5-max" placeholder="إلى مبلغ"></td>
-                        <td><input type="text" class="form-control form-control-sm" id="@(ViewData["Prefix"])-range5-ratio" placeholder="النسبة"></td>
+                        <td><input type="text" class="form-control form-control-sm" id="@prefix-range5-min" placeholder="من مبلغ" @readonlyAttr></td>
+                        <td><input type="text" class="form-control form-control-sm" id="@prefix-range5-max" placeholder="إلى مبلغ" @readonlyAttr></td>
+                        <td><input type="text" class="form-control form-control-sm" id="@prefix-range5-ratio" placeholder="النسبة" @readonlyAttr></td>
                     </tr>
                 </tbody>
             </table>
         </div>
     </div>
 
-    <div class="card-footer text-start">
-        // Save button removed to avoid duplication with modal footer buttons
-    </div>
+    <!-- تم إزالة زر الحفظ لتجنب التكرار مع أزرار footer للنافذة المنبثقة -->
 </div>

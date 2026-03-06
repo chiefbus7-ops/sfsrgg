@@ -1,0 +1,109 @@
+@model Inspinia.Controllers.TrustedCustomerDetailsVm
+
+<div class="modal fade app-modal" id="trustedCustomerViewModal" 
+     tabindex="-1" 
+     aria-hidden="true" 
+     data-bs-backdrop="static" 
+     data-bs-keyboard="false">
+
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+        <div class="modal-content">
+
+            <!-- Header -->
+            <div class="modal-header">
+                <h5 class="modal-title">
+                    الحسابات &gt; العملاء الموثقين
+                </h5>
+                <button type="button" 
+                        class="btn-close ms-auto" 
+                        data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+                <div class="mb-3">
+                    <label class="mlabel">العميل</label>
+                    <div class="form-control-plaintext">@Model.CustomerName</div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="mlabel">رقم البطاقة</label>
+                        <div class="form-control-plaintext">@Model.RegNo</div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="mlabel">نوع البطاقة</label>
+                        <div class="form-control-plaintext">@Model.RegType</div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="mlabel">تاريخ الإصدار</label>
+                        <div class="form-control-plaintext">@Model.RegDate</div>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="mlabel">محل الإصدار</label>
+                        <div class="form-control-plaintext">@Model.RegPlace</div>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="mlabel">تاريخ الميلاد</label>
+                    <div class="form-control-plaintext">@Model.BirthDate</div>
+                </div>
+
+                <!-- صور -->
+                <div class="mb-3">
+                    <label class="mlabel">الصورة الأمامية للبطاقة</label>
+                    <div class="form-control-plaintext">
+                        @if (!string.IsNullOrEmpty(Model.PicFront))
+                        {
+                            <a href="@Model.PicFront" target="_blank">
+                                <img src="@Model.PicFront" alt="Front" class="img-thumbnail" style="max-height: 150px;" />
+                            </a>
+                        }
+                        else
+                        {
+                            <span>-</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="mlabel">الصورة الخلفية للبطاقة</label>
+                    <div class="form-control-plaintext">
+                        @if (!string.IsNullOrEmpty(Model.PicBack))
+                        {
+                            <a href="@Model.PicBack" target="_blank">
+                                <img src="@Model.PicBack" alt="Back" class="img-thumbnail" style="max-height: 150px;" />
+                            </a>
+                        }
+                        else
+                        {
+                            <span>-</span>
+                        }
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="mlabel">صورة سيلفي مع البطاقة</label>
+                    <div class="form-control-plaintext">
+                        @if (!string.IsNullOrEmpty(Model.PicSelfie))
+                        {
+                            <a href="@Model.PicSelfie" target="_blank">
+                                <img src="@Model.PicSelfie" alt="Selfie" class="img-thumbnail" style="max-height: 150px;" />
+                            </a>
+                        }
+                        else
+                        {
+                            <span>-</span>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

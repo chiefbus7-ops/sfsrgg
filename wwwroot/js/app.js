@@ -729,13 +729,11 @@ class LayoutCustomizer {
 
         const themeToggle = document.getElementById("light-dark-mode");
         if (themeToggle) {
-            // Remove any existing event listeners to prevent duplicates
-            const newThemeToggle = themeToggle.cloneNode(true);
-            themeToggle.parentNode.replaceChild(newThemeToggle, themeToggle);
-            
             // Add click event listener for theme toggle
-            newThemeToggle.addEventListener("click", (e) => {
+            themeToggle.addEventListener("click", (e) => {
                 e.preventDefault();
+                e.stopPropagation();
+                console.log('Theme toggle clicked via LayoutCustomizer');
                 const newTheme = this.config.theme === "light" ? "dark" : "light";
                 this.changeTheme(newTheme);
             });

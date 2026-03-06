@@ -1,0 +1,1107 @@
+@{
+    ViewBag.Title = " شجرة الحسابات ";
+    ViewBag.SubTitle = "";
+}
+
+@section styles
+{
+    <!-- Datatables css -->
+    <link href="~/plugins/datatables/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css">
+    <link href="~/plugins/datatables/fixedHeader.bootstrap5.min.css" rel="stylesheet" type="text/css">
+    
+    <!-- Bootstrap Select -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css">
+
+    <!-- Datepicker -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css" />
+    
+    <!-- Bootstrap Icons css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- simple-tree-select (إظهار شجرة داخل الدروبداون) -->
+    <link href="https://cdn.jsdelivr.net/npm/simple-tree-select/dist/simple-tree-select.min.css" rel="stylesheet" />
+    
+    
+    
+    <style>
+        /* ======= مودال شجرة الحسابات - تحسين مطابق للصورة ======= */
+        #TreeAccountModal .modal-dialog {
+            max-width: 85% !important;        /* أكبر من السابق */
+            margin: 1.25rem auto;
+            direction: rtl;                   /* اجعل المودال يدعم RTL */
+        }
+        #TreeAccountModal .modal-content {
+            border-radius: 12px !important;
+            padding: 0;
+            /* Allow dropdowns / popovers to overflow modal boundaries when needed */
+            overflow: visible; /* <<< IMPORTANT: was hidden, changed to visible */
+            box-shadow: 0 10px 30px rgba(0,0,0,.12);
+            background: #fff;
+        }
+        #TreeAccountModal .modal-header {
+            background: linear-gradient(90deg,#e9f2fb,#f7fbff); /* أزرق فاتح لطيف */
+            border-bottom: none;
+            align-items: center;
+            padding: 12px 16px;
+        }
+        #TreeAccountModal .modal-header .modal-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #0b4a6f;
+        }
+        #TreeAccountModal .modal-header .btn {
+            border-radius: 8px;
+            font-size: .85rem;
+            padding: 6px 8px;
+        }
+
+        /* جسم المودال */
+        #TreeAccountModal .modal-body {
+            font-size: .95rem;
+            max-height: 72vh;
+            overflow-y: auto; /* keep scrolling inside body */
+            padding: 18px;
+            background: #fbfdff;
+        }
+
+        /* حقل اللابل والإنبوت: اجعلها متناسقة */
+        #TreeAccountModal .form-label {
+            display: block;
+            text-align: right;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        #TreeAccountModal .form-control.form-control-sm,
+        #TreeAccountModal .form-select.form-select-sm {
+            font-size: .94rem;
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid #e0e6ee;
+            background: #fff;
+            width: 100%;
+        }
+
+        /* صناديق التنبيه والتحذير */
+        #TreeAccountModal .alert {
+            border-radius: 8px;
+            padding: 10px 12px;
+            font-size: .85rem;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        /* account-dropdown: تأكد من أن القائمة تملأ العرض وتظهر فوق كل شيء */
+        #TreeAccountModal .account-dropdown { position: relative; width: 100%; }
+        #TreeAccountModal .account-dropdown .dropdown-toggle {
+            width: 100%;
+            text-align: right;
+            border-radius: 8px;
+            padding: 8px 12px;
+            background: #f5f6f7;
+            border: 1px solid #dcdfe4;
+        }
+
+        /* Dropdown inside modal: ensure absolute positioning and high z-index */
+        #TreeAccountModal .account-dropdown .dropdown-menu {
+            position: absolute;
+            left: 0;
+            right: 0;
+            width: auto;
+            max-height: 340px;
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 10px 24px rgba(7,20,40,.12);
+            padding: 12px;
+            z-index: 2150; /* higher than modal-backdrop & modal defaults */
+        }
+
+        /* شجرة الحسابات */
+        #TreeAccountModal .account-tree-container {
+            max-height: 300px;
+            overflow-y: auto;
+            padding: 6px;
+            border-radius: 6px;
+            background: #fff;
+            border: 1px solid #eee;
+        }
+        #TreeAccountModal .account-tree { list-style: none; padding: 0; margin: 0; }
+        #TreeAccountModal .account-tree li { padding: 6px 6px; }
+        #TreeAccountModal .account-item { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+        #TreeAccountModal .account-item label { cursor: pointer; width: calc(100% - 36px); text-align:right; }
+
+        /* زر التوسيع */
+        #TreeAccountModal .toggle-btn {
+            width: 28px;
+            height: 28px;
+            background:#ff9f1a;
+            color:#fff;
+            border-radius:6px;
+            display:inline-flex;
+            align-items:center;
+            justify-content:center;
+            font-weight:700;
+            cursor:pointer;
+            font-size:12px;
+        }
+
+        /* عناصر children مخفية افتراضيًا */
+        #TreeAccountModal .children { display:none; padding-right: 10px; }
+
+        /* Flat menu (keep it inside modal-content container) */
+        #TreeAccountModal #ParentAccountFlatMenu {
+            position: absolute;
+            z-index: 99999;
+            display: none;
+            width: 320px;
+            max-height: 320px;
+            overflow-y: auto;
+            right: 16px;
+            border-radius: 8px;
+            box-shadow: 0 8px 24px rgba(0,0,0,.14);
+        }
+
+        /* keep modal-body overflow and ensure flat menu doesn't get clipped */
+        #TreeAccountModal .modal-content > #ParentAccountFlatMenu {
+            /* if you append flatMenu as direct child of .modal-content this keeps it positioned relative to modal */
+            top: calc(60px); /* fallback - will be set by JS precisely */
+        }
+
+        /* تحسين المسافات العامة */
+        #TreeAccountModal .mb-3 { margin-bottom: 12px; }
+        #TreeAccountModal .mb-1 { margin-bottom: 8px; }
+
+        /* زر الحفظ */
+        #TreeAccountModal .modal-footer { background: transparent; border-top: none; padding: 12px 18px; }
+        #TreeAccountModal .modal-footer .btn { border-radius: 8px; padding: 8px 16px; }
+    </style>
+}
+
+<div class="container-fluid">
+
+    @await Html.PartialAsync("~/Views/Shared/Partials/_PageTitle.cshtml")
+
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header justify-content-between">
+                    <h4 class="card-title"></h4>
+                </div>
+
+                <!-- Filter toggle button -->
+                <div class="mb-2">
+                    <button id="toggleFilters" type="button" class="btn btn-primary">
+                        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
+                    </button>
+                </div>
+
+                <!-- Filter section -->
+                <div class="card mb-3" id="filterSection" style="display: none;">
+                    <div class="card-body p-2">
+                        <!-- Filter row -->
+                        <div class="row g-2 mb-2">
+                            <div class="col">
+                                <input type="text" class="form-control form-control-sm" placeholder="اسم الحساب" id="filter-name">
+                            </div>
+                            <div class="col">
+                                <input type="text" class="form-control form-control-sm" placeholder="رقم الهاتف" id="filter-phone">
+                            </div>
+                            <div class="col">
+                                <input type="text" class="form-control form-control-sm" placeholder="الحساب" id="filter-account">
+                            </div>
+                            <div class="col-auto d-flex flex-wrap gap-1">
+                                <button type="button" class="btn btn-secondary btn-sm" id="resetFilters">
+                                    <i class="ti ti-rotate-2 me-1"></i> إعادة تعيين
+                                </button>
+                                <button type="button" class="btn btn-primary btn-sm" id="applyFilters">
+                                    <i class="ti ti-filter me-1"></i> تطبيق
+                                </button>
+                                <button type="button" class="btn btn-outline-info btn-sm" id="printTable">
+                                    <i class="ti ti-printer me-1"></i> طباعة
+                                </button>
+                                <button type="button" class="btn btn-outline-secondary btn-sm" id="selectColumns">
+                                    <i class="ti ti-layout-columns me-1"></i> تحديد الحقول
+                                </button>
+                                <button type="button" class="btn btn-outline-success btn-sm" id="exportExcel">
+                                    <i class="ti ti-file-spreadsheet me-1"></i> تصدير Excel
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- شريط الأيقونات -->
+                <div class="icon-toolbar d-flex flex-wrap gap-2 p-2 border rounded bg-light shadow-sm">
+
+                  <button class="btn btn-danger btn-sm" title="حذف"><i class="fa fa-trash"></i></button>
+
+                  <button class="btn btn-success btn-sm" title="اضافة" data-bs-toggle="modal" data-bs-target="#TreeAccountModal"><i class="fa fa-circle-plus"></i></button>
+
+                  <button class="btn btn-warning btn-sm" title="تحديث"><i class="fa fa-edit"></i></button>
+
+                  <button class="btn btn-primary btn-sm" title="مشاهدة"><i class="fa fa-eye"></i></button>
+
+                </div>
+
+                <div class="card-body p-0">
+                    <table id="fixed-header-data" class="table table-striped dt-responsive align-middle mb-0 table-condensed">
+                        <thead class="thead-sm text-uppercase fs-xxs">
+                            <tr>
+                                <th class="text-center"><i class="ti ti-checkbox"></i></th>
+                                <th class="text-center">الرقم</th>
+                                <th>اسم الحساب</th>
+                                <th class="text-center">رقم الحساب</th>
+                                <th>الحساب الاب</th>
+                                <th class="text-center">نوع الحساب</th>
+                                <th class="text-center">الجهة</th>
+                                <th class="text-center">طبيعة الحساب</th>
+                                <th class="text-center">المزيد</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center"><input type="checkbox"></td>
+                                <td class="text-center">1</td>
+                                <td>ركن الايمن بيلكوم</td>
+                                <td class="text-center">1001</td>
+                                <td>الأصول</td>
+                                <td class="text-center">أصول</td>
+                                <td class="text-center">شركة</td>
+                                <td class="text-center">مدين</td>
+                                <td style="text-align: center;">
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            للمزيد
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="edit">
+                                                    <i class="ti ti-pencil me-1"></i> تحديث 
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="view">
+                                                    <i class="ti ti-eye me-1"></i> مشاهدة
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="delete">
+                                                    <i class="ti ti-trash me-1"></i> حذف
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><input type="checkbox"></td>
+                                <td class="text-center">2</td>
+                                <td>تواصل بيلكوم</td>
+                                <td class="text-center">1002</td>
+                                <td>الأصول</td>
+                                <td class="text-center">أصول</td>
+                                <td class="text-center">شركة</td>
+                                <td class="text-center">مدين</td>
+                                <td style="text-align: center;">
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            للمزيد
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="edit">
+                                                    <i class="ti ti-pencil me-1"></i> تحديث 
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="view">
+                                                    <i class="ti ti-eye me-1"></i> مشاهدة
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="delete">
+                                                    <i class="ti ti-trash me-1"></i> حذف
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><input type="checkbox"></td>
+                                <td class="text-center">3</td>
+                                <td>المجد كاش</td>
+                                <td class="text-center">1003</td>
+                                <td>الأصول</td>
+                                <td class="text-center">أصول</td>
+                                <td class="text-center">شركة</td>
+                                <td class="text-center">مدين</td>
+                                <td style="text-align: center;">
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            للمزيد
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="edit">
+                                                    <i class="ti ti-pencil me-1"></i> تحديث 
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="view">
+                                                    <i class="ti ti-eye me-1"></i> مشاهدة
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="delete">
+                                                    <i class="ti ti-trash me-1"></i> حذف
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><input type="checkbox"></td>
+                                <td class="text-center">4</td>
+                                <td>البياض للاتصالات</td>
+                                <td class="text-center">1004</td>
+                                <td>الأصول</td>
+                                <td class="text-center">أصول</td>
+                                <td class="text-center">شركة</td>
+                                <td class="text-center">مدين</td>
+                                <td style="text-align: center;">
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            للمزيد
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="edit">
+                                                    <i class="ti ti-pencil me-1"></i> تحديث 
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="view">
+                                                    <i class="ti ti-eye me-1"></i> مشاهدة
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="delete">
+                                                    <i class="ti ti-trash me-1"></i> حذف
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><input type="checkbox"></td>
+                                <td class="text-center">5</td>
+                                <td>اتصالاتي</td>
+                                <td class="text-center">1005</td>
+                                <td>الأصول</td>
+                                <td class="text-center">أصول</td>
+                                <td class="text-center">شركة</td>
+                                <td class="text-center">مدين</td>
+                                <td style="text-align: center;">
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            للمزيد
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="edit">
+                                                    <i class="ti ti-pencil me-1"></i> تحديث 
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="view">
+                                                    <i class="ti ti-eye me-1"></i> مشاهدة
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="delete">
+                                                    <i class="ti ti-trash me-1"></i> حذف
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><input type="checkbox"></td>
+                                <td class="text-center">6</td>
+                                <td>صنعاء كاش</td>
+                                <td class="text-center">1006</td>
+                                <td>الأصول</td>
+                                <td class="text-center">أصول</td>
+                                <td class="text-center">شركة</td>
+                                <td class="text-center">مدين</td>
+                                <td style="text-align: center;">
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            للمزيد
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="edit">
+                                                    <i class="ti ti-pencil me-1"></i> تحديث 
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="view">
+                                                    <i class="ti ti-eye me-1"></i> مشاهدة
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="delete">
+                                                    <i class="ti ti-trash me-1"></i> حذف
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><input type="checkbox"></td>
+                                <td class="text-center">7</td>
+                                <td>شخصيه</td>
+                                <td class="text-center">1007</td>
+                                <td>الأصول</td>
+                                <td class="text-center">أصول</td>
+                                <td class="text-center">شخص</td>
+                                <td class="text-center">مدين</td>
+                                <td style="text-align: center;">
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            للمزيد
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="edit">
+                                                    <i class="ti ti-pencil me-1"></i> تحديث 
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="view">
+                                                    <i class="ti ti-eye me-1"></i> مشاهدة
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="delete">
+                                                    <i class="ti ti-trash me-1"></i> حذف
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><input type="checkbox"></td>
+                                <td class="text-center">8</td>
+                                <td>فوارق السداد</td>
+                                <td class="text-center">1008</td>
+                                <td>الأصول</td>
+                                <td class="text-center">أصول</td>
+                                <td class="text-center">شركة</td>
+                                <td class="text-center">مدين</td>
+                                <td style="text-align: center;">
+                                    <div class="dropdown">
+                                        <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                            للمزيد
+                                        </button>
+                                        <ul class="dropdown-menu dropdown-menu-end">
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="edit">
+                                                    <i class="ti ti-pencil me-1"></i> تحديث 
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="view">
+                                                    <i class="ti ti-eye me-1"></i> مشاهدة
+                                                </a>
+                                            </li>
+                                            <li>
+                                                <a class="dropdown-item" href="#" data-action="delete">
+                                                    <i class="ti ti-trash me-1"></i> حذف
+                                                </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div> <!-- end card-body-->
+            </div> <!-- end card-->
+        </div>
+    </div>
+
+</div>
+
+@section scripts
+{
+ <!-- Datatables js -->
+    <script src="~/plugins/datatables/dataTables.min.js"></script>
+    <script src="~/plugins/datatables/dataTables.bootstrap5.min.js"></script>
+    <script src="~/plugins/datatables/dataTables.responsive.min.js"></script>
+    <script src="~/plugins/datatables/responsive.bootstrap5.min.js"></script>
+    <script src="~/plugins/datatables/dataTables.fixedHeader.min.js"></script>
+    <script src="~/plugins/datatables/fixedHeader.bootstrap5.min.js"></script>
+
+    <!-- Bootstrap Select -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
+
+    <!-- Datepicker -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/locales/bootstrap-datepicker.ar.min.js"></script>
+
+    <!-- حذف simple-tree-select: سنستخدم شجرة مخصصة داخل المودال -->
+
+    <!-- Page js -->
+    <script src="~/js/pages/datatables-fixed-header.js"></script>
+
+    <!-- Filter functionality -->
+    <script>
+    $(function () {
+        // تأكد من أن عنصر الشجرة هو <select> عادي تمامًا قبل أي تهيئة
+        $('#ParentAccountSelect').removeClass('selectpicker').removeClass('form-select');
+
+        // عزل Select الشجرة عن bootstrap-select قبل أي تهيئة
+        $('select').not('#ParentAccountSelect').addClass('selectpicker');
+
+        // تفعيل جميع selectpicker مع البحث
+        $('.selectpicker').selectpicker({
+            liveSearch: true,
+            style: 'btn-outline-primary btn-sm text-start'
+        });
+
+        // Initialize DataTable
+        var table = $('#fixed-header-data').DataTable({
+            responsive: true,
+            fixedHeader: {
+                header: true,
+                headerOffset: $('.page-title-head').outerHeight()
+            },
+            language: {
+                url: "https://cdn.datatables.net/plug-ins/1.13.7/i18n/ar.json"
+            },
+            columnDefs: [
+                { orderable: false, targets: [0, 8] }, // Disable sorting on checkbox and actions columns
+                { className: "text-center", targets: [0, 1, 3, 5, 6, 7, 8] } // Center align specific columns
+            ],
+            order: [[1, 'asc']] // Sort by ID column by default
+        });
+
+        // التقويم
+        $('#filter-date-from, #filter-date-to').datepicker({
+            format: 'dd/mm/yyyy',
+            todayHighlight: true,
+            autoclose: true,
+            language: 'ar'
+        });
+
+        $('#filter-date-from-btn').on('click', function () {
+            $('#filter-date-from').datepicker('show');
+        });
+
+        $('#filter-date-to-btn').on('click', function () {
+            $('#filter-date-to').datepicker('show');
+        });
+
+        $('#filter-date-from-btn').on('click', function () {
+            $('#filter-date-from').datepicker('show');
+        });
+
+        $('#filter-date-to-btn').on('click', function () {
+            $('#filter-date-to').datepicker('show');
+        });
+
+        // إعادة تعيين
+        $('#resetFilters').on('click', function () {
+            $('#filtersForm')[0].reset();
+            $('.selectpicker').selectpicker('refresh');
+        });
+
+        // طباعة
+        $('#printResults').on('click', function () {
+            window.print();
+        });
+
+        // تصدير CSV
+        $('#exportExcel').on('click', function () {
+            alert('سيتم إضافة التصدير لاحقًا');
+        });
+
+        // تطبيق الفلاتر
+        $('#applyFilters').on('click', function () {
+            alert('تطبيق الفلاتر (قابل للتوسعة)');
+        });
+        
+        // تفعيل زر إظهار/إخفاء الفلاتر
+        $('#toggleFilters').on('click', function() {
+            const filterSection = $('#filterSection');
+            const toggleText = $('#toggleFiltersText');
+            
+            if (filterSection.is(':visible')) {
+                filterSection.hide();
+                toggleText.text('إظهار الفلترة');
+                $(this).html('<i class="ti ti-filter-off me-1"></i>إظهار الفلترة');
+            } else {
+                filterSection.show();
+                toggleText.text('إخفاء الفلترة');
+                $(this).html('<i class="ti ti-filter-off me-1"></i>إخفاء الفلترة');
+            }
+        });
+        
+        // ربط كود الفانيلا جافاسكربت للتوسيع/الطي والبحث عند فتح المودال لأول مرة
+        var treeInitBound = false;
+        $('#TreeAccountModal').on('shown.bs.modal', function () {
+            if (treeInitBound) return;
+            treeInitBound = true;
+
+            // توسيع وطي الشجرة
+            document.querySelectorAll('.toggle-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    const target = document.querySelector(this.dataset.target);
+
+                    if (target.style.display === 'block') {
+                        target.style.display = 'none';
+                        this.textContent = '▾';
+                    } else {
+                        target.style.display = 'block';
+                        this.textContent = '▴';
+                    }
+                });
+            });
+
+            // البحث داخل الشجرة
+            document.getElementById('treeSearch').addEventListener('keyup', function () {
+                const val = this.value.trim();
+
+                document.querySelectorAll('.account-tree li').forEach(li => {
+                    const text = li.innerText;
+                    li.style.display = text.includes(val) ? 'block' : 'none';
+                });
+            });
+
+            // عرض قائمة البحث عند التركيز على حقل البحث
+            document.getElementById('treeSearch').addEventListener('focus', function () {
+                const lookupMenu = document.getElementById('accountsLookupMenu');
+                if (lookupMenu) {
+                    lookupMenu.style.display = 'block';
+                    
+                    // تحديد موقع القائمة بالنسبة لحقل البحث
+                    const searchBox = this.closest('.tree-search-box');
+                    if (searchBox) {
+                        const rect = searchBox.getBoundingClientRect();
+                        lookupMenu.style.top = (rect.bottom + window.scrollY) + 'px';
+                        lookupMenu.style.left = (rect.left + window.scrollX) + 'px';
+                    }
+                }
+            });
+
+            // إخفاء قائمة البحث عند فقدان التركيز
+            document.getElementById('treeSearch').addEventListener('blur', function () {
+                // إضافة تأخير صغير للسماح بالنقر على العناصر في القائمة
+                setTimeout(() => {
+                    const lookupMenu = document.getElementById('accountsLookupMenu');
+                    if (lookupMenu) {
+                        lookupMenu.style.display = 'none';
+                    }
+                }, 200);
+            });
+
+            // البحث المباشر داخل القائمة الثانية
+            document.getElementById('lookupSearch').addEventListener('keyup', function () {
+                const val = this.value.trim().toLowerCase();
+                const items = document.querySelectorAll('#lookupList .dropdown-item');
+                    
+                items.forEach(item => {
+                    const text = item.textContent.toLowerCase();
+                    item.style.display = text.includes(val) ? 'block' : 'none';
+                });
+            });
+
+            // اختيار عنصر من القائمة الثانية
+            document.querySelectorAll('#lookupList .dropdown-item').forEach(item => {
+                item.addEventListener('click', function () {
+                    // تحديث قيمة حقل البحث في الشجرة
+                    document.getElementById('treeSearch').value = this.textContent;
+                    // تنفيذ بحث تلقائي
+                    const event = new Event('keyup');
+                    document.getElementById('treeSearch').dispatchEvent(event);
+                });
+            });
+        });
+    });
+    
+    // ===== Initialization for TreeAccountModal (single robust block) =====
+    (function () {
+        // Helper to safely query
+        function $qs(sel, ctx) { return (ctx || document).querySelector(sel); }
+        function $qsa(sel, ctx) { return Array.from((ctx || document).querySelectorAll(sel)); }
+
+        const modal = $qs('#TreeAccountModal');
+        if (!modal) return;
+
+        // We'll initialize things when modal is shown
+        modal.addEventListener('shown.bs.modal', function () {
+
+            const modalContent = $qs('#TreeAccountModal .modal-content');
+            const modalBody = $qs('#TreeAccountModal .modal-body');
+
+            // ------- Flat menu: move it inside modal-content to avoid clipping and shared stacking context
+            const flatMenu = $qs('#ParentAccountFlatMenu');
+            if (flatMenu && modalContent && flatMenu.parentElement !== modalContent) {
+                modalContent.appendChild(flatMenu); // move into modal-content
+                flatMenu.style.display = 'none';
+            }
+
+            // Elements
+            const searchInput = $qs('#treeSearch', modal);
+            const flatSearchInput = $qs('#FlatSearchInput', flatMenu);
+            const flatItems = $qsa('#FlatSearchList .dropdown-item', flatMenu);
+            const accountTreeLabels = $qsa('.account-tree label', modal);
+            const toggleBtns = $qsa('.toggle-btn', modal);
+
+            // Positioning function for flatMenu relative to the search input inside modal
+            function positionFlatMenu() {
+                if (!searchInput || !flatMenu) return;
+                const sRect = searchInput.getBoundingClientRect();
+                const mRect = modalContent.getBoundingClientRect();
+                // compute top relative to modal-content
+                const top = sRect.bottom - mRect.top + 6; // 6px gap
+                // align to right inside modal-content
+                const right = Math.max(16, Math.round(mRect.right - sRect.right + 16));
+                flatMenu.style.top = top + 'px';
+                flatMenu.style.right = right + 'px';
+            }
+
+            // Toggle flat menu on focus
+            if (searchInput) {
+                searchInput.addEventListener('focus', function (e) {
+                    if (flatMenu) {
+                        positionFlatMenu();
+                        flatMenu.style.display = 'block';
+                        if (flatSearchInput) setTimeout(() => flatSearchInput.focus(), 0);
+                    }
+                });
+
+                // keyup: filter tree labels and items
+                searchInput.addEventListener('keyup', function () {
+                    const q = this.value.trim().toLowerCase();
+                    if (q === '') {
+                        // show all
+                        $qsa('.account-tree li', modal).forEach(li => li.style.display = '');
+                        return;
+                    }
+                    $qsa('.account-tree li', modal).forEach(li => {
+                        const text = li.innerText.toLowerCase();
+                        li.style.display = text.includes(q) ? '' : 'none';
+                    });
+                });
+
+                // blur: hide flat menu after small timeout to allow click
+                searchInput.addEventListener('blur', function () {
+                    setTimeout(() => {
+                        if (flatMenu) flatMenu.style.display = 'none';
+                    }, 180);
+                });
+            }
+
+            // flat search box filter
+            if (flatSearchInput) {
+                flatSearchInput.addEventListener('keyup', function () {
+                    const q = this.value.trim().toLowerCase();
+                    flatItems.forEach(it => {
+                        const txt = it.textContent.toLowerCase();
+                        it.style.display = txt.includes(q) ? '' : 'none';
+                    });
+                });
+            }
+
+            // flat item click
+            flatItems.forEach(it => {
+                it.addEventListener('click', function (ev) {
+                    ev.preventDefault();
+                    const val = this.textContent.trim();
+                    if (searchInput) {
+                        searchInput.value = val;
+                        searchInput.dispatchEvent(new Event('keyup'));
+                    }
+                    if (flatMenu) flatMenu.style.display = 'none';
+                });
+            });
+
+            // Toggle buttons for expand/collapse - idempotent binding
+            toggleBtns.forEach(btn => {
+                // avoid double-bind by checking a flag
+                if (btn._treeBound) return;
+                btn._treeBound = true;
+
+                btn.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const targetSel = this.dataset.target;
+                    const target = document.querySelector(targetSel);
+                    if (!target) return;
+                    const isVis = window.getComputedStyle(target).display !== 'none';
+                    target.style.display = isVis ? 'none' : 'block';
+                    this.textContent = isVis ? '▾' : '▴';
+                });
+            });
+
+            // Ensure dropdown .account-dropdown toggles do not close modal backdrop unexpectedly
+            $qsa('.account-dropdown .dropdown-toggle', modal).forEach(btn => {
+                // bootstrap handles toggling; ensure parent doesn't have overflow:hidden issues
+                btn.addEventListener('shown.bs.dropdown', function () {
+                    positionFlatMenu();
+                });
+                // reposition on window resize
+                window.addEventListener('resize', positionFlatMenu);
+            });
+
+            // Click outside to hide flatMenu (but inside modal)
+            modal.addEventListener('click', function (ev) {
+                // if click outside searchInput and flatMenu, hide flatMenu
+                const insideSearch = ev.target.closest('#treeSearch');
+                const insideFlat = ev.target.closest('#ParentAccountFlatMenu');
+                if (!insideSearch && !insideFlat && flatMenu) flatMenu.style.display = 'none';
+            });
+
+            // initial positioning safe call
+            setTimeout(positionFlatMenu, 50);
+        });
+
+        // Safety: if modal is not shown yet but elements exist and user clicked search before shown event,
+        // the focus handlers above will still work after shown event. No extra code needed.
+    })();
+    </script>
+}
+
+<!-- نافذة - إضافة حساب جديد مطابق للصورة -->
+<div class="modal fade" id="TreeAccountModal" data-bs-backdrop="static" data-bs-keyboard="false" dir="rtl">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <!-- العنوان -->
+            <div class="modal-header bg-light">
+                <h5 class="modal-title">الحسابات 2 &gt; شجرة الحسابات</h5>
+                <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">اغلاق</button>
+            </div>
+
+            <form id="AddTreeAccountForm">
+
+                <div class="modal-body">
+
+                    <!-- اسم getSource الحسابي -->
+                    <div class="mb-3">
+                        <label class="form-label">اسم getSource الحسابي <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control form-control-sm" placeholder="أدخل اسم الحساب">
+                    </div>
+
+                    <!-- رقم الحساب -->
+                    <div class="mb-1">
+                        <label class="form-label">رقم الحساب (اختياري)</label>
+                    </div>
+
+                    <div class="alert alert-warning small">
+                        ملاحظة: للحسابات التالية، حط الرقم الموضح 
+                        (1101- عمولات الإدارة من مبيعات كروت الوايرلس، 
+                        1102- عمولات الإدارة من مبيعات التاجر، 
+                        11001 - حساب الكريمي، 
+                        11055 - حساب التأمينات بواسطة روبوت (تغذية المزودين)، 
+                        1108 - عمولات الإدارة من تسديد فواتير الكهرباء، 
+                        10001 - حساب العملاء والوكلاء الأب، 
+                        10002 - حساب المزودين | الموردين الأب، 
+                        12003 - حساب الأب الإيرادات (مهم لتقرير الأرباح والخسائر)، 
+                        12004 - حساب الأب المصروفات (مهم لتقرير الأرباح والخسائر)، 
+                        41120 - حساب فوارق السداد (يضاف في قسم الإيرادات)، 
+                        41121 - حساب فوارق السداد الشمال والجنوب)
+                    </div>
+
+                    <div class="mb-3">
+                        <input type="text" class="form-control form-control-sm" placeholder="أدخل رقم الحساب">
+                    </div>
+
+                    <!-- الحساب الأب -->
+                    <div class="mb-3">
+                        <label class="form-label">الحساب الأب <span class="text-danger">*</span></label>
+                        
+                        <!-- القائمة المنسدلة لشجرة الحسابات -->
+                        <div class="dropdown account-dropdown">
+                            <button class="btn btn-light dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                                بحث في الحسابات
+                            </button>
+
+                            <div class="dropdown-menu p-2" style="width: 100%;">
+
+                                <!-- مربع البحث -->
+                                <div class="tree-search-box">
+                                    <input type="text" id="treeSearch" class="form-control form-control-sm" placeholder="بحث في الحسابات">
+                                </div>
+
+                                <!-- تمت إزالة القائمة المسطحة المتداخلة لتجنب Dropdown داخل Dropdown -->
+
+                                <!-- الشجرة -->
+                                <div class="account-tree-container">
+                                    <ul class="account-tree">
+
+                                        <!-- المزودين -->
+                                        <li>
+                                            <div class="account-item">
+                                                <label><input type="radio" name="psid" value="318"> 318 / المزودين</label>
+                                                <span class="toggle-btn" data-target="#child-318">▾</span>
+                                            </div>
+
+                                            <ul id="child-318" class="children">
+                                                <li><label><input type="radio" name="psid" value="319"> 319 / جراند كول</label></li>
+                                                <li><label><input type="radio" name="psid" value="329"> 329 / صنعاء كاش</label></li>
+                                                <li><label><input type="radio" name="psid" value="330"> 330 / اتصالاتي</label></li>
+                                            </ul>
+                                        </li>
+
+                                        <!-- الصناديق -->
+                                        <li>
+                                            <div class="account-item">
+                                                <label><input type="radio" name="psid" value="320"> 320 / الصناديق</label>
+                                                <span class="toggle-btn" data-target="#child-320">▾</span>
+                                            </div>
+
+                                            <ul id="child-320" class="children">
+                                                <li><label><input type="radio" name="psid" value="321"> 321 / الكريمي</label></li>
+                                                <li><label><input type="radio" name="psid" value="322"> 322 / الصارم</label></li>
+                                            </ul>
+                                        </li>
+
+                                        <!-- الإيرادات -->
+                                        <li>
+                                            <div class="account-item">
+                                                <label><input type="radio" name="psid" value="325"> 325 / الإيرادات</label>
+                                                <span class="toggle-btn" data-target="#child-325">▾</span>
+                                            </div>
+
+                                            <ul id="child-325" class="children">
+                                                <li><label><input type="radio" name="psid" value="326"> 326 / المصروفات</label></li>
+                                            </ul>
+                                        </li>
+
+                                    </ul>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- جهة الحساب -->
+                    <div class="mb-3">
+                        <label class="form-label">حدد جهة الحساب <span class="text-danger">*</span></label>
+
+                        <div class="d-flex gap-3 flex-wrap align-items-center">
+                            <label class="mb-0"><input type="radio" name="accSide" value="north"> شمال</label>
+                            <label class="mb-0"><input type="radio" name="accSide" value="south"> جنوب</label>
+                            <label class="mb-0"><input type="radio" name="accSide" value="none" checked> بدون</label>
+                        </div>
+                    </div>
+
+                    <!-- المجموعة -->
+                    <div class="mb-3">
+                        <label class="form-label">اختر المجموعة (اختياري)</label>
+                        <select class="form-select form-select-sm">
+                            <option>اختر المجموعة</option>
+                        </select>
+                    </div>
+
+                    <!-- الموظف -->
+                    <div class="mb-1">
+                        <label class="form-label">الموظف (اختياري)</label>
+                    </div>
+
+                    <div class="alert alert-info small">
+                        ملاحظة: اختيارك موظف للحساب يعني ذلك أنه فقط من يستطيع التعامل مع الحساب بالإضافة للمدير.
+                    </div>
+
+                    <div class="mb-3">
+                        <select class="form-select form-select-sm">
+                            <option>اختر الموظف</option>
+                        </select>
+                    </div>
+
+                    <!-- نوع الحساب -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            نوع الحساب 
+                            <span class="text-danger">*</span>
+                        </label>
+
+                        <p class="small text-muted">
+                            الحساب الرئيسي لا يمكن اختياره في السندات المالية. ويبقى حساب تصنيفي أب 
+                            يتأثر بالحسابات التابعة له.  
+                            الحساب الفرعي لا يمكن تتفرع منه حسابات أخرى (فقط من الحساب الرئيسي يمكن تفرع حسابات أخرى).
+                        </p>
+
+                        <div class="d-flex gap-3 flex-wrap align-items-center">
+                            <label class="mb-0"><input type="radio" name="stype" value="main"> حساب رئيسي</label>
+                            <label class="mb-0"><input type="radio" name="stype" value="sub"> حساب فرعي</label>
+                        </div>
+                    </div>
+
+                    <!-- طبيعة الحساب -->
+                    <div class="mb-3">
+                        <label class="form-label">طبيعة الحساب <span class="text-danger">*</span></label>
+
+                        <p class="small text-muted">
+                            عند الإقفال السنوي، سيتم نقل أرصدة حسابات الميزانية العمومية، 
+                            ولا يتم نقل أرصدة حسابات الأرباح والخسائر.
+                        </p>
+
+                        <div class="d-flex gap-3 flex-wrap align-items-center">
+                            <label class="mb-0"><input type="radio" name="snature" value="balance"> ميزانية عمومية</label>
+                            <label class="mb-0"><input type="radio" name="snature" value="income"> أرباح وخسائر</label>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-primary px-4">حفظ</button>
+                </div>
+
+            </form>
+            
+            <!-- القائمة المسطحة لبحث الحسابات (موجودة خارج Dropdown الشجرة) -->
+            <div id="ParentAccountFlatMenu" class="dropdown-menu show"
+                 style="position:absolute; z-index:99999; display:none; width:320px; max-height:320px; overflow-y:auto;">
+                
+                <div class="bs-searchbox p-2">
+                    <input type="text" id="FlatSearchInput" class="form-control" placeholder="بحث..." autocomplete="off">
+                </div>
+
+                <ul id="FlatSearchList" class="dropdown-menu inner show"
+                    style="display:block; position:static; width:100%; max-height:270px; overflow-y:auto;">
+                    <li><a class="dropdown-item">حساب رئيسي</a></li>
+                    <li><a class="dropdown-item">318/المزودين</a></li>
+                    <li><a class="dropdown-item">319/جراند كول</a></li>
+                    <li><a class="dropdown-item">329/صنعاء كاش</a></li>
+                    <li><a class="dropdown-item">330/اتصالاتي</a></li>
+                    <li><a class="dropdown-item">331/المياس للاتصالات</a></li>
+                    <li><a class="dropdown-item">332/المجد كاش</a></li>
+                    <li><a class="dropdown-item">333/توايس تيليكوم</a></li>
+                    <li><a class="dropdown-item">334/ركن الامين تيليكوم</a></li>
+                    <li><a class="dropdown-item">320/الصناديق</a></li>
+                    <li><a class="dropdown-item">321/الكريمي</a></li>
+                    <li><a class="dropdown-item">322/الصارم للصرافه</a></li>
+                    <li><a class="dropdown-item">323/نقد</a></li>
+                    <li><a class="dropdown-item">324/اجل</a></li>
+                    <li><a class="dropdown-item">325/الايرادات</a></li>
+                    <li><a class="dropdown-item">327/فوارق السداد</a></li>
+                    <li><a class="dropdown-item">326/المصروفات</a></li>
+                    <li><a class="dropdown-item">328/شخصيه</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>

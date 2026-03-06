@@ -1,0 +1,48 @@
+@model dynamic
+@{
+    Layout = "~/Views/Shared/Modals/_ModalLayout.cshtml";
+}
+
+<form id="viewVoucherForm">
+    <div class="section-box">
+        <div class="section-title">(مشاهدة سند التحويل بين الحسابات)</div>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">الرقم</label>
+                <input type="text" class="form-control" id="view_id" readonly>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">من حساب العميل</label>
+                <input type="text" class="form-control" id="view_fromAccount" readonly>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">إلى حساب العميل</label>
+                <input type="text" class="form-control" id="view_toAccount" readonly>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">المبلغ</label>
+                <input type="text" class="form-control" id="view_amount" readonly>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">العملة</label>
+                <input type="text" class="form-control" id="view_currency" readonly>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">التأريخ</label>
+                <input type="text" class="form-control" id="view_transferDate" readonly>
+            </div>
+            <div class="col-12">
+                <label class="form-label">البيان</label>
+                <textarea class="form-control" id="view_statement" rows="3" readonly></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">تأريخ الإضافة</label>
+                <input type="text" class="form-control" id="view_createdAt" readonly>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">رقم الموظف</label>
+                <input type="text" class="form-control" id="view_employeeId" readonly>
+            </div>
+        </div>
+    </div>
+</form>

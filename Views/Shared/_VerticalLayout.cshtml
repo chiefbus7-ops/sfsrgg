@@ -1,17 +1,29 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!DOCTYPE html>
+<!DOCTYPE html>
 
 @{
     var html_attributes = ViewBag.HTMLAttributes != null ? ViewBag.HTMLAttributes : "";
     var html_class = ViewBag.HTMLClass != null ? ViewBag.HTMLClass : "";
-    var direction = ViewData["Direction"]?.ToString() ?? "rtl";
+    var direction = "rtl"; // Default direction
+    
+    // Safely extract direction from ViewData
+    if (ViewData != null && ViewData.ContainsKey("Direction"))
+    {
+        var directionValue = ViewData["Direction"];
+        if (directionValue != null)
+        {
+            direction = directionValue.ToString();
+        }
+    }
 }
 
-<html lang="ar" dir="@direction" class="@html_class" @html_attributes>
+<html lang="ar" dir="@direction" class="@html_class" @Html.Raw(html_attributes)>
 
 <head>
+    @inject Microsoft.AspNetCore.Antiforgery.IAntiforgery Antiforgery
     @await Html.PartialAsync("~/Views/Shared/Partials/_TitleMeta.cshtml")
     @RenderSection("styles", false)
     @await Html.PartialAsync("~/Views/Shared/Partials/_HeadCSS.cshtml")
+    <meta name="csrf-token" content="@Antiforgery.GetAndStoreTokens(Context).RequestToken" />
     
     <!-- SimpleBar CSS CDN with local fallback -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simplebar@5.3.9/dist/simplebar.min.css" onerror="this.onerror=null;this.href='/plugins/simplebar/simplebar.min.css';">
@@ -60,8 +72,12 @@
         </div>
     </div>
 
+    @* Floating Action Buttons - خارج الـ wrapper لتبقى مثبتة على جانب الصفحة (viewport) وليس النافذة المنبثقة *@
+    @await Html.PartialAsync("~/Views/Shared/Partials/_FloatingIcons.cshtml")
+
     @await Html.PartialAsync("~/Views/Shared/Partials/_Customizer.cshtml")
     @await Html.PartialAsync("~/Views/Shared/Partials/_FooterScripts.cshtml")
+    @await Html.PartialAsync("~/Views/Shared/Partials/_LockScreenModals.cshtml")
 
     <!-- Radio Spinner Loader JavaScript -->
     <script src="~/uploads/loaders/radio-spinner.js"></script>

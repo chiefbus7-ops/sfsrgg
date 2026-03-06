@@ -1,1760 +1,1218 @@
 @{
-    Layout = "_VerticalLayout";
-    ViewData["Title"] = "الإعلانات";
-    ViewData["Direction"] = "rtl";
+    ViewBag.Title = " الإعلانات ";
+    ViewBag.SubTitle = "";
 }
 
-@section styles {
-    <!-- jstree css -->
-    <link href="~/plugins/jstree/style.min.css" rel="stylesheet" type="text/css">
-    <!-- date range picker css -->
-    <link href="~/plugins/daterangepicker/daterangepicker.css" rel="stylesheet" type="text/css">
-    <!-- datatables css -->
-    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
-    <link href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css" rel="stylesheet">
-    <!-- datatables buttons css -->
-    <link href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap5.min.css" rel="stylesheet">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
-    
-    <!-- bootstrap-select CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css" />
-
-    <!-- UI Polish CSS -->
-    <link href="~/css/ui-polish.css" rel="stylesheet" type="text/css">
-    
-    <!-- Voucher Modal CSS -->
-    <link href="~/css/voucher-modal.css" rel="stylesheet" type="text/css">
-    
-    <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    
+@section styles
+{
+    <!-- Inline styles for YouWholesaleCategories -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
     <style>
-        body[dir="rtl"] * {
-            font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-        }
-        
-        /* تعديل الجدول لإزالة المسافة بين الرأس والمحتوى */
-        .table-bordered thead th {
-            border-bottom-width: 1px;
-        }
-        
-        .table-bordered tbody tr:first-child td {
-            border-top: none;
-        }
-        
-        .table {
-            margin-bottom: 0;
-        }
-        
-        /* Select all checkboxes styling */
-        .form-check-input:checked {
-            background-color: #1ab394;
-            border-color: #1ab394;
-        }
-        
-        /* Alert styling for better visibility */
-        .alert-warning {
-            background-color: #fff3cd;
-            border-color: #ffeaa7;
-            color: #856404;
-        }
-        
-        .alert-danger {
-            background-color: #f8d7da;
-            border-color: #f5c6cb;
-            color: #721c24;
-        }
-        
-        /* Dark mode alert adjustments */
-        [data-bs-theme="dark"] .alert-warning {
-            background-color: #664d03;
-            border-color: #7d5f04;
-            color: #ffecb5;
-        }
-        
-        [data-bs-theme="dark"] .alert-danger {
-            background-color: #721c24;
-            border-color: #842029;
-            color: #f8d7da;
-        }
-        
-        /* Tree view container */
-        #categories-tree {
-            min-height: 400px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            padding: 10px;
-        }
-        
-        /* Table card styling */
-        .table-dark-card {
-            background: #fff;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid #e5e7eb;
-            box-shadow: 0 4px 20px rgba(0,0,0,.05);
-        }
-
-        .table-dark-card table {
-            width: 100%;
-            border-collapse: collapse;
-            color: #374151;
-            font-size: 14px;
-        }
-
-        .table-dark-card thead {
-            background: linear-gradient(180deg, #f3f4f6, #e5e7eb);
-        }
-        
-        .table-dark-card thead th {
-            padding: 12px 14px;
-            text-align: center;
-            font-weight: 600;
-            color: #111827;
-            border-bottom: 1px solid #d1d5db;
-            white-space: nowrap;
-        }
-
-        .table-dark-card tbody tr {
-            background: #fff;
-            transition: background 0.2s;
-        }
-        
-        .table-dark-card tbody tr:nth-child(even) {
-            background: #f9fafb;
-        }
-        
-        .table-dark-card tbody tr:hover {
-            background: #f3f4f6;
-        }
-        
-        .table-dark-card td {
-            padding: 12px 14px;
-            text-align: center;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        .btn-more {
-            border: 1px solid #d1d5db;
-            background: transparent;
-            color: #3b82f6;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 13px;
-            cursor: pointer;
-        }
-        
-        .btn-more:hover {
-            background: #2563eb;
-            color: #fff;
-            border-color: #2563eb;
-        }
-
-        /* Dark mode table styles */
-        [data-bs-theme="dark"] .table-dark-card {
-            background: #111827;
-            border: 1px solid #1f2937;
-            box-shadow: 0 4px 20px rgba(0,0,0,.4);
-        }
-
-        [data-bs-theme="dark"] .table-dark-card table {
-            color: #e5e7eb;
-        }
-
-        [data-bs-theme="dark"] .table-dark-card thead {
-            background: linear-gradient(180deg, #1e293b, #111827);
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card thead th {
-            color: #f9fafb;
-            border-bottom: 1px solid #374151;
-        }
-
-        [data-bs-theme="dark"] .table-dark-card tbody tr {
-            background: #111827;
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card tbody tr:nth-child(even) {
-            background: #1a2234;
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card tbody tr:hover {
-            background: #1f2937;
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card td {
-            border-bottom: 1px solid #1f2937;
-        }
-
-        [data-bs-theme="dark"] .btn-more {
-            border: 1px solid #374151;
-            color: #93c5fd;
-        }
-        
-        [data-bs-theme="dark"] .btn-more:hover {
-            background: #2563eb;
-            color: #fff;
-            border-color: #2563eb;
-        }
-        
-        /* Light mode pagination */
-        .pagination-dark {
-            display: flex;
-            justify-content: center;
-            margin-top: 12px;
-            gap: 4px;
-        }
-        
-        .pagination-dark button {
-            background: #f9fafb;
-            border: 1px solid #e5e7eb;
-            color: #111827;
-            padding: 6px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-        
-        .pagination-dark button.active {
-            background: #10b981;
-            border-color: #10b981;
-            color: #fff;
-        }
-        
-        .pagination-dark button:hover:not(.active) {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: #fff;
-        }
-
-        /* Dark mode pagination */
-        [data-bs-theme="dark"] .pagination-dark button {
-            background: #1e293b;
-            border: 1px solid #374151;
-            color: #f9fafb;
-        }
-        
-        [data-bs-theme="dark"] .pagination-dark button.active {
-            background: #10b981;
-            border-color: #10b981;
-        }
-        
-        [data-bs-theme="dark"] .pagination-dark button:hover:not(.active) {
-            background: #2563eb;
-            border-color: #2563eb;
-        }
-        
-        /* Modal header styling - using project's primary color */
-        .modal-header {
-            background-color: #1ab394; /* Project's primary color */
-            color: white;
-            border-bottom: 1px solid #16987e;
-        }
-        
-        /* Modal title styling */
-        .modal-header .modal-title {
-            font-weight: 500;
-            color: white;
-        }
-        
-        /* Close button styling for modal headers */
-        .modal-header .btn-close {
-            filter: invert(1) grayscale(100%) brightness(200%);
-        }
-        
-        /* Modal footer styling - using a lighter shade */
-        .modal-footer {
-            background-color: #f0f8f8; /* Light teal background */
-            border-top: 1px solid #d1e8e8;
-        }
-        
-        /* Primary buttons in modals */
-        .modal-footer .btn-primary {
-            background-color: #1ab394;
-            border-color: #1ab394;
-        }
-        
-        .modal-footer .btn-primary:hover {
-            background-color: #16987e;
-            border-color: #16987e;
-        }
-        
-        /* Form styling */
-        .v-section {
-            background: #f8f9fa;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 20px;
-            border: 1px solid #e9ecef;
-        }
-        
-        [data-bs-theme="dark"] .v-section {
-            background: #1e1f27;
-            border-color: #293036;
-        }
-        
-        .v-cap {
-            font-weight: 600;
-            margin-bottom: 15px;
-            color: #495057;
-            font-size: 16px;
-        }
-        
-        [data-bs-theme="dark"] .v-cap {
-            color: #aab8c5;
-        }
-        
-        .v-label {
-            display: block;
-            margin-bottom: 5px;
-            font-weight: 500;
-            color: #495057;
-        }
-        
-        [data-bs-theme="dark"] .v-label {
-            color: #aab8c5;
-        }
-        
-        .v-req {
-            color: #e02d2d;
-        }
-        
-        .v-input, .v-select {
-            width: 100%;
-            padding: 8px 12px;
-            border: 1px solid #ced4da;
-            border-radius: 4px;
-            background-color: #fff;
-            color: #495057;
-        }
-        
-        [data-bs-theme="dark"] .v-input, 
-        [data-bs-theme="dark"] .v-select {
-            background-color: #272832;
-            border-color: #293036;
-            color: #aab8c5;
-        }
-        
-        .v-input:focus, .v-select:focus {
-            border-color: #1ab394;
-            outline: 0;
-            box-shadow: 0 0 0 0.2rem rgba(26, 179, 148, 0.25);
-        }
-        
-        .note-highlight {
-            background-color: #e7f4f0;
-            border-left: 3px solid #1ab394;
-            padding: 8px 12px;
-            margin-top: 5px;
-            font-size: 13px;
-            border-radius: 0 4px 4px 0;
-        }
-        
-        [data-bs-theme="dark"] .note-highlight {
-            background-color: #1e3a35;
-            border-left-color: #1ab394;
-            color: #aab8c5;
-        }
-        
-        /* Fix for bootstrap-select dropdown shaking issue */
-        .bootstrap-select .dropdown-menu {
-            transform: translate3d(0, 0, 0) !important;
-            -webkit-transform: translate3d(0, 0, 0) !important;
-            -moz-transform: translate3d(0, 0, 0) !important;
-            -ms-transform: translate3d(0, 0, 0) !important;
-            -o-transform: translate3d(0, 0, 0) !important;
-            backface-visibility: hidden;
-            -webkit-backface-visibility: hidden;
-        }
-        
-        /* Bootstrap Select Dropdown z-index fix */
-        .bootstrap-select .dropdown-menu {
-            z-index: 20000;
-        }
-        
-        /* Flatpickr calendar z-index fix */
-        .flatpickr-calendar {
-            z-index: 200000 !important;
-        }
-        
-        /* Table cell styling */
-        #categoriesTable td,
-        #categoriesTable th {
-            white-space: normal !important;
-            word-wrap: break-word;
-        }
-        
-        /* Responsive table */
-        .table-responsive {
-            overflow-x: hidden;
-        }
-        
-        /* Fix for dropdown positioning */
-        #filterSection, .card, .table-responsive {
-            overflow: visible !important;
-        }
-        
-        /* Form controls */
-        .form-control-plaintext {
-            color: #495057;
-            border: none;
-            background-color: transparent;
-            padding: 8px 12px;
-        }
-        
-        [data-bs-theme="dark"] .form-control-plaintext {
-            color: #aab8c5;
-        }
-        
-        /* Readonly input fields */
-        #viewCategoryModal .form-control[readonly] {
-            background-color: #f8f9fa;
-            border-color: #e9ecef;
-            color: #495057;
-            opacity: 1;
-        }
-        
-        [data-bs-theme="dark"] #viewCategoryModal .form-control[readonly] {
-            background-color: #272832;
-            border-color: #293036;
-            color: #aab8c5;
-        }
-        
-        /* Checkboxes */
-        .table th input[type="checkbox"],
-        .table td input[type="checkbox"],
-        #selectAll {
-            margin: 0;
-            vertical-align: middle;
-        }
-        
-        #selectAll {
-            transform: scale(1.2);
-        }
-        
-        /* Cards */
-        .card {
-            border-radius: 8px;
-            overflow: hidden;
-        }
-        
-        .card-header {
-            font-weight: 600;
-        }
-        
-        [data-bs-theme="dark"] .card {
-            background-color: #1e1f27;
-            border-color: #293036;
-        }
-        
-        [data-bs-theme="dark"] .card-header {
-            background-color: #1e1f27;
-            border-color: #293036;
-        }
-        
-        /* Bootstrap Select */
-        .bootstrap-select .dropdown-menu {
-            text-align: right;
-            z-index: 20000;
-            max-height: 200px;
-        }
-        
-        .bootstrap-select.btn-group .dropdown-toggle .filter-option {
-            color: inherit;
-        }
-        
-        .bootstrap-select .dropdown-menu li a span.text {
-            display: block;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-        
-        .bootstrap-select .dropdown-header {
-            background-color: #f8f9fa;
-            color: #495057;
-        }
-        
-        [data-bs-theme="dark"] .bootstrap-select .dropdown-header {
-            color: #aab8c5;
-            background-color: #1e1f27;
-        }
-        
-        .bootstrap-select .dropdown-toggle {
-            padding: 0.25rem 0.5rem;
-            font-size: 0.875rem;
-        }
-        
-        .bootstrap-select .dropdown-toggle:focus {
-            box-shadow: 0 0 0 0.2rem rgba(26, 179, 148, 0.25);
-        }
-        
-        [data-bs-theme="dark"] .bootstrap-select .dropdown-toggle {
-            background-color: #272832;
-            border-color: #293036;
-            color: #aab8c5;
-        }
-        
-        [data-bs-theme="dark"] .bootstrap-select .dropdown-toggle:focus {
-            border-color: #16987e;
-            box-shadow: 0 0 0 0.2rem rgba(22, 152, 126, 0.25);
-        }
-        
-        /* Fix for select arrow in dark mode */
-        [data-bs-theme="dark"] .bootstrap-select .dropdown-toggle::after {
-            border-top-color: #aab8c5;
-        }
-        
-        /* Disabled options */
-        .bootstrap-select .dropdown-menu > .disabled > a {
-            color: #6c757d;
-            background-color: transparent;
-        }
-        
-        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu > .disabled > a {
-            color: #6c757d;
-        }
-        
-        /* Select text visibility */
-        .modal-content .selectpicker,
-        .modal-content .bootstrap-select .filter-option {
-            width: 100%;
-            color: #495057;
-        }
-        
-        [data-bs-theme="dark"] .modal-content .selectpicker,
-        [data-bs-theme="dark"] .modal-content .bootstrap-select .filter-option {
-            background-color: #272832;
-            border-color: #293036;
-            color: #aab8c5;
-        }
-        
-        /* DataTables Buttons */
-        .dt-buttons .btn {
-            margin-right: 5px;
-            margin-bottom: 5px;
-        }
-        
-        .dt-button-collection {
-            background-color: #fff;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            box-shadow: 0 6px 12px rgba(0,0,0,.175);
-        }
-        
-        [data-bs-theme="dark"] .dt-button-collection {
-            background-color: #1e1f27;
-            border: 1px solid #293036;
-            box-shadow: 0 6px 12px rgba(0,0,0,.4);
-        }
-        
-        .dt-button-collection .dropdown-item {
-            padding: 8px 15px;
-        }
-        
-        [data-bs-theme="dark"] .dt-button-collection .dropdown-item {
-            color: #aab8c5;
-        }
-        
-        [data-bs-theme="dark"] .dt-button-collection .dropdown-item:hover {
-            background-color: #16987e;
-            color: #fff;
-        }
-        
-        /* Button styling */
-        .dt-buttons .btn-outline-secondary {
-            color: #6c757d;
-            border-color: #6c757d;
-        }
-        
-        .dt-buttons .btn-outline-secondary:hover {
-            background-color: #6c757d;
-            color: #fff;
-        }
-        
-        [data-bs-theme="dark"] .dt-buttons .btn-outline-secondary {
-            color: #aab8c5;
-            border-color: #aab8c5;
-        }
-        
-        [data-bs-theme="dark"] .dt-buttons .btn-outline-secondary:hover {
-            background-color: #16987e;
-            color: #fff;
-            border-color: #16987e;
-        }
-        
-        /* Filter section */
+        :root {
+            --bg-page: #f4f6f9;
+            --bg-card: #ffffff;
+            --border-normal: #d0d5dd;
+            --border-focus: #2563eb;
+            --border-required: #dc2626;
+            --text-label: #374151;
+            --text-muted: #6b7280;
+            --text-input: #111827;
+            --bg-input: #ffffff;
+            --bg-input-disabled: #f3f4f6;
+        }
+        [data-bs-theme="dark"] {
+            --bg-page: #1e293b;
+            --bg-card: #2d3748;
+            --border-normal: #4a5568;
+            --border-focus: #60a5fa;
+            --border-required: #ef4444;
+            --text-label: #aab8c5;
+            --text-muted: #93a1b6;
+            --text-input: #e2e8f0;
+            --bg-input: #2d3748;
+            --bg-input-disabled: #1f2937;
+        }
+        /* Custom styles for YouWholesaleCategories page */
         #filterSection {
-            background-color: #ffffff;
-            border-radius: 10px;
-            padding: 16px;
-            border: 1px solid #e5e7eb;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
         }
         
         [data-bs-theme="dark"] #filterSection {
-            background-color: #111827;
-            border-radius: 10px;
-            padding: 16px;
+            background-color: #1e293b;
         }
         
-        /* Filter form controls */
-        #filterSection .form-control {
-            background-color: #ffffff;
-            border: 1px solid #d1d5db;
-            color: #111827;
-            border-radius: 6px;
-            padding: 8px 10px;
-            transition: all 0.2s ease-in-out;
+        #filterSection .form-label {
             font-weight: 500;
+            margin-bottom: 0.3rem;
         }
         
-        #filterSection .form-control:focus {
-            background-color: #ffffff;
-            border-color: #1ab394;
-            box-shadow: 0 0 0 0.25rem rgba(26, 179, 148, 0.2);
-            color: #111827;
+        #filterSection .form-control-sm,
+        #filterSection .selectpicker {
+            font-size: 0.8rem !important;
+            padding: 0.25rem 0.5rem !important;
+            height: 30px !important;
+            line-height: 1.2 !important;
         }
         
-        #filterSection .form-control::placeholder {
-            color: #9ca3af;
-            opacity: 1;
+        #filterSection .input-group-sm .form-control,
+        #filterSection .input-group-sm .input-group-text {
+            height: 30px !important;
+            line-height: 1.2 !important;
         }
         
-        [data-bs-theme="dark"] #filterSection .form-control {
-            background-color: #1f2937;
-            border: 1px solid #374151;
-            color: #f3f4f6;
+        #filterSection .btn-sm {
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.6rem !important;
+        }
+        
+        #filterSection .input-group-sm .form-control,
+        #filterSection .input-group-sm .input-group-text {
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.4rem !important;
+            height: 30px !important;
+        }
+        
+        #filterSection .btn-sm {
+            font-size: 0.7rem !important;
+            padding: 0.15rem 0.5rem !important;
+            height: 26px !important;
+        }
+        
+        /* أزرار الفلترة - أصفر ونص أسود بنفس تنسيق InternetPackages */
+        #filterSection .filter-action-btns .btn {
+            background-color: #ffc107 !important;
+            border-color: #ffc107 !important;
+            color: #000000 !important;
+            font-size: 0.95rem !important;
+            font-weight: 600 !important;
+            padding: 0.5rem 1.25rem !important;
+            min-height: 38px !important;
+        }
+        #filterSection .filter-action-btns .btn:hover {
+            background-color: #e6ac00 !important;
+            border-color: #e6ac00 !important;
+            color: #000000 !important;
+        }
+        #filterSection .filter-action-btns .btn i {
+            font-size: 1rem !important;
+        }
+        [data-bs-theme="dark"] #filterSection .filter-action-btns .btn {
+            background-color: #ffc107 !important;
+            border-color: #ffc107 !important;
+            color: #000000 !important;
+        }
+        [data-bs-theme="dark"] #filterSection .filter-action-btns .btn:hover {
+            background-color: #e6ac00 !important;
+            border-color: #e6ac00 !important;
+            color: #000000 !important;
+        }
+        
+        #filterSection .d-flex.justify-content-end.gap-2.mt-3 {
+            justify-content: flex-start !important;
+            margin-top: 0.25rem !important;
+            gap: 0.3rem !important;
+        }
+        
+        /* ترتيب الأزرار والفلاتر بشكل مضغوط */
+        #filterSection .btn i {
+            margin-inline-end: 0.2rem !important;
+        }
+        
+        /* تنسيق الخلفية للتماشي مع الثيم الداكن */
+        #filterSection {
             border-radius: 6px;
-            padding: 8px 10px;
-            transition: all 0.2s ease-in-out;
         }
         
-        [data-bs-theme="dark"] #filterSection .form-control:focus {
-            background-color: #111827;
-            border-color: #06b6d4;
-            box-shadow: 0 0 6px rgba(6, 182, 212, 0.4);
-            color: #fff;
+        /* Filter account tree dropdown - match form control size */
+        #filterSection .filter-account-tree .tree-dropdown .btn {
+            font-size: 0.875rem !important;
+            padding: 0.25rem 0.5rem !important;
+            min-height: 31px !important;
+        }
+        #filterSection .filter-account-tree .dropdown-menu {
+            max-height: 320px !important;
         }
         
-        [data-bs-theme="dark"] #filterSection .form-control::placeholder {
-            color: #9ca3af;
-            opacity: 0.85;
+        /* Dark mode filter section */
+        [data-bs-theme="dark"] #filterSection {
+            background-color: #1e293b !important;
+            color: #fff !important;
         }
         
-        /* Filter buttons */
-        #filterSection .btn {
-            border-radius: 6px;
+        /* Light mode filter section */
+        [data-bs-theme="light"] #filterSection {
+            background-color: #f8f9fa !important;
+            color: #333 !important;
+        }
+        
+        /* Form controls in dark mode */
+        [data-bs-theme="dark"] #filterSection .form-control,
+        [data-bs-theme="dark"] #filterSection .selectpicker,
+        [data-bs-theme="dark"] #filterSection .input-group-text {
+            background-color: #2d3748 !important;
+            color: #e2e8f0 !important;
+            border-color: #4a5568 !important;
+        }
+        
+        /* Form controls in light mode */
+        [data-bs-theme="light"] #filterSection .form-control,
+        [data-bs-theme="light"] #filterSection .selectpicker,
+        [data-bs-theme="light"] #filterSection .input-group-text {
+            background-color: #fff !important;
+            color: #333 !important;
+            border-color: #d1d5db !important;
+        }
+        
+        /* Icon toolbar */
+        .icon-toolbar {
+            padding: 0.5rem;
+            background-color: #f8f9fa;
+            border-radius: 0.375rem;
+            margin-bottom: 1rem;
+        }
+        
+        [data-bs-theme="dark"] .icon-toolbar {
+            background-color: #1e293b;
+        }
+        
+        /* Table header styling to match Data page */
+        .table thead.thead-sm th {
+            background-color: #f8f9fa;
+            color: #495057;
             font-weight: 600;
-            transition: all 0.2s ease-in-out;
-            padding: 6px 12px;
+            padding: 0.5rem 0.75rem;
+            border-bottom: 2px solid #dee2e6;
         }
         
-        #filterSection .btn-primary {
-            background-color: #1ab394;
-            border: none;
-            color: #fff;
+        [data-bs-theme="dark"] .table thead.thead-sm th {
+            background-color: #1e293b;
+            color: #e9ecef;
+            border-bottom: 2px solid #293036;
         }
         
-        #filterSection .btn-primary:hover {
-            background-color: #16987e;
+        /* طباعة: إخفاء أدوات التحكم والفلاتر */
+        @@media print {
+            .icon-toolbar,
+            #filterSection { display: none !important; }
         }
-        
-        #filterSection .btn-secondary {
-            background-color: #6b7280;
-            border: none;
-            color: #fff;
+
+        .v-fieldset {
+            border: 1.5px dashed #4dabf7;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            position: relative;
         }
-        
-        #filterSection .btn-secondary:hover {
-            background-color: #4b5563;
-        }
-        
-        #filterSection .btn-info {
-            background-color: #3b82f6;
-            border: none;
-            color: #fff;
-        }
-        
-        #filterSection .btn-info:hover {
-            background-color: #2563eb;
-        }
-        
-        #filterSection .btn-success {
-            background-color: #10b981;
-            border: none;
-            color: #fff;
-        }
-        
-        #filterSection .btn-success:hover {
-            background-color: #059669;
-        }
-        
-        [data-bs-theme="dark"] #filterSection .btn {
+        .v-fieldset legend {
+            background-color: transparent;
+            width: auto;
+            padding: 0 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1c7ed6;
+            border: 1px dashed #4dabf7;
             border-radius: 6px;
-            font-weight: 500;
-            transition: all 0.2s ease-in-out;
+            float: right;
         }
-        
-        [data-bs-theme="dark"] #filterSection .btn-primary {
-            background-color: #06b6d4;
+        [data-bs-theme="dark"] .v-fieldset {
+            border-color: #293036;
+        }
+        [data-bs-theme="dark"] .v-fieldset legend {
+            color: #aab8c5;
+            border-color: #293036;
+        }
+
+        .v-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px 16px;
+        }
+
+        .v-group label {
+            font-size: 0.75rem;
+            margin-bottom: 4px;
+            display: block;
+            color: var(--text-label);
+            font-weight: 600;
+        }
+        .v-group { position: relative; }
+        [data-bs-theme="dark"] .v-group label {
+            color: #aab8c5;
+        }
+
+        .v-group label span { color: var(--border-required); font-weight: 700; margin-inline-start: 2px; }
+        .v-inline { display: flex; gap: 6px; }
+
+        .v-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #495057;
+            margin-top: 10px;
+        }
+
+        /* nz-select mock styles */
+        .nz-select-mock { display: flex; align-items: center; justify-content: space-between; padding-inline: 12px; cursor: pointer; }
+
+        .nz-select-mock:hover {
+            border-color: #4096ff;
+        }
+
+        .nz-select-mock .nz-placeholder { color: var(--text-muted); }
+        .nz-select-mock.selected .nz-placeholder { color: var(--text-input); font-weight: 500; }
+
+        .nz-select-mock i {
+            font-size: 0.7rem;
+        }
+
+        [data-bs-theme="dark"] .nz-select-mock { background-color: #2d3748; border-color: #4a5568; color: #aab8c5; }
+        .voucher-modal .form-control:focus,
+        .voucher-modal .form-select:focus,
+        .nz-select-mock:focus,
+        .nz-select-mock.selected { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+        .voucher-modal .form-control:disabled,
+        .voucher-modal .form-select:disabled { background-color: var(--bg-input-disabled); color: var(--text-muted); border-color: #e5e7eb; cursor: not-allowed; }
+        .v-fieldset { border: 1.5px solid #c7d2fe; background-color: #f8fafc; }
+        .v-fieldset legend { background-color: #eef2ff; color: #1e40af; font-weight: 600; }
+
+        .nz-dropdown {
+            position: absolute;
+            width: 100%;
+            max-height: 260px;
+            background: #fff;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            margin-top: 4px;
+            z-index: 1055;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .nz-search {
+            width: 100%;
             border: none;
-            color: #fff;
+            border-bottom: 1px solid #eee;
+            padding: 8px 10px;
+            font-size: 13px;
+            outline: none;
+        }
+        .nz-options {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .nz-options li {
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .nz-options li:hover {
+            background: #e6f4ff;
+        }
+        .nz-options li.active {
+            background: #bae0ff;
+        }
+        .nz-empty {
+            padding: 16px;
+            text-align: center;
+            font-size: 13px;
+            color: #999;
+        }
+        .voucher-modal .nz-dropdown {
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+            left: 0;
+            right: 0;
+            box-sizing: border-box;
+        }
+        .voucher-modal .v-group label {
+            font-size: 0.85rem !important;
+            font-weight: 700 !important;
+            color: #111827 !important;
+            margin-bottom: 6px;
+        }
+        [data-bs-theme="dark"] .voucher-modal .v-group label {
+            color: #f1f5f9 !important;
+        }
+        [data-bs-theme="dark"] .nz-dropdown {
+            background-color: var(--bg-card);
+            border-color: var(--border-normal);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+        }
+        [data-bs-theme="dark"] .nz-search {
+            background-color: var(--bg-input);
+            color: var(--text-input);
+            border-bottom-color: var(--border-normal);
+        }
+        [data-bs-theme="dark"] .nz-options li:hover {
+            background: #334155;
+        }
+        [data-bs-theme="dark"] .nz-empty {
+            color: var(--text-muted);
+        }
+        [data-bs-theme="dark"] .v-fieldset {
+            background-color: #1f2937;
+            border-color: var(--border-normal);
+        }
+        [data-bs-theme="dark"] .v-fieldset legend {
+            background-color: #0f172a;
+            color: var(--text-label);
         }
         
-        [data-bs-theme="dark"] #filterSection .btn-primary:hover {
-            background-color: #0891b2;
+        /* ===============================
+           Fix bootstrap-select dark mode
+           =============================== */
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle {
+            background-color: #2d3748 !important;   /* نفس خلفية input */
+            color: #e5e7eb !important;              /* لون النص */
+            border: 1.5px solid #4a5568 !important; /* نفس حدود input */
+            border-radius: 8px;
         }
         
-        [data-bs-theme="dark"] #filterSection .btn-secondary {
-            background-color: #374151;
-            border: none;
+        /* النص placeholder */
+        [data-bs-theme="dark"] 
+        .bootstrap-select .filter-option-placeholder {
+            color: #9ca3af !important;
+        }
+        
+        /* عند التركيز */
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle:focus,
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle.show {
+            border-color: #60a5fa !important;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
+        }
+        
+        /* القائمة المنسدلة */
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu {
+            background-color: #1f2937;
+            color: #e5e7eb;
+            border: 1px solid #374151;
+        }
+        
+        /* عناصر القائمة */
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li a {
             color: #e5e7eb;
         }
         
-        [data-bs-theme="dark"] #filterSection .btn-secondary:hover {
-            background-color: #4b5563;
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li a:hover,
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li.active a {
+            background-color: #334155;
+            color: #ffffff;
         }
         
-        /* DataTables selection effects */
-        table.dataTable tbody > tr.selected,
-        table.dataTable tbody > tr > .selected,
-        table.dataTable tbody > tr.selected > td,
-        table.dataTable tbody > tr > .selected > td {
-            background-color: transparent !important;
-            outline: none !important;
-            box-shadow: none !important;
-        }
-        
-        table.dataTable.stripe tbody > tr.odd.selected,
-        table.dataTable.stripe tbody > tr.odd > .selected,
-        table.dataTable.display tbody > tr.odd.selected,
-        table.dataTable.display tbody > tr.odd > .selected,
-        table.dataTable.stripe tbody > tr.odd.selected > td,
-        table.dataTable.stripe tbody > tr.odd > .selected > td,
-        table.dataTable.display tbody > tr.odd.selected > td,
-        table.dataTable.display tbody > tr.odd > .selected > td {
-            background-color: #f9fafb !important;
-        }
-        
-        [data-bs-theme="dark"] table.dataTable.stripe tbody > tr.odd.selected,
-        [data-bs-theme="dark"] table.dataTable.stripe tbody > tr.odd > .selected,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.odd.selected,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.odd > .selected,
-        [data-bs-theme="dark"] table.dataTable.stripe tbody > tr.odd.selected > td,
-        [data-bs-theme="dark"] table.dataTable.stripe tbody > tr.odd > .selected > td,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.odd.selected > td,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.odd > .selected > td {
-            background-color: #1a2234 !important;
-        }
-        
-        table.dataTable tbody > tr.even.selected,
-        table.dataTable tbody > tr.even > .selected,
-        table.dataTable.display tbody > tr.even.selected,
-        table.dataTable.display tbody > tr.even > .selected,
-        table.dataTable tbody > tr.even.selected > td,
-        table.dataTable tbody > tr.even > .selected > td,
-        table.dataTable.display tbody > tr.even.selected > td,
-        table.dataTable.display tbody > tr.even > .selected > td {
-            background-color: #ffffff !important;
-        }
-        
-        [data-bs-theme="dark"] table.dataTable tbody > tr.even.selected,
-        [data-bs-theme="dark"] table.dataTable tbody > tr.even > .selected,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.even.selected,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.even > .selected,
-        [data-bs-theme="dark"] table.dataTable tbody > tr.even.selected > td,
-        [data-bs-theme="dark"] table.dataTable tbody > tr.even > .selected > td,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.even.selected > td,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.even > .selected > td {
-            background-color: #111827 !important;
-        }
-        
-        /* DataTables focus and hover effects */
-        table.dataTable thead th,
-        table.dataTable thead td,
-        table.dataTable tbody td,
-        table.dataTable tbody th {
-            outline: none !important;
-            box-shadow: none !important;
-        }
-        
-        table.dataTable thead th:focus,
-        table.dataTable thead td:focus,
-        table.dataTable thead th:active,
-        table.dataTable thead td:active,
-        table.dataTable tbody td:focus,
-        table.dataTable tbody th:focus,
-        table.dataTable tbody td:active,
-        table.dataTable tbody th:active {
-            outline: none !important;
-            box-shadow: none !important;
-            background-color: inherit !important;
-        }
-        
-        /* DataTables sorting arrows */
-        table.dataTable thead .sorting,
-        table.dataTable thead .sorting_asc,
-        table.dataTable thead .sorting_desc,
-        table.dataTable thead .sorting_asc_disabled,
-        table.dataTable thead .sorting_desc_disabled {
-            outline: none !important;
-            box-shadow: none !important;
-        }
-        
-        /* DataTables selection background */
-        table.dataTable tbody tr:hover,
-        table.dataTable tbody tr:hover td {
-            background-color: inherit !important;
-        }
-        
-        /* Custom hover */
-        .table-dark-card tbody tr:hover {
-            background: #f3f4f6 !important;
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card tbody tr:hover {
-            background: #1f2937 !important;
-        }
-        
-        /* Calendar z-index fix */
-        .flatpickr-calendar {
-            z-index: 200000 !important;
-        }
-        
-        /* Disabled top action buttons */
-        .btn-outline-primary.disabled,
-        .btn-outline-info.disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-        
-        /* CKEditor validation */
-        .ck-editor.is-invalid .ck-editor__editable {
-            border-color: #e02d2d !important;
-            box-shadow: 0 0 0 0.2rem rgba(224, 45, 45, 0.25) !important;
-        }
-        
-        /* Fix modal scrolling issues */
-        .modal-dialog-scrollable .modal-content {
-            max-height: calc(100vh - 2rem);
-        }
-        
-        .modal-dialog-scrollable .modal-body {
-            overflow-y: auto;
-        }
-        
-        /* Fix modal scrolling and image section visibility */
-        .modal-body {
-            max-height: 70vh;
-            overflow-y: auto;
-        }
-        
-        /* Ensure all form elements are visible within modal */
-        .modal-body .mb-3 {
-            margin-bottom: 1.5rem;
-        }
-        
-        /* Fix for icon picker overflow */
-        .icon-picker {
-            max-height: 300px;
-            overflow-y: auto;
-        }
-        
-        /* Ensure color pickers are visible */
-        .form-control-color {
-            height: 40px;
-            padding: 5px;
-        }
-        
-        /* Fix modal scrolling and ensure all content is visible */
-        .modal-dialog-scrollable .modal-content {
-            max-height: 90vh;
-        }
-        
-        .modal-body {
-            max-height: 75vh;
-            overflow-y: auto;
-        }
-        
-        /* Ensure the file input section is visible */
-        .mb-3.mt-3 {
-            margin-bottom: 1rem !important;
-            margin-top: 1rem !important;
-        }
-        
-        /* تكبير النصوص داخل النافذة المنبثقة */
-        .modal-content {
-            font-size: 16px; /* حجم الخط الأساسي */
-            line-height: 1.8; /* تباعد الأسطر لسهولة القراءة */
-            padding: 20px;
+        /* Pagination styling */
+        .pagination-compact .pagination {
+            gap: 4px;
         }
 
-        /* العناوين */
-        .modal-header .modal-title {
-            font-size: 20px;
+        .pagination-compact .page-link {
+            border-radius: 6px !important;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            color: #0d6efd;
+            background-color: transparent;
+            border: 1px solid #dee2e6;
+        }
+
+        .pagination-compact .page-item.active .page-link {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            color: #fff;
             font-weight: bold;
         }
 
-        /* النصوص المساعدة الصغيرة */
-        .modal-body small,
-        .modal-body .form-text {
-            font-size: 14px;
-            color: #555; /* لون أوضح */
+        .pagination-compact .page-item.disabled .page-link {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
-        /* الحقول */
-        .modal-body .form-control,
-        .modal-body .form-select {
-            font-size: 16px;
-            padding: 10px 12px;
+        .pagination-compact .page-link:hover {
+            background-color: rgba(13,110,253,.1);
         }
 
-        /* التكبير داخل Textarea */
-        .modal-body textarea {
-            font-size: 16px;
-            padding: 12px;
+        /* Dark mode */
+        [data-bs-theme="dark"] .pagination-compact .page-link {
+            color: #9ec5fe;
+            border-color: #334155;
         }
 
-        /* زر الحفظ والإغلاق */
-        .modal-footer .btn {
-            font-size: 15px;
-            padding: 8px 20px;
+        [data-bs-theme="dark"] .pagination-compact .page-item.active .page-link {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
         }
-    </style>
+
+        [data-bs-theme="dark"] .pagination-compact .page-link:hover {
+            background-color: rgba(37,99,235,.2);
+        }
+
+        /* نافذة إضافة فئات YOU جملة - نفس طول وعرض YemenMobileCategories */
+        #addCategoryModal .modal-dialog {
+            max-width: 95%;
+            width: 1200px;
+            min-height: 580px;
+        }
+        #addCategoryModal .modal-content {
+            min-height: 580px;
+        }
+        #addCategoryModal .modal-body {
+            padding: 1.5rem 2rem;
+            min-height: 420px;
+        }
+        #addCategoryModal .v-fieldset {
+            border: none;
+            background: transparent;
+            padding: 0;
+        }
+        #addCategoryModal .v-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem 1.5rem;
+        }
+        @@media (min-width: 992px) {
+            #addCategoryModal .v-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+        #addCategoryModal .v-group {
+            margin-bottom: 0;
+        }
+        #addCategoryModal .v-group label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--text-label);
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+        #addCategoryModal .v-group input,
+        #addCategoryModal .v-group select {
+            width: 100%;
+            padding: 0.5rem 0.75rem;
+            font-size: 0.9rem;
+        }
+        #addCategoryModal .modal-header {
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(0,0,0,.08);
+        }
+        #addCategoryModal .modal-header.bg-primary .btn-link.text-white:hover {
+            opacity: 0.85;
+        }
+        [data-bs-theme="dark"] #addCategoryModal .modal-header {
+            border-bottom-color: rgba(255,255,255,.08);
+        }
+        #addCategoryModal .alert-info.network-note {
+            font-size: 0.8rem;
+            line-height: 1.5;
+        }
+        [data-bs-theme="dark"] #addCategoryModal .alert-info.network-note {
+            background-color: #1e3a5f;
+            border-color: #2563eb;
+            color: #93c5fd;
+        }
+        #addCategoryModal .modal-footer {
+            padding: 1rem 1.5rem;
+        }
+
+        #addCategoryModal .adjust-prices-wrap,
+        #addCategoryModal .excluded-providers-wrap {
+            max-width: 420px;
+        }
+        #addCategoryModal .excluded-providers-wrap .bootstrap-select,
+        #addCategoryModal .excluded-providers-wrap .dropdown-toggle {
+            max-width: 100%;
+        }
+        #addCategoryModal .excluded-providers-wrap .dropdown-menu {
+            max-width: 420px;
+        }
+  </style>
 }
+ 
 
-<!-- Filter toggle button -->
-<div class="mb-2">
-    <button id="toggleFilters" type="button" class="btn btn-primary">
-        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
-    </button>
-</div>
+<div class="container-fluid">
 
-<!-- Filter section -->
-<div class="card mb-3" id="filterSection" style="display: none;">
-    <div class="card-body p-2">
-        <!-- DataTables Buttons Container -->
-        <div class="row g-2 mb-2">
-            <div class="col-12" id="datatables-buttons-container">
-                <!-- DataTables buttons will be inserted here by JavaScript -->
-            </div>
-        </div>
-        
-        <!-- Filter fields in grid layout (side by side) -->
-        <div class="row g-2 mb-2">
-            <div class="col-md">
-                <input type="text" class="form-control form-control-sm" placeholder="الرقم" id="filter-id">
-            </div>
-            <div class="col-md">
-                <input type="text" class="form-control form-control-sm" placeholder="اسم الإعلان" id="filter-category-name">
-            </div>
-            <div class="col-md">
-                <select class="selectpicker form-control form-control-sm" id="filter-year" data-live-search="true" title="اختر السنة">
-                    <option value="2025">2025</option>
-                    <option value="2024">2024</option>
-                    <option value="2023">2023</option>
-                    <option value="2022">2022</option>
-                    <option value="2021">2021</option>
-                </select>
-            </div>
-            <div class="col-md">
-                <select class="selectpicker form-control form-control-sm" id="filter-records" data-live-search="true" title="اختر السجلات">
-                    <option value="10">10</option>
-                    <option value="20">20</option>
-                    <option value="50">50</option>
-                    <option value="100">100</option>
-                </select>
-            </div>
-        </div>
-        
-        <!-- Unified action buttons -->
-        <div class="row g-2">
-            <div class="col">
-                <button type="button" class="btn btn-secondary btn-sm" id="resetFilters">إعادة تعيين</button>
-                <button type="button" class="btn btn-primary btn-sm" id="applyFilters">بحث</button>
-            </div>
-        </div>
-    </div>
-</div>
+    @await Html.PartialAsync("~/Views/Shared/Partials/_PageTitle.cshtml")
 
-<!-- Action buttons -->
-<div class="mb-3">
-    <div class="d-flex gap-2 flex-wrap">
-        <a href="#" class="btn btn-sm btn-outline-danger" title="حذف">
-            <i class="fa fa-trash"></i>
-        </a>
-        <!-- زر لفتح النافذة -->
-        <button type="button" class="btn btn-sm btn-outline-success" title="إضافة" data-bs-toggle="modal" data-bs-target="#addAdvertisementModal">
-            <i class="fa fa-plus"></i>
-        </button>
-        <a href="#" class="btn btn-sm btn-outline-primary" title="تعديل" id="topEditButton">
-            <i class="fa fa-pencil"></i>
-        </a>
-        <a href="#" class="btn btn-sm btn-outline-info" title="مشاهدة" id="topViewButton">
-            <i class="fa fa-eye"></i>
-        </a>
-    </div>
-</div>
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header justify-content-between">
+                    <h4 class="card-title"></h4>
+                </div>
 
-<div class="card">
-    <div class="card-header">
-        <div class="d-flex align-items-center">
-            <h5 class="card-title mb-0 fw-bold">@ViewData["Title"]</h5>
-            <div class="me-auto">
-                <!-- Refresh button -->
-                <button type="button" class="btn btn-sm btn-outline-secondary ms-2" id="refreshBtn" title="تحديث">
-                    <i class="fa fa-refresh"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-    <div class="card-body">
-        <div class="table-responsive">
-            <table id="categoriesTable" class="table table-striped table-bordered dt-responsive nowrap w-100">
-                <thead>
-                    <tr>
-                        <th class="text-center" width="40px">
-                            <div class="form-check"><input type="checkbox" class="form-check-input" id="selectAll"></div>
-                        </th>
-                        <th>الرقم</th>
-                        <th>نص الاعلان</th>
-                        <th>تأريخ الانشاء</th>
-                        <th style="width: 100px; text-align: center;">المزيد</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input category-checkbox" value="1"></div>
-                        </td>
-                        <td>1</td>
-                        <td>عرض العيد</td>
-                        <td>2025-10-01</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="fa fa-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input category-checkbox" value="2"></div>
-                        </td>
-                        <td>2</td>
-                        <td>عرض رمضان</td>
-                        <td>2025-03-10</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="fa fa-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input category-checkbox" value="3"></div>
-                        </td>
-                        <td>3</td>
-                        <td>عرض الصيف</td>
-                        <td>2025-06-01</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="fa fa-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input category-checkbox" value="4"></div>
-                        </td>
-                        <td>4</td>
-                        <td>عرض الشتاء</td>
-                        <td>2025-12-01</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="fa fa-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input category-checkbox" value="5"></div>
-                        </td>
-                        <td>5</td>
-                        <td>عرض Back to School</td>
-                        <td>2025-08-15</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="fa fa-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input category-checkbox" value="6"></div>
-                        </td>
-                        <td>6</td>
-                        <td>عرض الأزياء</td>
-                        <td>2025-01-20</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="fa fa-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input category-checkbox" value="7"></div>
-                        </td>
-                        <td>7</td>
-                        <td>عرض الإلكترونيات</td>
-                        <td>2025-11-11</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="fa fa-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input category-checkbox" value="8"></div>
-                        </td>
-                        <td>8</td>
-                        <td>عرض الأجهزة المنزلية</td>
-                        <td>2025-05-01</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="fa fa-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input category-checkbox" value="9"></div>
-                        </td>
-                        <td>9</td>
-                        <td>عرض السيارات</td>
-                        <td>2025-04-01</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="fa fa-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input category-checkbox" value="10"></div>
-                        </td>
-                        <td>10</td>
-                        <td>عرض العقارات</td>
-                        <td>2025-02-14</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="fa fa-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input category-checkbox" value="11"></div>
-                        </td>
-                        <td>11</td>
-                        <td>عرض السفر</td>
-                        <td>2025-07-01</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="fa fa-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input category-checkbox" value="12"></div>
-                        </td>
-                        <td>12</td>
-                        <td>عرض الأحذية</td>
-                        <td>2025-09-01</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="fa fa-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input category-checkbox" value="13"></div>
-                        </td>
-                        <td>13</td>
-                        <td>عرض الأجهزة المحمولة</td>
-                        <td>2025-10-15</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="fa fa-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input category-checkbox" value="14"></div>
-                        </td>
-                        <td>14</td>
-                        <td>عرض الألعاب</td>
-                        <td>2025-12-25</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="fa fa-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+                <!-- Filter toggle button -->
+                <div class="mb-2">
+                    <button id="toggleFilters" type="button" class="btn btn-primary">
+                        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
+                    </button>
+                </div>
+
+                <!-- قسم الفلاتر -->
+                <div class="card shadow-sm mb-3" id="filterSection" style="display: none;">
+                  <div class="card-body p-4">
+                    <form id="filtersForm" class="row g-3 align-items-center">
+                      @Html.AntiForgeryToken()
+                      <div class="col-md-2">
+                        <label for="filter-number" class="form-label mb-1">الرقم</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-number" placeholder="الرقم">
+                      </div>
+                      <div class="col-md-3">
+                        <label for="filter-category" class="form-label mb-1">الفئة</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-category" placeholder="الفئة">
+                      </div>
+                      <div class="col-12 mt-3 pt-3 border-top border-secondary">
+                        <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 filter-action-btns">
+                          <button type="button" class="btn px-4 py-2" id="applyFilters"><i class="fa fa-search me-1"></i>بحث</button>
+                          <button type="reset" class="btn px-4 py-2" id="resetFilters"><i class="fa fa-rotate-left me-1"></i>إعادة تعيين</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
+                <!-- شريط الأيقونات -->
+                <div class="icon-toolbar d-flex flex-wrap gap-2 p-2 border rounded bg-light shadow-sm">
+
+                  <button class="btn btn-secondary btn-sm" title="تحديد الكل"><i class="fa fa-square-check"></i></button>
+
+                  <button class="btn btn-danger btn-sm" title="حذف"><i class="fa fa-trash"></i></button>
+
+                  <button class="btn btn-success btn-sm" title="إضافة" data-bs-toggle="modal" data-bs-target="#addCategoryModal"><i class="fa fa-circle-plus"></i></button>
+
+                  <button class="btn btn-primary btn-sm" title="مشاهدة"><i class="fa fa-eye"></i></button>
+
+                  <button class="btn btn-warning btn-sm" title="تحديث"><i class="fa fa-pencil"></i></button>
+
+                </div>
+
+                <div class="card-body">
+                    <div class="table-wrapper">
+                    <table id="wholesaleCategoriesTable" class="table table-striped align-middle mb-0 table-condensed" style="width:100%" dir="rtl">
+                        <thead class="thead-sm text-uppercase fs-xxs">
+                            <tr>
+                                <th class="text-center" width="40px">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="selectAll">
+                                    </div>
+                                </th>
+                                <th>الرقم</th>
+                                <th>نص الاعلان</th>
+                                <th>تأريخ الانشاء</th>
+                                <th style="width: 100px; text-align: center;">المزيد</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    </div>
+                    <div class="row align-items-center mt-2 w-100 mx-0">
+                        <div class="col-md-12 text-center">
+                            <nav id="pagination" class="pagination-compact" dir="ltr"></nav>
+                        </div>
+                    </div>
+                </div> <!-- end card-body-->
+            </div> <!-- end card-->
         </div>
     </div>
+
 </div>
 
-
-
-<!-- نافذة منبثقة -->
-<div class="modal fade" id="addAdvertisementModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-scrollable">
-    <div class="modal-content" dir="rtl">
-
-      <!-- الهيدر -->
-      <div class="modal-header bg-primary text-white">
-        <h5 class="modal-title">دليل البيانات &gt; الإعلانات</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+<!-- Add Advertisement Modal - دليل البيانات > الاعلانات -->
+<div class="modal fade app-modal" id="addCategoryModal" tabindex="-1" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content">
+      <div class="modal-header d-flex justify-content-between align-items-center bg-primary text-white">
+        <h5 class="modal-title mb-0">دليل البيانات &gt; الاعلانات</h5>
+        <button type="button" class="btn btn-link text-white text-decoration-none p-0" data-bs-dismiss="modal">اغلاق</button>
       </div>
-
-      <!-- النموذج -->
-      <form id="addAdForm">
+      <form id="addCategoryForm">
         <div class="modal-body">
-
-          <!-- نص الإعلان -->
-          <div class="mb-3">
-            <label for="addAdText" class="form-label fw-bold">نص الإعلان <span class="text-danger">*</span></label>
-            <textarea id="addAdText" name="adText" class="form-control" rows="4" placeholder="اكتب نص الإعلان هنا..." required></textarea>
-            <small class="form-text text-muted d-block mt-2">
-              ملاحظة : يمكنك عمل تزامن تلقائي للتطبيق في جميع اجهزة العملاء وذلك بكتابة <code>refresh</code> في نص الاعلان وارساله.
-              بالامكان الان تغيير تصميم التطبيق الخاص بك من الادارة، إذا كان لديك التحديث الاخير للتطبيق (تحديث 2021) وذالك بارسال الامر <code>tmp=0</code> لاختيار التصميم الاول. او الامر <code>tmp=1</code> لاختيار التصميم الثاني. <code>tmp=-1</code> التصميم السابق
-              الاوامر التالية يمكن استخدامها عند ارسال اشعار. يمكنك اختيار تصميم معين لعميل معين وذلك بارسال اشعار للعميل يحتوي على الامر. او لمجموعة عملاء.
-            </small>
+          <div class="v-group mb-3">
+            <label class="form-label fw-semibold">نص الاعلان <span class="text-danger">*</span></label>
+            <textarea class="form-control" id="add-ad-text" rows="4" placeholder="نص الاعلان" required></textarea>
           </div>
 
-          <!-- اختيار القسم -->
-          <div class="mb-3">
-            <small class="form-text text-muted d-block mb-2">
-              ختر الواجهة اذا تريد ان ينتقل اليها العميل عند ظهور الاعلان والنقر على موافق.
-              - الميزة تعمل فقط في حال كان العميل يستخدم التحديث الاخير، تحديث (غذي حسابك بنفسك!)
-            </small>
-            <label for="addAdSection" class="form-label fw-bold">اختر القسم</label>
-            <select id="addAdSection" name="adSection" class="selectpicker form-control" data-live-search="true" title="اختر القسم">
-              <option value="home">الواجهة الرئيسية</option>
-              <option value="login">الدخول، والتسجيل واستعادة كلمة السر</option>
-              <option value="payment">كبينة السداد</option>
-              <option value="offers">الإعلانات والعروض</option>
-              <option value="report">التقرير</option>
-              <option value="reports-guide">دليل التقارير</option>
-              <option value="settings">الإعدادات</option>
-              <option value="wifi">كبينة الواي فاي</option>
-              <option value="gallery">معرض شبكاتي</option>
-              <option value="safe">الخزنة</option>
-              <option value="full-version">النسخة الكاملة</option>
-              <option value="more">المزيد</option>
-              <option value="account-transfer">التحويل بين الحسابات</option>
-              <option value="direct-transfer">إرسال حوالة مباشر</option>
-              <option value="piggy-bank">الحصالة</option>
-              <option value="saddidli">سددلي</option>
-              <option value="myaccount">حسابي</option>
-              <option value="chat">الشات</option>
-              <option value="recharge-cards">كروت تغذية الرصيد</option>
-              <option value="bills">تسديد فواتير الكهرباء</option>
-              <option value="contests">المسابقات</option>
-              <option value="insurance">تأميناتي</option>
-              <option value="slides">معرض الشرائح</option>
+          <div class="alert alert-info py-2 px-3 small mb-4">
+            <div>ملاحظة : يمكنك عمل تزامن تلقائي للتطبيق في جميع اجهزة العملاء وذلك بكتابة refresh في نص الاعلان وارساله.</div>
+            <div>بالإمكان الان تغيير تصميم التطبيق الخاص بك من الادارة، إذا كان لديك التحديث الاخير للتطبيق (تحديث 2021) وذالك بارسال الامر tmp=0 لاختيار التصميم الاول. او الامر tmp=1 لاختيار التصميم الثاني. tmp=-1 التصميم السابق</div>
+            <div>الاوامر التالية يمكن استخدامها عند ارسال اشعار. يمكنك اختيار تصميم معين لعميل معين وذلك بارسال اشعار للعميل يحتوي على الامر. او لمجموعة عملاء.</div>
+          </div>
+
+          <div class="v-group mb-4">
+            <label class="form-label fw-semibold">اختر الواجهة اذا تريد ان ينتقل اليها العميل عند ظهور الاعلان والنقر على موافق.</label>
+            <div class="alert alert-info py-2 px-3 small mb-2">- الميزة تعمل فقط في حال كان العميل يستخدم التحديث الاخير، تحديث (غذي حسابك بنفسك!)</div>
+            <select class="form-select" id="add-target-view">
+              <option value="">اختر الواجهة</option>
+              <option value="150">كبينة التسديدات - 150</option>
+              <option value="kabinawifi">كبينة واي فاي - kabinawifi</option>
+              <option value="mywifinets">معرض شبكاتي واي فاي - mywifinets</option>
+              <option value="yem">كبينة الموبايل مباشر - yem</option>
+              <option value="adslwline">كبينة الثابت والنت مباشر - adslwline</option>
+              <option value="transferin">التحويل لحساب عميل - transferin</option>
+              <option value="khazna">الخزنة - khazna</option>
+              <option value="netflix">نت فليكس - netflix</option>
+              <option value="binsport">نموذج بي إن سبورت - binsport</option>
+              <option value="bankargam">بنك الكروت الإلكترونية - bankargam</option>
+              <option value="cardbalance">خدمة كروت تغذية الرصيد - cardbalance</option>
+              <option value="electkabina">كبينة تسديد فواتير شركات الكهرباء - electkabina</option>
+              <option value="winner">كبينة المسابقات - winner</option>
+              <option value="chat">شات آب - chat</option>
+              <option value="setting">الاعدادات - setting</option>
+              <option value="sadidli">سددلي - sadidli</option>
+              <option value="report">تقرير - report</option>
+              <option value="offers">العروض والاعلانات - offers</option>
+              <option value="myaccount">حسابي - myaccount</option>
             </select>
           </div>
 
-          <!-- رابط -->
-          <div class="mb-3">
-            <small class="form-text text-muted d-block mb-2">
-              رابط. يمكنك وضع رابط هنا لينتقل العميل اليه عند ظهور الاعلان والنقر على زر موافق. الرابط يجب ان يحتوي http
-            </small>
-            <label for="addAdLink" class="form-label fw-bold">رابط</label>
-            <input type="url" id="addAdLink" name="adLink" class="form-control" placeholder="http://example.com">
-            <small class="form-text text-muted">الرابط يجب أن يحتوي <code>http</code> لكي يعمل.</small>
+          <div class="v-group mb-4">
+            <label class="form-label fw-semibold">رابط.</label>
+            <div class="alert alert-info py-2 px-3 small mb-2">يمكنك وضع رابط هنا لينتقل العميل اليه عند ظهور الاعلان والنقر على زر موافق. الرابط يجب ان يحتوي http</div>
+            <input type="text" class="form-control" id="add-link" placeholder="http://">
           </div>
 
-          <!-- صورة -->
-          <div class="mb-3">
-            <label for="addAdImage" class="form-label fw-bold">صورة <span class="text-danger">*</span></label>
-            <input type="file" id="addAdImage" name="adImage" class="form-control" accept="image/*" required>
+          <div class="v-group mb-4">
+            <label class="form-label fw-semibold">صورة <span class="text-danger">*</span></label>
+            <input type="file" class="form-control" id="add-ad-image" accept="image/*" required>
           </div>
 
-        </div>
-
-        <!-- الفوتر -->
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
-          <button type="submit" class="btn btn-success">حفظ</button>
-        </div>
-      </form>
-
-    </div>
-  </div>
-</div>
-
-<!-- Edit Advertisement Modal -->
-<div class="modal fade" id="editAdvertisementModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-scrollable">
-    <div class="modal-content" dir="rtl">
-
-      <!-- الهيدر -->
-      <div class="modal-header bg-primary text-white">
-        <h5 class="modal-title">دليل البيانات &gt; الإعلانات</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
-      </div>
-
-      <!-- النموذج -->
-      <form id="editAdForm">
-        <div class="modal-body">
-
-          <!-- نص الإعلان -->
-          <div class="mb-3">
-            <label for="editAdText" class="form-label fw-bold">نص الإعلان <span class="text-danger">*</span></label>
-            <textarea id="editAdText" name="adText" class="form-control" rows="4" placeholder="اكتب نص الإعلان هنا..." required>عرض خاص بمناسبة العيد</textarea>
-            <small class="form-text text-muted d-block mt-2">
-              ملاحظة : يمكنك عمل تزامن تلقائي للتطبيق في جميع اجهزة العملاء وذلك بكتابة <code>refresh</code> في نص الاعلان وارساله.
-              بالامكان الان تغيير تصميم التطبيق الخاص بك من الادارة، إذا كان لديك التحديث الاخير للتطبيق (تحديث 2021) وذالك بارسال الامر <code>tmp=0</code> لاختيار التصميم الاول. او الامر <code>tmp=1</code> لاختيار التصميم الثاني. <code>tmp=-1</code> التصميم السابق
-              الاوامر التالية يمكن استخدامها عند ارسال اشعار. يمكنك اختيار تصميم معين لعميل معين وذلك بارسال اشعار للعميل يحتوي على الامر. او لمجموعة عملاء.
-            </small>
+          <div id="legacy-add-modal" style="display:none;">
+          <div class="v-group mb-4">
+            <label class="form-label fw-semibold">اسم الفئة <span class="text-danger">*</span></label>
+            <input type="text" class="form-control" id="add-category" placeholder="اسم الفئة" required>
           </div>
-
-          <!-- اختيار القسم -->
-          <div class="mb-3">
-            <small class="form-text text-muted d-block mb-2">
-              ختر الواجهة اذا تريد ان ينتقل اليها العميل عند ظهور الاعلان والنقر على موافق.
-              - الميزة تعمل فقط في حال كان العميل يستخدم التحديث الاخير، تحديث (غذي حسابك بنفسك!)
-            </small>
-            <label for="editAdSection" class="form-label fw-bold">اختر القسم</label>
-            <select id="editAdSection" name="adSection" class="selectpicker form-control" data-live-search="true" title="اختر القسم">
-              <option value="home" selected>الواجهة الرئيسية</option>
-              <option value="login">الدخول، والتسجيل واستعادة كلمة السر</option>
-              <option value="payment">كبينة السداد</option>
-              <option value="offers">الإعلانات والعروض</option>
-              <option value="report">التقرير</option>
-              <option value="reports-guide">دليل التقارير</option>
-              <option value="settings">الإعدادات</option>
-              <option value="wifi">كبينة الواي فاي</option>
-              <option value="gallery">معرض شبكاتي</option>
-              <option value="safe">الخزنة</option>
-              <option value="full-version">النسخة الكاملة</option>
-              <option value="more">المزيد</option>
-              <option value="account-transfer">التحويل بين الحسابات</option>
-              <option value="direct-transfer">إرسال حوالة مباشر</option>
-              <option value="piggy-bank">الحصالة</option>
-              <option value="saddidli">سددلي</option>
-              <option value="myaccount">حسابي</option>
-              <option value="chat">الشات</option>
-              <option value="recharge-cards">كروت تغذية الرصيد</option>
-              <option value="bills">تسديد فواتير الكهرباء</option>
-              <option value="contests">المسابقات</option>
-              <option value="insurance">تأميناتي</option>
-              <option value="slides">معرض الشرائح</option>
-            </select>
-          </div>
-
-          <!-- رابط -->
-          <div class="mb-3">
-            <small class="form-text text-muted d-block mb-2">
-              رابط. يمكنك وضع رابط هنا لينتقل العميل اليه عند ظهور الاعلان والنقر على زر موافق. الرابط يجب ان يحتوي http
-            </small>
-            <label for="editAdLink" class="form-label fw-bold">رابط</label>
-            <input type="url" id="editAdLink" name="adLink" class="form-control" placeholder="http://example.com" value="https://example.com/promotion">
-            <small class="form-text text-muted">الرابط يجب أن يحتوي <code>http</code> لكي يعمل.</small>
-          </div>
-
-          <!-- صورة -->
-          <div class="mb-3">
-            <label for="editAdImage" class="form-label fw-bold">صورة <span class="text-danger">*</span></label>
-            <input type="file" id="editAdImage" name="adImage" class="form-control" accept="image/*">
-          </div>
-
-        </div>
-
-        <!-- الفوتر -->
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
-          <button type="submit" class="btn btn-success">حفظ</button>
-        </div>
-      </form>
-
-    </div>
-  </div>
-</div>
-
-
-
-
-
-
-
-<!-- View Advertisement Modal -->
-<div class="modal fade voucher-modal" id="viewAdvertisementModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-centered modal-lg">
-    <div class="modal-content" dir="rtl">
-      <div class="modal-header">
-        <h5 class="modal-title">عرض الإعلان</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="اغلاق"></button>
-      </div>
-      <div class="modal-body">
-        <div class="v-section">
-          <div class="v-cap">معلومات الإعلان</div>
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label class="v-label">اسم الإعلان</label>
-              <div class="form-control-plaintext">عرض العيد</div>
-            </div>
-            
-            <div class="col-md-6">
-              <label class="v-label">ترتيب العرض</label>
-              <div class="form-control-plaintext">1</div>
-            </div>
-            
-            <div class="col-md-12">
-              <label class="v-label">الوصف</label>
-              <div class="form-control-plaintext">عرض خاص بمناسبة العيد</div>
-            </div>
-            
-            <div class="col-md-6">
-              <label class="v-label">عرض الصورة</label>
-              <div class="form-control-plaintext">نعم</div>
-            </div>
-            
-            <div class="col-md-6">
-              <label class="v-label">عرض الايقونة</label>
-              <div class="form-control-plaintext">نعم</div>
-            </div>
-            
-            <div class="col-md-12">
-              <label class="v-label">الايقونة</label>
-              <div class="border p-3 text-center" style="width: 80px; height: 80px;">
-                <i class="ti ti-gift fs-1"></i>
+          <div class="v-group">
+            <label class="form-label fw-semibold">الخدمات <span class="text-danger">*</span></label>
+            <div class="services-checklist border rounded p-3" style="max-height: 320px; overflow-y: auto;">
+              <div class="form-check mb-1"><input class="form-check-input service-checkbox" type="checkbox" id="svc-select-all"><label class="form-check-label" for="svc-select-all">تحديد الكل</label></div>
+              <hr class="my-2">
+              <div class="row g-2" id="servicesCheckboxes">
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="1" id="svc1"><label class="form-check-label" for="svc1">تسديد رصيد موبايل</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="2" id="svc2"><label class="form-check-label" for="svc2">رصيد وباقة ( سعر الرصيد+نوع الباقة )</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="3" id="svc3"><label class="form-check-label" for="svc3">تسديد الانترنت ADSL</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="4" id="svc4"><label class="form-check-label" for="svc4">تسديد الهاتف الثابت</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="5" id="svc5"><label class="form-check-label" for="svc5">بدل فاقد يمن موبايل</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="6" id="svc6"><label class="form-check-label" for="svc6">شريحة جديد موبايل</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="7" id="svc7"><label class="form-check-label" for="svc7">شحن فوري للجميع</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="8" id="svc8"><label class="form-check-label" for="svc8">شريحة جديدة دفع مسبق/برمجه</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="9" id="svc9"><label class="form-check-label" for="svc9">بدل فاقد(2)</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="10" id="svc10"><label class="form-check-label" for="svc10">تفعيل You جديده</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="11" id="svc11"><label class="form-check-label" for="svc11">تفعيل سبافون</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="12" id="svc12"><label class="form-check-label" for="svc12">باقات MTN</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="13" id="svc13"><label class="form-check-label" for="svc13">إرسال حواله</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="14" id="svc14"><label class="form-check-label" for="svc14">اضف شبكتك مجاناَ</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="15" id="svc15"><label class="form-check-label" for="svc15">استلام حواله</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="16" id="svc16"><label class="form-check-label" for="svc16">كروت شبكة sms</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="17" id="svc17"><label class="form-check-label" for="svc17">شحن فوري جمله</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="18" id="svc18"><label class="form-check-label" for="svc18">ارسال اشعار التامين-</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="19" id="svc19"><label class="form-check-label" for="svc19">تسديد النت يدوي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="20" id="svc20"><label class="form-check-label" for="svc20">الخط الثابت يدوي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="21" id="svc21"><label class="form-check-label" for="svc21">باقات سبأفون</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="22" id="svc22"><label class="form-check-label" for="svc22">كروت وايرلس اشعارات فقط</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="23" id="svc23"><label class="form-check-label" for="svc23">حول رصيد لتسديد فوري</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="24" id="svc24"><label class="form-check-label" for="svc24">باقات موبايل</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="25" id="svc25"><label class="form-check-label" for="svc25">وحدات حسب الطلب</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="26" id="svc26"><label class="form-check-label" for="svc26">ريال موبايل جمله</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="27" id="svc27"><label class="form-check-label" for="svc27">ارسال اشعار التامين</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="28" id="svc28"><label class="form-check-label" for="svc28">فوترة سبافون يدوي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="29" id="svc29"><label class="form-check-label" for="svc29">الخزنه للتحويل بين التطبيقات</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="30" id="svc30"><label class="form-check-label" for="svc30">شدات بوبجي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="31" id="svc31"><label class="form-check-label" for="svc31">عمولة ارسال حوالة اجنبية</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="32" id="svc32"><label class="form-check-label" for="svc32">تعديل الاسم الشخصي ليطابق نظام الكريمي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="33" id="svc33"><label class="form-check-label" for="svc33">ميزة تطبيقي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="34" id="svc34"><label class="form-check-label" for="svc34">باقات سبافون جنوب</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="35" id="svc35"><label class="form-check-label" for="svc35">شحن فوري سبافون جنوب</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="36" id="svc36"><label class="form-check-label" for="svc36">بطاقة ريزر عالمي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="37" id="svc37"><label class="form-check-label" for="svc37">ايتونز امريكي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="38" id="svc38"><label class="form-check-label" for="svc38">فري فاير</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="39" id="svc39"><label class="form-check-label" for="svc39">رمز استرداد ببجي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="40" id="svc40"><label class="form-check-label" for="svc40">فري فاير رمز استرداد</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="41" id="svc41"><label class="form-check-label" for="svc41">مبيعات كروت الوايرلس</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="42" id="svc42"><label class="form-check-label" for="svc42">بطاقة BeinSport-Connect بين سبورت</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="43" id="svc43"><label class="form-check-label" for="svc43">PlayStation Network بلاستيشن امريكي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="44" id="svc44"><label class="form-check-label" for="svc44">PlayStation Network KSA (سعودي)</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="45" id="svc45"><label class="form-check-label" for="svc45">CrossFire Card</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="46" id="svc46"><label class="form-check-label" for="svc46">موبايل ليجند</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="47" id="svc47"><label class="form-check-label" for="svc47">بطاقة فيزا للمتجر فقط</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="48" id="svc48"><label class="form-check-label" for="svc48">تفعيل باقات فوري جي ب 100 ريال</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="49" id="svc49"><label class="form-check-label" for="svc49">لايكي Likee</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="50" id="svc50"><label class="form-check-label" for="svc50">PUBG: NEW STATE</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="51" id="svc51"><label class="form-check-label" for="svc51">بطاقة جوجل بلاي امريكي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="52" id="svc52"><label class="form-check-label" for="svc52">كلاش اوف كلانس</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="53" id="svc53"><label class="form-check-label" for="svc53">جواهر لوردس موبايل</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="54" id="svc54"><label class="form-check-label" for="svc54">كلاش رويال</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="55" id="svc55"><label class="form-check-label" for="svc55">براول ستارز</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="56" id="svc56"><label class="form-check-label" for="svc56">هاي داي جواهر</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="57" id="svc57"><label class="form-check-label" for="svc57">هاي داي عملة ذهبية</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="58" id="svc58"><label class="form-check-label" for="svc58">كول او ديوتي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="59" id="svc59"><label class="form-check-label" for="svc59">بيجو لايف</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="60" id="svc60"><label class="form-check-label" for="svc60">بوم بيتش</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="61" id="svc61"><label class="form-check-label" for="svc61">بطائق مستر كارد دفع مسبق</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="62" id="svc62"><label class="form-check-label" for="svc62">تسديد المخالفات المروروية</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="63" id="svc63"><label class="form-check-label" for="svc63">كهرباء تجدد</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="64" id="svc64"><label class="form-check-label" for="svc64">سداد فواتير الماء</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="65" id="svc65"><label class="form-check-label" for="svc65">مؤسسة الكهرباء</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="66" id="svc66"><label class="form-check-label" for="svc66">البريد اليمني وايفاي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="67" id="svc67"><label class="form-check-label" for="svc67">كرستال جنشن امباكت</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="68" id="svc68"><label class="form-check-label" for="svc68">بطاقة تانجو لايف</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="69" id="svc69"><label class="form-check-label" for="svc69">كونزات يويو</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="70" id="svc70"><label class="form-check-label" for="svc70">بطاقة فورتنايت V-Bucks</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="71" id="svc71"><label class="form-check-label" for="svc71">اشتراكات كرنشي رول</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="72" id="svc72"><label class="form-check-label" for="svc72">عملات تيكتوك</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="73" id="svc73"><label class="form-check-label" for="svc73">ميكو لايف</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="74" id="svc74"><label class="form-check-label" for="svc74">ايمو لايف</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="75" id="svc75"><label class="form-check-label" for="svc75">اكواد بوبجي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="76" id="svc76"><label class="form-check-label" for="svc76">تحدي الملوك حرب / حرب السلاطين</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="77" id="svc77"><label class="form-check-label" for="svc77">يمن فورجي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="78" id="svc78"><label class="form-check-label" for="svc78">بدل فاقد يو</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="79" id="svc79"><label class="form-check-label" for="svc79">توب توب</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="80" id="svc80"><label class="form-check-label" for="svc80">برونزي موبايل 4500</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="81" id="svc81"><label class="form-check-label" for="svc81">انتقام السلاطين</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="82" id="svc82"><label class="form-check-label" for="svc82">رصيد يو</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="83" id="svc83"><label class="form-check-label" for="svc83">توثيق الحساب</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="84" id="svc84"><label class="form-check-label" for="svc84">اهلا شات</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="85" id="svc85"><label class="form-check-label" for="svc85">كونزات كفو (</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="86" id="svc86"><label class="form-check-label" for="svc86">يلا لودو</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="87" id="svc87"><label class="form-check-label" for="svc87">كوينزات يوهو</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="88" id="svc88"><label class="form-check-label" for="svc88">كوينزات تالك تالك</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="89" id="svc89"><label class="form-check-label" for="svc89">يلا لايف قطع ذهبية</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="90" id="svc90"><label class="form-check-label" for="svc90">سول شيل</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="91" id="svc91"><label class="form-check-label" for="svc91">نتفلكس</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="92" id="svc92"><label class="form-check-label" for="svc92">تحويل الى حساب بايننس برنامج</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="93" id="svc93"><label class="form-check-label" for="svc93">سوا شات</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="94" id="svc94"><label class="form-check-label" for="svc94">بوبو لايف</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="95" id="svc95"><label class="form-check-label" for="svc95">بارتي ستار</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="96" id="svc96"><label class="form-check-label" for="svc96">بيلا شات</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="97" id="svc97"><label class="form-check-label" for="svc97">هابي شات</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="98" id="svc98"><label class="form-check-label" for="svc98">بينمو شات</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="99" id="svc99"><label class="form-check-label" for="svc99">ازال لايف</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="100" id="svc100"><label class="form-check-label" for="svc100">فيفا موبايل</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="101" id="svc101"><label class="form-check-label" for="svc101">لما شات</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="102" id="svc102"><label class="form-check-label" for="svc102">اوهلا شات</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="103" id="svc103"><label class="form-check-label" for="svc103">بدل خاص</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="104" id="svc104"><label class="form-check-label" for="svc104">جديد خاص</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="105" id="svc105"><label class="form-check-label" for="svc105">نوڤا</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="106" id="svc106"><label class="form-check-label" for="svc106">هيا HIYA</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="107" id="svc107"><label class="form-check-label" for="svc107">لما lama</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="108" id="svc108"><label class="form-check-label" for="svc108">ارقام واتساب وهميه</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="109" id="svc109"><label class="form-check-label" for="svc109">يلا Yalla</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="110" id="svc110"><label class="form-check-label" for="svc110">لايف يو LivU</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="111" id="svc111"><label class="form-check-label" for="svc111">عملات رقميه USDT</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="112" id="svc112"><label class="form-check-label" for="svc112">8Ball Pool</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="113" id="svc113"><label class="form-check-label" for="svc113">زنجا بوكر</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="114" id="svc114"><label class="form-check-label" for="svc114">هوا HAWA</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="115" id="svc115"><label class="form-check-label" for="svc115">اوهلا OOHLA</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="116" id="svc116"><label class="form-check-label" for="svc116">لامي Lami</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="117" id="svc117"><label class="form-check-label" for="svc117">بيس - eFootball</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="118" id="svc118"><label class="form-check-label" for="svc118">تانجو لايف</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="119" id="svc119"><label class="form-check-label" for="svc119">كواي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="120" id="svc120"><label class="form-check-label" for="svc120">ميو MeYo</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="121" id="svc121"><label class="form-check-label" for="svc121">سوبر SuperLive</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="122" id="svc122"><label class="form-check-label" for="svc122">ببو - Poppo</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="123" id="svc123"><label class="form-check-label" for="svc123">زينا لايف - Xena</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="124" id="svc124"><label class="form-check-label" for="svc124">فانسي - FANCY</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="125" id="svc125"><label class="form-check-label" for="svc125">سكاي - SKY</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="126" id="svc126"><label class="form-check-label" for="svc126">فور فن - 4Fun</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="127" id="svc127"><label class="form-check-label" for="svc127">اب لايف- Up live</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="128" id="svc128"><label class="form-check-label" for="svc128">ميجو - MIGO</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="129" id="svc129"><label class="form-check-label" for="svc129">اولاميت - Olamet</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="130" id="svc130"><label class="form-check-label" for="svc130">ديدو - DiDO</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="131" id="svc131"><label class="form-check-label" for="svc131">ليجو - Ligo</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="132" id="svc132"><label class="form-check-label" for="svc132">توميل - Tumile</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="133" id="svc133"><label class="form-check-label" for="svc133">بيرفكت موني</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="134" id="svc134"><label class="form-check-label" for="svc134">دعم فيسبوك</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="135" id="svc135"><label class="form-check-label" for="svc135">دعم انستقرام</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="136" id="svc136"><label class="form-check-label" for="svc136">دعم تيك توك</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="137" id="svc137"><label class="form-check-label" for="svc137">دعم يوتيوب</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="138" id="svc138"><label class="form-check-label" for="svc138">يوبي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="139" id="svc139"><label class="form-check-label" for="svc139">الووشات</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="140" id="svc140"><label class="form-check-label" for="svc140">رصيد بايير</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="141" id="svc141"><label class="form-check-label" for="svc141">PUBG Lite</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="142" id="svc142"><label class="form-check-label" for="svc142">ايكو شات</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="143" id="svc143"><label class="form-check-label" for="svc143">سولف شات</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="144" id="svc144"><label class="form-check-label" for="svc144">مرحبا شات</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="145" id="svc145"><label class="form-check-label" for="svc145">CHAT CHILL شات شيل</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="146" id="svc146"><label class="form-check-label" for="svc146">لودو استار</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="147" id="svc147"><label class="form-check-label" for="svc147">بطائق اتصالات السعودية</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="148" id="svc148"><label class="form-check-label" for="svc148">شاهد VIP</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="149" id="svc149"><label class="form-check-label" for="svc149">بوبو BoBo</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="150" id="svc150"><label class="form-check-label" for="svc150">وي بلاي - WePlay</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="151" id="svc151"><label class="form-check-label" for="svc151">ايوم - Ayome</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="152" id="svc152"><label class="form-check-label" for="svc152">لايت - Light</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="153" id="svc153"><label class="form-check-label" for="svc153">واهو شات waho</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="154" id="svc154"><label class="form-check-label" for="svc154">سول يو Soul U</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="155" id="svc155"><label class="form-check-label" for="svc155">كوكو cocco</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="156" id="svc156"><label class="form-check-label" for="svc156">يووي YooY Chat</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="157" id="svc157"><label class="form-check-label" for="svc157">هاكي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="158" id="svc158"><label class="form-check-label" for="svc158">اصوات شات</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="159" id="svc159"><label class="form-check-label" for="svc159">ليلى LAYLA</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="160" id="svc160"><label class="form-check-label" for="svc160">جيمي لايف Gimme</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="161" id="svc161"><label class="form-check-label" for="svc161">سويو SOYO</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="162" id="svc162"><label class="form-check-label" for="svc162">غلا Gala</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="163" id="svc163"><label class="form-check-label" for="svc163">وياك wyak</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="164" id="svc164"><label class="form-check-label" for="svc164">ويجو شات WEGO</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="165" id="svc165"><label class="form-check-label" for="svc165">Maan- مان</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="166" id="svc166"><label class="form-check-label" for="svc166">كملنا</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="167" id="svc167"><label class="form-check-label" for="svc167">بيكا Pika</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="168" id="svc168"><label class="form-check-label" for="svc168">سلام شات</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="169" id="svc169"><label class="form-check-label" for="svc169">الولو ALULU</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="170" id="svc170"><label class="form-check-label" for="svc170">فيكو Veco</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="171" id="svc171"><label class="form-check-label" for="svc171">ياهلن YAAHLAN</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="172" id="svc172"><label class="form-check-label" for="svc172">ستار ميكر</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="173" id="svc173"><label class="form-check-label" for="svc173">سوجو SUGO</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="174" id="svc174"><label class="form-check-label" for="svc174">هوني جار Honey jar</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="175" id="svc175"><label class="form-check-label" for="svc175">سبارتي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="176" id="svc176"><label class="form-check-label" for="svc176">وناسة شات</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="177" id="svc177"><label class="form-check-label" for="svc177">هوبي HOBY</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="178" id="svc178"><label class="form-check-label" for="svc178">تامي Tami</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="179" id="svc179"><label class="form-check-label" for="svc179">هبي habi</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="180" id="svc180"><label class="form-check-label" for="svc180">جواكر</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="181" id="svc181"><label class="form-check-label" for="svc181">روبوتات الحرب</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="182" id="svc182"><label class="form-check-label" for="svc182">فارلايت 84</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="183" id="svc183"><label class="form-check-label" for="svc183">ديتو Ditto</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="184" id="svc184"><label class="form-check-label" for="svc184">نبض Nabd</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="185" id="svc185"><label class="form-check-label" for="svc185">اشا لايف Asha live</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="186" id="svc186"><label class="form-check-label" for="svc186">هاي بارتي</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="187" id="svc187"><label class="form-check-label" for="svc187">بلود سترايك Blood Strike</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="188" id="svc188"><label class="form-check-label" for="svc188">بارتي يو Party U</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="189" id="svc189"><label class="form-check-label" for="svc189">توب وار Top War</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="190" id="svc190"><label class="form-check-label" for="svc190">هونر اوف كينج Honor of Kings</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="191" id="svc191"><label class="form-check-label" for="svc191">سول ستار SoulSatar</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="192" id="svc192"><label class="form-check-label" for="svc192">يامي ستار YamiStar</label></div></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input service-checkbox" type="checkbox" name="services[]" value="193" id="svc193"><label class="form-check-label" for="svc193">كانفا Canva</label></div></div>
               </div>
             </div>
           </div>
+
+          <div class="v-group mb-4 mt-4">
+            <label class="form-label fw-semibold">الشبكة <span class="text-danger">*</span></label>
+            <div class="alert alert-info network-note py-2 px-3 small mb-2">
+              <strong>ملاحظة:</strong> حط الشبكة حسب الموضح: كبينة التسديدات - 150، كبينة واي فاي - kabinawifi، معرض شبكاتي واي فاي - mywifinets، كبينة الموبايل مباشر - yem، كبينة الثابت والنت مباشر - adslwline، التحويل لحساب عميل - transferin، الخزنة - khazna، نت فليكس - netflix، نموذج بي إن سبورت - binsport، بنك الكروت الإلكترونية - bankargam، خدمة كروت تغذية الرصيد - cardbalance، كبينة تسديد فواتير شركات الكهرباء - electkabina، winner - كبينة المسابقات، chat - شات آب، setting - الاعدادات، sadidli - سددلي، report - تقرير، offers - العروض والاعلانات، myaccount - حسابي. أو اختر أحد الأقسام.
+            </div>
+            <select class="form-select mb-2" id="add-network-section">
+              <option value="">اختر القسم</option>
+              <option value="150">كبينة التسديدات - 150</option>
+              <option value="kabinawifi">كبينة واي فاي - kabinawifi</option>
+              <option value="mywifinets">معرض شبكاتي واي فاي - mywifinets</option>
+              <option value="yem">كبينة الموبايل مباشر - yem</option>
+              <option value="adslwline">كبينة الثابت والنت مباشر - adslwline</option>
+              <option value="transferin">التحويل لحساب عميل - transferin</option>
+              <option value="khazna">الخزنة - khazna</option>
+              <option value="netflix">نت فليكس - netflix</option>
+              <option value="binsport">نموذج بي إن سبورت - binsport</option>
+              <option value="bankargam">بنك الكروت الإلكترونية - bankargam</option>
+              <option value="cardbalance">خدمة كروت تغذية الرصيد - cardbalance</option>
+              <option value="electkabina">كبينة تسديد فواتير شركات الكهرباء - electkabina</option>
+              <option value="winner">كبينة المسابقات - winner</option>
+              <option value="chat">شات آب - chat</option>
+              <option value="setting">الاعدادات - setting</option>
+              <option value="sadidli">سددلي - sadidli</option>
+              <option value="report">تقرير - report</option>
+              <option value="offers">العروض والاعلانات - offers</option>
+              <option value="myaccount">حسابي - myaccount</option>
+            </select>
+            <input type="text" class="form-control" id="add-network" placeholder="أو اكتب قيمة الشبكة يدوياً">
+          </div>
+
+          <div class="v-group mb-4">
+            <label class="form-label fw-semibold d-block">عرض</label>
+            <div class="d-flex gap-4">
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="add-display-type" id="add-display-image" value="image">
+                <label class="form-check-label" for="add-display-image">عرض الصورة</label>
+              </div>
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="add-display-type" id="add-display-icon" value="icon">
+                <label class="form-check-label" for="add-display-icon">عرض الايقونة</label>
+              </div>
+            </div>
+          </div>
+
+          <div class="v-group mb-4">
+            <label class="form-label fw-semibold">صورة <span class="text-danger">*</span></label>
+            <input type="file" class="form-control" id="add-image" accept="image/*">
+          </div>
+
+          <hr class="my-4">
+          <div class="v-group mb-4">
+            <label class="form-label fw-semibold text-primary">فئة اللعبه (فقط في فئات الالعاب)</label>
+            <label class="form-label small text-muted d-block mb-2">الالعاب</label>
+            <div class="games-checklist border rounded p-3" style="max-height: 200px; overflow-y: auto;">
+              <div class="form-check mb-1"><input class="form-check-input game-checkbox" type="checkbox" id="game-select-all"><label class="form-check-label" for="game-select-all">تحديد الكل</label></div>
+              <hr class="my-2">
+              <div class="row g-2" id="gamesCheckboxes">
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="1" id="game1"><label class="form-check-label" for="game1">بوبجي PUBG Mobile</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="2" id="game2"><label class="form-check-label" for="game2">فري فاير Free Fire</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="3" id="game3"><label class="form-check-label" for="game3">Mobile Legends</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="4" id="game4"><label class="form-check-label" for="game4">لوردز موبايل</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="5" id="game5"><label class="form-check-label" for="game5">كلاش رويال</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="6" id="game6"><label class="form-check-label" for="game6">جنش امباكت</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="7" id="game7"><label class="form-check-label" for="game7">كلاش أوف كلانز</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="8" id="game8"><label class="form-check-label" for="game8">PUBG: NEW STATE</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="9" id="game9"><label class="form-check-label" for="game9">براول ستارز</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="10" id="game10"><label class="form-check-label" for="game10">هاي داي جواهر</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="11" id="game11"><label class="form-check-label" for="game11">هاي دي عمله ذهبيه</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="12" id="game12"><label class="form-check-label" for="game12">كول أوف ديوتي</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="13" id="game13"><label class="form-check-label" for="game13">بوم بيتش</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="14" id="game14"><label class="form-check-label" for="game14">تيك توك</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="15" id="game15"><label class="form-check-label" for="game15">بلوت VIP</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="16" id="game16"><label class="form-check-label" for="game16">YALLA LUOD</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="17" id="game17"><label class="form-check-label" for="game17">XBOX</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="18" id="game18"><label class="form-check-label" for="game18">انتقام السلاطين</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="19" id="game19"><label class="form-check-label" for="game19">Apex Legends</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="20" id="game20"><label class="form-check-label" for="game20">تحدي الملوك</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="21" id="game21"><label class="form-check-label" for="game21">البرج 18</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="22" id="game22"><label class="form-check-label" for="game22">الفاتحون</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="23" id="game23"><label class="form-check-label" for="game23">توب توب TopTop</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="24" id="game24"><label class="form-check-label" for="game24">8 ballPool</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="25" id="game25"><label class="form-check-label" for="game25">تيثر Tether</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="26" id="game26"><label class="form-check-label" for="game26">لعبه لامي</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="27" id="game27"><label class="form-check-label" for="game27">اوهلا</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="28" id="game28"><label class="form-check-label" for="game28">فيفا موبايل</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="29" id="game29"><label class="form-check-label" for="game29">كواي</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="30" id="game30"><label class="form-check-label" for="game30">مدينة المافيا</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="31" id="game31"><label class="form-check-label" for="game31">eFootball</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="32" id="game32"><label class="form-check-label" for="game32">عروض الألعاب</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="33" id="game33"><label class="form-check-label" for="game33">بارتي ستا</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="34" id="game34"><label class="form-check-label" for="game34">عصر الاساطير</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="35" id="game35"><label class="form-check-label" for="game35">PUBG Lite</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="36" id="game36"><label class="form-check-label" for="game36">فار لايت</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="37" id="game37"><label class="form-check-label" for="game37">تود Tod</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="38" id="game38"><label class="form-check-label" for="game38">كينج اوف افلاون</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="39" id="game39"><label class="form-check-label" for="game39">روبوتات الحرب - War Robots</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="40" id="game40"><label class="form-check-label" for="game40">بلود سترايك مينا - Blood Strike MENA</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="41" id="game41"><label class="form-check-label" for="game41">بيجي جو - Piggy go</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="42" id="game42"><label class="form-check-label" for="game42">لودو كلوب - Ludo club</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="43" id="game43"><label class="form-check-label" for="game43">فن بوكس لودو - Funbox ludo</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="44" id="game44"><label class="form-check-label" for="game44">Honor of Kings</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="45" id="game45"><label class="form-check-label" for="game45">توب وار</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="46" id="game46"><label class="form-check-label" for="game46">بارتي يو</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="47" id="game47"><label class="form-check-label" for="game47">تان تان - Tan tan</label></div></div>
+                <div class="col-md-6 col-lg-4"><div class="form-check"><input class="form-check-input game-checkbox" type="checkbox" name="games[]" value="48" id="game48"><label class="form-check-label" for="game48">جولدن لودو - Golden ludo</label></div></div>
+              </div>
+            </div>
+            <input type="text" class="form-control mt-2" id="add-game-notes" placeholder="">
+          </div>
+
+          
+          </div>
         </div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
-      </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary" id="saveCategoryBtn" type="button">حفظ</button>
+        </div>
+      </form>
     </div>
   </div>
-</div>
+  </div>
 
-@section scripts {
-    <!-- jstree js -->
-    <script src="~/plugins/jstree/jstree.min.js"></script>
-    <!-- date range picker js -->
-    <script src="~/plugins/daterangepicker/moment.min.js"></script>
-    <script src="~/plugins/daterangepicker/daterangepicker.js"></script>
-    <!-- datatables js -->
-    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
-    <script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
-    <!-- datatables buttons js -->
-    <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.bootstrap5.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
-    <!-- bootstrap-select js -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/i18n/defaults-ar_AR.min.js"></script>
+ 
+
+@section scripts
+{
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     
     <script>
-        $(document).ready(function() {
-            // Variable to track the currently edited row
-            var currentEditRow = null;
-            
-            // Initialize DataTable
-            var table = $('#categoriesTable').DataTable({
-                responsive: true,
-                pageLength: 10,
-                dom: 'lrtip', // Include pagination controls
-                language: {
-                    url: "//cdn.datatables.net/plug-ins/1.13.6/i18n/ar.json",
-                    emptyTable: "لا توجد بيانات",
-                    info: "إظهار _START_ إلى _END_ من _TOTAL_ سجل",
-                    infoEmpty: "إظهار 0 إلى 0 من 0",
-                    paginate: { first:"الأولى", last:"الأخيرة", next:"التالي", previous:"السابق" }
-                },
-                buttons: [
-                    {
-                        extend: 'print',
-                        text: 'طباعه',
-                        className: 'btn btn-outline-secondary btn-sm',
-                        exportOptions: {
-                            columns: ':visible'
-                        }
-                    },
-                    {
-                        extend: 'colvis',
-                        text: 'تحديد الحقول',
-                        className: 'btn btn-outline-secondary btn-sm',
-                        collectionLayout: 'fixed two-column'
-                    },
-                    {
-                        extend: 'excelHtml5',
-                        text: 'تصدير اكسل',
-                        className: 'btn btn-outline-secondary btn-sm',
-                        exportOptions: {
-                            columns: ':visible'
-                        }
-                    }
-                ]
+    // Ensure bootstrap namespace is available
+    if (typeof bootstrap === 'undefined') {
+        console.error('Bootstrap JavaScript library is required but not loaded');
+    }
+    
+    $(function(){
+        window.lastFilters = null;
+        window.wholesaleCategoriesData = [];
+
+        function esc(v){ return v == null ? '' : $('<div>').text(v).html(); }
+        
+        function renderFooter(totalCount, pageSize, page) {
+            var totalPages = Math.max(1, Math.ceil((totalCount || 0) / (pageSize || 30)));
+            var html = '<ul class="pagination pagination-sm justify-content-center mb-0">';
+            html += '<li class="page-item ' + (page <= 1 ? 'disabled' : '') + '"><a class="page-link page-prev" href="#"><span aria-hidden="true">&laquo;</span><span class="d-none d-sm-inline ms-1">السابق</span></a></li>';
+            var start = Math.max(1, page - 2);
+            var end = Math.min(totalPages, page + 2);
+            for (var i = start; i <= end; i++) {
+                html += '<li class="page-item ' + (i === page ? 'active' : '') + '"><a class="page-link page-number" href="#" data-page="' + i + '">' + i + '</a></li>';
+            }
+            html += '<li class="page-item ' + (page >= totalPages ? 'disabled' : '') + '"><a class="page-link page-next" href="#"><span class="d-none d-sm-inline me-1">التالي</span><span aria-hidden="true">&raquo;</span></a></li>';
+            html += '</ul>';
+            $('#pagination').html(html);
+        }
+        
+        function loadWholesaleCategoriesTable(filters){
+            var data = window.wholesaleCategoriesData || [];
+            if(filters) {
+                if(filters.number) data = data.filter(d => (String(d.id || d.number || '')).includes(filters.number));
+                if(filters.category) data = data.filter(d => (String(d.text || d.adText || d.name || '')).includes(filters.category));
+            }
+            var totalCount = data.length;
+            window.lastTotalCount = totalCount;
+            var pageSize = window.pageSize || 30;
+            var page = window.currentPage || 1;
+            var start = Math.max(0, (page - 1) * pageSize);
+            var end = Math.min(totalCount, start + pageSize);
+            var pageData = data.slice(start, end);
+            var rows = '';
+            for(var i=0;i<pageData.length;i++){
+                var d = pageData[i] || {};
+                rows += '<tr><td class="text-center"><input type="checkbox"></td><td>'+ esc(d.id || d.number || '') +'</td><td>'+ esc(d.text || d.adText || d.name || '') +'</td><td>'+ esc(d.createdAt || d.created_at || d.created || '') +'</td><td class="text-center"><div class="dropdown"><button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">المزيد</button><ul class="dropdown-menu"><li><a class="dropdown-item row-action-view" href="#" data-id="'+ esc(d.id) +'">مشاهدة</a></li><li><a class="dropdown-item row-action-edit" href="#" data-id="'+ esc(d.id) +'">تحديث</a></li><li><a class="dropdown-item text-danger row-action-delete" href="#" data-id="'+ esc(d.id) +'">حذف</a></li></ul></div></td></tr>';
+            }
+            if(rows === '') rows = '<tr><td colspan="5" class="text-center text-muted py-3">لا توجد بيانات</td></tr>';
+            $('#wholesaleCategoriesTable tbody').html(rows);
+            document.querySelectorAll('#wholesaleCategoriesTable .dropdown .dropdown-toggle').forEach(function(toggle) {
+                if (bootstrap.Dropdown.getInstance(toggle)) bootstrap.Dropdown.getInstance(toggle).dispose();
+                new bootstrap.Dropdown(toggle);
             });
-            
-            // Move buttons to filter section
-            table.buttons().container().appendTo('#datatables-buttons-container');
-            
-            // Toggle filter section
-            $('#toggleFilters').click(function() {
-                $('#filterSection').slideToggle();
-                var icon = $(this).find('i');
-                var text = $('#toggleFiltersText');
-                if (icon.hasClass('ti-filter-off')) {
-                    icon.removeClass('ti-filter-off').addClass('ti-filter');
-                    text.text('إخفاء الفلترة');
-                } else {
-                    icon.removeClass('ti-filter').addClass('ti-filter-off');
-                    text.text('إظهار الفلترة');
+            renderFooter(totalCount, pageSize, page);
+        }
+        // Expose for other script blocks on this page
+        window.loadWholesaleCategoriesTable = loadWholesaleCategoriesTable;
+        loadWholesaleCategoriesTable();
+        
+        $('.icon-toolbar .btn-success[title="إضافة"]').on('click', function() {
+            const addModalEl = document.getElementById('addCategoryModal');
+            if (addModalEl) bootstrap.Modal.getOrCreateInstance(addModalEl).show();
+        });
+        
+        $('.icon-toolbar .btn-secondary[title="تحديد الكل"]').on('click', function() {
+            var checkboxes = $('#wholesaleCategoriesTable tbody input[type="checkbox"]');
+            var allChecked = checkboxes.length === checkboxes.filter(':checked').length;
+            checkboxes.prop('checked', !allChecked);
+        });
+        
+        $('.icon-toolbar .btn-danger[title="حذف"]').on('click', function() {
+            var selectedRows = $('#wholesaleCategoriesTable tbody input[type="checkbox"]:checked').length;
+            if (selectedRows === 0) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء تحديد سجل واحد على الأقل' });
+                return;
+            }
+            Swal.fire({ icon: 'warning', title: 'تأكيد الحذف', text: 'هل أنت متأكد من حذف السجلات المحددة؟', showCancelButton: true, confirmButtonText: 'حذف', cancelButtonText: 'إلغاء' }).then(function(result){
+                if(result && result.isConfirmed){
+                    Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم تفعيل حذف الفئات عند ربط الـ API' });
                 }
-            });
-            
-            // Select all checkboxes
-            $('#selectAll').click(function() {
-                $('.category-checkbox').prop('checked', this.checked);
-            });
-            
-            // Refresh button
-            $('#refreshBtn').click(function() {
-                location.reload();
-            });
-            
-            // Initialize bootstrap select
-            $('.selectpicker').selectpicker();
-            
-            // Initialize selectpickers in modals when they are shown
-            $('#addAdvertisementModal, #editAdvertisementModal').on('shown.bs.modal', function () {
-                $('.selectpicker', this).selectpicker('render');
-            });
-            
-            // Reset currentEditRow when edit modal is closed
-            $('#editAdvertisementModal').on('hidden.bs.modal', function () {
-                currentEditRow = null;
-            });
-            
-            // Debug: Log when the add button is clicked
-            $('button[data-bs-target="#addAdvertisementModal"]').on('click', function() {
-                console.log('Add Advertisement button clicked');
-            });
-            
-            // Handle action buttons
-            $('#topEditButton').click(function(e) {
-                e.preventDefault();
-                if ($('.category-checkbox:checked').length === 0) {
-                    alert('الرجاء تحديد إعلان واحد على الأقل للتعديل');
-                    return;
-                }
-                // Set the current edit row
-                currentEditRow = $('#categoriesTable tbody tr').has('.category-checkbox:checked');
-                // Pre-fill the edit form with data from the selected row
-                if (currentEditRow.length > 0) {
-                    var text = currentEditRow.find('td:eq(2)').text();
-                    $('#editAdText').val(text);
-                    // Reset selectpicker selection
-                    $('#editAdSection').selectpicker('val', '');
-                }
-                $('#editAdvertisementModal').modal('show');
-            });
-            
-            $('#topViewButton').click(function(e) {
-                e.preventDefault();
-                if ($('.category-checkbox:checked').length === 0) {
-                    alert('الرجاء تحديد إعلان واحد على الأقل للمشاهدة');
-                    return;
-                }
-                $('#viewAdvertisementModal').modal('show');
-            });
-            
-            // Handle dropdown actions
-            $('#categoriesTable').on('click', '[data-action="edit"]', function(e) {
-                e.preventDefault();
-                // Set the current edit row
-                currentEditRow = $(this).closest('tr');
-                // Pre-fill the edit form with data from the selected row
-                if (currentEditRow.length > 0) {
-                    var text = currentEditRow.find('td:eq(2)').text();
-                    $('#editAdText').val(text);
-                    // Reset selectpicker selection
-                    $('#editAdSection').selectpicker('val', '');
-                }
-                $('#editAdvertisementModal').modal('show');
-            });
-            
-            $('#categoriesTable').on('click', '[data-action="view"]', function(e) {
-                e.preventDefault();
-                $('#viewAdvertisementModal').modal('show');
-            });
-            
-            // Handle form submission for adding new advertisement
-            $('#addAdForm').on('submit', function(e) {
-                e.preventDefault();
-                
-                var text = $('#addAdText').val();
-                var section = $('#addAdSection option:selected').text();
-                var link = $('#addAdLink').val();
-                var today = new Date().toISOString().split('T')[0];
-                
-                // Get the next ID
-                var nextId = table.rows().count() + 1;
-                
-                var newRow = [
-                    '<td class="text-center"><div class="form-check"><input type="checkbox" class="form-check-input category-checkbox" value="' + nextId + '"></div></td>',
-                    nextId,
-                    text,
-                    today,
-                    '<td style="text-align: center;"><div class="dropdown"><button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">للمزيد</button><ul class="dropdown-menu dropdown-menu-end"><li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li><li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li><li><a class="dropdown-item" href="#"><i class="fa fa-trash me-1"></i> حذف</a></li></ul></div></td>'
-                ];
-                
-                table.row.add(newRow).draw();
-                
-                $('#addAdvertisementModal').modal('hide');
-                this.reset();
-                $('#addAdSection').selectpicker('val', '');
-            });
-            
-            // Handle form submission for editing advertisement
-            $('#editAdForm').on('submit', function(e) {
-                e.preventDefault();
-                
-                var text = $('#editAdText').val();
-                var section = $('#editAdSection option:selected').text();
-                var link = $('#editAdLink').val();
-                
-                // Update the selected row in the table
-                if (currentEditRow && currentEditRow.length > 0) {
-                    // Update the text column
-                    currentEditRow.find('td:eq(2)').text(text);
-                    // Update the date column
-                    var today = new Date().toISOString().split('T')[0];
-                    currentEditRow.find('td:eq(3)').text(today);
-                } else {
-                    alert('لم يتم العثور على الصف المحدد للتحديث');
-                }
-                
-                $('#editAdvertisementModal').modal('hide');
             });
         });
+        
+        $('.icon-toolbar .btn-primary[title="مشاهدة"]').on('click', function() {
+            var selectedRows = $('#wholesaleCategoriesTable tbody input[type="checkbox"]:checked').length;
+            if (selectedRows === 0 || selectedRows > 1) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: selectedRows === 0 ? 'الرجاء تحديد سجل واحد' : 'الرجاء تحديد سجل واحد فقط' });
+                return;
+            }
+            Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم تفعيل مشاهدة الفئة عند ربط الـ API' });
+        });
+        
+        $('.icon-toolbar .btn-warning[title="تحديث"]').on('click', function() {
+            var selectedRows = $('#wholesaleCategoriesTable tbody input[type="checkbox"]:checked').length;
+            if (selectedRows === 0 || selectedRows > 1) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: selectedRows === 0 ? 'الرجاء تحديد سجل واحد' : 'الرجاء تحديد سجل واحد فقط' });
+                return;
+            }
+            Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم تفعيل تحديث الفئة عند ربط الـ API' });
+        });
+
+        $('#wholesaleCategoriesTable').on('click', '.row-action-view', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم تفعيل مشاهدة الفئة عند ربط الـ API' });
+        });
+        $('#wholesaleCategoriesTable').on('click', '.row-action-edit', function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم تفعيل تحديث الفئة عند ربط الـ API' });
+        });
+        $('#wholesaleCategoriesTable').on('click', '.row-action-delete', function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم تفعيل حذف الفئة عند ربط الـ API' });
+        });
+    });
+    </script>
+
+    <script>
+    $(function(){
+        window.currentPage = 1;
+        window.pageSize = 30;
+        $('#toggleFilters').on('click', function(){
+            var s = $('#filterSection');
+            var t = $('#toggleFiltersText');
+            if(s.is(':visible')){
+                s.stop(true, true).css('display', 'none');
+                t.text('إظهار الفلترة');
+                $(this).html('<i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>');
+            } else {
+                s.stop(true, true).css('display', 'block');
+                t.text('إخفاء الفلترة');
+                $(this).html('<i class="ti ti-filter me-1"></i><span id="toggleFiltersText">إخفاء الفلترة</span>');
+            }
+        });
+        $('#applyFilters').on('click', function(){
+            var filters = {
+                number: $('#filter-number').val(),
+                category: $('#filter-category').val()
+            };
+            window.currentPage = 1;
+            window.lastFilters = filters;
+            if (typeof window.loadWholesaleCategoriesTable === 'function') window.loadWholesaleCategoriesTable(filters);
+        });
+        $('#resetFilters').on('click', function() {
+            setTimeout(function() {
+                $('#filter-number').val('');
+                $('#filter-category').val('');
+                if (typeof window.loadWholesaleCategoriesTable === 'function') window.loadWholesaleCategoriesTable(null);
+            }, 100);
+        });
+        $('#saveCategoryBtn').on('click', function() {
+            var adText = ($('#add-ad-text').val() || '').trim();
+            var targetView = ($('#add-target-view').val() || '').trim();
+            var link = ($('#add-link').val() || '').trim();
+            var imageFile = $('#add-ad-image')[0].files && $('#add-ad-image')[0].files[0];
+
+            if (!adText) {
+                Swal.fire({ icon: 'error', title: 'بيانات ناقصة', text: 'الرجاء إدخال نص الاعلان', confirmButtonText: 'حسنًا' });
+                return;
+            }
+            if (!imageFile) {
+                Swal.fire({ icon: 'error', title: 'بيانات ناقصة', text: 'الرجاء اختيار صورة', confirmButtonText: 'حسنًا' });
+                return;
+            }
+            if (link && !/^https?:\/\//i.test(link)) {
+                Swal.fire({ icon: 'error', title: 'رابط غير صحيح', text: 'الرابط يجب ان يحتوي http', confirmButtonText: 'حسنًا' });
+                return;
+            }
+
+            // targetView اختياري حسب الحاجة
+            void targetView;
+
+            Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم تفعيل حفظ الاعلان عند ربط الـ API' });
+        });
+        $('#addCategoryModal').on('hidden.bs.modal', function () {
+            $('#addCategoryForm')[0].reset();
+        });
+        $('#pagination').on('click', '.page-number', function(e){
+            e.preventDefault();
+            window.currentPage = parseInt($(this).data('page'), 10);
+            if (typeof window.loadWholesaleCategoriesTable === 'function') window.loadWholesaleCategoriesTable(window.lastFilters);
+        });
+        $('#pagination').on('click', '.page-prev', function(e){
+            e.preventDefault();
+            if (window.currentPage > 1){
+                window.currentPage--;
+                if (typeof window.loadWholesaleCategoriesTable === 'function') window.loadWholesaleCategoriesTable(window.lastFilters);
+            }
+        });
+        $('#pagination').on('click', '.page-next', function(e){
+            e.preventDefault();
+            var totalCount = window.lastTotalCount || 0;
+            var pageSize = window.pageSize || 30;
+            var totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+            if (window.currentPage < totalPages){
+                window.currentPage++;
+                if (typeof window.loadWholesaleCategoriesTable === 'function') window.loadWholesaleCategoriesTable(window.lastFilters);
+            }
+        });
+    });
     </script>
 }

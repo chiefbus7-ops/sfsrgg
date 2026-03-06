@@ -1,0 +1,227 @@
+<!-- نافذة منبثقة: سند تغذية رصيد -->
+<div
+  class="fixed inset-0 bg-black/40 flex items-center justify-center z-50"
+  dir="rtl"
+>
+  <div
+    class="bg-white dark:bg-gray-900 rounded-2xl shadow-2xl w-[900px] max-h-[95vh] overflow-y-auto border border-gray-200 dark:border-gray-700"
+  >
+    <!-- الرأس -->
+    <div
+      class="flex justify-between items-center px-6 py-4 border-b border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 rounded-t-2xl"
+    >
+      <h2 class="text-xl font-bold text-gray-800 dark:text-white">
+        سند تغذية رصيد
+      </h2>
+      <div class="flex gap-2 items-center">
+        <button
+          class="bg-blue-600 text-white px-4 py-1 rounded-lg text-sm hover:bg-blue-700 transition"
+        >
+          جديد
+        </button>
+        <button
+          class="text-gray-600 dark:text-gray-300 text-sm border border-gray-300 dark:border-gray-700 rounded-lg px-3 py-1 hover:bg-gray-100 dark:hover:bg-gray-700"
+        >
+          إلغاء
+        </button>
+      </div>
+    </div>
+
+    <!-- الجسم -->
+    <div class="p-6 space-y-6 text-right text-gray-800 dark:text-gray-200">
+      <!-- القسم: السند -->
+      <fieldset class="border-2 border-dotted border-blue-300 rounded-xl p-4">
+        <legend class="px-2 text-blue-700 font-semibold">(السند)</legend>
+
+        <div class="grid grid-cols-3 gap-4 items-center">
+          <div>
+            <label class="text-sm font-medium text-gray-600">التاريخ *</label>
+            <input
+              type="date"
+              value="2025-11-06"
+              class="w-full mt-1 border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none"
+            />
+          </div>
+          <div>
+            <label class="text-sm font-medium text-gray-600">الرقم *</label>
+            <input
+              type="number"
+              value="0"
+              class="w-full mt-1 border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none"
+            />
+          </div>
+          <div>
+            <label class="text-sm font-medium text-gray-600">نوع السند *</label>
+            <select
+              class="w-full mt-1 border rounded-lg px-3 py-2 bg-white focus:ring-2 focus:ring-blue-400 outline-none"
+            >
+              <option>اختر نوع السند...</option>
+            </select>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- القسم: من حساب -->
+      <fieldset class="border-2 border-dotted border-blue-300 rounded-xl p-4">
+        <legend class="px-2 text-blue-700 font-semibold">(من حساب)</legend>
+
+        <div class="grid grid-cols-2 gap-6">
+          <div>
+            <label class="text-sm font-medium text-gray-600">المبلغ *</label>
+            <input
+              type="number"
+              class="w-full mt-1 border rounded-lg px-3 py-2 bg-gray-50"
+              placeholder="المبلغ"
+              disabled
+            />
+          </div>
+
+          <div>
+            <label class="text-sm font-medium text-gray-600">المركز المالي</label>
+            <select
+              class="w-full mt-1 border rounded-lg px-3 py-2 bg-gray-50"
+              disabled
+            >
+              <option>المركز المالي</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-sm font-medium text-gray-600">العملة</label>
+            <select
+              class="w-full mt-1 border rounded-lg px-3 py-2 bg-gray-50"
+              disabled
+            >
+              <option>العملة</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-sm font-medium text-gray-600">سعر الصرف *</label>
+            <input
+              type="text"
+              class="w-full mt-1 border rounded-lg px-3 py-2 focus:ring-2 focus:ring-red-300"
+              placeholder="سعر الصرف..."
+            />
+          </div>
+
+          <div class="col-span-2">
+            <label class="text-sm font-medium text-gray-600">المقابل بالعملة المحلية:</label>
+            <input
+              type="text"
+              class="w-full mt-1 border rounded-lg px-3 py-2 bg-gray-50"
+              disabled
+            />
+          </div>
+
+          <div class="col-span-2">
+            <label class="text-sm font-medium text-gray-600">المرجع</label>
+            <input
+              type="text"
+              class="w-full mt-1 border rounded-lg px-3 py-2"
+              placeholder="المرجع"
+            />
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- القسم: البيان -->
+      <fieldset class="border-2 border-dotted border-blue-300 rounded-xl p-4">
+        <legend class="px-2 text-blue-700 font-semibold">(البيان)</legend>
+        <input
+          type="text"
+          class="w-full border rounded-lg px-3 py-2"
+          placeholder="عليكم سند تغذية ..."
+        />
+      </fieldset>
+
+      <!-- القسم: إلى حساب -->
+      <fieldset class="border-2 border-dotted border-blue-300 rounded-xl p-4">
+        <legend class="px-2 text-blue-700 font-semibold">(إلى حساب)</legend>
+
+        <div class="grid grid-cols-2 gap-6">
+          <div>
+            <label class="text-sm font-medium text-gray-600">الحساب *</label>
+            <select
+              class="w-full mt-1 border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none"
+            >
+              <option>اختر الحساب...</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-sm font-medium text-gray-600">المبلغ *</label>
+            <input
+              type="number"
+              class="w-full mt-1 border rounded-lg px-3 py-2 focus:ring-2 focus:ring-blue-400 outline-none"
+              placeholder="المبلغ"
+            />
+          </div>
+
+          <div>
+            <label class="text-sm font-medium text-gray-600">المركز المالي *</label>
+            <select
+              class="w-full mt-1 border rounded-lg px-3 py-2 bg-gray-50"
+              disabled
+            >
+              <option>المركز المالي</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-sm font-medium text-gray-600">العملة *</label>
+            <select
+              class="w-full mt-1 border rounded-lg px-3 py-2 bg-gray-50"
+              disabled
+            >
+              <option>العملة</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="text-sm font-medium text-gray-600">سعر الصرف *</label>
+            <input
+              type="text"
+              class="w-full mt-1 border rounded-lg px-3 py-2 focus:ring-2 focus:ring-red-300"
+              placeholder="سعر الصرف"
+            />
+          </div>
+
+          <div>
+            <label class="text-sm font-medium text-gray-600">المقابل بالمحلي:</label>
+            <input
+              type="text"
+              class="w-full mt-1 border rounded-lg px-3 py-2 bg-gray-50"
+              disabled
+            />
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- البيان الأخير -->
+      <fieldset class="border-2 border-dotted border-blue-300 rounded-xl p-4">
+        <legend class="px-2 text-blue-700 font-semibold">(البيان)</legend>
+        <input
+          type="text"
+          class="w-full border rounded-lg px-3 py-2"
+          placeholder="لكم سند تغذية"
+        />
+      </fieldset>
+    </div>
+
+    <!-- التذييل -->
+    <div
+      class="flex justify-between items-center px-6 py-3 border-t border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 rounded-b-2xl"
+    >
+      <p class="text-sm text-gray-500 dark:text-gray-400">
+        مدخل السجل: <span class="font-semibold text-gray-700 dark:text-gray-200">mmmlll</span>
+      </p>
+      <p class="text-sm text-gray-500 dark:text-gray-400">
+        تاريخ الإدخال:
+        <span class="font-semibold text-gray-700 dark:text-gray-200"
+          >2025/11/06 12:00:00 AM</span
+        >
+      </p>
+    </div>
+  </div>
+</div>

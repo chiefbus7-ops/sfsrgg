@@ -1,0 +1,34 @@
+@model dynamic
+@{
+    Layout = "~/Views/Shared/Modals/_ModalLayout.cshtml";
+}
+
+<form id="voucherForm">
+    <div class="section-box">
+        <div class="section-title">(التحويل بين الحسابات)</div>
+        <input type="hidden" id="isEdit" value="false" />
+        <input type="hidden" id="editId" value="" />
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label for="fromAccount" class="form-label">من حساب العميل <span class="req">*</span></label>
+                <select id="fromAccount" class="selectpicker form-control" data-live-search="true" title="اختر العميل" data-width="100%" required></select>
+            </div>
+            <div class="col-md-6">
+                <label for="toAccount" class="form-label">إلى حساب العميل <span class="req">*</span></label>
+                <select id="toAccount" class="selectpicker form-control" data-live-search="true" title="اختر العميل" data-width="100%" required></select>
+            </div>
+            <div class="col-md-6">
+                <label for="amount" class="form-label">المبلغ <span class="req">*</span></label>
+                <input type="text" class="form-control" id="amount" placeholder="أدخل المبلغ" required>
+            </div>
+            <div class="col-md-6">
+                <label for="transferDate" class="form-label">التأريخ <span class="req">*</span></label>
+                <input type="text" class="form-control date-filter" id="transferDate" placeholder="يوم / شهر / سنة" required>
+            </div>
+            <div class="col-12">
+                <label for="statement" class="form-label">البيان</label>
+                <textarea class="form-control" id="statement" rows="3" placeholder="أدخل البيان"></textarea>
+            </div>
+        </div>
+    </div>
+</form>

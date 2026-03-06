@@ -1,0 +1,41 @@
+/**
+ * Optimized Arabic Fonts CSS
+ * This file contains optimized font definitions for better Arabic typography
+ */
+
+/* Remote @font-face removed to avoid blocked network requests */
+/* Using system fonts and locally available serif/sans-serif fallbacks */
+
+/* Fallback fonts for better performance */
+:root {
+  --font-arabic: 'Tahoma', 'Segoe UI', 'Arial', 'Amiri', 'Scheherazade New', serif, system-ui, -apple-system, sans-serif;
+  --font-primary: 'Segoe UI', 'Tahoma', 'Arial', system-ui, -apple-system, sans-serif;
+}
+
+/* Apply optimized fonts */
+body,
+.arabic-text,
+[lang="ar"] {
+  font-family: var(--font-arabic);
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
+}
+
+/* Improve Arabic text rendering */
+.arabic-text {
+  direction: rtl;
+  text-align: right;
+  font-variant-ligatures: common-ligatures;
+}
+
+/* Performance optimizations */
+* {
+  font-display: swap;
+}
+
+/* Prevent font loading issues */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    font-display: block;
+  }
+}

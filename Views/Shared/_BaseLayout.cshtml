@@ -1,94 +1,123 @@
-﻿﻿﻿﻿<!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="dark">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="color-scheme" content="light dark">
+    <meta name="color-scheme" content="light">
 
     @await Html.PartialAsync("~/Views/Shared/Partials/_TitleMeta.cshtml")
     @RenderSection("styles", required: false)
     @await Html.PartialAsync("~/Views/Shared/Partials/_HeadCSS.cshtml")
 
     <style>
-        /* إعداد المتغيرات */
+        /* Base layout styles */
         :root {
             --logo-url: url('/images/logo.png');
             --logo-sm-url: url('/images/logo-sm.png');
+            --base-bg-color: #1a1e2c;
+            --base-card-bg: #1a1e2c;
+            --base-text-color: #ffffff;
+            --base-primary-color: #4a89dc;
         }
 
-        /* تبديل الشعار في الوضع الليلي */
-        :root[data-theme='dark'] {
-            --logo-url: url('/images/logo-black.png');
-            --logo-sm-url: url('/images/logo-sm.png');
-        }
-
-        /* الاتجاه العام */
+        /* تنسيق عربي */
         body {
             direction: rtl;
             text-align: right;
-            background-color: #f8f9fa;
-            color: #212529;
+            background-color: var(--base-bg-color);
+            color: var(--base-text-color);
+            font-family: 'Cairo', sans-serif;
+            min-height: 100vh;
         }
 
-        /* تطبيق الشعار من المتغيرات */
+        /* إعداد الشعار في الوضع المظلم */
         .logo-topbar .logo-lg img,
-        .logo-topbar .logo-sm img {
-            display: none;
+        .logo-topbar .logo-sm img,
+        .auth-brand .logo-light img {
+            display: block !important;
         }
 
-        .logo-topbar .logo-lg::before {
-            content: '';
-            display: block;
-            width: 100%;
-            height: 32px;
-            background-image: var(--logo-url);
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
+        .auth-brand .logo-dark {
+            display: none !important;
         }
 
-        .logo-topbar .logo-sm::before {
-            content: '';
-            display: block;
-            width: 100%;
-            height: 24px;
-            background-image: var(--logo-sm-url);
-            background-size: contain;
-            background-repeat: no-repeat;
-            background-position: center;
+        .card {
+            background-color: var(--base-card-bg);
+            color: var(--base-text-color);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            border: 1px solid #2a2f3d;
+        }
+
+        .form-control {
+            background-color: var(--base-card-bg);
+            color: var(--base-text-color);
+            border-color: #e0e6ed;
+            border-radius: 8px;
+        }
+
+        .form-control:focus {
+            background-color: var(--base-card-bg);
+            color: var(--base-text-color);
+            border-color: var(--base-primary-color);
+            box-shadow: 0 0 0 0.25rem rgba(74, 137, 220, 0.25);
+        }
+
+        .form-control::placeholder {
+            color: #8e9aaf;
+        }
+
+        /* Ensure proper font rendering */
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        /* Night mode support */
+        [data-bs-theme="dark"] {
+            --bs-body-bg: var(--base-bg-color);
+            --bs-body-color: var(--base-text-color);
+        }
+
+        /* Button styles */
+        .btn-primary {
+            background-color: var(--base-primary-color);
+            border-color: var(--base-primary-color);
+        }
+
+        .btn-primary:hover {
+            background-color: #3a79cc;
+            border-color: #3a79cc;
+        }
+
+        /* Link styles */
+        a {
+            color: var(--base-primary-color);
+        }
+
+        a:hover {
+            color: #3a79cc;
+        }
+
+        /* تعديل المسافة العلوية للمحتوى ليبدأ أسفل الشريط المتحرك */
+        .auth-box {
+            margin-top: 120px; /* مسافة للهيدر والشريط المتحرك */
+        }
+
+        /* تأكد من أن الهيدر والشريط المتحرك في المقدمة */
+        .auth-header,
+        .moving-banner {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+        }
+
+        .moving-banner {
+            top: 60px; /* أسفل الهيدر مباشرة */
         }
     </style>
-    
-    <style media="screen">
-        /* الوضع الليلي حسب النظام */
-        @("@media (prefers-color-scheme: dark) {")
-            body {
-                background-color: #212529;
-                color: #fff;
-            }
 
-            .card {
-                background-color: #343a40;
-                color: #fff;
-            }
-
-            .form-control {
-                background-color: #343a40;
-                color: #fff;
-                border-color: #495057;
-            }
-
-            .form-control:focus {
-                background-color: #343a40;
-                color: #fff;
-                border-color: #86b7fe;
-            }
-
-            .form-control::placeholder {
-                color: #6c757d;
-            }
-        @("}")
-    </style>
 </head>
 
 <body class="text-end">

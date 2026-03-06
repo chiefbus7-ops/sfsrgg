@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 using Glory77.Models;
 using Glory77.Data;
 using Microsoft.EntityFrameworkCore;
-using MySql.Data.MySqlClient;
 using Inspinia.Models;
 using Microsoft.AspNetCore.Authorization;
 
@@ -22,46 +21,18 @@ namespace Glory77.Controllers
             _context = context;
         }
 
-        public IActionResult Index()
+        public async Task<IActionResult> Index()
         {
-            // Create sample data for demonstration
+            var items = await _context.PaymentDistributions
+                .AsNoTracking()
+                .OrderByDescending(p => p.UpdateDate)
+                .ThenByDescending(p => p.Id)
+                .ToListAsync();
+            
             var viewModel = new PaymentDistributionIndexVm
             {
-                PaymentDistributions = new List<PaymentDistribution>
-                {
-                    new PaymentDistribution
-                    {
-                        Id = 1,
-                        PrincipleName = "توزيع مبدئي للتسديدات",
-                        Description = "توزيع التسديدات حسب أولوية العميل",
-                        CreateDate = DateTime.Now.AddDays(-30),
-                        UpdateDate = DateTime.Now.AddDays(-30),
-                        Status = 1,
-                        Notes = "مبدأ أساسي"
-                    },
-                    new PaymentDistribution
-                    {
-                        Id = 2,
-                        PrincipleName = "توزيع متقدم للتسديدات",
-                        Description = "توزيع التسديدات حسب قيمة الدين",
-                        CreateDate = DateTime.Now.AddDays(-29),
-                        UpdateDate = DateTime.Now.AddDays(-29),
-                        Status = 1,
-                        Notes = "للحالات الخاصة"
-                    },
-                    new PaymentDistribution
-                    {
-                        Id = 3,
-                        PrincipleName = "توزيع خاص للتسديدات",
-                        Description = "توزيع التسديدات حسب تاريخ الدين",
-                        CreateDate = DateTime.Now.AddDays(-28),
-                        UpdateDate = DateTime.Now.AddDays(-28),
-                        Status = 1,
-                        Notes = "للعملاء المميزين"
-                    }
-                }
+                PaymentDistributions = items
             };
-
             return View(viewModel);
         }
 
@@ -74,71 +45,36 @@ namespace Glory77.Controllers
         }
 
         [HttpGet]
-        public IActionResult GetAll()
+        public async Task<IActionResult> GetAll()
         {
             try
             {
-                // Return sample data
-                var paymentDistributions = new List<PaymentDistribution>
-                {
-                    new PaymentDistribution
-                    {
-                        Id = 1,
-                        PrincipleName = "توزيع مبدئي للتسديدات",
-                        Description = "توزيع التسديدات حسب أولوية العميل",
-                        CreateDate = DateTime.Now.AddDays(-30),
-                        UpdateDate = DateTime.Now.AddDays(-30),
-                        Status = 1,
-                        Notes = "مبدأ أساسي"
-                    },
-                    new PaymentDistribution
-                    {
-                        Id = 2,
-                        PrincipleName = "توزيع متقدم للتسديدات",
-                        Description = "توزيع التسديدات حسب قيمة الدين",
-                        CreateDate = DateTime.Now.AddDays(-29),
-                        UpdateDate = DateTime.Now.AddDays(-29),
-                        Status = 1,
-                        Notes = "للحالات الخاصة"
-                    },
-                    new PaymentDistribution
-                    {
-                        Id = 3,
-                        PrincipleName = "توزيع خاص للتسديدات",
-                        Description = "توزيع التسديدات حسب تاريخ الدين",
-                        CreateDate = DateTime.Now.AddDays(-28),
-                        UpdateDate = DateTime.Now.AddDays(-28),
-                        Status = 1,
-                        Notes = "للعملاء المميزين"
-                    }
-                };
+                var paymentDistributions = await _context.PaymentDistributions
+                    .AsNoTracking()
+                    .OrderByDescending(p => p.UpdateDate)
+                    .ThenByDescending(p => p.Id)
+                    .ToListAsync();
 
-                return Json(new { data = paymentDistributions });
+                return Json(new { success = true, data = paymentDistributions });
             }
             catch (Exception)
             {
-                // Return empty data for any exception
-                return Json(new { data = new List<PaymentDistribution>() });
+                return Json(new { success = false, data = new List<PaymentDistribution>() });
             }
         }
 
         [HttpGet]
-        public IActionResult Get(int id)
+        public async Task<IActionResult> Get(int id)
         {
             try
             {
-                // Return sample data
-                var paymentDistribution = new PaymentDistribution
+                var paymentDistribution = await _context.PaymentDistributions
+                    .AsNoTracking()
+                    .FirstOrDefaultAsync(p => p.Id == id);
+                if (paymentDistribution == null)
                 {
-                    Id = id,
-                    PrincipleName = "توزيع مبدئي للتسديدات",
-                    Description = "توزيع التسديدات حسب أولوية العميل",
-                    CreateDate = DateTime.Now.AddDays(-30),
-                    UpdateDate = DateTime.Now.AddDays(-30),
-                    Status = 1,
-                    Notes = "مبدأ أساسي"
-                };
-
+                    return Json(new { success = false, message = "السجل غير موجود" });
+                }
                 return Json(new { success = true, data = paymentDistribution });
             }
             catch (Exception)

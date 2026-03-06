@@ -69,7 +69,27 @@ $(document).ready(function () {
             }
         ],
         "language": {
-            "url": "https://cdn.datatables.net/plug-ins/1.13.8/i18n/ar.json"
+            "emptyTable": "لا توجد بيانات متاحة في الجدول",
+            "info": "عرض _START_ إلى _END_ من أصل _TOTAL_ مدخل",
+            "infoEmpty": "يعرض 0 إلى 0 من أصل 0 مدخل",
+            "infoFiltered": "(مرشح من مجموع _MAX_ مدخل)",
+            "infoPostFix": "",
+            "thousands": ",",
+            "lengthMenu": "عرض _MENU_ مدخل",
+            "loadingRecords": "جارٍ التحميل...",
+            "processing": "جارٍ المعالجة...",
+            "search": "ابحث:",
+            "zeroRecords": "لم يعثر على أية سجلات",
+            "paginate": {
+                "first": "الأول",
+                "last": "الأخير",
+                "next": "التالي",
+                "previous": "السابق"
+            },
+            "aria": {
+                "sortAscending": ": تفعيل لترتيب العمود تصاعدياً",
+                "sortDescending": ": تفعيل لترتيب العمود تنازلياً"
+            }
         },
         "order": [[1, "asc"]],
         "pageLength": 10,
@@ -312,18 +332,27 @@ $(document).ready(function () {
     // Initialize tooltips
     $('[data-bs-toggle="tooltip"]').tooltip();
     
-    // Handle select all columns button
+    // Select/Deselect all via header checkbox
+    $('#selectAllCheckbox').on('change', function () {
+        const checked = $(this).prop('checked');
+        $('.row-checkbox').prop('checked', checked);
+        toggleTopActionButtons();
+    });
+    
+    // Select/Deselect all via button
     $('#selectAllColumns').on('click', function () {
         const allChecked = $('#selectAllCheckbox').prop('checked');
         $('.row-checkbox').prop('checked', !allChecked);
         $('#selectAllCheckbox').prop('checked', !allChecked);
-        // Enable/disable top action buttons based on selection
         toggleTopActionButtons();
     });
     
     // Handle individual row checkbox changes
     $('#categoriesTable tbody').on('change', '.row-checkbox', function () {
-        // Enable/disable top action buttons based on selection
+        // Sync header checkbox state
+        const total = $('.row-checkbox').length;
+        const selected = $('.row-checkbox:checked').length;
+        $('#selectAllCheckbox').prop('checked', total > 0 && selected === total);
         toggleTopActionButtons();
     });
     
@@ -386,10 +415,10 @@ $(document).ready(function () {
         var filterRecords = $('#rowsCount').val();
 
         // Apply filters to DataTable
-        // Note: Column index 1 is now the pricing group column (was ID column)
-        pricingRatiosTable.column(1).search(filterPricingGroup && filterPricingGroup !== "مجموعة التسعيرة" ? filterPricingGroup : '').draw();
-        // Column index 2 is now the service column (was min amount column)
-        pricingRatiosTable.column(2).search(filterAllServices && filterAllServices !== "كل الخدمات" ? filterAllServices : '').draw();
+        // Column index 2: المجموعة
+        pricingRatiosTable.column(2).search(filterPricingGroup && filterPricingGroup !== "مجموعة التسعيرة" ? filterPricingGroup : '').draw();
+        // Column index 3: الخدمة
+        pricingRatiosTable.column(3).search(filterAllServices && filterAllServices !== "كل الخدمات" ? filterAllServices : '').draw();
         
         // Set page length based on records filter
         if (filterRecords) {

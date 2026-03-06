@@ -2,15 +2,17 @@
 
 // Function to initialize voucher modals
 function initializeVoucherModals() {
-    // Initialize bootstrap select if available
-    if ($('.selectpicker').length > 0) {
-        $('.selectpicker').selectpicker();
-    }
+    // لا نقوم بإعادة تهيئة selectpicker هنا لتجنب التكرار
     
     // Handle modal close buttons for Bootstrap modals
-    $(document).on('click', '.modal .btn-close', function() {
+    $(document).on('click', '.modal .btn-close', function(e) {
         const modalElement = $(this).closest('.modal')[0];
         if (modalElement) {
+            if (modalElement.id === 'viewCustomerModal') {
+                e.preventDefault();
+                e.stopPropagation();
+                return;
+            }
             const modal = bootstrap.Modal.getInstance(modalElement);
             if (modal) {
                 modal.hide();
@@ -23,6 +25,9 @@ function initializeVoucherModals() {
     
     // Handle modal backdrop click to close for Bootstrap modals
     $(document).on('click', '.modal.fade', function(e) {
+        if (this.id === 'viewCustomerModal') {
+            return;
+        }
         if (e.target === this) {
             const modal = bootstrap.Modal.getInstance(this);
             if (modal) {
@@ -34,9 +39,9 @@ function initializeVoucherModals() {
         }
     });
     
-    // Initialize selectpickers in modals when they are shown
+    // تحديث selectpickers في المودالات عند الإظهار
     $(document).on('shown.bs.modal', '.modal', function () {
-        $('.selectpicker', this).selectpicker('render');
+        $('.selectpicker', this).selectpicker('refresh');
     });
 }
 
@@ -50,8 +55,8 @@ function showVoucherModal(modalId) {
             const modal = new bootstrap.Modal(modalElement);
             modal.show();
             
-            // Initialize selectpickers within the modal
-            $(modalId).find('.selectpicker').selectpicker('render');
+            // تحديث selectpickers داخل المودال
+            $(modalId).find('.selectpicker').selectpicker('refresh');
         } else {
             // Custom modal
             $(modalElement).show();
@@ -88,10 +93,4 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 });
 
-// Also initialize when jQuery is ready
-$(document).ready(function() {
-    // Make sure Bootstrap is available
-    if (typeof bootstrap !== 'undefined') {
-        initializeVoucherModals();
-    }
-});
+// Avoid double-initialization on jQuery ready; DOMContentLoaded is sufficient

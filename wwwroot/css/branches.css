@@ -1,0 +1,254 @@
+/* ===========================
+   تنسيقات الحقول الأساسية
+   =========================== */
+
+.mlabel {
+    display: block;
+    margin: 8px 0 4px;
+    font-weight: bold;
+    color: #333;
+}
+
+.msr {
+    color: red;
+    font-weight: bold;
+}
+
+.form-group {
+    margin-bottom: 12px;
+}
+
+.txt-r {
+    text-align: right;
+}
+
+.tmw {
+    width: 100% !important;
+}
+
+/* ===========================
+   Account Nature Info
+   =========================== */
+
+.account-nature-info {
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #666;
+}
+
+/* ===========================
+   Radio Label Spacing
+   =========================== */
+   
+.form-check {
+    margin-bottom: 4px;
+}
+
+.form-check-inline {
+    margin-left: 15px;
+}
+
+/* Modal header styling - using project's primary color */
+.modal-header {
+    background-color: #1ab394; /* Project's primary color */
+    color: white;
+    border-bottom: 1px solid #16987e;
+}
+
+/* Modal title styling */
+.modal-header .modal-title {
+    font-weight: 500;
+    color: white;
+}
+
+/* Close button styling for modal headers */
+.modal-header .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+/* Modal footer styling - using a lighter shade */
+.modal-footer {
+    background-color: #f0f8f8; /* Light teal background */
+    border-top: 1px solid #d1e8e8;
+}
+
+/* Primary buttons in modals */
+.modal-footer .btn-primary {
+    background-color: #1ab394;
+    border-color: #1ab394;
+}
+
+.modal-footer .btn-primary:hover {
+    background-color: #16987e;
+    border-color: #16987e;
+}
+
+/* النوافذ المنبثقة — عرض نظامي (لا تمتد على كامل الشاشة) */
+#branchViewModal .modal-dialog,
+#branchPrintModal .modal-dialog {
+    max-width: min(720px, calc(100% - 24px)) !important;
+    width: 100% !important;
+    margin: 12px auto;
+}
+#branchAddModal .modal-dialog {
+    max-width: min(960px, calc(100% - 24px)) !important;
+    width: 100% !important;
+    margin: 12px auto;
+}
+
+/* Consistent button styling across all modals */
+.btn-info {
+    background-color: #23c6c8;
+    border-color: #23c6c8;
+}
+
+.btn-info:hover {
+    background-color: #1ea8aa;
+    border-color: #1ea8aa;
+}
+
+/* Alert styling for better visibility */
+.alert-warning {
+    background-color: #fff3cd;
+    border-color: #ffeaa7;
+    color: #856404;
+}
+
+.alert-info {
+    background-color: #e8f6ff;
+    border-color: #b8daff;
+    color: #084298;
+}
+
+/* Popup menu card styles */
+#popupMenuModal .card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    border: 1px solid rgba(0, 0, 0, 0.125);
+}
+
+#popupMenuModal .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+#popupMenuModal .card i {
+    font-size: 2rem;
+}
+
+#popupMenuModal .card .btn {
+    transition: all 0.2s ease-in-out;
+}
+
+#popupMenuModal .card .btn:hover {
+    transform: scale(1.05);
+}
+
+/* تنسيق عرض الأعمدة عبر CSS فقط */
+#fixed-header-data th,
+#fixed-header-data td {
+    text-align: center;
+    vertical-align: middle;
+}
+
+/* رأس الجدول */
+#fixed-header-data thead th {
+    background-color: #1f2937;
+    color: #fff;
+    font-weight: 600;
+    text-align: center;
+    vertical-align: middle;
+    border-bottom: 1px solid #374151;
+    white-space: nowrap;
+}
+
+/* عرض الأعمدة */
+#fixed-header-data th:nth-child(1),
+#fixed-header-data td:nth-child(1) {
+    width: 60px; /* عمود checkbox */
+}
+
+#fixed-header-data th:nth-child(2),
+#fixed-header-data td:nth-child(2) {
+    width: 90px; /* رقم التعريف */
+}
+
+#fixed-header-data th:nth-child(3),
+#fixed-header-data td:nth-child(3) {
+    width: 160px; /* اسم الفرع */
+}
+
+#fixed-header-data th:nth-child(4),
+#fixed-header-data td:nth-child(4) {
+    width: 150px; /* رقم الهاتف */
+}
+
+#fixed-header-data th:nth-child(5),
+#fixed-header-data td:nth-child(5) {
+    width: 160px; /* العنوان */
+}
+
+#fixed-header-data th:nth-child(6),
+#fixed-header-data td:nth-child(6) {
+    width: 150px; /* اسم المدير */
+}
+
+#fixed-header-data th:nth-child(7),
+#fixed-header-data td:nth-child(7) {
+    width: 120px; /* تاريخ الإنشاء */
+}
+
+#fixed-header-data th:nth-child(8),
+#fixed-header-data td:nth-child(8) {
+    width: 120px; /* المزيد */
+}
+
+/* Filter wrapper and panel */
+/* Filter section visibility behavior to match Employees page */
+#filterSection {
+    visibility: hidden;
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+    transition: all .3s;
+}
+#filterSection.show {
+    visibility: visible;
+    opacity: 1;
+    height: auto;
+    overflow: visible;
+}
+
+/* Ensure dropdown inside table rows appears correctly */
+.table tr > td .dropdown {
+    position: static;
+}
+
+/* Allow dropdown menus to overflow card body */
+.card-body {
+    overflow: visible;
+}
+
+/* Raise dropdown menu above DataTables layers */
+.dropdown-menu {
+    z-index: 20000;
+    transform: translate3d(0, 0, 0);
+}
+
+/* Icon toolbar styling aligned with TrustedCustomers */
+.icon-toolbar {
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 0.375rem;
+    padding: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+[data-bs-theme="dark"] .icon-toolbar {
+    background-color: #272832;
+    border-color: #293036;
+}
+
+/* Ensure SweetAlert2 targeting card is positioned correctly */
+.card {
+    position: relative;
+}

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="dark">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light">
+
+    @await Html.PartialAsync("~/Views/Shared/Partials/_TitleMeta.cshtml")
+    @RenderSection("styles", required: false)
+    @await Html.PartialAsync("~/Views/Shared/Partials/_HeadCSS.cshtml")
+
+    <style>
+        /* Force dark theme for auth pages */
+        :root {
+            --logo-url: url('/images/logo.png');
+            --logo-sm-url: url('/images/logo-sm.png');
+            --auth-bg-color: #1a1e2c;
+            --auth-card-bg: #1a1e2c;
+            --auth-text-color: #ffffff;
+        }
+
+        /* تنسيق عربي */
+        body {
+            direction: rtl;
+            text-align: right;
+            background-color: var(--auth-bg-color);
+            color: var(--auth-text-color);
+            font-family: 'Cairo', sans-serif;
+            min-height: 100vh;
+            display: block;
+            align-items: stretch;
+            justify-content: flex-start;
+        }
+
+        /* ????? ?????? ?? ????????? */
+        .logo-topbar .logo-lg img,
+        .logo-topbar .logo-sm img,
+        .auth-brand .logo-light img {
+            display: block !important;
+        }
+
+        .auth-brand .logo-dark {
+            display: none !important;
+        }
+
+        .logo-topbar .logo-lg::before,
+        .logo-topbar .logo-sm::before {
+            content: '';
+            display: none;
+        }
+
+
+        body {
+            background-color: var(--auth-bg-color);
+            color: var(--auth-text-color);
+        }
+
+        .card {
+            background-color: var(--auth-card-bg);
+            color: var(--auth-text-color);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-control {
+            background-color: var(--auth-card-bg);
+            color: var(--auth-text-color);
+            border-color: #e0e6ed;
+        }
+
+        .form-control:focus {
+            background-color: #ffffff;
+            color: #212529;
+            border-color: #86b7fe;
+        }
+
+        .form-control::placeholder {
+            color: #6c757d;
+        }
+
+
+        
+        /* Ensure proper font rendering */
+        * {
+            font-family: 'Cairo', sans-serif;
+        }
+        
+        /* Remove background image */
+        .auth-bg {
+            display: none !important;
+        }
+        
+        /* Remove overlay */
+        .auth-overlay {
+            display: none !important;
+        }
+    </style>
+    
+    <style media="screen">
+        /* تطبيق الألوان الجديدة على صفحات المصادقة */
+        body {
+            background-color: var(--auth-bg-color);
+            background-image: none;
+            color: var(--auth-text-color);
+        }
+
+        .card {
+            background-color: var(--auth-card-bg);
+            color: var(--auth-text-color);
+            border-radius: 12px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            border: 1px solid #2a2f3d;
+        }
+        
+        /* إزالة اللون الأبيض من جميع العناصر */
+        input, select, textarea, .form-control, .input-group-text, .btn, .card, .dropdown-menu, .modal-content, .popover, .tooltip, .alert {
+            background-color: var(--auth-bg-color) !important;
+            color: var(--auth-text-color) !important;
+            border-color: #2a2f3d !important;
+        }
+        
+        /* تعديل لون الخلفية للعناصر المحددة */
+        input:checked, .form-check-input:checked {
+            background-color: var(--auth-primary-color) !important;
+        }
+
+        .form-control {
+            background-color: var(--auth-card-bg);
+            color: var(--auth-text-color);
+            border-color: #e0e6ed;
+            border-radius: 8px;
+        }
+
+        .form-control:focus {
+            background-color: var(--auth-card-bg);
+            color: var(--auth-text-color);
+            border-color: #4a89dc;
+            box-shadow: 0 0 0 0.25rem rgba(74, 137, 220, 0.25);
+        }
+
+        .form-control::placeholder {
+            color: #8e9aaf;
+        }
+
+        .card-side-img {
+            background-image: linear-gradient(45deg, #4a89dc, #5d9cec), url('../images/auth.gif');
+            background-blend-mode: overlay;
+        }
+    </style>
+    
+
+</head>
+
+<body class="text-end">
+    <div class="auth-bg"></div>
+    <div class="auth-overlay"></div>
+    @RenderBody()
+    @await Html.PartialAsync("~/Views/Shared/Partials/_FooterScripts.cshtml")
+    @RenderSection("scripts", required: false)
+    
+
+</body>
+</html>

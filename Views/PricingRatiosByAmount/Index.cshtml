@@ -1,0 +1,2509 @@
+@{
+    ViewBag.Title = " نسب التسعيرة حسب المبلغ";
+    ViewBag.SubTitle = "";
+}
+
+@section styles
+{
+    <!-- Inline voucher modal styles -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <style>
+        :root {
+            --bg-page: #f4f6f9;
+            --bg-card: #ffffff;
+            --border-normal: #d0d5dd;
+            --border-focus: #2563eb;
+            --border-required: #dc2626;
+            --text-label: #374151;
+            --text-muted: #6b7280;
+            --text-input: #111827;
+            --bg-input: #ffffff;
+            --bg-input-disabled: #f3f4f6;
+        }
+        [data-bs-theme="dark"] {
+            --bg-page: #1e293b;
+            --bg-card: #2d3748;
+            --border-normal: #4a5568;
+            --border-focus: #60a5fa;
+            --border-required: #ef4444;
+            --text-label: #aab8c5;
+            --text-muted: #93a1b6;
+            --text-input: #e2e8f0;
+            --bg-input: #2d3748;
+            --bg-input-disabled: #1f2937;
+        }
+        /* Custom styles for Discount Voucher page */
+        #filterSection {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
+        
+        [data-bs-theme="dark"] #filterSection {
+            background-color: #1e293b;
+        }
+        
+        #filterSection .form-label {
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+        
+        #filterSection .form-control-sm,
+        #filterSection .selectpicker {
+            font-size: 0.8rem !important;
+            padding: 0.25rem 0.5rem !important;
+            height: 30px !important;
+            line-height: 1.2 !important;
+        }
+        
+        #filterSection .input-group-sm .form-control,
+        #filterSection .input-group-sm .input-group-text {
+            height: 30px !important;
+            line-height: 1.2 !important;
+        }
+        
+        #filterSection .btn-sm {
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.6rem !important;
+        }
+        
+        #filterSection .input-group-sm .form-control,
+        #filterSection .input-group-sm .input-group-text {
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.4rem !important;
+            height: 30px !important;
+        }
+        
+        #filterSection .btn-sm {
+            font-size: 0.7rem !important;
+            padding: 0.15rem 0.5rem !important;
+            height: 26px !important;
+        }
+        #filterSection .filter-action-btns .btn {
+            background-color: #ffc107 !important;
+            border-color: #ffc107 !important;
+            color: #000000 !important;
+            font-size: 0.95rem !important;
+            font-weight: 600 !important;
+            padding: 0.5rem 1.25rem !important;
+            min-height: 38px !important;
+        }
+        #filterSection .filter-action-btns .btn:hover {
+            background-color: #e6ac00 !important;
+            border-color: #e6ac00 !important;
+            color: #000000 !important;
+        }
+        #filterSection .filter-action-btns .btn i {
+            font-size: 1rem !important;
+        }
+        
+        #filterSection .d-flex.justify-content-end.gap-2.mt-3 {
+            justify-content: flex-start !important;
+            margin-top: 0.25rem !important;
+            gap: 0.3rem !important;
+        }
+        
+        /* ترتيب الأزرار والفلاتر بشكل مضغوط */
+        #filterSection .btn i {
+            margin-inline-end: 0.2rem !important;
+        }
+        
+        /* تنسيق الخلفية للتماشي مع الثيم الداكن */
+        #filterSection {
+            border-radius: 6px;
+        }
+        
+        /* Filter account tree dropdown - match form control size */
+        #filterSection .filter-account-tree .tree-dropdown .btn {
+            font-size: 0.875rem !important;
+            padding: 0.25rem 0.5rem !important;
+            min-height: 31px !important;
+        }
+        #filterSection .filter-account-tree .dropdown-menu {
+            max-height: 320px !important;
+        }
+        
+        /* Dark mode filter section */
+        [data-bs-theme="dark"] #filterSection {
+            background-color: #1e293b !important;
+            color: #fff !important;
+        }
+        
+        /* Light mode filter section */
+        [data-bs-theme="light"] #filterSection {
+            background-color: #f8f9fa !important;
+            color: #333 !important;
+        }
+        
+        /* Form controls in dark mode */
+        [data-bs-theme="dark"] #filterSection .form-control,
+        [data-bs-theme="dark"] #filterSection .selectpicker,
+        [data-bs-theme="dark"] #filterSection .input-group-text {
+            background-color: #2d3748 !important;
+            color: #e2e8f0 !important;
+            border-color: #4a5568 !important;
+        }
+        
+        /* Form controls in light mode */
+        [data-bs-theme="light"] #filterSection .form-control,
+        [data-bs-theme="light"] #filterSection .selectpicker,
+        [data-bs-theme="light"] #filterSection .input-group-text {
+            background-color: #fff !important;
+            color: #333 !important;
+            border-color: #d1d5db !important;
+        }
+        
+        /* Icon toolbar */
+        .icon-toolbar {
+            padding: 0.5rem;
+            background-color: #f8f9fa;
+            border-radius: 0.375rem;
+            margin-bottom: 1rem;
+        }
+        
+        [data-bs-theme="dark"] .icon-toolbar {
+            background-color: #1e293b;
+        }
+        
+        /* Table header styling to match Data page */
+        .table thead.thead-sm th {
+            background-color: #f8f9fa;
+            color: #495057;
+            font-weight: 600;
+            padding: 0.5rem 0.75rem;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        [data-bs-theme="dark"] .table thead.thead-sm th {
+            background-color: #1e293b;
+            color: #e9ecef;
+            border-bottom: 2px solid #293036;
+        }
+        
+        /* طباعة: إخفاء أدوات التحكم والفلاتر */
+        @@media print {
+            .icon-toolbar,
+            #filterSection { display: none !important; }
+        }
+
+        .v-fieldset {
+            border: 1.5px dashed #4dabf7;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .v-fieldset legend {
+            background-color: transparent;
+            width: auto;
+            padding: 0 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1c7ed6;
+            border: 1px dashed #4dabf7;
+            border-radius: 6px;
+            float: right;
+        }
+        [data-bs-theme="dark"] .v-fieldset {
+            border-color: #293036;
+        }
+        [data-bs-theme="dark"] .v-fieldset legend {
+            color: #aab8c5;
+            border-color: #293036;
+        }
+
+        .v-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px 16px;
+        }
+
+        .v-group label {
+            font-size: 0.75rem;
+            margin-bottom: 4px;
+            display: block;
+            color: var(--text-label);
+            font-weight: 600;
+        }
+        .v-group { position: relative; }
+        [data-bs-theme="dark"] .v-group label {
+            color: #aab8c5;
+        }
+
+        .v-group label span { color: var(--border-required); font-weight: 700; margin-inline-start: 2px; }
+        .v-inline { display: flex; gap: 6px; }
+
+        .v-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #495057;
+            margin-top: 10px;
+        }
+
+        /* nz-select mock styles */
+        .nz-select-mock { display: flex; align-items: center; justify-content: space-between; padding-inline: 12px; cursor: pointer; }
+
+        .nz-select-mock:hover {
+            border-color: #4096ff;
+        }
+
+        .nz-select-mock .nz-placeholder { color: var(--text-muted); }
+        .nz-select-mock.selected .nz-placeholder { color: var(--text-input); font-weight: 500; }
+
+        .nz-select-mock i {
+            font-size: 0.7rem;
+        }
+
+        [data-bs-theme="dark"] .nz-select-mock { background-color: #2d3748; border-color: #4a5568; color: #aab8c5; }
+        .voucher-modal .form-control:focus,
+        .voucher-modal .form-select:focus,
+        .nz-select-mock:focus,
+        .nz-select-mock.selected { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+        .voucher-modal .form-control:disabled,
+        .voucher-modal .form-select:disabled { background-color: var(--bg-input-disabled); color: var(--text-muted); border-color: #e5e7eb; cursor: not-allowed; }
+        .v-fieldset { border: 1.5px solid #c7d2fe; background-color: #f8fafc; }
+        .v-fieldset legend { background-color: #eef2ff; color: #1e40af; font-weight: 600; }
+
+        .nz-dropdown {
+            position: absolute;
+            width: 100%;
+            max-height: 260px;
+            background: #fff;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            margin-top: 4px;
+            z-index: 1055;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .nz-search {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #eee;
+            padding: 8px 10px;
+            font-size: 13px;
+            outline: none;
+        }
+        .nz-options {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .nz-options li {
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .nz-options li:hover {
+            background: #e6f4ff;
+        }
+        .nz-options li.active {
+            background: #bae0ff;
+        }
+        .nz-empty {
+            padding: 16px;
+            text-align: center;
+            font-size: 13px;
+            color: #999;
+        }
+        .voucher-modal .nz-dropdown {
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+            left: 0;
+            right: 0;
+            box-sizing: border-box;
+        }
+        .voucher-modal .v-group label {
+            font-size: 0.85rem !important;
+            font-weight: 700 !important;
+            color: #111827 !important;
+            margin-bottom: 6px;
+        }
+        [data-bs-theme="dark"] .voucher-modal .v-group label {
+            color: #f1f5f9 !important;
+        }
+        [data-bs-theme="dark"] .nz-dropdown {
+            background-color: var(--bg-card);
+            border-color: var(--border-normal);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+        }
+        [data-bs-theme="dark"] .nz-search {
+            background-color: var(--bg-input);
+            color: var(--text-input);
+            border-bottom-color: var(--border-normal);
+        }
+        [data-bs-theme="dark"] .nz-options li:hover {
+            background: #334155;
+        }
+        [data-bs-theme="dark"] .nz-empty {
+            color: var(--text-muted);
+        }
+        [data-bs-theme="dark"] .v-fieldset {
+            background-color: #1f2937;
+            border-color: var(--border-normal);
+        }
+        [data-bs-theme="dark"] .v-fieldset legend {
+            background-color: #0f172a;
+            color: var(--text-label);
+        }
+        
+        /* ===============================
+           Fix bootstrap-select dark mode
+           =============================== */
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle {
+            background-color: #2d3748 !important;   /* نفس خلفية input */
+            color: #e5e7eb !important;              /* لون النص */
+            border: 1.5px solid #4a5568 !important; /* نفس حدود input */
+            border-radius: 8px;
+        }
+        
+        /* النص placeholder */
+        [data-bs-theme="dark"] 
+        .bootstrap-select .filter-option-placeholder {
+            color: #9ca3af !important;
+        }
+        
+        /* عند التركيز */
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle:focus,
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle.show {
+            border-color: #60a5fa !important;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
+        }
+        
+        /* القائمة المنسدلة */
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu {
+            background-color: #1f2937;
+            color: #e5e7eb;
+            border: 1px solid #374151;
+        }
+        
+        /* عناصر القائمة */
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li a {
+            color: #e5e7eb;
+        }
+        
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li a:hover,
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li.active a {
+            background-color: #334155;
+            color: #ffffff;
+        }
+        
+        /* Pagination styling */
+        .pagination-compact .pagination {
+            gap: 4px;
+        }
+
+        .pagination-compact .page-link {
+            border-radius: 6px !important;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            color: #0d6efd;
+            background-color: transparent;
+            border: 1px solid #dee2e6;
+        }
+
+        .pagination-compact .page-item.active .page-link {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .pagination-compact .page-item.disabled .page-link {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination-compact .page-link:hover {
+            background-color: rgba(13,110,253,.1);
+        }
+
+        /* Dark mode */
+        [data-bs-theme="dark"] .pagination-compact .page-link {
+            color: #9ec5fe;
+            border-color: #334155;
+        }
+
+        [data-bs-theme="dark"] .pagination-compact .page-item.active .page-link {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
+        }
+
+        [data-bs-theme="dark"] .pagination-compact .page-link:hover {
+            background-color: rgba(37,99,235,.2);
+        }
+        
+        .bootstrap-select .dropdown-menu {
+            z-index: 2000 !important;
+        }
+        .bs-container {
+            z-index: 2000 !important;
+        }
+  </style>
+}
+ 
+
+<div class="container-fluid">
+
+    @await Html.PartialAsync("~/Views/Shared/Partials/_PageTitle.cshtml")
+
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header justify-content-between">
+                    <h4 class="card-title"></h4>
+                </div>
+
+                <!-- Filter toggle button -->
+                <div class="mb-2">
+                    <button id="toggleFilters" type="button" class="btn btn-primary">
+                        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
+                    </button>
+                </div>
+
+                <!-- ✅ قسم الفلاتر الكامل -->
+                <div class="card shadow-sm mb-3" id="filterSection" style="display: none;">
+                  <div class="card-body p-4">
+                    <form id="filtersForm" class="row g-3 align-items-center">
+                      @Html.AntiForgeryToken()
+                      <div class="row g-2 mb-2">
+                        <div class="col-md">
+                          <input type="text" class="form-control form-control-sm" placeholder="الرقم" id="filter-id">
+                        </div>
+                        <div class="col-md">
+                          <input type="text" class="form-control form-control-sm" placeholder="مجموعة التسعيرة" id="filter-group">
+                        </div>
+                        <div class="col-md">
+                          <input type="text" class="form-control form-control-sm" placeholder="الخدمة" id="filter-service">
+                        </div>
+                        <div class="col-md">
+                          <input type="text" class="form-control form-control-sm" placeholder="الشبكة" id="filter-network">
+                        </div>
+                        <div class="col-md">
+                          <select class="selectpicker form-control form-control-sm" id="filter-records" data-live-search="true" title="اختر السجلات">
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div class="col-12 mt-3 pt-3 border-top border-secondary">
+                        <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 filter-action-btns">
+                          <button type="button" class="btn" id="applyFilters"><i class="fa fa-search me-1"></i>بحث</button>
+                          <button type="button" class="btn" id="printResults"><i class="fa fa-print me-1"></i>طباعة</button>
+                          <button type="button" class="btn" id="exportExcel"><i class="fa fa-file-excel me-1"></i>تصدير إكسل</button>
+                          <button type="reset" class="btn" id="resetFilters"><i class="fa fa-rotate-left me-1"></i>إعادة تعيين</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
+                <!-- شريط الأيقونات -->
+                <div class="icon-toolbar d-flex flex-wrap gap-2 p-2 border rounded bg-light shadow-sm" style="display:none;">
+
+                  <button class="btn btn-secondary btn-sm" title="تحديد الكل"><i class="fa fa-square-check"></i></button>
+
+                  <button class="btn btn-danger btn-sm" title="حذف"><i class="fa fa-trash"></i></button>
+
+                  <button class="btn btn-success btn-sm" title="إضافة" data-bs-toggle="modal" data-bs-target="#addVoucherModal"><i class="fa fa-circle-plus"></i></button>
+
+                  <button class="btn btn-primary btn-sm" title="مشاهدة"><i class="fa fa-eye"></i></button>
+
+                  <button class="btn btn-warning btn-sm" title="تحديث"><i class="fa fa-pencil"></i></button>
+
+                </div>
+
+                <div class="card-body">
+                    <div class="table-wrapper">
+                    <table id="fixed-header-data" class="table table-striped align-middle mb-0 table-condensed" style="width:100%" dir="rtl">
+                        <thead class="thead-sm text-uppercase fs-xxs">
+                            <tr>
+    <th class="text-center" width="40px">
+        <div class="form-check">
+            <input type="checkbox" class="form-check-input" id="selectAll">
+        </div>
+    </th>
+    <th>الرقم</th>
+    <th>المجموعة</th>
+    <th>الخدمة</th>
+    <th>الشبكة</th>
+    <th style="width: 100px; text-align: center;">المزيد</th>
+</tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    </div>
+                    <div class="row align-items-center mt-2 w-100 mx-0">
+                        <div class="col-md-12 text-center">
+                            <nav id="pagination" class="pagination-compact" dir="ltr"></nav>
+                        </div>
+                    </div>
+                </div> <!-- end card-body-->
+            </div> <!-- end card-->
+        </div>
+    </div>
+
+</div>
+
+<!-- Add Voucher Modal (app-modal unified) -->
+<div class="modal fade app-modal" id="addVoucherModal" tabindex="-1" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <h5 class="modal-title">نسب التسعيرة حسب المبلغ &gt; إضافة</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <form id="addPricingRatioForm">
+        <div class="modal-body">
+          <div class="row g-3">
+            <div class="col-md-3">
+              <label class="form-label">الخدمة <span class="text-danger">*</span></label>
+              <select id="add-service" class="selectpicker" data-live-search="true" data-width="100%" title="اختر الخدمة"></select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">أو اختر الشبكة <span class="text-danger">*</span></label>
+              <select id="add-network" class="form-select selectpicker" data-live-search="true" title="اختر الشبكة"></select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">العملة (اختياري)</label>
+              <select id="add-currency" class="form-select selectpicker" data-live-search="true" title="اختر العملة">
+                <option value="YER">ريال يمني</option>
+                <option value="SAR">ريال سعودي</option>
+                <option value="USD">دولار أمريكي</option>
+                <option value="NEW_YER">الريال اليمني الجديد</option>
+              </select>
+            </div>
+            <div class="col-md-3">
+              <label class="form-label">مجموعة التسعيرة</label>
+              <select id="add-group" class="form-select selectpicker" data-live-search="true" title="اختر المجموعة"></select>
+            </div>
+          </div>
+          <div class="table-responsive mt-3">
+            <table class="table table-bordered align-middle" id="ratioRangesTable">
+              <thead>
+                <tr>
+                  <th class="text-center">من مبلغ</th>
+                  <th class="text-center">الى مبلغ</th>
+                  <th class="text-center">النسبة</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button class="btn btn-primary" id="savePricingRatioBtn" type="button">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- View Recharge Voucher Modal (app-modal unified) -->
+<div class="modal fade app-modal" id="viewRechargeVoucherModal" tabindex="-1" aria-labelledby="viewRechargeVoucherModalLabel" aria-hidden="true" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <h5 class="modal-title" id="viewRechargeVoucherModalLabel">السندات المالية > مشاهدة سند تغذية</h5>
+        <button type="button" class="btn-close" aria-label="Close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="viewRechargeVoucherForm">
+          <!-- ===== السند ===== -->
+          <fieldset class="v-fieldset">
+            <legend>السند</legend>
+            <div class="v-grid">
+              <div class="v-group">
+                <label>نوع السند</label>
+                <input type="text" class="form-control" id="view-voucherType" readonly>
+              </div>
+              <div class="v-group">
+                <label>رقم السند</label>
+                <div class="v-inline">
+                  <input class="form-control text-center" id="view-voucherNumber" placeholder="رقم السند" readonly>
+                  <input class="form-control text-center" id="view-voucherSequence" placeholder="التسلسل" readonly>
+                </div>
+              </div>
+              <div class="v-group">
+                <label>التاريخ</label>
+                <input type="date" class="form-control" id="view-depositDate" readonly>
+              </div>
+              <div class="v-group">
+                <label>المرجع</label>
+                <input type="text" class="form-control" id="view-reference" readonly>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ===== من حساب ===== -->
+          <fieldset class="v-fieldset">
+            <legend>من حساب</legend>
+            <div class="v-grid">
+              <div class="v-group" id="viewCustomerGroup">
+                <label>العميل</label>
+                <select class="form-select selectpicker" id="view-customer" title="العميل" disabled></select>
+              </div>
+              <div class="v-group d-none" id="viewBoxGroup">
+                <label>الصندوق</label>
+                <select class="form-select selectpicker" id="view-fromBox" title="الحساب" disabled></select>
+              </div>
+              <div class="v-group d-none" id="viewAccountTextGroup">
+                <label>اسم الحساب</label>
+                <input type="text" class="form-control" id="view-fromAccountText" readonly>
+              </div>
+              <div class="v-group d-none" id="viewBankGroup">
+                <label>البنك</label>
+                <select class="form-select selectpicker" id="view-fromBank" title="اختر البنك" disabled></select>
+              </div>
+              <div class="v-group d-none" id="viewAgentGroup">
+                <label>الصراف</label>
+                <select class="form-select selectpicker" id="view-fromAgent" title="اختر الصراف" disabled></select>
+              </div>
+              <div class="v-group">
+                <label>العملة</label>
+                <select class="form-select selectpicker" id="view-currency" title="العملة" disabled>
+                  <option value="YER">ريال يمني</option>
+                  <option value="SAR">ريال سعودي</option>
+                  <option value="USD">دولار أمريكي</option>
+                  <option value="NEW_YER">الريال اليمني الجديد</option>
+                </select>
+              </div>
+              <div class="v-group">
+                <label>المبلغ</label>
+                <input type="number" class="form-control" id="view-amount" readonly>
+              </div>
+              <div class="v-group">
+                <label>البيان</label>
+                <textarea class="form-control" id="view-statement" rows="2" readonly></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- ===== إلى حساب ===== -->
+          <fieldset class="v-fieldset">
+            <legend>إلى حساب</legend>
+            <div class="v-grid">
+              <div class="v-group">
+                <label>الحساب</label>
+                <select class="form-select selectpicker" id="view-box" title="الحساب" disabled></select>
+              </div>
+              <div class="v-group">
+                <label>اسم الحساب</label>
+                <input type="text" class="form-control" id="view-accountText" readonly>
+              </div>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Recharge Voucher Modal (app-modal unified) -->
+<div class="modal fade app-modal" id="editRechargeVoucherModal" tabindex="-1" aria-labelledby="editRechargeVoucherModalLabel" aria-hidden="true" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false">
+  <div class="modal-dialog modal-xl">
+    <div class="modal-content">
+      <div class="modal-header d-flex justify-content-between align-items-center">
+        <h5 class="modal-title" id="editRechargeVoucherModalLabel">السندات المالية > تحديث سند تغذية</h5>
+        <button type="button" class="btn-close" aria-label="Close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form id="editRechargeVoucherForm">
+          <input type="hidden" id="edit-id" />
+          
+          <fieldset class="v-fieldset">
+            <legend>السند</legend>
+            <div class="v-grid">
+              <div class="v-group">
+                <label>نوع السند</label>
+                <select id="edit-voucherType" class="form-select selectpicker" title="نوع السند"></select>
+              </div>
+              <div class="v-group">
+                <label>رقم السند</label>
+                <div class="v-inline">
+                  <input class="form-control text-center" id="edit-voucherNumber" placeholder="رقم السند" readonly>
+                  <input class="form-control text-center" id="edit-voucherSequence" placeholder="التسلسل" readonly>
+                </div>
+              </div>
+              <div class="v-group">
+                <label>التاريخ</label>
+                <input type="date" class="form-control" id="edit-depositDate" required>
+              </div>
+              <div class="v-group">
+                <label>المرجع</label>
+                <input type="text" class="form-control" id="edit-reference" readonly>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="v-fieldset">
+            <legend>من حساب</legend>
+            <div class="v-grid">
+              <div class="v-group">
+                <label>العميل</label>
+                <select class="form-select selectpicker" id="edit-customer" title="اختر العميل" required></select>
+              </div>
+              <div class="v-group">
+                <label>العملة</label>
+                <select class="form-select selectpicker" id="edit-currency" title="اختر العملة" required>
+                  <option value="YER">ريال يمني</option>
+                  <option value="SAR">ريال سعودي</option>
+                  <option value="USD">دولار أمريكي</option>
+                  <option value="NEW_YER">الريال اليمني الجديد</option>
+                </select>
+              </div>
+              <div class="v-group">
+                <label>المبلغ</label>
+                <input type="number" class="form-control" id="edit-amount" required>
+              </div>
+              <div class="v-group">
+                <label>البيان</label>
+                <textarea class="form-control" id="edit-statement" rows="2"></textarea>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="v-fieldset">
+            <legend>إلى حساب</legend>
+            <div class="v-grid">
+              <div class="v-group">
+                <label>الحساب</label>
+                <select class="form-select selectpicker" id="edit-box" title="اختر الحساب" required></select>
+              </div>
+            </div>
+          </fieldset>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-primary" id="saveEditRechargeVoucherBtn">تحديث</button>
+      </div>
+    </div>
+  </div>
+  </div>
+
+@section scripts
+{
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/locales/bootstrap-datepicker.ar.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/account-tree.js"></script>
+    <script src="~/js/account-dropdown.js"></script>
+    
+    <script>
+    // Ensure bootstrap namespace is available
+    if (typeof bootstrap === 'undefined') {
+        console.error('Bootstrap JavaScript library is required but not loaded');
+    }
+    
+    $(function(){
+        // Define global variables for banks, agents, etc. at the start
+        window.cashBoxes = window.cashBoxes || [];
+        window.banks = window.banks || [];
+        window.agents = window.agents || [];
+        window.accounts = window.accounts || [];
+        window.lastFilters = null;
+        
+        // Define voucher types (global to avoid scope conflicts between script blocks)
+        window.VoucherTypes = window.VoucherTypes || [
+            { value: 'CREDIT_RECHARGE', text: 'تغذية آجل' },
+            { value: 'CASH_RECHARGE',   text: 'تغذية نقد' },
+            { value: 'BANK_DEPOSIT',    text: 'إيداع بنكي' },
+            { value: 'FINANCIAL_TRANSFER', text: 'حوالة مالية' }
+        ];
+        const VoucherTypes = window.VoucherTypes;
+        
+        window.ServicesList = window.ServicesList || [
+            { value: 'اختر الخدمة', text: 'اختر الخدمة', disabled: true },
+            { value: 'تسديد رصيد موبايل', text: 'تسديد رصيد موبايل' },
+            { value: 'رصيد وباقة', text: 'رصيد وباقة ( سعر الرصيد+نوع الباقة )' },
+            { value: 'تسديد الانترنت ADSL', text: 'تسديد الانترنت ADSL' },
+            { value: 'تسديد الهاتف الثابت', text: 'تسديد الهاتف الثابت' },
+            { value: 'بدل فاقد يمن موبايل', text: 'بدل فاقد يمن موبايل' },
+            { value: 'شريحة جديد موبايل', text: 'شريحة جديد موبايل' },
+            { value: 'شحن فوري للجميع', text: 'شحن فوري للجميع' },
+            { value: 'شريحة جديدة دفع مسبق/برمجه', text: 'شريحة جديدة دفع مسبق/برمجه' },
+            { value: 'بدل فاقد(2)', text: 'بدل فاقد(2)' },
+            { value: 'تفعيل You جديده', text: 'تفعيل You جديده' },
+            { value: 'تفعيل سبافون', text: 'تفعيل سبافون' },
+            { value: 'باقات MTN', text: 'باقات MTN' },
+            { value: 'إرسال حواله', text: 'إرسال حواله' },
+            { value: 'اضف شبكتك مجاناَ', text: 'اضف شبكتك مجاناَ' },
+            { value: 'استلام حواله', text: 'استلام حواله' },
+            { value: 'كروت شبكةsms', text: 'كروت شبكةsms' },
+            { value: 'شحن فوري جمله', text: 'شحن فوري جمله' },
+            { value: 'ارسال اشعار التامين-', text: 'ارسال اشعار التامين-' },
+            { value: 'تسديد النت يدوي', text: 'تسديد النت يدوي' },
+            { value: 'الخط الثابت يدوي', text: 'الخط الثابت يدوي' },
+            { value: 'باقات سبأفون', text: 'باقات سبأفون' },
+            { value: 'كروت وايرلس اشعارات فقط', text: 'كروت وايرلس اشعارات فقط' },
+            { value: 'حول رصيد لتسديد فوري', text: 'حول رصيد لتسديد فوري' }
+        ];
+        function fillServicesDropdown(){
+            var $service = $('#add-service');
+            if(!$service.length) return;
+            $service.empty();
+            var html = '';
+            (window.ServicesList || []).forEach(function(s){
+                if (s.disabled){
+                    html += '<option value="" disabled selected>'+ s.text +'</option>';
+                } else {
+                    html += '<option value="'+ s.value +'">'+ s.text +'</option>';
+                }
+            });
+            $service.html(html);
+            if ($service.data('selectpicker')){
+                try { $service.selectpicker('refresh'); } catch(e){}
+            } else {
+                $service.selectpicker({ liveSearch: true, width: '100%', container: 'body' });
+            }
+        }
+        window.NetworksList = window.NetworksList || [
+            'يمن موبايل',
+            'شحن فوري يمن موبايل',
+            'يو',
+            'باقات يو',
+            'كروت شبكات WIFI',
+            'ارسال حوالة',
+            'سبأفون',
+            'واي',
+            'جملة يمن موبايل',
+            'جملة يو',
+            'جملة سبافون',
+            'الانترنت الارضي',
+            'الهاتف الثابت',
+            'شرائح جديد',
+            'عدن نت',
+            'ريال موبايل'
+        ];
+        function fillNetworksDropdown(){
+            var $net = $('#add-network');
+            if(!$net.length) return;
+            $net.empty();
+            $net.append('<option value=""></option>');
+            (window.NetworksList || []).forEach(function(name){
+                $net.append('<option value="'+ name +'">'+ name +'</option>');
+            });
+            if ($net.data('selectpicker')){
+                try { $net.selectpicker('refresh'); } catch(e){}
+            } else {
+                $net.selectpicker({ liveSearch: true, width: '100%', container: 'body' });
+            }
+            $net.selectpicker('val', '');
+        }
+        // Load currencies from database and fill add-currency dropdown
+        function fetchCurrenciesList(){
+            var endpoints = [
+                '/OpeningBalances/GetCurrencies',
+                '/Customers/GetCurrencies',
+                '/CustomerJournal/GetCurrencies',
+                '/InsuranceAmounts/GetCurrencies'
+            ];
+            function tryEndpoint(i){
+                return $.get(endpoints[i]).then(function(res){
+                    var data = Array.isArray(res) ? res : (res && res.data ? res.data : []);
+                    if (!data || !data.length) throw new Error('empty');
+                    return data;
+                });
+            }
+            var dfd = $.Deferred();
+            (function next(i){
+                if (i >= endpoints.length){ dfd.reject('no-endpoint'); return; }
+                tryEndpoint(i).done(function(data){ dfd.resolve(data); })
+                               .fail(function(){ next(i+1); });
+            })(0);
+            return dfd.promise();
+        }
+        function fillCurrenciesDropdown(){
+            var $currency = $('#add-currency');
+            if(!$currency.length) return;
+            $currency.empty();
+            // placeholder
+            var html = '<option value="" disabled selected>اختر العملة</option>';
+            $currency.html(html);
+            fetchCurrenciesList().done(function(list){
+                list.forEach(function(c){
+                    var code = (c.code || c.currency || '').toString().trim().toUpperCase();
+                    var name = (c.name || c.nameAr || code);
+                    if (code){
+                        html += '<option value="'+ code +'">'+ name +'</option>';
+                    }
+                });
+                $currency.html(html);
+                if ($currency.data('selectpicker')){
+                    try { $currency.selectpicker('refresh'); } catch(e){}
+                } else {
+                    $currency.selectpicker({ liveSearch: true, width: '100%', container: 'body' });
+                }
+                // default to YER if available
+                if ($currency.find('option[value="YER"]').length){
+                    $currency.selectpicker('val', 'YER');
+                } else {
+                    $currency.selectpicker('val', '');
+                }
+            }).fail(function(){
+                // Fallback: keep existing static options if any, otherwise leave placeholder
+                if ($currency.data('selectpicker')){
+                    try { $currency.selectpicker('refresh'); } catch(e){}
+                } else {
+                    $currency.selectpicker({ liveSearch: true, width: '100%', container: 'body' });
+                }
+            });
+        }
+        
+        // Define functions that the view function depends on
+        function fetchBanksList() {
+            window.banks = [];
+            return $.Deferred().resolve([]).promise();
+        }
+        function fetchAgentsList() {
+            window.agents = [];
+            return $.Deferred().resolve([]).promise();
+        }
+        
+        // Safe initialization functions for selectpickers
+        function safeRefresh($el) {
+            if ($el && $el.length && $el.data('selectpicker')) {
+                try {
+                    $el.selectpicker('refresh');
+                } catch (e) {
+                    console.warn('selectpicker refresh skipped', e);
+                }
+            }
+        }
+        window.safeRefresh = safeRefresh;
+        
+        function initSelectPicker($el) {
+            if (!$el || !$el.length) return;
+        
+            if ($el.data('selectpicker')) {
+                $el.selectpicker('destroy');
+            }
+        
+            $el.selectpicker({
+                liveSearch: true,
+                width: '100%',
+                container: 'body'
+            });
+        }
+        window.initSelectPicker = initSelectPicker;
+        
+        function numberToArabicWords(num) {
+            if (!num || isNaN(num)) return '';
+            const ones = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'];
+            const tens = ['', 'عشرة', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
+            const teens = ['أحد عشر', 'اثنا عشر', 'ثلاثة عشر', 'أربعة عشر', 'خمسة عشر',
+                           'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر'];
+            const hundreds = ['', 'مائة', 'مائتان', 'ثلاثمائة', 'أربعمائة', 'خمسمائة',
+                              'ستمائة', 'سبعمائة', 'ثمانمائة', 'تسعمائة'];
+            function convert(n) {
+                let word = '';
+                if (n >= 100) {
+                    word += hundreds[Math.floor(n / 100)];
+                    n %= 100;
+                    if (n) word += ' و';
+                }
+                if (n >= 11 && n <= 19) {
+                    word += teens[n - 11];
+                } else {
+                    if (n >= 20) {
+                        if (n % 10) word += ones[n % 10] + ' و';
+                        word += tens[Math.floor(n / 10)];
+                    } else if (n >= 10) {
+                        word += tens[1];
+                    } else if (n > 0) {
+                        word += ones[n];
+                    }
+                }
+                return word;
+            }
+            let result = '';
+            if (num >= 1000) {
+                let thousands = Math.floor(num / 1000);
+                result += convert(thousands) + ' ألف';
+                num %= 1000;
+                if (num) result += ' و';
+            }
+            result += convert(num);
+            return result.trim();
+        }
+
+
+        // Load boxes from server
+        function loadBoxes(){
+            var options = '';
+            $('#toAccount, #edit-box, #view-box, #view-fromBox').each(function(){
+                var $el = $(this);
+                $el.html(options);
+                safeRefresh($el);
+            });
+        }
+
+        function initFilterAccountDropdown() {
+            if (window.createAccountDropdown && $('#filterAccountContainer').length) {
+                if (window.__filterAccountDD && window.__filterAccountDD.clear) {
+                    window.__filterAccountDD.clear();
+                }
+                window.__filterAccountDD = window.createAccountDropdown({
+                    container: '#filterAccountContainer',
+                    placeholder: 'اختر الحساب',
+                    selectParents: false,
+                    endpoint: '/AccountTree/GetAccountTree',
+                    onSelected: function (node) {
+                        $('#filter-account-text').val(node.text || '');
+                    }
+                });
+            }
+        }
+        initFilterAccountDropdown();
+        
+        // Load customers from server
+        function loadCustomers(){
+            $('#fromCustomer, #toCustomer, #view-customer, #edit-customer').empty();
+            $('#fromCustomer, #toCustomer, #view-customer, #edit-customer').selectpicker('refresh');
+        }
+
+        // Set default date to today
+        var today = new Date().toISOString().split('T')[0];
+        $('#voucherDate').val(today);
+
+        // Exchange Rate Logic
+        function calculateAmounts() {
+            var amount = parseFloat($('#fromAmount').val()) || 0;
+            var rate = parseFloat($('#exchangeRate').val()) || 1;
+            var currency = $('#fromCurrency').val();
+            
+            var localAmount = amount;
+            
+            if(currency !== 'YER') {
+                localAmount = amount * rate;
+            } else {
+                // If currency is YER, exchange rate is effectively 1
+                $('#exchangeRate').val(1);
+                localAmount = amount;
+            }
+            
+            $('#localAmount').val(localAmount.toFixed(2));
+            $('#toAmount').val(localAmount.toFixed(2));
+        }
+
+        $('#fromAmount, #exchangeRate').on('input', calculateAmounts);
+        
+        // Function to get currency name in Arabic
+        function getCurrencyName(currencyCode) {
+            switch(currencyCode) {
+                case 'USD': return 'دولار أمريكي';
+                case 'SAR': return 'ريال سعودي';
+                case 'NEW_YER': return 'الريال اليمني الجديد';
+                case 'YER': 
+                default: return 'ريال';
+            }
+        }
+        
+        // Single function to render amount in words based on fromAmount and fromCurrency
+        function renderAmountInWords() {
+            let amount = parseFloat($('#fromAmount').val());
+            if (!amount || amount <= 0) { 
+                $('#amountInWordsGroup').hide(); 
+                $('#amountInWords').val(''); 
+                return; 
+            } 
+            
+            // Handle fractional amounts (e.g., 125.75 -> "one hundred twenty five and seventy five cents")
+            let integerPart = Math.floor(amount);
+            let fractionalPart = Math.round((amount - integerPart) * 100);
+            
+            let words = numberToArabicWords(integerPart);
+            let currencyCode = $('#fromCurrency').val() || 'YER';
+            let currencyName = getCurrencyName(currencyCode);
+            
+            let finalText = 'فقط ' + words;
+            
+            // Add fractional part if exists
+            if (fractionalPart > 0) {
+                let fractionalWords = numberToArabicWords(fractionalPart);
+                // For USD, SAR, etc. we typically use cents, halalas, etc.
+                if (currencyCode === 'USD') {
+                    finalText += ' ' + currencyName + ' و' + fractionalWords + ' سنت';
+                } else if (currencyCode === 'SAR') {
+                    finalText += ' ' + currencyName + ' و' + fractionalWords + ' هللة';
+                } else {
+                    finalText += ' ' + currencyName + ' و' + fractionalWords + ' فلس';
+                }
+            } else {
+                finalText += ' ' + currencyName;
+            }
+            
+            finalText += ' لا غير';
+            
+            $('#amountInWords').val(finalText); 
+            $('#amountInWordsGroup').show(); 
+        }
+        
+        // Clean event binding: only the required events
+        $('#fromAmount').on('input', renderAmountInWords);
+        $('#fromCurrency').on('changed.bs.select', renderAmountInWords);
+
+
+        function esc(v){ return v == null ? '' : $('<div>').text(v).html(); }
+        
+        // يرسم الترقيم: « السابق  1  2  3  التالي »
+        function renderFooter(totalCount, pageSize, page) {
+            var totalPages = Math.max(1, Math.ceil((totalCount || 0) / (pageSize || 30)));
+
+            var html = '<ul class="pagination pagination-sm justify-content-center mb-0">';
+
+            // السابق
+            html += `
+              <li class="page-item ${page <= 1 ? 'disabled' : ''}">
+                <a class="page-link page-prev" href="#" aria-label="السابق">
+                  <span aria-hidden="true">&laquo;</span>
+                  <span class="d-none d-sm-inline ms-1">السابق</span>
+                </a>
+              </li>
+            `;
+
+            // أرقام الصفحات
+            var start = Math.max(1, page - 2);
+            var end = Math.min(totalPages, page + 2);
+
+            for (var i = start; i <= end; i++) {
+                html += `
+                  <li class="page-item ${i === page ? 'active' : ''}">
+                    <a class="page-link page-number" href="#" data-page="${i}">
+                      ${i}
+                    </a>
+                  </li>
+                `;
+            }
+
+            // التالي
+            html += `
+              <li class="page-item ${page >= totalPages ? 'disabled' : ''}">
+                <a class="page-link page-next" href="#" aria-label="التالي">
+                  <span class="d-none d-sm-inline me-1">التالي</span>
+                  <span aria-hidden="true">&raquo;</span>
+                </a>
+              </li>
+            `;
+
+            html += '</ul>';
+
+            $('#pagination').html(html);
+        }
+        
+        function loadPricingRatiosTable(){
+            $.ajax({
+                url: '/PricingRatiosByAmount/GetPricingRatios',
+                method: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify({ draw: 1, start: 0, length: 100 })
+            }).done(function(r){
+                var data = (r && (r.data || r.Data)) ? (r.data || r.Data) : [];
+                var filters = window.lastFilters || {};
+                function norm(v){ return (v == null ? '' : String(v)).toLowerCase(); }
+                function contains(a,b){ a = norm(a); b = norm(b); return b ? a.indexOf(b) !== -1 : true; }
+                var filtered = data.filter(function(d){
+                    return contains(d.id, filters.id)
+                        && contains(d.groupName, filters.group)
+                        && contains(d.serviceName, filters.service)
+                        && contains(d.network, filters.network);
+                });
+                var totalCount = filtered.length;
+                window.lastTotalCount = totalCount;
+                var pageSize = window.pageSize || 30;
+                var page = window.currentPage || 1;
+                var start = Math.max(0, (page - 1) * pageSize);
+                var end = Math.min(totalCount, start + pageSize);
+                var pageData = filtered.slice(start, end);
+                var rows = '';
+                for(var i=0;i<pageData.length;i++){
+                    var d = pageData[i] || {};
+                    rows += '<tr>'+
+                        '<td class="text-center"><input type="checkbox"></td>'+
+                        '<td>'+ esc(d.id) +'</td>'+
+                        '<td>'+ esc(d.groupName) +'</td>'+
+                        '<td>'+ esc(d.serviceName) +'</td>'+
+                        '<td>'+ esc(d.network) +'</td>'+
+                        '<td class="text-center">'+
+                          '<div class="dropdown">'+
+                            '<button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">المزيد</button>'+
+                            '<ul class="dropdown-menu">'+
+                              '<li><span class="dropdown-item disabled">مشاهدة</span></li>'+
+                              '<li><span class="dropdown-item disabled">تحديث</span></li>'+
+                            '</ul>'+
+                          '</div>'+
+                        '</td>'+ 
+                    '</tr>';
+                }
+                if(rows === ''){
+                    rows = '<tr><td colspan="6" class="text-center text-muted py-3">لا توجد بيانات</td></tr>';
+                }
+                $('#fixed-header-data tbody').html(rows);
+                var dropdownToggles = document.querySelectorAll('#fixed-header-data .dropdown .dropdown-toggle');
+                dropdownToggles.forEach(function(toggle) {
+                    if (bootstrap.Dropdown.getInstance(toggle)) {
+                        bootstrap.Dropdown.getInstance(toggle).dispose();
+                    }
+                    new bootstrap.Dropdown(toggle);
+                });
+                renderFooter(totalCount, pageSize, page);
+                window.__lastFilteredData = filtered;
+            }).fail(function(){
+                $('#fixed-header-data tbody').html('<tr><td colspan="6" class="text-center text-danger py-3">تعذر تحميل البيانات</td></tr>');
+            });
+        }
+        loadPricingRatiosTable();
+        
+        // إزالة أي منطق خاص بسندات تغذية الأرصدة
+        window.loadRechargeVoucherTable = function(){ loadPricingRatiosTable(); };
+        $('#applyFilters').off('click').on('click', function(){
+            window.lastFilters = {
+                id: $('#filter-id').val(),
+                group: $('#filter-group').val(),
+                service: $('#filter-service').val(),
+                network: $('#filter-network').val()
+            };
+            var rec = parseInt($('#filter-records').val(), 10);
+            window.pageSize = isNaN(rec) ? (window.pageSize || 30) : rec;
+            window.currentPage = 1;
+            loadPricingRatiosTable();
+        });
+        $('#resetFilters').off('click').on('click', function(){
+            $('#filtersForm input[type="text"]').val('');
+            if($('#filter-records').length){
+                try { $('#filter-records').selectpicker('val', ''); } catch(e){}
+            }
+            window.lastFilters = null;
+            window.pageSize = 30;
+            window.currentPage = 1;
+            loadPricingRatiosTable();
+        });
+        $('#printResults').off('click').on('click', function(){
+            window.print();
+        });
+        $('#exportExcel').off('click').on('click', function(){
+            var data = window.__lastFilteredData || [];
+            var csv = 'id,group,service,network\n';
+            data.forEach(function(d){
+                var r = [
+                    (d.id==null?'':String(d.id).replace(/,/g,' ')),
+                    (d.groupName==null?'':String(d.groupName).replace(/,/g,' ')),
+                    (d.serviceName==null?'':String(d.serviceName).replace(/,/g,' ')),
+                    (d.network==null?'':String(d.network).replace(/,/g,' '))
+                ].join(',');
+                csv += r + '\n';
+            });
+            var blob = new Blob([csv], {type: 'text/csv;charset=utf-8;'});
+            var url = URL.createObjectURL(blob);
+            var a = document.createElement('a');
+            a.href = url;
+            a.download = 'pricing-ratios-by-amount.csv';
+            document.body.appendChild(a);
+            a.click();
+            setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 0);
+        });
+        try { $('#filter-records').selectpicker({ liveSearch: true, width: '100%', container: 'body' }); } catch(e){}
+        $('#fixed-header-data').off('click', '.row-action-view');
+        $('#fixed-header-data').off('click', '.row-action-edit');
+        $('#fixed-header-data').off('click', '.row-action-delete');
+        $('#fixed-header-data').off('click', '.row-action-print');
+        $('#addVoucherModal').off('shown.bs.modal').on('shown.bs.modal', function () {
+            var $service = $('#add-service');
+            var $network = $('#add-network');
+            var $currency = $('#add-currency');
+            var $group = $('#add-group');
+            fillServicesDropdown();
+            initSelectPicker($service);
+            safeRefresh($service);
+            $service.selectpicker('val', '');
+            safeRefresh($service);
+            initSelectPicker($network);
+            fillNetworksDropdown();
+            // Fill currencies from database before initializing selectpicker to avoid empty dropdown
+            fillCurrenciesDropdown();
+            initSelectPicker($group);
+            if (!$currency.val()) $currency.selectpicker('val', 'YER');
+            var $tbody = $('#ratioRangesTable tbody');
+            if ($tbody.children().length === 0) {
+                var rows = '';
+                for (var i = 0; i < 10; i++) {
+                    rows += '<tr>' +
+                        '<td><input type="number" class="form-control" min="0" step="0.01" placeholder="من مبلغ"></td>' +
+                        '<td><input type="number" class="form-control" min="0" step="0.01" placeholder="الى مبلغ"></td>' +
+                        '<td><input type="number" class="form-control" min="0" step="0.0001" placeholder="النسبة"></td>' +
+                    '</tr>';
+                }
+                $tbody.html(rows);
+            }
+        });
+        
+        $('#savePricingRatioBtn').off('click').on('click', function(){
+            var serviceVal = $('#add-service').val();
+            if(!serviceVal){
+                Swal.fire({ icon: 'warning', title: 'تنبيه', text: 'الرجاء اختيار الخدمة' });
+                return;
+            }
+        });
+        
+        // Button event handlers
+        $('.icon-toolbar .btn-secondary[title="تحديد الكل"]').on('click', function() {
+            // Select all functionality
+            var checkboxes = $('#fixed-header-data tbody input[type="checkbox"]');
+            var allChecked = checkboxes.length === checkboxes.filter(':checked').length;
+            checkboxes.prop('checked', !allChecked);
+        });
+        
+        function getVoucherTypeCode(v){
+            if(!v) return '';
+            var s = String(v).trim();
+            if(s === 'CASH_RECHARGE' || s === 'تغذية نقد') return 'CASH_RECHARGE';
+            if(s === 'BANK_DEPOSIT' || s === 'إيداع بنكي') return 'BANK_DEPOSIT';
+            if(s === 'FINANCIAL_TRANSFER' || s === 'حوالة' || s === 'حوالة مالية') return 'FINANCIAL_TRANSFER';
+            if(s === 'CREDIT_RECHARGE' || s === 'تغذية آجل') return 'CREDIT_RECHARGE';
+            return s;
+        }
+        function parseDate(s){
+            if(!s) return null;
+            // يدعم تنسيق dd/mm/yyyy أو ISO
+            var str = String(s);
+            var m = str.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
+            if(m){
+                var d = parseInt(m[1],10), mo = parseInt(m[2],10)-1, y = parseInt(m[3],10);
+                return new Date(y, mo, d);
+            }
+            var d2 = new Date(str);
+            return isNaN(d2.getTime()) ? null : d2;
+        }
+        
+        function applyVoucherTypeView(type){
+            var t = getVoucherTypeCode(type);
+            $('#viewCustomerGroup').addClass('d-none');
+            $('#viewBoxGroup').addClass('d-none');
+            $('#viewAccountTextGroup').addClass('d-none');
+            $('#viewBankGroup').addClass('d-none');
+            $('#viewAgentGroup').addClass('d-none');
+            if(t === 'CASH_RECHARGE'){ $('#viewBoxGroup').removeClass('d-none'); return; }
+            if(t === 'BANK_DEPOSIT'){ $('#viewBankGroup').removeClass('d-none'); return; }
+            if(t === 'FINANCIAL_TRANSFER'){ $('#viewAgentGroup').removeClass('d-none'); return; }
+            if(t === 'CREDIT_RECHARGE'){ $('#viewAccountTextGroup').removeClass('d-none'); return; }
+            $('#viewCustomerGroup').removeClass('d-none');
+        }
+        
+        function populateViewModal(d){
+            $('#view-voucherType').val(d.voucherType || '');
+            $('#view-voucherNumber').val(d.voucherNumber || '');
+            $('#view-voucherSequence').val(d.sequence != null ? d.sequence : '');
+            $('#view-reference').val(d.reference || '');
+            $('#view-amount').val(d.amount || '');
+            $('#view-depositDate').val(d.startDate || '');
+            $('#view-statement').val(d.statement || '');
+            initSelectPicker($('#view-customer'));
+            initSelectPicker($('#view-currency'));
+            initSelectPicker($('#view-box'));
+            initSelectPicker($('#view-fromBox'));
+            initSelectPicker($('#view-fromBank'));
+            initSelectPicker($('#view-fromAgent'));
+            if (!$('#view-fromBox option').length && typeof loadBoxes === 'function') {
+                loadBoxes();
+            }
+            if (!$('#view-fromBank option').length) {
+                var banks = window.banks || [];
+                if (banks.length) {
+                    var html = banks.map(function (b) { return '<option value="'+ (b.id || '') +'">'+ (b.name || '') +'</option>'; }).join('');
+                    $('#view-fromBank').html(html);
+                } else if (typeof fetchBanksList === 'function') {
+                    fetchBanksList().done(function () {
+                        var list = window.banks || [];
+                        var html2 = list.map(function (b) { return '<option value="'+ (b.id || '') +'">'+ (b.name || '') +'</option>'; }).join('');
+                        $('#view-fromBank').html(html2);
+                    });
+                }
+            }
+            if (!$('#view-fromAgent option').length) {
+                var agents = window.agents || [];
+                if (agents.length) {
+                    var html3 = agents.map(function (a) { return '<option value="'+ (a.id || '') +'">'+ (a.name || '') +'</option>'; }).join('');
+                    $('#view-fromAgent').html(html3);
+                } else if (typeof fetchAgentsList === 'function') {
+                    fetchAgentsList().done(function () {
+                        var list2 = window.agents || [];
+                        var html4 = list2.map(function (a) { return '<option value="'+ (a.id || '') +'">'+ (a.name || '') +'</option>'; }).join('');
+                        $('#view-fromAgent').html(html4);
+                    });
+                }
+            }
+            if (d.customerId) $('#view-customer').selectpicker('val', d.customerId);
+            if (d.currency) $('#view-currency').selectpicker('val', d.currency);
+            // تطبيق المنطق أولاً قبل تعبئة الحقول حسب النوع
+            applyVoucherTypeView(d.voucherType);
+            var typeCode = getVoucherTypeCode(d.voucherTypeCode || d.voucherType);
+            if(typeCode === 'CASH_RECHARGE' && d.boxAccountId){
+                $('#view-fromBox').selectpicker('val', d.boxAccountId);
+            } else if(typeCode === 'BANK_DEPOSIT' && d.bankId){
+                $('#view-fromBank').selectpicker('val', d.bankId);
+            } else if(typeCode === 'FINANCIAL_TRANSFER' && d.agentId){
+                $('#view-fromAgent').selectpicker('val', d.agentId);
+            } else if(typeCode === 'CREDIT_RECHARGE'){
+                $('#view-fromAccountText').val(d.account || '');
+            } else if(!typeCode || typeCode === ''){
+                if (d.customerId) $('#view-customer').selectpicker('val', d.customerId);
+            }
+            const modalEl = document.getElementById('viewRechargeVoucherModal');
+            bootstrap.Modal.getOrCreateInstance(modalEl).show();
+            safeRefresh($('#view-customer'));
+            safeRefresh($('#view-currency'));
+            safeRefresh($('#view-box'));
+            safeRefresh($('#view-fromBox'));
+            safeRefresh($('#view-fromBank'));
+            safeRefresh($('#view-fromAgent'));
+        }
+        
+        $('.icon-toolbar .btn-danger[title="حذف"]').on('click', function() {
+            var selectedRows = $('#fixed-header-data tbody input[type="checkbox"]:checked').length;
+            if (selectedRows === 0) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء تحديد سجل واحد على الأقل' });
+                return;
+            }
+            Swal.fire({ icon: 'info', title: 'غير متاح', text: 'الحذف غير متاح في هذه الصفحة' });
+        });
+        
+        $('.icon-toolbar .btn-success[title="إضافة"]').on('click', function() {
+            // Show add modal
+            // ✅ الطريقة الصحيحة لفتح المودال في Bootstrap 5
+            const addModalEl = document.getElementById('addVoucherModal');
+            const addModal = bootstrap.Modal.getOrCreateInstance(addModalEl);
+            addModal.show();
+        });
+        
+        $('.icon-toolbar .btn-primary[title="مشاهدة"]').on('click', function() {
+            var selectedRows = $('#fixed-header-data tbody input[type="checkbox"]:checked').length;
+            if (selectedRows === 0) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء تحديد سجل واحد' });
+                return;
+            } else if (selectedRows > 1) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء تحديد سجل واحد فقط' });
+                return;
+            }
+            Swal.fire({ icon: 'info', title: 'غير متاح', text: 'عرض التفاصيل غير متاح في هذه الصفحة' });
+        });
+        
+        $('.icon-toolbar .btn-warning[title="تحديث"]').on('click', function() {
+            Swal.fire({ icon: 'info', title: 'غير متاح', text: 'التحديث غير متاح في هذه الصفحة' });
+        });
+
+        $('#fixed-header-data').on('click', '.row-action-view', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+
+            // إغلاق القائمة المنسدلة بشكل صحيح
+            const dropdownToggle = $(this).closest('.dropdown').find('[data-bs-toggle="dropdown"]')[0];
+            if (dropdownToggle) {
+                const dd = bootstrap.Dropdown.getInstance(dropdownToggle);
+                if (dd) dd.hide();
+            }
+
+            Swal.fire({ icon: 'info', title: 'غير متاح', text: 'عرض التفاصيل غير متاح في هذه الصفحة' });
+        });
+
+        $('#fixed-header-data').on('click', '.row-action-edit', function(e){
+            e.preventDefault();
+            e.stopPropagation();
+                    
+            // إغلاق القائمة المنسدلة بشكل صحيح
+            const dropdownToggle = $(this).closest('.dropdown').find('[data-bs-toggle="dropdown"]')[0];
+            if (dropdownToggle) {
+                const dd = bootstrap.Dropdown.getInstance(dropdownToggle);
+                if (dd) dd.hide();
+            }
+                    
+            Swal.fire({ icon: 'info', title: 'غير متاح', text: 'التعديل غير متاح في هذه الصفحة' });
+        });
+
+        $('#fixed-header-data').on('click', '.row-action-delete', function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // إغلاق القائمة المنسدلة بشكل صحيح
+            const dropdownToggle = $(this).closest('.dropdown').find('[data-bs-toggle="dropdown"]')[0];
+            if (dropdownToggle) {
+                const dd = bootstrap.Dropdown.getInstance(dropdownToggle);
+                if (dd) dd.hide();
+            }
+            
+            Swal.fire({ icon: 'info', title: 'غير متاح', text: 'الحذف غير متاح في هذه الصفحة' });
+        });
+
+        $('#fixed-header-data').on('click', '.row-action-print', function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            Swal.fire({ icon: 'info', title: 'غير متاح', text: 'الطباعة غير متاحة في هذه الصفحة' });
+        });
+    });
+    </script>
+
+    <!-- Filter functionality -->
+    <script>
+    $(function(){
+        window.currentPage = 1;
+        window.pageSize = 30;
+        // VoucherTypes already defined in the first script block
+
+        function loadNextVoucherNumberByType(type) {
+            $('#voucherNumberMain').val('');
+            $('#voucherSequence').val('');
+            $('#reference').val('');
+        }
+
+        function initVoucherTypes() {
+            const $el = $('#voucherType');
+
+            if ($el.data('selectpicker')) {
+                $el.selectpicker('destroy');
+            }
+
+            $el.empty();
+
+            (window.VoucherTypes || []).forEach(v => {
+                $el.append(`<option value="${v.value}">${v.text}</option>`);
+            });
+
+            $el.selectpicker({
+                liveSearch: true,
+                width: '100%',
+                container: 'body'
+            });
+
+            // 🔑 الحدث الحقيقي عند التغيير - يتم ربطه بعد التفعيل
+            $el.off('changed.bs.select').on('changed.bs.select', function () {
+                const type = $(this).val();
+                if (!type) return;
+
+                applyVoucherType(type);
+                loadNextVoucherNumberByType(type);
+                updateReferencePlaceholder(type);
+            });
+        }
+        // ✅ تهيئة أنواع السندات عند فتح المودال
+
+        // ✅ اربط التحميل عند فتح نافذة الإضافة (مهم جدًا)
+        $('#addVoucherModal').on('shown.bs.modal', function () {
+            initVoucherTypes();
+            initSelectPicker($('#toAccount'));
+            // التأكد من ظهور نص placeholder الافتراضي
+            $('#toAccount').selectpicker('val', '');
+            safeRefresh($('#toAccount'));
+            const $type = $('#voucherType');
+            const first = (window.VoucherTypes || [])[0]?.value;
+            if (first) {
+                $type.selectpicker('val', first);
+                // سيؤدي هذا إلى تحميل رقم السند والتسلسل عبر معالج changed.bs.select
+                $type.trigger('changed.bs.select');
+            }
+            // عند اختيار الحساب من القائمة، يظهر مباشرة كنص الزر في selectpicker
+            $('#toAccount').off('changed.bs.select').on('changed.bs.select', function () {
+                // لا حاجة لتحديث حقول إضافية؛ selectpicker يعرض الاختيار مباشرة
+            });
+        });
+        
+        function updateReferencePlaceholder(type){
+            let txt = '';
+            let req = false;
+            switch(type){
+                case 'BANK_DEPOSIT':
+                    txt = 'رقم إشعار البنك';
+                    req = true;
+                    break;
+                case 'FINANCIAL_TRANSFER':
+                    txt = 'رقم الحوالة';
+                    req = true;
+                    break;
+                case 'CASH_RECHARGE':
+                    txt = 'رقم الإيصال';
+                    break;
+                case 'CREDIT_RECHARGE':
+                    txt = 'مرجع داخلي';
+                    break;
+            }
+            $('#reference').attr('placeholder', txt);
+            $('#reference').prop('required', req);
+        }
+
+        
+
+        $('#bankNzSelect').on('click', function (e) {
+            e.stopPropagation();
+            loadBanks();
+            const $dropdown = $('#bankDropdown');
+            $('.nz-dropdown').not($dropdown).addClass('d-none');
+            $dropdown.toggleClass('d-none');
+            $('#bankDropdown .nz-search').val('').focus();
+        });
+        $('#bankOptions').on('click', 'li', function () {
+            const id = $(this).data('id');
+            const name = $(this).data('name');
+            $('#bankId').val(id);
+            $('#bankNzSelect').addClass('selected').find('.nz-placeholder').text(name);
+            $('#bankDropdown').addClass('d-none');
+        });
+        $('#bankDropdown .nz-search').on('input', function () {
+            const keyword = $(this).val().toLowerCase();
+            const filtered = (window.banks || []).filter(function (b) {
+                return (b.name || '').toLowerCase().indexOf(keyword) !== -1;
+            });
+            renderBankOptions(filtered);
+        });
+
+        $('#toBankNzSelect').on('click', function (e) {
+            e.stopPropagation();
+            loadBanks().done(function () {
+                renderToBankOptions(window.banks || []);
+            });
+            const $dropdown = $('#toBankDropdown');
+            $('.nz-dropdown').not($dropdown).addClass('d-none');
+            $dropdown.toggleClass('d-none');
+            $('#toBankDropdown .nz-search').val('').focus();
+        });
+        $('#toBankOptions').on('click', 'li', function () {
+            const id = $(this).data('id');
+            const name = $(this).data('name');
+            $('#toBankId').val(id);
+            $('#toBankNzSelect').addClass('selected').find('.nz-placeholder').text(name);
+            $('#toBankDropdown').addClass('d-none');
+        });
+        $('#toBankDropdown .nz-search').on('input', function () {
+            const keyword = $(this).val().toLowerCase();
+            const filtered = (window.banks || []).filter(function (b) {
+                return (b.name || '').toLowerCase().indexOf(keyword) !== -1;
+            });
+            renderToBankOptions(filtered);
+        });
+
+        $('#agentNzSelect').on('click', function (e) {
+            e.stopPropagation();
+            loadAgents();
+            const $dropdown = $('#agentDropdown');
+            $('.nz-dropdown').not($dropdown).addClass('d-none');
+            $dropdown.toggleClass('d-none');
+            $('#agentDropdown .nz-search').val('').focus();
+        });
+        $('#agentOptions').on('click', 'li', function () {
+            const id = $(this).data('id');
+            const name = $(this).data('name');
+            $('#agentId').val(id);
+            $('#agentNzSelect').addClass('selected').find('.nz-placeholder').text(name);
+            $('#agentDropdown').addClass('d-none');
+        });
+        $('#agentDropdown .nz-search').on('input', function () {
+            const keyword = $(this).val().toLowerCase();
+            const filtered = (window.agents || []).filter(function (a) {
+                return (a.name || '').toLowerCase().indexOf(keyword) !== -1;
+            });
+            renderAgentOptions(filtered);
+        });
+
+        // الصراف في "إلى حساب" (حوالة مالية) - نفس قائمة الوكلاء
+        $('#toAgentNzSelect').on('click', function (e) {
+            e.stopPropagation();
+            const $dropdown = $('#toAgentDropdown');
+            $('.nz-dropdown').not($dropdown).addClass('d-none');
+            $dropdown.toggleClass('d-none');
+            $('#toAgentDropdown .nz-search').val('').focus();
+            loadAgents().done(function () {
+                renderToAgentOptions(window.agents || []);
+            });
+        });
+        $('#toAgentOptions').on('click', 'li', function () {
+            const id = $(this).data('id');
+            const name = $(this).data('name');
+            $('#toAgentId').val(id);
+            $('#toAgentNzSelect').addClass('selected').find('.nz-placeholder').text(name);
+            $('#toAgentDropdown').addClass('d-none');
+        });
+        $('#toAgentDropdown .nz-search').on('input', function () {
+            const keyword = $(this).val().toLowerCase();
+            const filtered = (window.agents || []).filter(function (a) {
+                return (a.name || '').toLowerCase().indexOf(keyword) !== -1;
+            });
+            renderToAgentOptions(filtered);
+        });
+        
+        $('#cashBoxNzSelect').on('click', function (e) {
+            e.stopPropagation();
+            loadCashBoxes();
+            const $dropdown = $('#cashBoxDropdown');
+            $('.nz-dropdown').not($dropdown).addClass('d-none');
+            $dropdown.toggleClass('d-none');
+            $('#cashBoxDropdown .nz-search').val('').focus();
+        });
+        $('#cashBoxOptions').on('click', 'li', function () {
+            const id = $(this).data('id');
+            const name = $(this).data('name');
+            $('#cashBoxId').val(id);
+            $('#cashBoxNzSelect').addClass('selected').find('.nz-placeholder').text(name);
+            $('#cashBoxDropdown').addClass('d-none');
+        });
+        $('#cashBoxDropdown .nz-search').on('input', function () {
+            const keyword = $(this).val().toLowerCase();
+            const filtered = (window.cashBoxes || []).filter(function (b) {
+                return (b.name || '').toLowerCase().indexOf(keyword) !== -1;
+            });
+            renderCashBoxOptions(filtered);
+        });
+
+        // Variables already declared at the beginning of the script
+
+        function loadCashBoxes() {
+            window.cashBoxes = [];
+            renderCashBoxOptions(window.cashBoxes);
+            return $.Deferred().resolve([]).promise();
+        }
+        function loadBanks() {
+            window.banks = [];
+            renderBankOptions(window.banks);
+            return $.Deferred().resolve([]).promise();
+        }
+        function loadAgents() {
+            window.agents = [];
+            renderAgentOptions(window.agents);
+            return $.Deferred().resolve([]).promise();
+        }
+        function renderCashBoxOptions(list) {
+            const $list = $('#cashBoxOptions');
+            const $empty = $('#cashBoxEmpty');
+            $list.empty();
+            if (!list.length) {
+                $empty.removeClass('d-none');
+                return;
+            }
+            $empty.addClass('d-none');
+            list.forEach(function (box) {
+                $list.append(
+                    '<li data-id="' + box.id + '" data-name="' + box.name + '">' + box.name + '</li>'
+                );
+            });
+        }
+        function renderBankOptions(list) {
+            const $list = $('#bankOptions');
+            const $empty = $('#bankEmpty');
+            $list.empty();
+            if (!list.length) {
+                $empty.removeClass('d-none');
+                return;
+            }
+            $empty.addClass('d-none');
+            list.forEach(function (b) {
+                $list.append(
+                    '<li data-id="' + b.id + '" data-name="' + b.name + '">' + b.name + '</li>'
+                );
+            });
+        }
+        function renderToBankOptions(list) {
+            const $list = $('#toBankOptions');
+            const $empty = $('#toBankEmpty');
+            $list.empty();
+            if (!list.length) {
+                $empty.removeClass('d-none');
+                return;
+            }
+            $empty.addClass('d-none');
+            list.forEach(function (b) {
+                $list.append(
+                    '<li data-id="' + b.id + '" data-name="' + b.name + '">' + b.name + '</li>'
+                );
+            });
+        }
+        function renderAgentOptions(list) {
+            const $list = $('#agentOptions');
+            const $empty = $('#agentEmpty');
+            $list.empty();
+            if (!list.length) {
+                $empty.removeClass('d-none');
+                return;
+            }
+            $empty.addClass('d-none');
+            list.forEach(function (a) {
+                $list.append(
+                    '<li data-id="' + a.id + '" data-name="' + a.name + '">' + a.name + '</li>'
+                );
+            });
+        }
+        function renderToAgentOptions(list) {
+            const $list = $('#toAgentOptions');
+            const $empty = $('#toAgentEmpty');
+            $list.empty();
+            if (!list.length) {
+                $empty.removeClass('d-none');
+                return;
+            }
+            $empty.addClass('d-none');
+            list.forEach(function (a) {
+                $list.append(
+                    '<li data-id="' + a.id + '" data-name="' + a.name + '">' + a.name + '</li>'
+                );
+            });
+        }
+        function loadAccounts() {
+            accounts = [];
+            renderAccountOptions(accounts);
+            return $.Deferred().resolve([]).promise();
+        }
+        function renderAccountOptions(list) {
+            const $list = $('#accountOptions');
+            const $empty = $('#accountEmpty');
+            $list.empty();
+            if (!list.length) {
+                $empty.removeClass('d-none');
+                return;
+            }
+            $empty.addClass('d-none');
+            list.forEach(acc => {
+                $list.append(`
+                    <li data-id="${acc.id}" data-name="${acc.name}">
+                        ${acc.name}
+                    </li>
+                `);
+            });
+        }
+        $('#accountNzSelect').on('click', function (e) {
+            e.stopPropagation();
+            loadAccounts();
+            const $dropdown = $('#accountDropdown');
+            $('.nz-dropdown').addClass('d-none');
+            $dropdown.toggleClass('d-none');
+            $('#accountDropdown .nz-search').val('').focus();
+        });
+        $('#accountOptions').on('click', 'li', function () {
+            const id = $(this).data('id');
+            const name = $(this).data('name');
+            $('#accountId').val(id);
+            $('#accountNzSelect').addClass('selected').find('.nz-placeholder').text(name);
+            $('#accountDropdown').addClass('d-none');
+        });
+        $('#accountDropdown .nz-search').on('input', function () {
+            const keyword = $(this).val().toLowerCase();
+            const filtered = accounts.filter(function (a) {
+                return (a.name || '').toLowerCase().indexOf(keyword) !== -1;
+            });
+            renderAccountOptions(filtered);
+        });
+
+        // TODO: Replace inputOptions with GET /Agents/List later
+
+        // دالة مركزية لإعادة ضبط الواجهة
+        function resetVoucherUI() {
+
+            $('#fromAccountGroup').addClass('d-none');
+            $('#fromAccountNzGroup').addClass('d-none');
+            $('#fromBankNzGroup').addClass('d-none');
+            $('#fromAgentNzGroup').addClass('d-none');
+            $('#fromCashBoxNzGroup').addClass('d-none');
+            $('#fromCashBoxGroup').addClass('d-none');
+
+            $('#fromCustomer').closest('.v-group').removeClass('d-none');
+
+            $('#groupExchangeRate').addClass('d-none');
+            $('#groupLocalAmount').addClass('d-none');
+
+            $('#bankId, #agentId, #cashBoxId, #accountId, #fromAccountId, #fromCashBoxId, #toBankId, #toAgentId').val('');
+            if (window.__brvFromDD && window.__brvFromDD.clear) { window.__brvFromDD.clear(); }
+            if (window.__brvCashBoxDD && window.__brvCashBoxDD.clear) { window.__brvCashBoxDD.clear(); }
+
+            $('#toBankNzGroup').addClass('d-none');
+            $('#toAgentNzGroup').addClass('d-none');
+            $('#toAccountGroup').removeClass('d-none');
+            $('#toBankNzSelect').removeClass('selected').find('.nz-placeholder').text('البنك...');
+            $('#toAgentNzSelect').removeClass('selected').find('.nz-placeholder').text('الصراف...');
+            $('#toBankDropdown').addClass('d-none');
+            $('#toAgentDropdown').addClass('d-none');
+
+            $('#bankNzSelect, #agentNzSelect, #cashBoxNzSelect, #accountNzSelect')
+                .removeClass('selected')
+                .find('.nz-placeholder')
+                .each(function () {
+                    if ($(this).closest('#fromBankNzGroup').length) $(this).text('البنك...');
+                    if ($(this).closest('#fromAgentNzGroup').length) $(this).text('الصراف...');
+                    if ($(this).closest('#fromCashBoxNzGroup').length) $(this).text('الصندوق...');
+                    if ($(this).closest('#fromAccountNzGroup').length) $(this).text('الحساب...');
+                });
+            $('#cashBoxDropdown').addClass('d-none');
+            $('#bankDropdown').addClass('d-none');
+            $('#toBankDropdown').addClass('d-none');
+            $('#accountDropdown').addClass('d-none');
+            $('#agentDropdown').addClass('d-none');
+        }
+
+        // Helper function to update labels dynamically
+        function setLabel(selector, text) {
+            var $el = $(selector);
+            var $label = $el.hasClass('v-group') ? $el.find('label').first() : $el.closest('.v-group').find('label').first();
+            if ($label.length) $label.html(text + ' <span>*</span>');
+        }
+
+        // دالة جلب رقم السند
+        function loadVoucherNumber(type) {
+            $('#voucherNumberMain').val('');
+            $('#voucherSequence').val('');
+        }
+
+        function fallbackLoadVoucher(type, previousError) {
+            $('#voucherNumberMain').val('');
+            $('#voucherSequence').val('');
+        }
+
+        // التفاعل مع الاختيار (اختياري – للواجهة)
+        function applyVoucherType(type) {
+            // أولاً: إعادة ضبط الواجهة
+            resetVoucherUI();
+
+            // إعادة "إلى حساب" إلى التسمية والنص الافتراضي (إلا إن كان النوع تغذية نقد أو إيداع بنكي أو حوالة مالية)
+            $('#toBankNzGroup').addClass('d-none');
+            $('#toAgentNzGroup').addClass('d-none');
+            $('#toAccountGroup').removeClass('d-none');
+            $('#toAccountDropdown').closest('.v-group').find('label').first().html('الحساب <span>*</span>');
+            if (type !== 'CASH_RECHARGE' && type !== 'BANK_DEPOSIT' && type !== 'FINANCIAL_TRANSFER' && window.__brvToDD && window.__brvToDD.clear) {
+                window.__brvToDD.clear();
+                window.__brvToDD = window.createAccountDropdown({
+                    container: '#toAccountDropdown',
+                    hiddenId: '#toAccountId',
+                    placeholder: 'اختر الحساب',
+                    selectParents: false,
+                    endpoint: '/AccountTree/GetAccountTree'
+                });
+            }
+
+            switch (type) {
+                /* 🔹 تغذية آجل */
+                case 'CREDIT_RECHARGE':
+                    $('#groupExchangeRate, #groupLocalAmount').addClass('d-none');
+                    $('#fromCustomer').closest('.v-group').addClass('d-none');
+                    $('#fromAccountGroup').removeClass('d-none');
+                    $('#fromAccountNzGroup').addClass('d-none');
+                    $('#fromBankNzGroup').addClass('d-none');
+                    $('#fromAgentNzGroup').addClass('d-none');
+                    $('#fromCashBoxNzGroup').addClass('d-none');
+                    $('#fromStatement').val('عليكم سند تغذية آجل');
+                    $('#toStatement').val('لكم سند تغذية آجل');
+                    break;
+
+                /* 🔹 تغذية نقد */
+                case 'CASH_RECHARGE':
+
+                    // ❌ إخفاء الصراف العادي وقائمة "اختر الحساب"
+                    $('#fromCustomer').closest('.v-group').addClass('d-none');
+                    $('#fromAccountGroup').addClass('d-none');
+
+                    // ✅ إظهار الصندوق فقط في "من حساب"
+                    $('#fromCashBoxGroup').removeClass('d-none');
+                    $('#fromAgentNzGroup').addClass('d-none');
+                    $('#fromBankNzGroup').addClass('d-none');
+                    $('#fromCashBoxNzGroup').addClass('d-none');
+
+                    // ❌ لا سعر صرف
+                    $('#groupExchangeRate, #groupLocalAmount').addClass('d-none');
+
+                    $('#fromStatement').val('عليكم سند تغذية نقد');
+                    $('#toStatement').val('لكم سند تغذية نقد');
+
+                    // ✅ في "إلى حساب": التسمية "الصندوق" والنص "اختر الصندوق"
+                    $('#toAccountDropdown').closest('.v-group').find('label').first().html('الصندوق <span>*</span>');
+                    if (window.__brvToDD && window.__brvToDD.clear) { window.__brvToDD.clear(); }
+                    window.__brvToDD = window.createAccountDropdown({
+                        container: '#toAccountDropdown',
+                        hiddenId: '#toAccountId',
+                        placeholder: 'اختر الصندوق',
+                        selectParents: false,
+                        endpoint: '/AccountTree/GetAccountTree'
+                    });
+
+                    break;
+
+                /* 🔹 إيداع بنكي */
+                case 'BANK_DEPOSIT':
+                    // إخفاء selectpicker العادي
+                    $('#fromAccountGroup').addClass('d-none');
+
+                    // إظهار nz البنك في "من حساب"
+                    $('#fromBankNzGroup').removeClass('d-none');
+
+                    // إخفاء الصراف
+                    $('#fromCustomer').closest('.v-group').addClass('d-none');
+
+                    // سعر صرف
+                    $('#groupExchangeRate, #groupLocalAmount').removeClass('d-none');
+
+                    $('#fromStatement').val('عليكم سند إيداع بنكي');
+                    $('#toStatement').val('لكم سند إيداع بنكي');
+
+                    // في "إلى حساب": إظهار قائمة البنك (نفس الحقل كما في "من حساب")
+                    $('#toAccountGroup').addClass('d-none');
+                    $('#toBankNzGroup').removeClass('d-none');
+                    break;
+
+                /* 🔹 حوالة مالية */
+                case 'FINANCIAL_TRANSFER':
+
+                    // إخفاء الصراف العادي
+                    $('#fromCustomer').closest('.v-group').addClass('d-none');
+
+                    // إظهار الصراف في "من حساب"
+                    $('#fromAgentNzGroup').removeClass('d-none');
+
+                    // إخفاء الحساب/الصندوق
+                    $('#fromAccountGroup').addClass('d-none');
+
+                    // سعر صرف
+                    $('#groupExchangeRate, #groupLocalAmount').addClass('d-none');
+
+                    $('#fromStatement').val('عليكم سند حوالة مالية');
+                    $('#toStatement').val('لكم سند حوالة مالية');
+
+                    // في "إلى حساب": إظهار قائمة الصراف (نفس التسمية كما في "من حساب")
+                    $('#toAccountGroup').addClass('d-none');
+                    $('#toAgentNzGroup').removeClass('d-none');
+
+                    break;
+            }
+        }
+        
+        $('#toggleFilters').on('click', function(){
+            var s = $('#filterSection');
+            var t = $('#toggleFiltersText');
+            var icon = $(this).find('i');
+            if(s.is(':visible')){
+                s.stop(true, true).css('display', 'none');
+                t.text('إظهار الفلترة');
+                icon.removeClass('ti-filter').addClass('ti-filter-off');
+                $(this).html('<i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>');
+            } else {
+                s.stop(true, true).css('display', 'block');
+                t.text('إخفاء الفلترة');
+                icon.removeClass('ti-filter-off').addClass('ti-filter');
+                $(this).html('<i class="ti ti-filter me-1"></i><span id="toggleFiltersText">إخفاء الفلترة</span>');
+            }
+        });
+
+        if ($.fn.selectpicker && $.fn.selectpicker.Constructor) {
+            $.fn.selectpicker.Constructor.BootstrapVersion = '5';
+        }
+
+        $('#filter-date-from, #filter-date-to').datepicker({
+            format: 'dd/mm/yyyy',
+            todayHighlight: true,
+            autoclose: true,
+            language: 'ar'
+        });
+        $('#filter-date-from-btn').on('click', function(){ $('#filter-date-from').datepicker('show'); });
+        $('#filter-date-to-btn').on('click', function(){ $('#filter-date-to').datepicker('show'); });
+
+        $('#applyFilters').on('click', function(){
+            // Get filter values
+            var filters = {
+                voucherNumber: $('#filter-voucherNumber').val(),
+                customer: $('#filter-customer').val(),
+                phone: $('#filter-phone').val(),
+                type: $('#filter-type').val(),
+                dateFrom: $('#filter-date-from').val(),
+                dateTo: $('#filter-date-to').val(),
+                account: $('#filter-account-text').val(),
+                statement: $('#filter-statement').val(),
+                amountMin: $('#filter-amount-min').val(),
+                amountMax: $('#filter-amount-max').val(),
+                reference: $('#filter-reference').val()
+            };
+            window.currentPage = 1;
+            window.lastFilters = filters;
+            loadRechargeVoucherTable(filters);
+        });
+
+        $('#printResults').on('click', function(){
+            var filters = window.lastFilters || {
+                voucherNumber: $('#filter-voucherNumber').val(),
+                customer: $('#filter-customer').val(),
+                dateFrom: $('#filter-date-from').val(),
+                dateTo: $('#filter-date-to').val(),
+                account: $('#filter-account-text').val(),
+                statement: $('#filter-statement').val(),
+                type: $('#filter-type').val(),
+                amountMin: $('#filter-amount-min').val(),
+                amountMax: $('#filter-amount-max').val(),
+                reference: $('#filter-reference').val()
+            };
+            var params = [];
+            if (filters.voucherNumber) params.push('voucherNumber=' + encodeURIComponent(filters.voucherNumber));
+            if (filters.customer) params.push('customer=' + encodeURIComponent(filters.customer));
+            if (filters.dateFrom) params.push('dateFrom=' + encodeURIComponent(filters.dateFrom));
+            if (filters.dateTo) params.push('dateTo=' + encodeURIComponent(filters.dateTo));
+            if (filters.account) params.push('account=' + encodeURIComponent(filters.account));
+            if (filters.statement) params.push('statement=' + encodeURIComponent(filters.statement));
+            if (filters.type) params.push('type=' + encodeURIComponent(filters.type));
+            if (filters.amountMin) params.push('amountMin=' + encodeURIComponent(filters.amountMin));
+            if (filters.amountMax) params.push('amountMax=' + encodeURIComponent(filters.amountMax));
+            if (filters.reference) params.push('reference=' + encodeURIComponent(filters.reference));
+            Swal.fire({ icon: 'info', title: 'غير متاح', text: 'طباعة النتائج غير متاحة في هذه الصفحة' });
+        });
+        
+        // Handle reset button
+        $('#resetFilters').on('click', function() {
+            setTimeout(function() {
+                $('#filter-account-text').val('');
+                if (window.__filterAccountDD && window.__filterAccountDD.clear) {
+                    window.__filterAccountDD.clear();
+                }
+                $('#filter-type').selectpicker('val', '');
+                if ($('#filter-customer').length && $('#filter-customer').data('selectpicker')) {
+                    $('#filter-customer').selectpicker('val', '');
+                }
+                $('#filter-type').selectpicker('refresh');
+            }, 100);
+        });
+        
+        $('#saveRechargeVoucherBtn').on('click', function() {
+            var voucherType = $('#voucherType').val();
+
+            if (voucherType === 'BANK_DEPOSIT' && !$('#bankId').val()) { 
+                Swal.fire({ 
+                    icon: 'error', 
+                    title: 'بيانات ناقصة', 
+                    text: 'الرجاء اختيار البنك (من حساب)' 
+                }); 
+                return; 
+            }
+            if (voucherType === 'BANK_DEPOSIT' && !$('#toBankId').val()) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'بيانات ناقصة',
+                    text: 'الرجاء اختيار البنك (إلى حساب)'
+                });
+                return;
+            }
+
+            if (voucherType === 'CREDIT_RECHARGE' && !$('#accountId').val()) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'بيانات ناقصة',
+                    text: 'الرجاء اختيار الحساب'
+                });
+                return;
+            }
+
+            if (voucherType === 'FINANCIAL_TRANSFER' && !$('#agentId').val()) { 
+                Swal.fire({ 
+                    icon: 'error', 
+                    title: 'بيانات ناقصة', 
+                    text: 'الرجاء اختيار الصراف (من حساب)' 
+                }); 
+                return; 
+            }
+            if (voucherType === 'FINANCIAL_TRANSFER' && !$('#toAgentId').val()) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'بيانات ناقصة',
+                    text: 'الرجاء اختيار الصراف (إلى حساب)'
+                });
+                return;
+            }
+
+            if (voucherType === 'CASH_RECHARGE' && !$('#fromCashBoxId').val()) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'بيانات ناقصة',
+                    text: 'الرجاء اختيار الصندوق'
+                });
+                return;
+            }
+
+            var customer = $('#fromCustomer').val();
+            var currency = $('#fromCurrency').val();
+            var amount = $('#fromAmount').val();
+            var box = (voucherType === 'BANK_DEPOSIT') ? $('#toBankId').val() : (voucherType === 'FINANCIAL_TRANSFER') ? $('#toAgentId').val() : $('#toAccountId').val();
+            var depositDate = $('#voucherDate').val();
+            var statement = $('#fromStatement').val();
+            var reference = $('#reference').val();
+            
+            if ((voucherType === 'BANK_DEPOSIT' || voucherType === 'FINANCIAL_TRANSFER') && !reference) {
+                Swal.fire({
+                    icon: 'error',
+                    title: 'بيانات ناقصة',
+                    text: 'الرجاء إدخال المرجع'
+                });
+                return;
+            }
+            
+            // Validation
+            var isCustomerRequired = !$('#fromCustomer').closest('.v-group').hasClass('d-none');
+            if (!voucherType || (isCustomerRequired && !customer) || !amount || !box || !depositDate) {
+                Swal.fire({ icon: 'error', title: 'بيانات ناقصة', text: 'الرجاء ملء جميع الحقول المطلوبة', confirmButtonText: 'حسنًا' });
+                return;
+            }
+            
+            // Construct the DTO
+            var finalCustomer = customer;
+            if (voucherType === 'BANK_DEPOSIT') {
+                finalCustomer = $('#bankId').val();
+            } else if (voucherType === 'FINANCIAL_TRANSFER') {
+                finalCustomer = $('#agentId').val();
+            } else if (voucherType === 'CREDIT_RECHARGE') {
+                finalCustomer = $('#accountId').val();
+            } else if (voucherType === 'CASH_RECHARGE') {
+                finalCustomer = $('#fromCashBoxId').val();
+            }
+
+            var voucherType = $('#voucherType').val();
+            
+            // Construct the payload according to the new voucher system
+            var payload = {
+                voucherNumber: $('#voucherNumberMain').val(),
+                sequence: parseInt($('#voucherSequence').val(), 10),
+                voucherType: voucherType,
+                voucherDate: $('#voucherDate').val(),
+                reference: $('#reference').val(),
+                statement: $('#fromStatement').val(),
+                entries: []
+            };
+
+            // Entry 1: Debit (Source)
+            var debitAccountType = 'CASHBOX';
+            if (voucherType === 'BANK_DEPOSIT') debitAccountType = 'BANK';
+            else if (voucherType === 'CREDIT_RECHARGE') debitAccountType = 'ACCOUNT';
+            else if (voucherType === 'FINANCIAL_TRANSFER') debitAccountType = 'AGENT';
+
+            payload.entries.push({
+                accountType: debitAccountType,
+                accountId: finalCustomer,
+                debit: (parseFloat($('#localAmount').val()) || parseFloat($('#fromAmount').val()) || 0),
+                credit: 0,
+                currency: $('#fromCurrency').val(),
+                exchangeRate: parseFloat($('#exchangeRate').val()) || 1,
+                costCenter: '',
+                statement: $('#fromStatement').val()
+            });
+
+            // Entry 2: Credit (Target)
+            var toAccountIdVal = (voucherType === 'BANK_DEPOSIT') ? $('#toBankId').val() : (voucherType === 'FINANCIAL_TRANSFER') ? $('#toAgentId').val() : $('#toAccountId').val();
+            var toCustomerIdVal = (voucherType === 'BANK_DEPOSIT' || voucherType === 'FINANCIAL_TRANSFER') ? null : $('#toCustomer').val();
+            payload.entries.push({
+                accountType: (voucherType === 'BANK_DEPOSIT') ? 'BANK' : (voucherType === 'FINANCIAL_TRANSFER') ? 'AGENT' : 'CUSTOMER_WALLET',
+                accountId: toAccountIdVal,
+                customerId: toCustomerIdVal,
+                debit: 0,
+                credit: parseFloat($('#localAmount').val()) || 0,
+                currency: $('#toCurrency').val(),
+                exchangeRate: 1,
+                costCenter: '',
+                statement: $('#toStatement').val()
+            });
+            
+            $.ajax({
+                url: '/BalanceRechargeVoucher/Create',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(payload)
+            }).done(function(res){
+                if(res && res.success){
+                    var txt = 'تم حفظ سند التغذية بنجاح';
+                    Swal.fire({ icon: 'success', title: 'تم بنجاح', text: txt, confirmButtonText: 'حسنًا', timer: 2000, timerProgressBar: true });
+                    var addEl = document.getElementById('addVoucherModal'); if (addEl) { var m = bootstrap.Modal.getInstance(addEl); if (m) m.hide(); }
+                    $('#addRechargeVoucherForm')[0].reset();
+                    var today = new Date().toISOString().split('T')[0];
+                    $('#voucherDate').val(today);
+                    if(res.data){
+                        var d = res.data;
+                        var row = '<tr>'+
+                            '<td class="text-center"><input type="checkbox"></td>'+
+                            '<td>'+ esc(d.voucherNumber) +'</td>'+
+                            '<td>'+ esc(d.voucherDate) +'</td>'+
+                            '<td>'+ esc(d.voucherType) +'</td>'+
+                            '<td>'+ esc(d.status || "فعال") +'</td>'+
+                            '<td>'+ esc(d.account || "") +'</td>'+
+                            '<td>'+ esc(d.customerName || "") +'</td>'+
+                            '<td>'+ esc(d.statement || "") +'</td>'+
+                            '<td>'+ esc(d.amount != null ? d.amount : "") +'</td>'+
+                            '<td>'+ esc(d.reference || "") +'</td>'+
+                            '<td class="text-center">'+
+                              '<div class="dropdown">'+
+                                '<button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">المزيد</button>'+
+                                '<ul class="dropdown-menu">'+
+                                  '<li><a class="dropdown-item row-action-view" href="#" data-id="'+ esc(d.id) +'">مشاهدة</a></li>'+
+                                  '<li><a class="dropdown-item row-action-edit" href="#" data-id="'+ esc(d.id) +'">تحديث</a></li>'+
+                                  '<li><a class="dropdown-item text-danger row-action-delete" href="#" data-id="'+ esc(d.id) +'">حذف</a></li>'+
+                                '</ul>'+
+                              '</div>'+
+                            '</td>'+
+                        '</tr>';
+                        var $tbody = $('#fixed-header-data tbody');
+                        if($tbody.find('tr td').length === 1 && $tbody.find('td').text().includes('لا توجد بيانات')){
+                            $tbody.empty();
+                        }
+                        $tbody.prepend(row);
+                        
+                        // Initialize dropdown for the newly added row
+                        var newRow = $tbody.find('tr').first();
+                        var newDropdownToggle = newRow.find('.dropdown-toggle')[0];
+                        if (newDropdownToggle && bootstrap.Dropdown.getInstance(newDropdownToggle)) {
+                            bootstrap.Dropdown.getInstance(newDropdownToggle).dispose();
+                        }
+                        if (newDropdownToggle) {
+                            new bootstrap.Dropdown(newDropdownToggle);
+                        }
+                    } else {
+                        if (typeof loadRechargeVoucherTable === 'function') { loadRechargeVoucherTable(); }
+                    }
+                } else {
+                    Swal.fire({ icon: 'error', title: 'فشل الحفظ', text: (res && res.message) ? res.message : 'حدث خطأ أثناء الحفظ', confirmButtonText: 'حسنًا' });
+                }
+            }).fail(function(xhr){
+                var msg = 'حدث خطأ أثناء الحفظ';
+                try { msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : msg; } catch(e){}
+                Swal.fire({ icon: 'error', title: 'فشل الحفظ', text: msg, confirmButtonText: 'حسنًا' });
+            });
+        });
+
+        $('#saveEditRechargeVoucherBtn').on('click', function(){
+            var id = $('#edit-id').val();
+            var amount = $('#edit-amount').val();
+            var depositDate = $('#edit-depositDate').val();
+            var customer = $('#edit-customer').val();
+            var currency = $('#edit-currency').val();
+            var box = $('#edit-box').val();
+            var statement = $('#edit-statement').val();
+            
+            if(!id || !amount || !depositDate){
+                Swal.fire({ icon: 'error', title: 'بيانات ناقصة', text: 'الرجاء ملء جميع الحقول المطلوبة' });
+                return;
+            }
+            var payload = {
+                id: parseInt(id, 10),
+                amount: parseFloat(amount),
+                startDate: depositDate,
+                endDate: depositDate,
+                customer: customer,
+                currency: currency,
+                boxAccount: box,
+                statement: statement
+            };
+            $.ajax({
+                url: '/BalanceRechargeVoucher/Edit',
+                type: 'POST',
+                contentType: 'application/json',
+                data: JSON.stringify(payload)
+            }).done(function(){
+                Swal.fire({ icon: 'info', title: 'غير متاح', text: 'التحديث غير متاح في هذه الصفحة' });
+            }).fail(function(){
+                Swal.fire({ icon: 'info', title: 'غير متاح', text: 'التحديث غير متاح في هذه الصفحة' });
+            });
+        });
+        
+        var initSelectPicker = window.initSelectPicker;
+        var safeRefresh = window.safeRefresh;
+        
+        // Initialize currency selectpickers safely
+        initSelectPicker($('#fromCurrency'));
+        initSelectPicker($('#toCurrency'));
+        
+
+        
+        // Sync currency from "From Account" section to "To Account" section
+        $('#fromCurrency').on('changed.bs.select', function() {
+            var selectedCurrency = $(this).val();
+            $('#toCurrency').selectpicker('val', selectedCurrency);
+        });
+        
+        // Auto focus first input when modal is shown
+        $('#addVoucherModal').on('shown.bs.modal', function () {
+            // Set default currency to YER
+            $('#fromCurrency').selectpicker('val', 'YER');
+            // Also set the "To Account" currency to match
+            $('#toCurrency').selectpicker('val', 'YER');
+            
+            // Refresh customer dropdowns to ensure they have the latest data
+            safeRefresh($('#fromCustomer'));
+            safeRefresh($('#toCustomer'));
+
+            // نوع السند يُهيّأ ويُربط في initVoucherTypes() عند فتح المودال (لا إعادة تهيئة هنا حتى يظهر الاختيار بشكل صحيح)
+            
+            if (window.createAccountDropdown){
+              if (window.__brvFromDD && window.__brvFromDD.clear){ window.__brvFromDD.clear(); }
+              window.__brvFromDD = window.createAccountDropdown({
+                container: '#fromAccountDropdown',
+                hiddenId: '#fromAccountId',
+                placeholder: 'اختر الحساب',
+                selectParents: false,
+                endpoint: '/AccountTree/GetAccountTree'
+              });
+              if (window.__brvCashBoxDD && window.__brvCashBoxDD.clear){ window.__brvCashBoxDD.clear(); }
+              window.__brvCashBoxDD = window.createAccountDropdown({
+                container: '#fromCashBoxDropdown',
+                hiddenId: '#fromCashBoxId',
+                placeholder: 'اختر الصندوق',
+                selectParents: false,
+                endpoint: '/AccountTree/GetAccountTree'
+              });
+              if (window.__brvToDD && window.__brvToDD.clear){ window.__brvToDD.clear(); }
+              window.__brvToDD = window.createAccountDropdown({
+                container: '#toAccountDropdown',
+                hiddenId: '#toAccountId',
+                placeholder: 'اختر الحساب',
+                selectParents: false,
+                endpoint: '/AccountTree/GetAccountTree'
+              });
+            }
+        });
+        
+        // Reset form when modal is hidden
+        $('#addVoucherModal').on('hidden.bs.modal', function () {
+            // Reset customer dropdowns to placeholder when modal closes
+            $('#fromCustomer, #toCustomer').selectpicker('val', '');
+        });
+        
+        // Final check to ensure all dropdowns are properly initialized after page load
+        $(document).ready(function() {
+            // Ensure any existing dropdowns are properly initialized
+            $('#fixed-header-data .dropdown-toggle').each(function() {
+                if (bootstrap.Dropdown.getInstance(this)) {
+                    bootstrap.Dropdown.getInstance(this).dispose();
+                }
+                new bootstrap.Dropdown(this);
+            });
+        });
+        $('#pagination').on('click', '.page-number', function(e){
+            e.preventDefault();
+            window.currentPage = parseInt($(this).data('page'), 10);
+            loadRechargeVoucherTable(window.lastFilters);
+        });
+        $('#pagination').on('click', '.page-prev', function(e){
+            e.preventDefault();
+            if (window.currentPage > 1){
+                window.currentPage--;
+                loadRechargeVoucherTable(window.lastFilters);
+            }
+        });
+        $('#pagination').on('click', '.page-next', function(e){
+            e.preventDefault();
+            var totalCount = window.lastTotalCount || 0;
+            var pageSize = window.pageSize || 30;
+            var totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+            if (window.currentPage < totalPages){
+                window.currentPage++;
+                loadRechargeVoucherTable(window.lastFilters);
+            }
+        });
+        
+    });
+    </script>
+    
+}

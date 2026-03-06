@@ -1,23 +1,29 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!-- jQuery -->
-<script src="https://code.jquery.com/jquery-3.6.4.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.6.4/dist/jquery.min.js" onerror="this.onerror=null;this.src='/plugins/jquery/jquery.min.js'"></script>
 
-<!-- Bootstrap JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Bootstrap Bundle (with Popper) with CSP-safe local fallback -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" onerror="this.onerror=null;this.src='/plugins/bootstrap/bootstrap.bundle.min.js'"></script>
 
-<!-- Bootstrap Select -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/i18n/defaults-ar_AR.min.js"></script>
+<!-- Bootstrap Select with CSP-safe local fallback -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"
+        onerror="this.onerror=null;this.src='/plugins/bootstrap-select/bootstrap-select.min.js'"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/i18n/defaults-ar_AR.min.js"
+        onerror="this.onerror=null;this.src='/plugins/bootstrap-select/defaults-ar_AR.min.js'"></script>
 
-<!-- jQuery CDN with local fallback -->
-<script>window.jQuery || document.write('<script src="/js/vendors.min.js"><\/script>')</script>
-
-<!-- Bootstrap Bundle JS (includes Popper) CDN with local fallback -->
+<!-- jQuery runtime check as safety net -->
 <script>
-  if (typeof bootstrap === 'undefined') {
-    // Create script element and append to head instead of using document.write
-    var script = document.createElement('script');
-    script.src = '/js/vendors.min.js';
-    document.head.appendChild(script);
+  if (typeof window.jQuery === 'undefined') {
+    var jq = document.createElement('script');
+    jq.src = '/plugins/jquery/jquery.min.js';
+    document.head.appendChild(jq);
+  }
+</script>
+
+<!-- Bootstrap runtime check as safety net -->
+<script>
+  if (typeof window.bootstrap === 'undefined') {
+    var bs = document.createElement('script');
+    bs.src = '/plugins/bootstrap/bootstrap.bundle.min.js';
+    document.head.appendChild(bs);
   }
 </script>
 
@@ -28,9 +34,42 @@
     // If not available, try to load it
     var script = document.createElement('script');
     script.src = '/plugins/lucide/lucide.min.js';
+    // Ensure icons are initialized as soon as the script loads
+    script.onload = function () {
+      try {
+        if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+          lucide.createIcons();
+        }
+      } catch (e) {
+        console.warn('Lucide initialization failed:', e);
+      }
+    };
     document.head.appendChild(script);
+  } else {
+    // Lucide is already present, initialize icons immediately
+    try {
+      if (typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+    } catch (e) {
+      console.warn('Lucide initialization failed:', e);
+    }
   }
+
+  // Safety: re-run icon initialization after DOM is ready
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      if (typeof lucide !== 'undefined' && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
+      }
+    } catch (e) {
+      console.warn('Lucide DOMContentLoaded init failed:', e);
+    }
+  });
 </script>
+<script src="~/js/monitoring-box.js"></script>
+<script src="~/js/signalr/signalr.min.js"></script>
+<script src="~/js/chat-app.js"></script>
 
 <!-- SimpleBar CDN with local fallback -->
 <script src="https://cdn.jsdelivr.net/npm/simplebar@5.3.9/dist/simplebar.min.js"></script>
@@ -56,6 +95,7 @@
 
 <script src="~/js/app.js"></script>
 <script src="~/js/header-dropdowns.js"></script>
+<script src="~/js/app-modal.js"></script>
 
 <!-- Select2 CDN with local fallback -->
 <script src="https://cdn.jsdelivr.net/npm/select2@4.1.0-rc.0/dist/js/select2.min.js"></script>
@@ -90,6 +130,9 @@
 <!-- Responsive plugin (JS) -->
 <script src="~/plugins/datatables/dataTables.responsive.min.js"></script>
 <script src="~/plugins/datatables/responsive.bootstrap5.min.js"></script>
+
+<!-- DataTables Fix for Responsive Issues -->
+<script src="~/js/datatables-fix.js"></script>
 
 <!-- SimpleBar initialization with improved timing -->
 <script>
@@ -145,4 +188,100 @@ setTimeout(function() {
         initializeSimpleBar();
     }
 }, 500);
+</script>
+
+<!-- Common Dropdown Initialization -->
+<script src="~/js/common/dropdown-init.js"></script>
+
+<!-- Sidebar Theme Fix JavaScript -->
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Function to apply sidebar theme
+    function applySidebarTheme() {
+        const html = document.documentElement;
+        const menuColor = html.getAttribute('data-menu-color') || 'dark';
+        const theme = html.getAttribute('data-bs-theme') || 'light';
+        
+        // Get the sidebar element
+        const sidebar = document.querySelector('.sidenav-menu');
+        if (sidebar) {
+            // Remove existing theme classes
+            sidebar.classList.remove('menu-light', 'menu-dark', 'menu-gray', 'menu-gradient', 'menu-image');
+            
+            // Add the appropriate theme class
+            sidebar.classList.add(`menu-${menuColor}`);
+            
+            // Log for debugging
+            console.log('Applied sidebar theme:', menuColor, 'with theme:', theme);
+        }
+    }
+    
+    // Apply theme on page load
+    applySidebarTheme();
+    
+    // Re-apply theme when theme settings change
+    const observer = new MutationObserver(function(mutations) {
+        mutations.forEach(function(mutation) {
+            if (mutation.type === 'attributes' && 
+                (mutation.attributeName === 'data-menu-color' || mutation.attributeName === 'data-bs-theme')) {
+                // Small delay to ensure attributes are fully updated
+                setTimeout(applySidebarTheme, 10);
+            }
+        });
+    });
+    
+    // Observe changes to the HTML element
+    observer.observe(document.documentElement, {
+        attributes: true,
+        attributeFilter: ['data-menu-color', 'data-bs-theme']
+    });
+});
+</script>
+
+<!-- Arabic Text Fix Script -->
+<script src="~/js/arabic-text-fix.js"></script>
+
+<!-- Global Bootstrap 5 Tooltips Initialization -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      var tooltipTriggerList = Array.prototype.slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+      tooltipTriggerList.forEach(function (el) {
+        // Avoid re-initializing same element
+        if (!el.hasAttribute('data-bs-initialized')) {
+          new bootstrap.Tooltip(el);
+          el.setAttribute('data-bs-initialized', 'true');
+        }
+      });
+    } catch (e) {
+      console.warn('Tooltip initialization error:', e);
+    }
+  });
+</script>
+
+<!-- Adjust Floating Icons Top Offset + إخفاء الأيقونات عند فتح أي مودال -->
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      function applyFabOffset() {
+        var header = document.querySelector('header.topbar') || document.querySelector('header.topnav') || document.querySelector('.auth-header');
+        var height = header ? header.offsetHeight : 60;
+        document.documentElement.style.setProperty('--topbar-offset', height + 'px');
+        var fab = document.querySelector('.floating-icons');
+        if (fab) { fab.style.top = 'calc(' + height + 'px + 0.5rem)'; }
+      }
+      applyFabOffset();
+      window.addEventListener('resize', function() { setTimeout(applyFabOffset, 50); });
+
+      // الأيقونات العائمة تظهر دائماً في الصفحة وتُخفى تلقائياً عند فتح مودال (Bootstrap يضيف modal-open لـ body)
+      // لا نضيف/نزيل أي صنف يدوياً لتفادي اختفاء الأيقونات — نفس سلوك صفحة سندات تغذية الأرصدة
+    } catch (e) {
+      console.warn('FAB offset init error:', e);
+    }
+  });
+</script>
+<script>
+  if (typeof window.loadAccountTreeOnce === 'function') {
+    $(function(){ window.loadAccountTreeOnce(); });
+  }
 </script>

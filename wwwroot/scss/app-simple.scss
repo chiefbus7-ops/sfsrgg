@@ -1,0 +1,33 @@
+/**
+ * Template Name: INSPINIA - Multipurpose Admin & Dashboard Template
+ * By (Author): WebAppLayers
+ * Module/App (File Name): App CSS File - Simplified Version
+ * Version: 4.2.0
+*/
+
+// Variables only
+@import "variables";
+@import "variables-dark";
+
+// Structure - Sidebar only
+@import "structure/sidenav";
+
+// Basic styling for sidebar icons fix
+html[data-sidenav-size="condensed"] .sidenav-menu .side-nav .side-nav-item .side-nav-link .menu-icon,
+html[data-sidenav-size="condensed"] .sidenav-menu .side-nav .side-nav-item .side-nav-link .menu-icon i,
+html[data-sidenav-size="condensed"] .sidenav-menu .side-nav .side-nav-item .side-nav-link .menu-icon svg {
+    display: flex !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    align-items: center !important;
+    color: inherit !important;
+}
+
+html[data-sidenav-size="condensed"] .sidenav-menu .side-nav .side-nav-item:hover .side-nav-link .menu-icon,
+html[data-sidenav-size="condensed"] .sidenav-menu .side-nav .side-nav-item:hover .side-nav-link .menu-icon i,
+html[data-sidenav-size="condensed"] .sidenav-menu .side-nav .side-nav-item.active .side-nav-link .menu-icon,
+html[data-sidenav-size="condensed"] .sidenav-menu .side-nav .side-nav-item.active .side-nav-link .menu-icon i {
+    opacity: 1 !important;
+    visibility: visible !important;
+    color: inherit !important;
+}

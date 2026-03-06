@@ -1,8 +1,7 @@
-using System;
-using System.Collections.Generic;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 using ASP.Net_Core_MVC.Full.Models;
+using System.Collections.Generic;
 
 namespace Inspinia.Controllers
 {
@@ -11,53 +10,43 @@ namespace Inspinia.Controllers
     {
         public IActionResult Index()
         {
-            // Create sample data for the balance deduction voucher
-            var vm = new TrustedCustomersIndexVm
+            ViewData["Title"] = "سندات خصم الارصدة";
+            ViewData["Direction"] = "rtl";
+            ViewBag.Title = "سندات خصم الارصدة";
+            ViewBag.SubTitle = "السندات المالية";
+            ViewBag.HTMLAttributes = "";
+            ViewBag.HTMLClass = "";
+
+            return RedirectToAction("Index", "DiscountVoucher");
+        }
+
+        [HttpPost]
+        public IActionResult Create([FromBody] object model)
+        {
+            return Json(new { success = true, model });
+        }
+
+        [HttpPost]
+        public IActionResult Edit([FromBody] object model)
+        {
+            return Json(new { success = true, model });
+        }
+
+        [HttpPost]
+        public IActionResult Delete(int id)
+        {
+            return Json(new { success = true, id });
+        }
+
+        [HttpGet]
+        public IActionResult ListPublic()
+        {
+            var data = new[]
             {
-                TreeData = new List<object>
-                {
-                    new { 
-                        id = "1", 
-                        parent = "#", 
-                        text = "سندات الخصم", 
-                        icon = "ti ti-file-dollar fs-lg text-primary",
-                        state = new { opened = true }
-                    },
-                    new { 
-                        id = "2", 
-                        parent = "#", 
-                        text = "العملاء", 
-                        icon = "ti ti-users fs-lg text-primary",
-                        state = new { opened = true }
-                    },
-                    new { 
-                        id = "3", 
-                        parent = "1", 
-                        text = "سند خصم #001", 
-                        icon = "ti ti-file-dollar fs-lg text-success"
-                    },
-                    new { 
-                        id = "4", 
-                        parent = "1", 
-                        text = "سند خصم #002", 
-                        icon = "ti ti-file-dollar fs-lg text-success"
-                    },
-                    new { 
-                        id = "5", 
-                        parent = "2", 
-                        text = "شركة تقنية المعلومات", 
-                        icon = "ti ti-user fs-lg text-warning"
-                    },
-                    new { 
-                        id = "6", 
-                        parent = "2", 
-                        text = "مؤسسة البرمجيات", 
-                        icon = "ti ti-user fs-lg text-warning"
-                    }
-                }
+                new { id = 1, date = "09/18/2025", type = "سند خصم", status = "فعال", account = "حساب 1", costCenter = "مركز مالي 1", amount = 5000.00, reference = "مرجع 1", statement = "بيان 1" },
+                new { id = 2, date = "09/19/2025", type = "سند خصم", status = "فعال", account = "حساب 3", costCenter = "مركز مالي 2", amount = 3500.00, reference = "مرجع 2", statement = "بيان 2" }
             };
-            
-            return View(vm);
+            return Json(new { success = true, data });
         }
     }
 }

@@ -1,0 +1,40 @@
+@{
+    ViewBag.Title = "Test Login";
+    Layout = "~/Views/Shared/_BaseLayout.cshtml";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Test Login (Development Only)</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-action="TestLogin" asp-controller="Auth2" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="mb-3">
+                            <label for="email" class="form-label">Email</label>
+                            <input type="email" class="form-control" id="email" name="email" value="admin@glory77.com" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="password" class="form-label">Password</label>
+                            <input type="password" class="form-control" id="password" name="password" value="Admin@2024!" required>
+                        </div>
+                        <div class="mb-3">
+                            <label for="userType" class="form-label">User Type</label>
+                            <select class="form-control" id="userType" name="userType">
+                                <option value="1">Employee</option>
+                                <option value="2">Client</option>
+                                <option value="3" selected>Admin</option>
+                                <option value="4">Agent</option>
+                                <option value="5">Provider</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Login</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

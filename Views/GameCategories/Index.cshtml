@@ -1,0 +1,1402 @@
+@{
+    ViewBag.Title = " فئات الألعاب";
+    ViewBag.SubTitle = "";
+}
+
+@section styles
+{
+    <!-- Inline styles for YouWholesaleCategories -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <style>
+        :root {
+            --bg-page: #f4f6f9;
+            --bg-card: #ffffff;
+            --border-normal: #d0d5dd;
+            --border-focus: #2563eb;
+            --border-required: #dc2626;
+            --text-label: #374151;
+            --text-muted: #6b7280;
+            --text-input: #111827;
+            --bg-input: #ffffff;
+            --bg-input-disabled: #f3f4f6;
+        }
+        [data-bs-theme="dark"] {
+            --bg-page: #1e293b;
+            --bg-card: #2d3748;
+            --border-normal: #4a5568;
+            --border-focus: #60a5fa;
+            --border-required: #ef4444;
+            --text-label: #aab8c5;
+            --text-muted: #93a1b6;
+            --text-input: #e2e8f0;
+            --bg-input: #2d3748;
+            --bg-input-disabled: #1f2937;
+        }
+        /* Custom styles for YouWholesaleCategories page */
+        #filterSection {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
+        
+        [data-bs-theme="dark"] #filterSection {
+            background-color: #1e293b;
+        }
+        
+        #filterSection .form-label {
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+        
+        #filterSection .form-control-sm,
+        #filterSection .selectpicker {
+            font-size: 0.8rem !important;
+            padding: 0.25rem 0.5rem !important;
+            height: 30px !important;
+            line-height: 1.2 !important;
+        }
+        
+        #filterSection .input-group-sm .form-control,
+        #filterSection .input-group-sm .input-group-text {
+            height: 30px !important;
+            line-height: 1.2 !important;
+        }
+        
+        #filterSection .btn-sm {
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.6rem !important;
+        }
+        
+        #filterSection .input-group-sm .form-control,
+        #filterSection .input-group-sm .input-group-text {
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.4rem !important;
+            height: 30px !important;
+        }
+        
+        #filterSection .btn-sm {
+            font-size: 0.7rem !important;
+            padding: 0.15rem 0.5rem !important;
+            height: 26px !important;
+        }
+        
+        /* أزرار الفلترة - أصفر ونص أسود بنفس تنسيق InternetPackages */
+        #filterSection .filter-action-btns .btn {
+            background-color: #ffc107 !important;
+            border-color: #ffc107 !important;
+            color: #000000 !important;
+            font-size: 0.95rem !important;
+            font-weight: 600 !important;
+            padding: 0.5rem 1.25rem !important;
+            min-height: 38px !important;
+        }
+        #filterSection .filter-action-btns .btn:hover {
+            background-color: #e6ac00 !important;
+            border-color: #e6ac00 !important;
+            color: #000000 !important;
+        }
+        #filterSection .filter-action-btns .btn i {
+            font-size: 1rem !important;
+        }
+        [data-bs-theme="dark"] #filterSection .filter-action-btns .btn {
+            background-color: #ffc107 !important;
+            border-color: #ffc107 !important;
+            color: #000000 !important;
+        }
+        [data-bs-theme="dark"] #filterSection .filter-action-btns .btn:hover {
+            background-color: #e6ac00 !important;
+            border-color: #e6ac00 !important;
+            color: #000000 !important;
+        }
+        
+        #filterSection .d-flex.justify-content-end.gap-2.mt-3 {
+            justify-content: flex-start !important;
+            margin-top: 0.25rem !important;
+            gap: 0.3rem !important;
+        }
+        
+        /* ترتيب الأزرار والفلاتر بشكل مضغوط */
+        #filterSection .btn i {
+            margin-inline-end: 0.2rem !important;
+        }
+        
+        /* تنسيق الخلفية للتماشي مع الثيم الداكن */
+        #filterSection {
+            border-radius: 6px;
+        }
+        
+        /* Filter account tree dropdown - match form control size */
+        #filterSection .filter-account-tree .tree-dropdown .btn {
+            font-size: 0.875rem !important;
+            padding: 0.25rem 0.5rem !important;
+            min-height: 31px !important;
+        }
+        #filterSection .filter-account-tree .dropdown-menu {
+            max-height: 320px !important;
+        }
+        
+        /* Dark mode filter section */
+        [data-bs-theme="dark"] #filterSection {
+            background-color: #1e293b !important;
+            color: #fff !important;
+        }
+        
+        /* Light mode filter section */
+        [data-bs-theme="light"] #filterSection {
+            background-color: #f8f9fa !important;
+            color: #333 !important;
+        }
+        
+        /* Form controls in dark mode */
+        [data-bs-theme="dark"] #filterSection .form-control,
+        [data-bs-theme="dark"] #filterSection .selectpicker,
+        [data-bs-theme="dark"] #filterSection .input-group-text {
+            background-color: #2d3748 !important;
+            color: #e2e8f0 !important;
+            border-color: #4a5568 !important;
+        }
+        
+        /* Form controls in light mode */
+        [data-bs-theme="light"] #filterSection .form-control,
+        [data-bs-theme="light"] #filterSection .selectpicker,
+        [data-bs-theme="light"] #filterSection .input-group-text {
+            background-color: #fff !important;
+            color: #333 !important;
+            border-color: #d1d5db !important;
+        }
+        
+        /* Icon toolbar */
+        .icon-toolbar {
+            padding: 0.5rem;
+            background-color: #f8f9fa;
+            border-radius: 0.375rem;
+            margin-bottom: 1rem;
+        }
+        
+        [data-bs-theme="dark"] .icon-toolbar {
+            background-color: #1e293b;
+        }
+        
+        /* Table header styling to match Data page */
+        .table thead.thead-sm th {
+            background-color: #f8f9fa;
+            color: #495057;
+            font-weight: 600;
+            padding: 0.5rem 0.75rem;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        [data-bs-theme="dark"] .table thead.thead-sm th {
+            background-color: #1e293b;
+            color: #e9ecef;
+            border-bottom: 2px solid #293036;
+        }
+        
+        /* طباعة: إخفاء أدوات التحكم والفلاتر */
+        @@media print {
+            .icon-toolbar,
+            #filterSection { display: none !important; }
+        }
+
+        .v-fieldset {
+            border: 1.5px dashed #4dabf7;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .v-fieldset legend {
+            background-color: transparent;
+            width: auto;
+            padding: 0 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1c7ed6;
+            border: 1px dashed #4dabf7;
+            border-radius: 6px;
+            float: right;
+        }
+        [data-bs-theme="dark"] .v-fieldset {
+            border-color: #293036;
+        }
+        [data-bs-theme="dark"] .v-fieldset legend {
+            color: #aab8c5;
+            border-color: #293036;
+        }
+
+        .v-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px 16px;
+        }
+
+        .v-group label {
+            font-size: 0.75rem;
+            margin-bottom: 4px;
+            display: block;
+            color: var(--text-label);
+            font-weight: 600;
+        }
+        .v-group { position: relative; }
+        [data-bs-theme="dark"] .v-group label {
+            color: #aab8c5;
+        }
+
+        .v-group label span { color: var(--border-required); font-weight: 700; margin-inline-start: 2px; }
+        .v-inline { display: flex; gap: 6px; }
+
+        .v-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #495057;
+            margin-top: 10px;
+        }
+
+        /* nz-select mock styles */
+        .nz-select-mock { display: flex; align-items: center; justify-content: space-between; padding-inline: 12px; cursor: pointer; }
+
+        .nz-select-mock:hover {
+            border-color: #4096ff;
+        }
+
+        .nz-select-mock .nz-placeholder { color: var(--text-muted); }
+        .nz-select-mock.selected .nz-placeholder { color: var(--text-input); font-weight: 500; }
+
+        .nz-select-mock i {
+            font-size: 0.7rem;
+        }
+
+        [data-bs-theme="dark"] .nz-select-mock { background-color: #2d3748; border-color: #4a5568; color: #aab8c5; }
+        .voucher-modal .form-control:focus,
+        .voucher-modal .form-select:focus,
+        .nz-select-mock:focus,
+        .nz-select-mock.selected { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+        .voucher-modal .form-control:disabled,
+        .voucher-modal .form-select:disabled { background-color: var(--bg-input-disabled); color: var(--text-muted); border-color: #e5e7eb; cursor: not-allowed; }
+        .v-fieldset { border: 1.5px solid #c7d2fe; background-color: #f8fafc; }
+        .v-fieldset legend { background-color: #eef2ff; color: #1e40af; font-weight: 600; }
+
+        .nz-dropdown {
+            position: absolute;
+            width: 100%;
+            max-height: 260px;
+            background: #fff;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            margin-top: 4px;
+            z-index: 1055;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .nz-search {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #eee;
+            padding: 8px 10px;
+            font-size: 13px;
+            outline: none;
+        }
+        .nz-options {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .nz-options li {
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .nz-options li:hover {
+            background: #e6f4ff;
+        }
+        .nz-options li.active {
+            background: #bae0ff;
+        }
+        .nz-empty {
+            padding: 16px;
+            text-align: center;
+            font-size: 13px;
+            color: #999;
+        }
+        .voucher-modal .nz-dropdown {
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+            left: 0;
+            right: 0;
+            box-sizing: border-box;
+        }
+        .voucher-modal .v-group label {
+            font-size: 0.85rem !important;
+            font-weight: 700 !important;
+            color: #111827 !important;
+            margin-bottom: 6px;
+        }
+        [data-bs-theme="dark"] .voucher-modal .v-group label {
+            color: #f1f5f9 !important;
+        }
+        [data-bs-theme="dark"] .nz-dropdown {
+            background-color: var(--bg-card);
+            border-color: var(--border-normal);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+        }
+        [data-bs-theme="dark"] .nz-search {
+            background-color: var(--bg-input);
+            color: var(--text-input);
+            border-bottom-color: var(--border-normal);
+        }
+        [data-bs-theme="dark"] .nz-options li:hover {
+            background: #334155;
+        }
+        [data-bs-theme="dark"] .nz-empty {
+            color: var(--text-muted);
+        }
+        [data-bs-theme="dark"] .v-fieldset {
+            background-color: #1f2937;
+            border-color: var(--border-normal);
+        }
+        [data-bs-theme="dark"] .v-fieldset legend {
+            background-color: #0f172a;
+            color: var(--text-label);
+        }
+        
+        /* ===============================
+           Fix bootstrap-select dark mode
+           =============================== */
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle {
+            background-color: #2d3748 !important;   /* نفس خلفية input */
+            color: #e5e7eb !important;              /* لون النص */
+            border: 1.5px solid #4a5568 !important; /* نفس حدود input */
+            border-radius: 8px;
+        }
+        
+        /* النص placeholder */
+        [data-bs-theme="dark"] 
+        .bootstrap-select .filter-option-placeholder {
+            color: #9ca3af !important;
+        }
+        
+        /* عند التركيز */
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle:focus,
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle.show {
+            border-color: #60a5fa !important;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
+        }
+        
+        /* القائمة المنسدلة */
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu {
+            background-color: #1f2937;
+            color: #e5e7eb;
+            border: 1px solid #374151;
+        }
+        
+        /* عناصر القائمة */
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li a {
+            color: #e5e7eb;
+        }
+        
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li a:hover,
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li.active a {
+            background-color: #334155;
+            color: #ffffff;
+        }
+        
+        /* Pagination styling */
+        .pagination-compact .pagination {
+            gap: 4px;
+        }
+
+        .pagination-compact .page-link {
+            border-radius: 6px !important;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            color: #0d6efd;
+            background-color: transparent;
+            border: 1px solid #dee2e6;
+        }
+
+        .pagination-compact .page-item.active .page-link {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .pagination-compact .page-item.disabled .page-link {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination-compact .page-link:hover {
+            background-color: rgba(13,110,253,.1);
+        }
+
+        /* Dark mode */
+        [data-bs-theme="dark"] .pagination-compact .page-link {
+            color: #9ec5fe;
+            border-color: #334155;
+        }
+
+        [data-bs-theme="dark"] .pagination-compact .page-item.active .page-link {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
+        }
+
+        [data-bs-theme="dark"] .pagination-compact .page-link:hover {
+            background-color: rgba(37,99,235,.2);
+        }
+
+        /* أبعاد نافذة شركات النقل مطابقة لشركات الحوالات */
+        #addCompanyModal .modal-dialog {
+            max-width: 95%;
+            width: 1200px;
+            min-height: 580px;
+        }
+        #addCompanyModal .modal-content {
+            min-height: 580px;
+        }
+        #addCompanyModal .modal-body {
+            padding: 1.5rem 2rem;
+            min-height: 420px;
+        }
+        #addCompanyModal .modal-header {
+            padding: 1rem 1.5rem;
+            background-color: #1ab394;
+            color: #fff;
+            border-bottom: 1px solid #16987e;
+        }
+        #addCompanyModal .modal-header .modal-title {
+            color: #fff;
+        }
+        #addCompanyModal .modal-header .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+        [data-bs-theme="dark"] #addCompanyModal .modal-header {
+            border-bottom-color: rgba(255,255,255,.08);
+        }
+        #addCompanyModal .modal-footer {
+            padding: 1rem 1.5rem;
+        }
+  </style>
+}
+ 
+
+<div class="container-fluid">
+
+    @await Html.PartialAsync("~/Views/Shared/Partials/_PageTitle.cshtml")
+
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header justify-content-between">
+                    <h4 class="card-title"></h4>
+                </div>
+
+                <!-- Filter toggle button -->
+                <div class="mb-2">
+                    <button id="toggleFilters" type="button" class="btn btn-primary">
+                        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
+                    </button>
+                </div>
+
+                <!-- قسم الفلاتر -->
+                <div class="card shadow-sm mb-3" id="filterSection" style="display: none;">
+                  <div class="card-body p-4">
+                    <form id="filtersForm" class="row g-3 align-items-center">
+                      @Html.AntiForgeryToken()
+                      <div class="col-md-2">
+                        <label for="filter-id" class="form-label mb-1">الرقم</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-id" placeholder="الرقم">
+                      </div>
+                      <div class="col-md-3">
+                        <label for="filter-group" class="form-label mb-1">المجموعة</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-group" placeholder="فئة الخدمة">
+                      </div>
+                      <div class="col-md-3">
+                        <label for="filter-service" class="form-label mb-1">الخدمة</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-service" placeholder="الخدمة">
+                      </div>
+                      <div class="col-md-4">
+                        <label for="filter-name" class="form-label mb-1">الفئة</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-name" placeholder="اسم الفئة">
+                      </div>
+                      <div class="col-md-2">
+                        <label for="filter-quantity" class="form-label mb-1">الكمية</label>
+                        <input type="number" min="0" class="form-control form-control-sm" id="filter-quantity" placeholder="مثال: 500">
+                      </div>
+                      <div class="col-md-4">
+                        <label for="filter-details" class="form-label mb-1">التفاصيل</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-details" placeholder="تفاصيل الفئة">
+                      </div>
+                      <div class="col-md-3">
+                        <label class="form-label mb-1">السعر بالدولار</label>
+                        <div class="input-group input-group-sm">
+                          <span class="input-group-text">من</span>
+                          <input type="number" step="0.01" min="0" id="filter-priceUsdMin" class="form-control">
+                          <span class="input-group-text">إلى</span>
+                          <input type="number" step="0.01" min="0" id="filter-priceUsdMax" class="form-control">
+                        </div>
+                      </div>
+                      <div class="col-md-3">
+                        <label class="form-label mb-1">السعر بالسعودي</label>
+                        <div class="input-group input-group-sm">
+                          <span class="input-group-text">من</span>
+                          <input type="number" step="0.01" min="0" id="filter-priceSarMin" class="form-control">
+                          <span class="input-group-text">إلى</span>
+                          <input type="number" step="0.01" min="0" id="filter-priceSarMax" class="form-control">
+                        </div>
+                      </div>
+                      <div class="col-md-3">
+                        <label for="filter-linkUnified" class="form-label mb-1">رقم الربط الموحد</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-linkUnified" placeholder="مثال: 500">
+                      </div>
+                      <div class="col-md-3">
+                        <label for="filter-linkNumber" class="form-label mb-1">رقم الربط</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-linkNumber" placeholder="مثال: 12345">
+                      </div>
+                      <div class="col-md-2">
+                        <label for="filter-records" class="form-label mb-1">عدد السجلات</label>
+                        <select class="selectpicker form-control form-control-sm" id="filter-records" title="اختر السجلات">
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                            <option value="30" selected>30</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                      </div>
+                      <div class="col-12 mt-3 pt-3 border-top border-secondary">
+                        <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 filter-action-btns">
+                          <button type="button" class="btn px-4 py-2" id="applyFilters"><i class="fa fa-search me-1"></i>بحث</button>
+                          <button type="button" class="btn px-4 py-2" id="printResults"><i class="fa fa-print me-1"></i>طباعة</button>
+                          <button type="button" class="btn px-4 py-2" id="exportExcel"><i class="fa fa-file-excel me-1"></i>تصدير إكسل</button>
+                          <button type="reset" class="btn px-4 py-2" id="resetFilters"><i class="fa fa-rotate-left me-1"></i>إعادة تعيين</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
+                <!-- شريط الأيقونات -->
+                <div class="icon-toolbar d-flex flex-wrap gap-2 p-2 border rounded bg-light shadow-sm">
+
+                  <button class="btn btn-secondary btn-sm" title="تحديد الكل"><i class="fa fa-square-check"></i></button>
+
+                  <button class="btn btn-danger btn-sm" title="حذف"><i class="fa fa-trash"></i></button>
+
+                  <button class="btn btn-success btn-sm" title="إضافة"><i class="fa fa-circle-plus"></i></button>
+
+                  <button class="btn btn-primary btn-sm" title="مشاهدة"><i class="fa fa-eye"></i></button>
+
+                  <button class="btn btn-warning btn-sm" title="تحديث"><i class="fa fa-pencil"></i></button>
+
+                </div>
+
+                <div class="card-body">
+                    <div class="table-wrapper">
+                    <table id="transportCompaniesTable" class="table table-striped align-middle mb-0 table-condensed" style="width:100%" dir="rtl">
+                        <thead class="thead-sm text-uppercase fs-xxs">
+                            <tr>
+                                <th>الرقم</th>
+                                <th>المجموعة</th>
+                                <th>الخدمة</th>
+                                <th>الفئة</th>
+                                <th>الكمية</th>
+                                <th>التفاصيل</th>
+                                <th>السعر بالدولار</th>
+                                <th>السعر بالسعودي</th>
+                                <th>رقم الربط الموحد</th>
+                                <th>رقم الربط</th>
+                                <th style="width: 120px; text-align: center;">المزيد</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    </div>
+                    <div class="row align-items-center mt-2 w-100 mx-0">
+                        <div class="col-md-12 text-center">
+                            <nav id="pagination" class="pagination-compact" dir="ltr"></nav>
+                        </div>
+                    </div>
+                </div> <!-- end card-body-->
+            </div> <!-- end card-->
+        </div>
+    </div>
+
+</div>
+
+<div class="modal fade app-modal" id="viewModal" tabindex="-1" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content" dir="rtl">
+      <div class="modal-header d-flex align-items-center" dir="rtl">
+        <div class="flex-grow-1 text-start">
+          <button type="button" class="btn-close custom-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="flex-grow-1 text-end">
+          <h5 class="modal-title mb-0">بنك البطائق والالعاب &gt; فئات الالعاب - مشاهدة</h5>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="v-fieldset">
+          <legend>فئة الخدمة</legend>
+          <div class="row g-3">
+            <div class="col-md-6 v-group">
+              <label class="form-label fw-bold">فئة الخدمة</label>
+              <input type="text" id="v-serviceCategory" class="form-control" readonly placeholder="—">
+            </div>
+            <div class="col-md-6 v-group">
+              <label class="form-label fw-bold">الخدمة</label>
+              <input type="text" id="v-service" class="form-control" readonly placeholder="—">
+            </div>
+          </div>
+        </div>
+        
+        <div class="v-fieldset">
+          <legend>بيانات الفئة</legend>
+          <div class="row g-3">
+            <div class="col-md-6 v-group">
+              <label class="form-label fw-bold">اسم الفئة</label>
+              <input type="text" id="v-name" class="form-control" readonly placeholder="—">
+            </div>
+            <div class="col-md-6 v-group">
+              <label class="form-label fw-bold">الكمية</label>
+              <input type="text" id="v-quantity" class="form-control" readonly placeholder="—">
+            </div>
+            <div class="col-md-6 v-group">
+              <label class="form-label fw-bold">تفاصيل الفئة</label>
+              <input type="text" id="v-details" class="form-control" readonly placeholder="—">
+            </div>
+            <div class="col-md-3 v-group">
+              <label class="form-label fw-bold">سعر الفئة بالدولار</label>
+              <input type="text" id="v-priceUsd" class="form-control" readonly placeholder="—">
+            </div>
+            <div class="col-md-3 v-group">
+              <label class="form-label fw-bold">سعر الفئة بالسعودي</label>
+              <input type="text" id="v-priceSar" class="form-control" readonly placeholder="—">
+            </div>
+            <div class="col-md-4 v-group">
+              <label class="form-label fw-bold">رقم الربط الموحد</label>
+              <input type="text" id="v-linkUnified" class="form-control" readonly placeholder="—">
+            </div>
+            <div class="col-md-4 v-group">
+              <label class="form-label fw-bold">رقم الربط</label>
+              <input type="text" id="v-linkNumber" class="form-control" readonly placeholder="—">
+            </div>
+            <div class="col-md-4 v-group">
+              <label class="form-label fw-bold">مبلغ الربط</label>
+              <input type="text" id="v-linkAmount" class="form-control" readonly placeholder="—">
+            </div>
+          </div>
+        </div>
+        
+        <div class="v-fieldset">
+          <legend>حقول الفئة</legend>
+          <div class="row">
+            <div class="col-md-12">
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="v-field-userid" disabled>
+                <label class="form-check-label" for="v-field-userid">رقم الايدي</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="v-field-playerid" disabled>
+                <label class="form-check-label" for="v-field-playerid">رقم اللاعب</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="v-field-playername" disabled>
+                <label class="form-check-label" for="v-field-playername">اسم اللاعب</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="v-field-phone" disabled>
+                <label class="form-check-label" for="v-field-phone">رقم الهاتف</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="v-field-zoneid" disabled>
+                <label class="form-check-label" for="v-field-zoneid">زون ايدي</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="v-field-email" disabled>
+                <label class="form-check-label" for="v-field-email">البريد الاكتروني</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="v-field-servername" disabled>
+                <label class="form-check-label" for="v-field-servername">اسم السرفر / موقع السرفر</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="v-field-productcode" disabled>
+                <label class="form-check-label" for="v-field-productcode">رقم كود المنتج</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="v-field-link" disabled>
+                <label class="form-check-label" for="v-field-link">الرابط</label>
+              </div>
+              <div class="form-check form-check-inline">
+                <input class="form-check-input" type="checkbox" id="v-field-inquiry" disabled>
+                <label class="form-check-label" for="v-field-inquiry">زر استعلام</label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+      </div>
+    </div>
+  </div>
+  </div>
+
+<div class="modal fade app-modal" id="editModal" tabindex="-1" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content" dir="rtl">
+      <div class="modal-header d-flex align-items-center" dir="rtl">
+        <div class="flex-grow-1 text-start">
+          <button type="button" class="btn-close custom-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="flex-grow-1 text-end">
+          <h5 class="modal-title mb-0">بنك البطائق والالعاب &gt; فئات الالعاب - تعديل</h5>
+        </div>
+      </div>
+      <form id="editForm">
+        <div class="modal-body">
+          <div class="v-fieldset">
+            <legend>فئة الخدمة</legend>
+            <div class="row g-3">
+              <div class="col-md-6 v-group">
+                <label class="form-label fw-bold">فئة الخدمة<span class="text-danger">*</span></label>
+                <select id="e-serviceCategory" name="serviceCategory" class="selectpicker form-control" title="اختر الفئة" data-live-search="true" required></select>
+              </div>
+              <div class="col-md-6 v-group">
+                <label class="form-label fw-bold">الخدمة<span class="text-danger">*</span></label>
+                <select id="e-service" name="service" class="selectpicker form-control" title="اختر الخدمة" data-live-search="true" required></select>
+              </div>
+            </div>
+          </div>
+          <div class="v-fieldset">
+            <legend>بيانات الفئة</legend>
+            <div class="row g-3">
+              <div class="col-md-6 v-group">
+                <label class="form-label fw-bold">اسم الفئة مثل (شدة بوبجي 500)<span class="text-danger">*</span></label>
+                <input type="text" id="e-name" name="name" class="form-control" required>
+              </div>
+              <div class="col-md-6 v-group">
+                <label class="form-label fw-bold">الكمية. مثل (500)<span class="text-danger">*</span></label>
+                <input type="number" id="e-quantity" name="quantity" class="form-control" min="0" step="1" required>
+              </div>
+              <div class="col-md-6 v-group">
+                <label class="form-label fw-bold">تفاصيل الفئة<span class="text-danger">*</span></label>
+                <input type="text" id="e-details" name="details" class="form-control" required>
+              </div>
+              <div class="col-md-3 v-group">
+                <label class="form-label fw-bold">سعر الفئة بالدولار<span class="text-danger">*</span></label>
+                <input type="number" id="e-priceUsd" name="priceUsd" class="form-control" min="0" step="0.01" required>
+              </div>
+              <div class="col-md-3 v-group">
+                <label class="form-label fw-bold">سعر الفئة بالسعودي<span class="text-danger">*</span></label>
+                <input type="number" id="e-priceSar" name="priceSar" class="form-control" min="0" step="0.01" required>
+              </div>
+              <div class="col-md-4 v-group">
+                <label class="form-label fw-bold">رقم الربط الموحد</label>
+                <input type="text" id="e-linkUnified" name="linkUnified" class="form-control">
+              </div>
+              <div class="col-md-4 v-group">
+                <label class="form-label fw-bold">رقم الربط</label>
+                <input type="text" id="e-linkNumber" name="linkNumber" class="form-control">
+              </div>
+              <div class="col-md-4 v-group">
+                <label class="form-label fw-bold">مبلغ الربط</label>
+                <input type="number" id="e-linkAmount" name="linkAmount" class="form-control" min="0" step="0.01">
+              </div>
+            </div>
+          </div>
+          <div class="v-fieldset">
+            <legend>حقول الفئة</legend>
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="e-field-userid" name="fields" value="userid"><label class="form-check-label" for="e-field-userid">رقم الايدي</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="e-field-playerid" name="fields" value="playerid"><label class="form-check-label" for="e-field-playerid">رقم اللاعب</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="e-field-playername" name="fields" value="playername"><label class="form-check-label" for="e-field-playername">اسم اللاعب</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="e-field-phone" name="fields" value="phone"><label class="form-check-label" for="e-field-phone">رقم الهاتف</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="e-field-zoneid" name="fields" value="zoneid"><label class="form-check-label" for="e-field-zoneid">زون ايدي</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="e-field-email" name="fields" value="email"><label class="form-check-label" for="e-field-email">البريد الاكتروني</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="e-field-servername" name="fields" value="servername"><label class="form-check-label" for="e-field-servername">اسم السرفر / موقع السرفر</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="e-field-productcode" name="fields" value="productcode"><label class="form-check-label" for="e-field-productcode">رقم كود المنتج</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="e-field-link" name="fields" value="link"><label class="form-check-label" for="e-field-link">الرابط</label></div>
+                <div class="form-check form-check-inline"><input class="form-check-input" type="checkbox" id="e-field-inquiry" name="fields" value="inquiry"><label class="form-check-label" for="e-field-inquiry">زر استعلام</label></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Add Company Modal -->
+<div class="modal fade app-modal" id="addCompanyModal" tabindex="-1" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content" dir="rtl">
+      <div class="modal-header d-flex align-items-center" dir="rtl">
+        <div class="flex-grow-1 text-start">
+          <button type="button" class="btn-close custom-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="flex-grow-1 text-end">
+          <h5 class="modal-title mb-0">بنك البطائق والالعاب &gt; فئات الالعاب</h5>
+        </div>
+      </div>
+      <form id="addCompanyForm">
+        <div class="modal-body">
+          <div class="alert alert-info fw-semibold mb-3" role="alert">
+            <div>يمكنك من هنا اضافة الفئات للالعاب.</div>
+            <div>الفئة تكون مثل (شدة بوبجي 500).</div>
+            <div>يجب اختيار الخدمة للفئة، وذلك على ان تكون خدمة واحدة لكل لعبة. جميع فئات العبة يجب ان تكون مرتبطة بنفس الخدمة.</div>
+            <div>يجب اختيار الفئة وذلك على ان تكون فئة واحدة لكل لعبة.</div>
+            <div>يتوفر كبينة العاب خاصة في تطبيق ٢٠٢٢ يتم عرض الفئات المضافة فيها هنا.</div>
+            <div>يجب ان تكون الفئة التي قمت باختيارها رقم شبكتها تحتوي كلمة game.</div>
+            <div>يجب تحديد فئات الالعاب في نموذج تصميم تطبيق 2022.</div>
+            <div>عند النقر على معرض الالعاب في تطبيق 2022 يتم عرض فئات الالعاب التي قمت بتحديدها في نموذج التصميم.</div>
+            <div>عند النقر على الفئة ورقم شبكتها تحتوي game يتم الانتقال الى كبينة اللعبة معروض فيها فئات الالعبه للاختيار سهله وسريعة.</div>
+          </div>
+          
+          <div class="v-fieldset">
+            <legend>فئة الخدمة</legend>
+            <div class="row g-3">
+              <div class="col-md-6 v-group">
+                <label class="form-label fw-bold">فئة الخدمة<span class="text-danger">*</span></label>
+                <select id="add-serviceCategory" name="serviceCategory" class="selectpicker form-control" title="اختر الفئة" data-live-search="true" required>
+                </select>
+              </div>
+              <div class="col-md-6 v-group">
+                <label class="form-label fw-bold">الخدمة<span class="text-danger">*</span></label>
+                <select id="add-service" name="service" class="selectpicker form-control" title="اختر الخدمة" data-live-search="true" required>
+                </select>
+              </div>
+            </div>
+          </div>
+          
+          <div class="v-fieldset">
+            <legend>بيانات الفئة</legend>
+            <div class="row g-3">
+              <div class="col-md-6 v-group">
+                <label class="form-label fw-bold">اسم الفئة مثل (شدة بوبجي 500)<span class="text-danger">*</span></label>
+                <input type="text" id="add-name" name="name" class="form-control" placeholder="مثال: شدة بوبجي 500" required>
+              </div>
+              <div class="col-md-6 v-group">
+                <label class="form-label fw-bold">الكمية. مثل (500)<span class="text-danger">*</span></label>
+                <input type="number" id="add-quantity" name="quantity" class="form-control" placeholder="مثال: 500" min="0" step="1" required>
+              </div>
+              <div class="col-md-6 v-group">
+                <label class="form-label fw-bold">تفاصيل الفئة<span class="text-danger">*</span></label>
+                <input type="text" id="add-details" name="details" class="form-control" placeholder="تفاصيل مختصرة" required>
+              </div>
+              <div class="col-md-3 v-group">
+                <label class="form-label fw-bold">سعر الفئة بالدولار<span class="text-danger">*</span></label>
+                <input type="number" id="add-priceUsd" name="priceUsd" class="form-control" placeholder="0.00" min="0" step="0.01" required>
+              </div>
+              <div class="col-md-3 v-group">
+                <label class="form-label fw-bold">سعر الفئة بالسعودي<span class="text-danger">*</span></label>
+                <input type="number" id="add-priceSar" name="priceSar" class="form-control" placeholder="0.00" min="0" step="0.01" required>
+              </div>
+              <div class="col-md-4 v-group">
+                <label class="form-label fw-bold">رقم الربط الموحد (هو الكمية للعبة او البطاقة)</label>
+                <input type="text" id="add-linkUnified" name="linkUnified" class="form-control" placeholder="مثال: 500">
+              </div>
+              <div class="col-md-4 v-group">
+                <label class="form-label fw-bold">رقم الربط</label>
+                <input type="text" id="add-linkNumber" name="linkNumber" class="form-control" placeholder="مثال: 12345">
+              </div>
+              <div class="col-md-4 v-group">
+                <label class="form-label fw-bold">مبلغ الربط</label>
+                <input type="number" id="add-linkAmount" name="linkAmount" class="form-control" placeholder="0.00" min="0" step="0.01">
+              </div>
+            </div>
+          </div>
+          
+          <div class="v-fieldset">
+            <legend>حقول الفئة</legend>
+            <div class="mb-2 fw-bold">حدد الحقول المتاحة للفئة<span class="text-danger">*</span></div>
+            <div class="row">
+              <div class="col-md-12">
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="checkbox" id="field-userid" name="fields" value="userid">
+                  <label class="form-check-label" for="field-userid">رقم الايدي</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="checkbox" id="field-playerid" name="fields" value="playerid">
+                  <label class="form-check-label" for="field-playerid">رقم اللاعب</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="checkbox" id="field-playername" name="fields" value="playername">
+                  <label class="form-check-label" for="field-playername">اسم اللاعب</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="checkbox" id="field-phone" name="fields" value="phone">
+                  <label class="form-check-label" for="field-phone">رقم الهاتف</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="checkbox" id="field-zoneid" name="fields" value="zoneid">
+                  <label class="form-check-label" for="field-zoneid">زون ايدي</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="checkbox" id="field-email" name="fields" value="email">
+                  <label class="form-check-label" for="field-email">البريد الاكتروني</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="checkbox" id="field-servername" name="fields" value="servername">
+                  <label class="form-check-label" for="field-servername">اسم السرفر / موقع السرفر</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="checkbox" id="field-productcode" name="fields" value="productcode">
+                  <label class="form-check-label" for="field-productcode">رقم كود المنتج</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="checkbox" id="field-link" name="fields" value="link">
+                  <label class="form-check-label" for="field-link">الرابط</label>
+                </div>
+                <div class="form-check form-check-inline">
+                  <input class="form-check-input" type="checkbox" id="field-inquiry" name="fields" value="inquiry">
+                  <label class="form-check-label" for="field-inquiry">زر استعلام</label>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+@section scripts
+{
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+    // Ensure bootstrap namespace is available
+    if (typeof bootstrap === 'undefined') {
+        console.error('Bootstrap JavaScript library is required but not loaded');
+    }
+    
+    $(function(){
+        window.lastFilters = null;
+        window.transportCompaniesData = [
+            {
+                id: 1,
+                toDate: '12/31/2025',
+                statusText: 'تم الترحيل',
+                reply: 'قام روبوتات الترحيل الآلي بترحيل عدد 108/عدد إجمالي 108/عدد نجاح 108، خلال 0.07 دقيقة/زمنية، إلى تاريخ: 31-12-2025',
+                createdAt: '02:57:58 2026-01-01'
+            },
+            {
+                id: 2,
+                toDate: '12/31/2024',
+                statusText: 'تم الترحيل',
+                reply: 'قام روبوتات الترحيل الآلي بترحيل عدد 106/عدد إجمالي 106/عدد نجاح 106، خلال 1.02 دقيقة/زمنية، إلى تاريخ: 31-12-2024',
+                createdAt: '10:18:19 2025-01-01'
+            }
+        ];
+
+        function esc(v){ return v == null ? '' : $('<div>').text(v).html(); }
+        
+        function renderFooter(totalCount, pageSize, page) {
+            var totalPages = Math.max(1, Math.ceil((totalCount || 0) / (pageSize || 30)));
+            var html = '<ul class="pagination pagination-sm justify-content-center mb-0">';
+            html += '<li class="page-item ' + (page <= 1 ? 'disabled' : '') + '"><a class="page-link page-prev" href="#"><span aria-hidden="true">&laquo;</span><span class="d-none d-sm-inline ms-1">السابق</span></a></li>';
+            var start = Math.max(1, page - 2);
+            var end = Math.min(totalPages, page + 2);
+            for (var i = start; i <= end; i++) {
+                html += '<li class="page-item ' + (i === page ? 'active' : '') + '"><a class="page-link page-number" href="#" data-page="' + i + '">' + i + '</a></li>';
+            }
+            html += '<li class="page-item ' + (page >= totalPages ? 'disabled' : '') + '"><a class="page-link page-next" href="#"><span class="d-none d-sm-inline me-1">التالي</span><span aria-hidden="true">&raquo;</span></a></li>';
+            html += '</ul>';
+            $('#pagination').html(html);
+        }
+        
+        function loadTransportCompaniesTable(filters){
+            var pageSize = window.pageSize || 30;
+            var page = window.currentPage || 1;
+            var params = { page: page, pageSize: pageSize };
+            if (filters) {
+                if (filters.id) params.id = filters.id;
+                if (filters.name) params.categoryName = filters.name;
+                if (filters.service) params.service = filters.service;
+                if (filters.linkUnified) params.unifiedLinkNumber = filters.linkUnified;
+                if (filters.linkNumber) params.linkNumber = filters.linkNumber;
+                // ملاحظة: فلاتر الأسعار والمدى يتم تطبيقها حالياً على الجانب العميل بعد الجلب
+            }
+            $('#transportCompaniesTable tbody').html('<tr><td colspan="11" class="text-center py-3"><i class="fa fa-spinner fa-spin"></i> جاري التحميل...</td></tr>');
+            $.getJSON('/GiftCardsApi/List', params).done(function(resp){
+                var data = (resp && resp.items) ? resp.items : [];
+                // تطبيق فلاتر إضافية طرف العميل
+                if (filters) {
+                    if (filters.group) {
+                        var g = String(filters.group).toLowerCase();
+                        data = data.filter(d => (String(d.Service || '')).toLowerCase().includes(g));
+                    }
+                    if (filters.quantity) {
+                        var qq = String(filters.quantity);
+                        data = data.filter(d => {
+                            var qv = '';
+                            if (d.UnifiedLinkNumber && /^\d+(\.\d+)?$/.test(String(d.UnifiedLinkNumber))) qv = String(d.UnifiedLinkNumber);
+                            else {
+                                var m = (String(d.CategoryName || '').match(/(\\d+)(?!.*\\d)/) || [])[1];
+                                qv = m || '';
+                            }
+                            return qv.includes(qq);
+                        });
+                    }
+                    if (filters.details) {
+                        var det = String(filters.details).toLowerCase();
+                        data = data.filter(d => (String(d.CategoryName || '')).toLowerCase().includes(det));
+                    }
+                    if (filters.priceUsdMin != null) data = data.filter(d => parseFloat(d.CategoryPriceUSD || 0) >= filters.priceUsdMin);
+                    if (filters.priceUsdMax != null) data = data.filter(d => parseFloat(d.CategoryPriceUSD || 0) <= filters.priceUsdMax);
+                    if (filters.priceSarMin != null) data = data.filter(d => parseFloat(d.CategoryPrice || 0) >= filters.priceSarMin);
+                    if (filters.priceSarMax != null) data = data.filter(d => parseFloat(d.CategoryPrice || 0) <= filters.priceSarMax);
+                }
+                var totalCount = data.length;
+                window.lastTotalCount = totalCount;
+                var start = Math.max(0, (page - 1) * pageSize);
+                var end = Math.min(totalCount, start + pageSize);
+                var pageData = data.slice(start, end);
+                var rows = '';
+                for (var i = 0; i < pageData.length; i++) {
+                    var d = pageData[i] || {};
+                    var qval = '';
+                    if (d.UnifiedLinkNumber && /^\d+(\.\d+)?$/.test(String(d.UnifiedLinkNumber))) qval = d.UnifiedLinkNumber;
+                    else {
+                        var m = (String(d.CategoryName || '').match(/(\\d+)(?!.*\\d)/) || [])[1];
+                        qval = m || '';
+                    }
+                    rows += '<tr class="selectable-row" data-id="'+ esc(d.Id) +'">'
+                        + '<td>' + esc(d.Id) + '</td>'
+                        + '<td>' + '' + '</td>'
+                        + '<td>' + esc(d.Service) + '</td>'
+                        + '<td>' + esc(d.CategoryName) + '</td>'
+                        + '<td>' + esc(qval) + '</td>'
+                        + '<td>' + '' + '</td>'
+                        + '<td>' + esc(d.CategoryPriceUSD) + '</td>'
+                        + '<td>' + esc(d.CategoryPrice) + '</td>'
+                        + '<td>' + esc(d.UnifiedLinkNumber) + '</td>'
+                        + '<td>' + esc(d.LinkNumber) + '</td>'
+                        + '<td class="text-center"><div class="dropdown"><button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">المزيد</button><ul class="dropdown-menu"><li><a class="dropdown-item row-action-view" href="#" data-id="'+ esc(d.Id) +'">مشاهدة</a></li><li><a class="dropdown-item row-action-edit" href="#" data-id="'+ esc(d.Id) +'">تحديث</a></li><li><a class="dropdown-item text-danger row-action-delete" href="#" data-id="'+ esc(d.Id) +'">حذف</a></li></ul></div></td>'
+                        + '</tr>';
+                }
+                if (rows === '') rows = '<tr><td colspan="11" class="text-center text-muted py-3">لا توجد بيانات</td></tr>';
+                $('#transportCompaniesTable tbody').html(rows);
+                document.querySelectorAll('#transportCompaniesTable .dropdown .dropdown-toggle').forEach(function(toggle) {
+                    if (bootstrap.Dropdown.getInstance(toggle)) bootstrap.Dropdown.getInstance(toggle).dispose();
+                    new bootstrap.Dropdown(toggle);
+                });
+                // تمييز الصف المختار
+                $('#transportCompaniesTable tbody').off('click.rowselect').on('click.rowselect', 'tr.selectable-row', function(e){
+                    if ($(e.target).closest('.dropdown').length) return;
+                    $('#transportCompaniesTable tbody tr.selectable-row').removeClass('table-active');
+                    $(this).addClass('table-active');
+                    window.selectedRowId = $(this).data('id');
+                });
+                renderFooter(totalCount, pageSize, page);
+            }).fail(function(jqXHR, textStatus, errorThrown){
+                try { console.error('GameCategories List error:', textStatus, errorThrown, jqXHR && jqXHR.responseText); } catch(e){}
+                $('#transportCompaniesTable tbody').html('<tr><td colspan="11" class="text-center text-danger py-3">حدث خطأ في تحميل البيانات</td></tr>');
+            });
+        }
+        window.loadTransportCompaniesTable = loadTransportCompaniesTable;
+        loadTransportCompaniesTable();
+        
+        $('.icon-toolbar .btn-success[title="إضافة"]').on('click', function(e) {
+            e.preventDefault();
+            var addModalEl = document.getElementById('addCompanyModal');
+            if (!addModalEl) return;
+            try {
+                if (window.AppModal && typeof window.AppModal.open === 'function') {
+                    window.AppModal.open('addCompanyModal');
+                    return;
+                }
+                if (window.bootstrap && typeof bootstrap.Modal === 'function') {
+                    bootstrap.Modal.getOrCreateInstance(addModalEl, { backdrop: 'static', keyboard: false }).show();
+                    return;
+                }
+                if (typeof $(addModalEl).modal === 'function') {
+                    $(addModalEl).modal({ backdrop: 'static', keyboard: false }).modal('show');
+                    return;
+                }
+                alert('يجب تحميل مكتبة Bootstrap JavaScript لفتح النافذة المنبثقة');
+            } catch (err) {
+                alert('حدث خطأ أثناء فتح النافذة. يرجى إعادة المحاولة.');
+            }
+        });
+        
+        $('.icon-toolbar .btn-secondary[title="تحديد الكل"]').on('click', function() {
+            var checkboxes = $('#transportCompaniesTable tbody input[type="checkbox"]');
+            var allChecked = checkboxes.length === checkboxes.filter(':checked').length;
+            checkboxes.prop('checked', !allChecked);
+        });
+        
+        $('.icon-toolbar .btn-danger[title="حذف"]').on('click', function() {
+            var id = window.selectedRowId;
+            if (!id) {
+                var $first = $('#transportCompaniesTable tbody tr.selectable-row').first();
+                id = $first.data('id');
+                $first.addClass('table-active');
+                window.selectedRowId = id;
+            }
+            if (!id) { Swal.fire({ icon: 'warning', title: 'تحذير', text: 'لا يوجد سجل لحذفه' }); return; }
+            Swal.fire({ icon: 'warning', title: 'تأكيد الحذف', text: 'هل أنت متأكد من حذف السجل؟', showCancelButton: true, confirmButtonText: 'حذف', cancelButtonText: 'إلغاء' })
+                .then(function(result){
+                    if(result && result.isConfirmed){
+                        $.ajax({ url: '/GiftCardsApi/' + id, method: 'DELETE' })
+                          .done(function(){
+                              Swal.fire({ icon: 'success', title: 'تم الحذف بنجاح' });
+                              if (typeof window.loadTransportCompaniesTable === 'function') window.loadTransportCompaniesTable(window.lastFilters);
+                          })
+                          .fail(function(){
+                              Swal.fire({ icon: 'error', title: 'خطأ', text: 'حدث خطأ أثناء الحذف' });
+                          });
+                    }
+                });
+        });
+        
+        $('.icon-toolbar .btn-primary[title="مشاهدة"]').on('click', function() {
+            var $rows = $('#transportCompaniesTable tbody tr');
+            var $selected = $rows.eq(0);
+            var d = $selected.data('item') || {};
+            document.getElementById('v-serviceCategory').value = d.ServiceCategory || '';
+            document.getElementById('v-service').value = d.Service || '';
+            document.getElementById('v-name').value = d.Name || '';
+            document.getElementById('v-quantity').value = d.Quantity || '';
+            document.getElementById('v-details').value = d.Details || '';
+            document.getElementById('v-priceUsd').value = d.PriceUsd || '';
+            document.getElementById('v-priceSar').value = d.PriceSar || '';
+            document.getElementById('v-linkUnified').value = d.LinkUnified || '';
+            document.getElementById('v-linkNumber').value = d.LinkNumber || '';
+            document.getElementById('v-linkAmount').value = d.LinkAmount || '';
+            var fields = Array.isArray(d.Fields) ? d.Fields : [];
+            ['userid','playerid','playername','phone','zoneid','email','servername','productcode','link','inquiry'].forEach(function(f){
+                var el = document.getElementById('v-field-' + f);
+                if (el) el.checked = fields.includes(f);
+            });
+            var viewModalEl = document.getElementById('viewModal');
+            if (viewModalEl && window.bootstrap) {
+                bootstrap.Modal.getOrCreateInstance(viewModalEl, { backdrop: 'static', keyboard: false }).show();
+            }
+        });
+        
+        $('.icon-toolbar .btn-warning[title="تحديث"]').on('click', function() {
+            var $tr = $('#transportCompaniesTable tbody tr').eq(0);
+            var d = $tr.data('item') || {};
+            $('#e-serviceCategory').selectpicker('val', d.ServiceCategory || '');
+            $('#e-service').selectpicker('val', d.Service || '');
+            $('#e-name').val(d.Name || '');
+            $('#e-quantity').val(d.Quantity || '');
+            $('#e-details').val(d.Details || '');
+            $('#e-priceUsd').val(d.PriceUsd || '');
+            $('#e-priceSar').val(d.PriceSar || '');
+            $('#e-linkUnified').val(d.LinkUnified || '');
+            $('#e-linkNumber').val(d.LinkNumber || '');
+            $('#e-linkAmount').val(d.LinkAmount || '');
+            var fields = Array.isArray(d.Fields) ? d.Fields : [];
+            ['userid','playerid','playername','phone','zoneid','email','servername','productcode','link','inquiry'].forEach(function(f){
+                $('#e-field-' + f).prop('checked', fields.includes(f));
+            });
+            var editModalEl = document.getElementById('editModal');
+            if (editModalEl && window.bootstrap) {
+                bootstrap.Modal.getOrCreateInstance(editModalEl, { backdrop: 'static', keyboard: false }).show();
+            }
+        });
+
+        $('#transportCompaniesTable').on('click', '.row-action-view', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var $tr = $(this).closest('tr');
+            var d = $tr.data('item') || {};
+            document.getElementById('v-serviceCategory').value = d.ServiceCategory || '';
+            document.getElementById('v-service').value = d.Service || '';
+            document.getElementById('v-name').value = d.Name || '';
+            document.getElementById('v-quantity').value = d.Quantity || '';
+            document.getElementById('v-details').value = d.Details || '';
+            document.getElementById('v-priceUsd').value = d.PriceUsd || '';
+            document.getElementById('v-priceSar').value = d.PriceSar || '';
+            document.getElementById('v-linkUnified').value = d.LinkUnified || '';
+            document.getElementById('v-linkNumber').value = d.LinkNumber || '';
+            document.getElementById('v-linkAmount').value = d.LinkAmount || '';
+            var fields = Array.isArray(d.Fields) ? d.Fields : [];
+            ['userid','playerid','playername','phone','zoneid','email','servername','productcode','link','inquiry'].forEach(function(f){
+                var el = document.getElementById('v-field-' + f);
+                if (el) el.checked = fields.includes(f);
+            });
+            var viewModalEl = document.getElementById('viewModal');
+            if (viewModalEl && window.bootstrap) {
+                bootstrap.Modal.getOrCreateInstance(viewModalEl, { backdrop: 'static', keyboard: false }).show();
+            }
+        });
+        $('#transportCompaniesTable').on('click', '.row-action-edit', function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            var $tr = $(this).closest('tr');
+            var d = $tr.data('item') || {};
+            $('#e-serviceCategory').selectpicker('val', d.ServiceCategory || '');
+            $('#e-service').selectpicker('val', d.Service || '');
+            $('#e-name').val(d.Name || '');
+            $('#e-quantity').val(d.Quantity || '');
+            $('#e-details').val(d.Details || '');
+            $('#e-priceUsd').val(d.PriceUsd || '');
+            $('#e-priceSar').val(d.PriceSar || '');
+            $('#e-linkUnified').val(d.LinkUnified || '');
+            $('#e-linkNumber').val(d.LinkNumber || '');
+            $('#e-linkAmount').val(d.LinkAmount || '');
+            var fields = Array.isArray(d.Fields) ? d.Fields : [];
+            ['userid','playerid','playername','phone','zoneid','email','servername','productcode','link','inquiry'].forEach(function(f){
+                $('#e-field-' + f).prop('checked', fields.includes(f));
+            });
+            var editModalEl = document.getElementById('editModal');
+            if (editModalEl && window.bootstrap) {
+                bootstrap.Modal.getOrCreateInstance(editModalEl, { backdrop: 'static', keyboard: false }).show();
+            }
+        });
+        $('#transportCompaniesTable').on('click', '.row-action-delete', function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            var id = $(this).data('id');
+            if (!id) return;
+            Swal.fire({
+                icon: 'warning',
+                title: 'تأكيد الحذف',
+                text: 'هل أنت متأكد من حذف السجل؟',
+                showCancelButton: true,
+                confirmButtonText: 'حذف',
+                cancelButtonText: 'إلغاء'
+            }).then(function(result){
+                if(result && result.isConfirmed){
+                    $.ajax({ url: '/GiftCardsApi/' + id, method: 'DELETE' })
+                        .done(function(){
+                            Swal.fire({ icon: 'success', title: 'تم الحذف بنجاح' });
+                            if (typeof window.loadTransportCompaniesTable === 'function') window.loadTransportCompaniesTable(window.lastFilters);
+                        })
+                        .fail(function(){
+                            Swal.fire({ icon: 'error', title: 'خطأ', text: 'حدث خطأ أثناء الحذف' });
+                        });
+                }
+            });
+        });
+    });
+    </script>
+
+    <script>
+    $(function(){
+        window.currentPage = 1;
+        window.pageSize = 30;
+        $('#toggleFilters').on('click', function(){
+            var s = $('#filterSection');
+            var t = $('#toggleFiltersText');
+            if(s.is(':visible')){
+                s.stop(true, true).css('display', 'none');
+                t.text('إظهار الفلترة');
+                $(this).html('<i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>');
+            } else {
+                s.stop(true, true).css('display', 'block');
+                t.text('إخفاء الفلترة');
+                $(this).html('<i class="ti ti-filter me-1"></i><span id="toggleFiltersText">إخفاء الفلترة</span>');
+            }
+        });
+        if ($.fn.selectpicker && $.fn.selectpicker.Constructor) {
+            $.fn.selectpicker.Constructor.BootstrapVersion = '5';
+        }
+        if ($.fn.selectpicker) {
+            $('.selectpicker').each(function(){
+                var $el = $(this);
+                $el.selectpicker({ liveSearch: true, width: '100%' });
+                $el.data('sp-init', true);
+            });
+        }
+        $('#applyFilters').on('click', function(){
+            var filters = {
+                id: ($('#filter-id').val() || '').trim() || null,
+                group: ($('#filter-group').val() || '').trim() || null,
+                service: ($('#filter-service').val() || '').trim() || null,
+                name: ($('#filter-name').val() || '').trim() || null,
+                quantity: ($('#filter-quantity').val() || '').trim() || null,
+                details: ($('#filter-details').val() || '').trim() || null,
+                priceUsdMin: $('#filter-priceUsdMin').val() ? parseFloat($('#filter-priceUsdMin').val()) : null,
+                priceUsdMax: $('#filter-priceUsdMax').val() ? parseFloat($('#filter-priceUsdMax').val()) : null,
+                priceSarMin: $('#filter-priceSarMin').val() ? parseFloat($('#filter-priceSarMin').val()) : null,
+                priceSarMax: $('#filter-priceSarMax').val() ? parseFloat($('#filter-priceSarMax').val()) : null,
+                linkUnified: ($('#filter-linkUnified').val() || '').trim() || null,
+                linkNumber: ($('#filter-linkNumber').val() || '').trim() || null
+            };
+            var rec = $('#filter-records').val();
+            if (rec) {
+                window.pageSize = parseInt(rec, 10) || 30;
+            }
+            window.currentPage = 1;
+            window.lastFilters = filters;
+            if (typeof window.loadTransportCompaniesTable === 'function') window.loadTransportCompaniesTable(filters);
+        });
+        $('#resetFilters').on('click', function() {
+            setTimeout(function() {
+                $('#filter-id').val('');
+                $('#filter-group').val('');
+                $('#filter-service').val('');
+                $('#filter-name').val('');
+                $('#filter-quantity').val('');
+                $('#filter-details').val('');
+                $('#filter-priceUsdMin').val('');
+                $('#filter-priceUsdMax').val('');
+                $('#filter-priceSarMin').val('');
+                $('#filter-priceSarMax').val('');
+                $('#filter-linkUnified').val('');
+                $('#filter-linkNumber').val('');
+                $('#filter-records').selectpicker('val', '30');
+                $('.selectpicker').selectpicker('refresh');
+                window.currentPage = 1;
+                window.lastFilters = null;
+                window.pageSize = 30;
+                if (typeof window.loadTransportCompaniesTable === 'function') window.loadTransportCompaniesTable(null);
+            }, 100);
+        });
+        $('#addCompanyForm').on('submit', function(e){
+            e.preventDefault();
+            Swal.fire({ icon: 'success', title: 'تم التثبيت مؤقتاً', text: 'سيتم ربط حفظ فئة اللعبة مع الـ API لاحقاً' });
+        });
+        $('#addCompanyModal').on('hidden.bs.modal', function () {
+            $('#addCompanyForm')[0].reset();
+        });
+        window.bootstrapIconsList = ['alarm','archive','arrow-down','arrow-left','arrow-right','arrow-up','badge','bag','bank','bell','book','bookmark','box','briefcase','brush','building','calendar','camera','cart','chat','check','check-circle','chevron-down','chevron-left','chevron-right','chevron-up','circle','clipboard','clock','cloud','code','collection','controller','credit-card','crown','cup','cursor','database','device-hdd','device-ssd','diamond','dice-1','dice-2','dice-3','dice-4','dice-5','dice-6','display','download','emoji-smile','emoji-frown','envelope','exclamation','eye','file-earmark','film','filter','fire','flag','flower1','flower2','flower3','folder','gear','gem','gift','globe','graph-up','grid','hand-thumbs-up','heart','house','image','inbox','info-circle','key','lightning','link','list','lock','mailbox','map','mic','moon','music-note-beamed','palette','pause','pencil','people','person','phone','play','plug','plus','puzzle','question-circle','receipt','save','search','send','share','shield','shield-check','shield-lock','signpost','star','sun','tag','telephone','trash','trophy','tv','umbrella','unlock','upload','wallet','wifi','wrench','x','x-circle','award','balloon','balloon-heart','bank2','basket','basket2','basket3','battery-charging','battery-full','battery-half','battery','bluetooth','bookmark-star','bootstrap','box-seam','box2','briefcase-fill','brush-fill','bucket','bucket-fill','building-add','building-check','building-down','building-exclamation','building-fill','building-gear','building-lock','building-slash','building-up','building-x','calendar-check','calendar-event','calendar-minus','calendar-plus','calendar-week','calendar-x','camera-fill','camera-reels','camera-video','camera-video-fill','camera-video-off','camera-video-off-fill','car-front','cart-check','cart-dash','cart-plus','cart-x','cash-stack','chat-dots','chat-fill','chat-heart','chat-left-dots','chat-left-fill','chat-left-quote','chat-left-text','chat-quote','chat-right-dots','chat-right-fill','chat-square-dots','chat-square-fill','chat-square-heart','chat-square-quote','chat-square-text','chat-text','check2','check2-all','check2-circle','check2-square','check-circle-fill','check-square','chevron-bar-down','chevron-bar-left','chevron-bar-right','chevron-bar-up','chevron-double-down','chevron-double-left','chevron-double-right','chevron-double-up','circle-fill','circle-half','cloud-download','cloud-fill','cloud-upload','controller','credit-card-2-back','credit-card-2-front','credit-card-fill','cursor-fill','cursor-text','diamond-fill','dice-1-fill','dice-2-fill','dice-3-fill','dice-4-fill','dice-5-fill','dice-6-fill','display-fill','droplet','droplet-fill','droplet-half','emoji-angry','emoji-dizzy','emoji-expressionless','emoji-frown-fill','emoji-heart-eyes','emoji-kiss','emoji-laughing','emoji-neutral','emoji-smile-fill','emoji-sunglasses','emoji-wink','emoji-wink-fill','envelope-at','envelope-check','envelope-dash','envelope-exclamation','envelope-fill','envelope-heart','envelope-open','envelope-plus','envelope-slash','envelope-x','exclamation-circle','exclamation-diamond','exclamation-octagon','exclamation-triangle','eye-fill','eye-slash','eye-slash-fill','facebook','file-earmark-arrow-down','file-earmark-arrow-up','file-earmark-bar-graph','file-earmark-binary','file-earmark-break','file-earmark-check','file-earmark-code','file-earmark-diff','file-earmark-excel','file-earmark-fill','file-earmark-image','file-earmark-lock','file-earmark-medical','file-earmark-minus','file-earmark-music','file-earmark-pdf','file-earmark-person','file-earmark-play','file-earmark-plus','file-earmark-post','file-earmark-ppt','file-earmark-richtext','file-earmark-ruled','file-earmark-slides','file-earmark-spreadsheet','file-earmark-text','file-earmark-word','file-earmark-x','file-earmark-zip','film','fingerprint','flag-fill','funnel','funnel-fill','gamepad','gamepad2','geocode','github','globe-americas','globe-asia-australia','globe-central-south-asia','globe-europe-africa','globe2','google','graph-down','graph-down-arrow','graph-up-arrow','grid-1x2','grid-1x2-fill','grid-3x2','grid-3x2-gap','grid-3x2-gap-fill','grid-3x3','grid-3x3-gap','grid-3x3-gap-fill','handbag','handbag-fill','hash','headphones','headset','heart-fill','heart-half','heart-pulse','house-add','house-check','house-dash','house-door','house-door-fill','house-down','house-exclamation','house-fill','house-gear','house-heart','house-heart-fill','house-lock','house-slash','house-up','house-x','images','instagram','key-fill','layout-sidebar','layout-split','layout-text-sidebar','layout-text-sidebar-reverse','layout-three-columns','layout-wtf','lightning-charge','lightning-charge-fill','lightning-fill','link-45deg','linkedin','list-check','list-ol','list-stars','list-task','list-ul','lock-fill','magic','mailbox2','map-fill','mic-fill','mic-mute','mic-mute-fill','moon-fill','moon-stars','moon-stars-fill','music-note','music-note-beamed','music-note-list','palette-fill','palette2','pause-fill','pc-display','pc-display-horizontal','pc-horizontal','pencil-fill','pencil-square','people-fill','person-add','person-badge','person-bounding-box','person-check','person-check-fill','person-dash','person-dash-fill','person-down','person-exclamation','person-fill','person-fill-add','person-fill-check','person-fill-dash','person-fill-down','person-fill-exclamation','person-fill-gear','person-fill-lock','person-fill-slash','person-fill-up','person-fill-x','person-gear','person-heart','person-hearts','person-lines-fill','person-lock','person-plus','person-plus-fill','person-rolodex','person-slash','person-square','person-vcard','person-vcard-fill','person-video','person-video2','person-video3','person-workspace','person-x','person-x-fill','phone-fill','phone-flip','phone-landscape','phone-landscape-fill','phone-vibrate','phone-vibrate-fill','play-btn','play-btn-fill','play-circle','play-circle-fill','play-fill','plug-fill','plus-circle','plus-circle-fill','plus-square','plus-square-fill','puzzle-fill','question-circle-fill','question-diamond','question-diamond-fill','question-octagon','question-octagon-fill','question-square','question-square-fill','receipt-cutoff','robot','send-check','send-dash','send-exclamation','send-fill','send-plus','send-slash','send-x','shield-exclamation','shield-fill','shield-fill-check','shield-fill-exclamation','shield-fill-minus','shield-fill-plus','shield-fill-x','shield-lock-fill','shield-minus','shield-plus','shield-shaded','shield-slash','shield-slash-fill','shield-x','signpost-2','signpost-2-fill','signpost-fill','signpost-split','signpost-split-fill','slack','smartwatch','smartwatch-outline','snapchat','sort-alpha-down','sort-alpha-down-alt','sort-alpha-up','sort-alpha-up-alt','sort-down','sort-down-alt','sort-numeric-down','sort-numeric-down-alt','sort-numeric-up','sort-numeric-up-alt','sort-up','sort-up-alt','soundwave','spellcheck','spotify','star-fill','star-half','steam','stickies','stickies-fill','sticky','sticky-fill','stop-btn','stop-btn-fill','stop-circle','stop-circle-fill','stop-fill','stopwatch','stopwatch-fill','strava','stripe','sun-fill','sunrise','sunrise-fill','sunset','sunset-fill','tablet','tablet-fill','tag-fill','telegram','telephone-fill','telephone-forward','telephone-forward-fill','telephone-inbound','telephone-inbound-fill','telephone-minus','telephone-minus-fill','telephone-outbound','telephone-outbound-fill','telephone-plus','telephone-plus-fill','telephone-x','telephone-x-fill','trash-fill','trash2','trash2-fill','trophy-fill','twitch','twitter','tv-fill','ubuntu','vimeo','vinyl','vinyl-fill','wallet-fill','wallet2','whatsapp','wifi-1','wifi-2','wifi-off','windows','x-circle-fill','x-diamond','x-diamond-fill','x-lg','x-octagon','x-octagon-fill','x-square','x-square-fill','youtube','zoom-in','zoom-out'];
+        // cleaned: إزالة منطق اختيار الأيقونات والشبكات والقوائم القديمة
+        $('#pagination').on('click', '.page-number', function(e){
+            e.preventDefault();
+            window.currentPage = parseInt($(this).data('page'), 10);
+            if (typeof window.loadTransportCompaniesTable === 'function') window.loadTransportCompaniesTable(window.lastFilters);
+        });
+        $('#pagination').on('click', '.page-prev', function(e){
+            e.preventDefault();
+            if (window.currentPage > 1){
+                window.currentPage--;
+                if (typeof window.loadTransportCompaniesTable === 'function') window.loadTransportCompaniesTable(window.lastFilters);
+            }
+        });
+        $('#pagination').on('click', '.page-next', function(e){
+            e.preventDefault();
+            var totalCount = window.lastTotalCount || 0;
+            var pageSize = window.pageSize || 30;
+            var totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+            if (window.currentPage < totalPages){
+                window.currentPage++;
+                if (typeof window.loadTransportCompaniesTable === 'function') window.loadTransportCompaniesTable(window.lastFilters);
+            }
+        });
+    });
+    </script>
+}

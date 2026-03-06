@@ -1,961 +1,408 @@
 @model Glory77.Models.SystemConnection
-
 @{
-    Layout = "_VerticalLayout";
-    ViewData["Title"] = "تعديل ربطية نظام";
-    ViewData["Direction"] = "rtl";
+    ViewBag.Title = "تحديث ربطية نظام";
+    Layout = null;
 }
-
-@section styles {
-    <!-- date range picker css -->
-    <link href="~/plugins/daterangepicker/daterangepicker.css" rel="stylesheet" type="text/css">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
-    
-    <!-- bootstrap-select CSS -->
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css" />
-
-    <!-- UI Polish CSS -->
-    <link href="~/css/ui-polish.css" rel="stylesheet" type="text/css">
-    
-    <!-- Voucher Modal CSS -->
-    <link href="~/css/voucher-modal.css" rel="stylesheet" type="text/css">
-    
-    <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    
-    <style>
-        body[dir="rtl"] * {
-            font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+<style>
+  html, body {
+    height: 100%;
+    margin: 0;
+    background: transparent !important;
+  }
+  .sc-iframe-wrap{
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background: transparent;
+  }
+  .sc-iframe-body{
+    flex: 1;
+    overflow: auto;
+    padding: 1.5rem 2rem;
+  }
+  .sc-iframe-footer{
+    padding: 1rem 1.5rem;
+    border-top: 1px solid rgba(0,0,0,.08);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    background: transparent;
+  }
+  [data-bs-theme="dark"] .sc-iframe-footer{
+    border-top-color: rgba(255,255,255,.08);
+  }
+</style>
+<link rel="stylesheet" href="~/css/system-connections-final.css" />
+<script>
+  // مزامنة ثيم الوضع الداكن داخل الإطار مع الصفحة الأم + تمرير بيانات الصف من الجدول
+  (function(){
+    try {
+      var theme = (window.parent && window.parent.document && window.parent.document.documentElement.getAttribute('data-bs-theme')) || null;
+      if (theme) { document.documentElement.setAttribute('data-bs-theme', theme); }
+    } catch(_){}
+    // نسخة بيانات من السيرفر لضمان التعبئة حتى لو تعذر عرض Razor لأي سبب
+    window.__scServer = {
+      id: @Model.Id,
+      apiNo: '@(Model.ApiNo ?? "").Replace("'", "\\'")',
+      username: '@(Model.Username ?? "").Replace("'", "\\'")',
+      token: '@(Model.Token ?? "").Replace("'", "\\'")',
+      url: '@(Model.Url ?? "").Replace("'", "\\'")',
+      accountNo: '@(Model.AccountNo ?? "").Replace("'", "\\'")',
+      password: '@(Model.Password ?? "").Replace("'", "\\'")',
+      accountingSource: '@(Model.AccountingSource ?? "").Replace("'", "\\'")'
+    };
+    try {
+      var raw = window.parent && window.parent.sessionStorage ? window.parent.sessionStorage.getItem('scCurrentRow') : null;
+      if (!raw && window.sessionStorage) raw = window.sessionStorage.getItem('scCurrentRow');
+      window.__scClientRow = raw ? JSON.parse(raw) : null;
+    } catch(_){ window.__scClientRow = null; }
+  })();
+</script>
+<div class="sc-iframe-wrap voucher-modal" dir="rtl">
+    <form id="editScForm" asp-action="Edit" asp-controller="SystemConnections" method="post" autocomplete="off" class="d-flex flex-column h-100">
+        <div class="sc-iframe-body">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
+        <div id="editScErrorBox" class="alert alert-danger d-none" role="alert"></div>
+        <fieldset class="v-fieldset">
+            <legend>بيانات الربط الأساسية</legend>
+            <div class="v-grid-2">
+              <div class="v-group">
+                <label>اسم المزود <span class="req">*</span></label>
+                <input type="text" class="form-control" name="SystemName" id="SystemName" value="@(Model.SystemName ?? "")" />
+              </div>
+              <div class="v-group">
+                <label>رقم الـ API <span class="req">*</span></label>
+                <input type="text" class="form-control" name="ApiNo" id="ApiNo" value="@(Model.ApiNo ?? "")" />
+              </div>
+              <div class="v-group">
+                <label>اسم المستخدم <span class="req">*</span></label>
+                <input type="text" class="form-control" name="Username" id="Username" value="@(Model.Username ?? "")" />
+              </div>
+              <div class="v-group">
+                <label>التوكن <span class="req">*</span> <span class="hint" id="hintToken">i (تعليمات)</span></label>
+                <input type="text" class="form-control" name="Token" id="Token" value="@(Model.Token ?? "")" />
+              </div>
+              <div class="v-group">
+                <label>الرابط <span class="req">*</span> <span class="hint" id="hintUrl">i (تعليمات)</span></label>
+                <input type="text" class="form-control" name="Url" id="Url" value="@(Model.Url ?? "")" />
+              </div>
+              <div class="v-group">
+                <label>رقم الحساب <span class="req">*</span></label>
+                <input type="text" class="form-control" name="AccountNo" id="AccountNo" value="@(Model.AccountNo ?? "")" />
+              </div>
+              <div class="v-group">
+                <label>كلمة المرور <span class="req">*</span></label>
+                <input type="password" class="form-control" name="Password" id="Password" value="@(Model.Password ?? "")" />
+              </div>
+              <div class="v-group">
+                <label>الموظف <span class="req">*</span> <span class="hint" id="hintEmployee">i (تعليمات)</span></label>
+                <select class="form-select" name="EmployeeId" id="EmployeeId">
+                  <option value="">اختر الموظف</option>
+                  <option value="1" selected="@(Model.EmployeeId == 1 ? "selected" : null)">موظف 1</option>
+                  <option value="2" selected="@(Model.EmployeeId == 2 ? "selected" : null)">موظف 2</option>
+                </select>
+              </div>
+              <div class="v-group" style="grid-column:1/-1;">
+                <label>المصدر الحسابي <span class="req">*</span></label>
+                <div id="accountingSourceUnifiedDropdown"></div>
+                <input type="hidden" name="AccountingSource" id="AccountingSource" value="@(Model.AccountingSource ?? "")" />
+              </div>
+            </div>
+        </fieldset>
+        <input type="hidden" name="SupportedNetworks" id="SupportedNetworks" value="@(Model?.SupportedNetworks ?? "")" />
+        @{
+            var selectedNetworks = new System.Collections.Generic.HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+            if (Model?.Networks != null) { foreach (var n in Model.Networks) { if (!string.IsNullOrWhiteSpace(n?.Name)) selectedNetworks.Add(n.Name); } }
+            if (selectedNetworks.Count == 0 && !string.IsNullOrWhiteSpace(Model?.SupportedNetworks))
+            {
+                foreach (var x in (Model.SupportedNetworks ?? "").Split(',', System.StringSplitOptions.RemoveEmptyEntries)) selectedNetworks.Add(x.Trim());
+            }
         }
-        
-        /* Form styling */
-        .v-section {
-            background: #f8f9fa;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 20px;
-            border: 1px solid #e9ecef;
-        }
-        
-        [data-bs-theme="dark"] .v-section {
-            background: #1e1f27;
-            border-color: #293036;
-        }
-        
-        .v-cap {
-            font-weight: 600;
-            margin-bottom: 15px;
-            color: #495057;
-            font-size: 16px;
-        }
-        
-        [data-bs-theme="dark"] .v-cap {
-            color: #aab8c5;
-        }
-        
-        .v-label {
-            font-weight: 600;
-            color: #111827;
-            margin-bottom: 5px;
-            display: block;
-        }
-        
-        [data-bs-theme="dark"] .v-label {
-            color: #e5e7eb;
-        }
-        
-        .v-req {
-            color: #e02d2d;
-        }
-        
-        /* Modal header styling - using project's primary color */
-        .modal-header {
-            background-color: #1ab394; /* Project's primary color */
-            color: white;
-            border-bottom: 1px solid #16987e;
-        }
-        
-        /* Modal title styling */
-        .modal-header .modal-title {
-            font-weight: 500;
-            color: white;
-        }
-        
-        /* Close button styling for modal headers */
-        .modal-header .btn-close {
-            filter: invert(1) grayscale(100%) brightness(200%);
-        }
-        
-        /* Modal footer styling - using a lighter shade */
-        .modal-footer {
-            background-color: #f0f8f8; /* Light teal background */
-            border-top: 1px solid #d1e8e8;
-        }
-        
-        /* Primary buttons in modals */
-        .modal-footer .btn-primary {
-            background-color: #1ab394;
-            border-color: #1ab394;
-        }
-        
-        .modal-footer .btn-primary:hover {
-            background-color: #16987e;
-            border-color: #16987e;
-        }
-        
-        /* Form control styling */
-        .form-control, .form-select {
-            border-radius: 6px;
-            padding: 8px 12px;
-        }
-        
-        [data-bs-theme="dark"] .form-control, 
-        [data-bs-theme="dark"] .form-select {
-            background-color: #1f2937;
-            border-color: #374151;
-            color: #f3f4f6;
-        }
-        
-        [data-bs-theme="dark"] .form-control:focus, 
-        [data-bs-theme="dark"] .form-select:focus {
-            background-color: #111827;
-            border-color: #06b6d4;
-            color: #fff;
-            box-shadow: 0 0 0 0.25rem rgba(6, 182, 212, 0.25);
-        }
-        
-        /* Select picker styling */
-        .bootstrap-select .dropdown-toggle {
-            border-radius: 6px;
-        }
-        
-        [data-bs-theme="dark"] .bootstrap-select .dropdown-toggle {
-            background-color: #1f2937;
-            border-color: #374151;
-            color: #f3f4f6;
-        }
-        
-        /* Button styling */
-        .btn {
-            border-radius: 6px;
-            font-weight: 600;
-        }
-        
-        /* Calendar z-index fix */
-        .flatpickr-calendar {
-            z-index: 200000 !important;
-        }
-    </style>
-}
-
-<div class="row">
-    <div class="col-md-12">
-        <div class="card">
-            <div class="card-header">
-                <div class="d-flex align-items-center">
-                    <h5 class="card-title mb-0 fw-bold">@ViewData["Title"]</h5>
+        <fieldset class="v-fieldset">
+            <legend>الشبكة (حدد الشبكة التي تريد تشغيلها مع المزود) <span class="req">*</span></legend>
+            @{
+              var netCats = new[]{
+                new { Title = "يمن موبايل", Color = "#ef4444", Items = new[]{
+                  "باقات يمن موبايل","رصيد يمن موبايل","شحن فوري يمن موبايل","فحص السلفة يمن موبايل","موبايل جملة","رصيد ريال موبايل الالكتروني"
+                }},
+                new { Title = "سبافون", Color = "#0ea5e9", Items = new[]{
+                  "فوري سبافون شمال","فوري سبافون جنوب","باقات سبافون","وحدات سبافون","سبافون جملة","باقات سبأفون جنوب","سبأفون فوترة","استعلام سبأفون مباشر","شرائح جديد مباشر"
+                }},
+                new { Title = "YOU-يو", Color = "#facc15", Items = new[]{
+                  "فوري يو","يو الشاحن الذكي","باقات يو","باقات يو الموحدة","يو جملة","يو فوترة","شرائح جديد مباشر","بدل فاقد مباشر",
+                  "خصص باقات","مكس بلس","مكالمات 400 دقيقة","توفير اليومية","باقة رسايل 750 رسالة","مكالمات 600 دقيقة الأسبوعية","باقة 2 جيجاالأسبوعية"
+                }},
+                new { Title = "الثابت والنت + يمن فورجي", Color = "#1f2937", Items = new[]{
+                  "الهاتف الثابت","الانترنت الارضي","الهاتف الثابت فئات","الانترنت الارضي فئات","يمن فورجي"
+                }},
+                new { Title = "اخرى", Color = "#d97706", Items = new[]{
+                  "الشرائح |الخدمات اليدوي","ارسال حوالة","استلام حوالة","عدن نت","بنك الكروت والارقام","سداد الكهرباء","سداد الماء","يمن واي فاي","رسائل الواتس","مزامنة النظام المحاسبي"
+                }},
+                new { Title = "واي", Color = "#10b981", Items = new[]{
+                  "شحن فوري واي","باقات واي","استعلام ارقام واي","فحص رقم واي","تفعيل شريحة واي"
+                }},
+                new { Title = "الالعاب", Color = "#3b82f6", Items = new[]{
+                  "بوبجي PUBG Mobile","فري فاير Free Fire","Mobile Legends","لوردز موبايل","كلاش رويال","جنش امباكت","كلاش أوف كلانز","PUBG: NEW STATE",
+                  "براول ستارز","هاي داي جواهر","هاي دي عمله ذهبيه","كول أوف ديوتي","بوم بيتش","تيك توك","بلوت VIP","YALLA LUOD","XBOX","انتقام السلاطين",
+                  "Apex lagends","تحدي الملوك","البرج 18","الفاتحون","توب توب TopTop","8 ballPool","تيثر Tether لعبه","لامي","اوهلا","فيفا موبايل",
+                  "كواي","مدينة المافيا","eFootball","عروض الألعاب","بارتي ستا","عصر الاساطير","PUBG Lite","فار لايت","تود Tod","كينج اوف افلاون",
+                  "مدينة المافيا","روبوتات الحرب - War Robots","بلود سترايك مينا - Blood Strike MENA","Honor of Kings","توب وار","بارتي يو",
+                  "بيجي جو - Piggy go","لودو كلوب - Ludo club","فن بوكس لودو - Funbox ludo","تان تان - Tan tan","جولدن لودو - Golden ludo"
+                }},
+                new { Title = "البطائق", Color = "#6366f1", Items = new[]{
+                  "جوجل بلاي امريكي Google Play Gift","جوجل بلاي كوري Google Play Gift Korea","اب ستور Apple Store Gift","beIN Connect","Razer Gold Gift","CrossFire Gift",
+                  "بلاستيشن امريكي","بلاستيشن سعودي","فيزا كارد","ماستر كارد","روبلوكس","فورتنايت","كرنشي رول","ماين كرافت","اكواد بوبجي","اكواد فري فاير","نوڤا IP TV","هيدرا TV",
+                  "تيثر Tether","تحدي الملوك","لوردز بطائق","بطائق نتفلكس","بلايستيشن اماراتي","اتصالات الخليج","بطاقات سبيستون جو","اشتراكات يانغو بلاي","شي ان - Shein",
+                  "امازون - Amazon","ستيم - Steam","نون - Noon","ايباي - eBay","ايتونز سعودي","ايتونز اماراتي","ايتونز امريكي","اكس بوكس سعودي","اكس بوكس امريكي",
+                  "موبايلي","سوا","زين","بطائق اتصالات سوا السعودية","بطائق اتصالات موبايلي السعودية","بطائق اتصالات زين السعودية","بطائق اتصالات فيرجن السعودية",
+                  "بطائق اتصالات فيرندي السعودية","بطائق اتصالات ليبارا السعودية","بطائق اتصالات ايوا السعودية","بطائق سلام موبايل السعودية","بطائق اتصالات ريدبل السعودية",
+                  "بطائق اتصالات الاماراتية","بطائق اتصالات فيرجن الامارات","بطائق اتصالات دو الاماراتية","بطائق اتصالات فودافون عمان","بطائق اتصالات اوريدو","بطائق سالك الاماراتية",
+                  "نون السعودية","نون الامارات","بطائق ايباي أمريكي","قسائم سويتر السعودية","بطائق واشتراكات ننتيندو","سبوتيفاي سعودي","سبوتيفاي اماراتي","بطائق اوفر واتش",
+                  "اشتراكات ستارز بلاي","BLU TVاشتراكات بلو","بليزارد","Sling TV - سلينج تيڤي","kigso بطائق لعبة كيقسو","اشتراكات واتش إت","بطائق امازون السعودية","بطائق امازون الاماراتية",
+                  "سبيستون قو سعودي","سبيستون قو اماراتي","Microsoft - مايكروسفت","بلاي ستيشن سعودي plastationsar","بلاي ستيشن اماراتي","اكواد فري فاير","اكواد ببجي","بطائق روبلكس",
+                  "بطائق كروس فاير","بطائق فورت نايت","باقات سوا الشهرية"
+                }},
+                new { Title = "برامج الفيديو والتواصل", Color = "#e11d48", Items = new[]{
+                  "لايكي Likee","نيمو TV","نت فلكس","شاهد VIP","جواكر","توك توك","ايمو لايف","كونزات كفو","دعم تيك توك","دعم انستجرام","دعم يوتيوب","دعم فيسبوك"
+                }},
+                new { Title = "المحافظ والبنوك", Color = "#22c55e", Items = new[]{
+                  "غذي حسابك بنفسك عبر شبكات الصرافة","غذي حسابك بنفسك عبر محفظة كاش","كروت رصيد ف","شحن كرت رصيد ف","غذي حسابك بنفسك عبر محفظة فلوسك",
+                  "غذي حسابك بنفسك عبر محفظة جوالي","غذي حسابك بنفسك عبر بنك الكريمي حاسب","غذي حسابك بنفسك عبر بنك الكريمي حاسب جنوب","غذي حسابك بنفسك عبر بيس بنك الأمل",
+                  "غذي حسابك بنفسك عبر بيس بنك الأمل جنوب","غذي حسابك بنفسك عبر محفظة شامل موني شمال","غذي حسابك بنفسك عبر محفظة شامل موني جنوب","غذي حسابك بنفسك عبر محفظة جيب",
+                  "غذي حسابك بنفسك عبر محفظة سبأ كاش شمال","غذي حسابك بنفسك عبر محفظة سبأ كاش جنوب","غذي حسابك بنفسك عبر محفظة القطيبي جنوب","غذي حسابك بنفسك عبر محفظة القطيبي شمال"
+                }},
+                new { Title = "شبكات الصرافة", Color = "#a855f7", Items = new[]{
+                  "شركة النجم /مباشر","شبكة الحزمي /مباشر","شبكه يمن اكس برس /مباشر","داديه/مباشر","الحوشبي/مباشر","سويد/مال اكسبرس/غير مباشر","المحيط/المريسي/غير مباشر",
+                  "الياباني/غير مباشر","الجزيرة اخوان/غير مباشر","الهتار/ مباشر","التوكل/غير مباشر","عبدالقوي العامري/غير مباشر","احمد العامري/مباشر","المري/غير مباشر",
+                  "المميز/مباشر","شركة البرق/مباشر","الصيفي/غير مباشر","الناصر/غير مباشر","البسيري/غير مباشر","الشركه العربيه/غير مباشر","الحداد/غير مباشر","الاكوع","الامتياز/مباشر",
+                  "الشارقه/غير مباشر","الصومعي/غير مباشر","صنعاء الصلاحي(خاص باستلام حوالات الشمال)","صنعاء شركه العمقي(خاص باستلام حوالات الشمال)","النعمان(كويك)",
+                  "شركه لمع النجوم","العالميه اكسبرس","البراق","شبكة (تراسل) صنعاء"
+                }}
+              };
+            }
+            <div class="net-wrap">
+              @foreach (var c in netCats)
+              {
+                <div class="net-box">
+                  <div class="net-head" style="background:@c.Color;@(c.Title == "YOU-يو" ? "color:#111;" : "")">@c.Title</div>
+                  <div class="net-body @(c.Items.Length > 10 ? "collapsed" : "")" data-long="@(c.Items.Length > 10 ? "1" : "0")">
+                    @foreach (var it in c.Items)
+                    {
+                      var isChecked = selectedNetworks.Contains(it);
+                      <label class="net-item">
+                        <input type="checkbox" name="Networks" value="@it" @(isChecked ? "checked" : "") />
+                        <span class="net-text">@it</span>
+                      </label>
+                    }
+                  </div>
+                  @if (c.Items.Length > 10)
+                  {
+                    <button type="button" class="net-toggle">إظهار المزيد</button>
+                  }
                 </div>
+              }
             </div>
-            <div class="card-body">
-                <form asp-action="Edit">
-                    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-                    <input type="hidden" asp-for="Id" />
-                    <input type="hidden" asp-for="CreatedAt" />
-                    
-                    <div class="v-section">
-                        <div class="v-cap">معلومات الربطية</div>
-                        
-                        <div class="row g-3">
-                            <div class="col-md-6">
-                                <label asp-for="ProviderId" class="v-label">
-                                    المزود <span class="v-req">*</span>
-                                </label>
-                                <select asp-for="ProviderId" class="selectpicker form-control" data-live-search="true" title="اختر المزود" required>
-                                    <option value="">اختر المزود</option>
-                                    @foreach (var item in (SelectList)ViewData["ProviderId"])
-                                    {
-                                        <option value="@item.Value" selected="@(item.Value == Model.ProviderId?.ToString())">@item.Text</option>
-                                    }
-                                </select>
-                                <span asp-validation-for="ProviderId" class="text-danger"></span>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <label asp-for="SystemName" class="v-label">
-                                    اسم النظام <span class="v-req">*</span>
-                                </label>
-                                <input asp-for="SystemName" class="form-control" placeholder="أدخل اسم النظام" required />
-                                <span asp-validation-for="SystemName" class="text-danger"></span>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <label asp-for="ProviderType" class="v-label">
-                                    نوع المزود
-                                </label>
-                                <input asp-for="ProviderType" class="form-control" placeholder="أدخل نوع المزود" value="@Model.ProviderType" />
-                                <span asp-validation-for="ProviderType" class="text-danger"></span>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <label asp-for="Direction" class="v-label">
-                                    الجهة (شمال/جنوب)
-                                </label>
-                                <select asp-for="Direction" class="selectpicker form-control" data-live-search="true" title="اختر الجهة">
-                                    <option value="">اختر الجهة</option>
-                                    <option value="شمال" selected="@(Model.Direction == "شمال")">شمال</option>
-                                    <option value="جنوب" selected="@(Model.Direction == "جنوب")">جنوب</option>
-                                </select>
-                                <span asp-validation-for="Direction" class="text-danger"></span>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <label asp-for="SupportedNetworks" class="v-label">
-                                    الشبكات المدعومة
-                                </label>
-                                <input asp-for="SupportedNetworks" class="form-control" placeholder="أدخل الشبكات المدعومة" value="@Model.SupportedNetworks" />
-                                <span asp-validation-for="SupportedNetworks" class="text-danger"></span>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <label asp-for="Employees" class="v-label">
-                                    الموظفين
-                                </label>
-                                <input asp-for="Employees" class="form-control" placeholder="أدخل الموظفين" value="@Model.Employees" />
-                                <span asp-validation-for="Employees" class="text-danger"></span>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <label asp-for="AccountSources" class="v-label">
-                                    المصادر الحسابية
-                                </label>
-                                <input asp-for="AccountSources" class="form-control" placeholder="أدخل المصادر الحسابية" value="@Model.AccountSources" />
-                                <span asp-validation-for="AccountSources" class="text-danger"></span>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <label asp-for="Balance" class="v-label">
-                                    الرصيد
-                                </label>
-                                <input asp-for="Balance" class="form-control" type="number" step="0.01" placeholder="أدخل الرصيد" value="@Model.Balance" />
-                                <span asp-validation-for="Balance" class="text-danger"></span>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <label asp-for="ConnectionTime" class="v-label">
-                                    وقت الربط
-                                </label>
-                                <input asp-for="ConnectionTime" class="form-control" type="datetime-local" value="@(Model.ConnectionTime?.ToString("yyyy-MM-ddTHH:mm"))" />
-                                <span asp-validation-for="ConnectionTime" class="text-danger"></span>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <label asp-for="ConnectionStatus" class="v-label">
-                                    حالة الربط
-                                </label>
-                                <select asp-for="ConnectionStatus" class="selectpicker form-control" data-live-search="true" title="اختر حالة الربط">
-                                    <option value="">اختر حالة الربط</option>
-                                    <option value="متصل" selected="@(Model.ConnectionStatus == "متصل")">متصل</option>
-                                    <option value="غير متصل" selected="@(Model.ConnectionStatus == "غير متصل")">غير متصل</option>
-                                </select>
-                                <span asp-validation-for="ConnectionStatus" class="text-danger"></span>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <label asp-for="LastCheck" class="v-label">
-                                    آخر فحص
-                                </label>
-                                <input asp-for="LastCheck" class="form-control" type="datetime-local" value="@(Model.LastCheck?.ToString("yyyy-MM-ddTHH:mm"))" />
-                                <span asp-validation-for="LastCheck" class="text-danger"></span>
-                            </div>
-                            
-                            <div class="col-md-6">
-                                <label asp-for="ResponseTime" class="v-label">
-                                    زمن الاستجابة (ملي ثانية)
-                                </label>
-                                <input asp-for="ResponseTime" class="form-control" type="number" min="0" placeholder="أدخل زمن الاستجابة" value="@Model.ResponseTime" />
-                                <span asp-validation-for="ResponseTime" class="text-danger"></span>
-                            </div>
-                            
-                            <div class="col-md-12">
-                                <label asp-for="AlertSettings" class="v-label">
-                                    إعدادات التنبيه
-                                </label>
-                                <textarea asp-for="AlertSettings" class="form-control" rows="3" placeholder="أدخل إعدادات التنبيه">@Model.AlertSettings</textarea>
-                                <span asp-validation-for="AlertSettings" class="text-danger"></span>
-                            </div>
-                            
-                            <div class="col-md-12">
-                                <label asp-for="SuspensionSettings" class="v-label">
-                                    إعدادات التوقيف
-                                </label>
-                                <textarea asp-for="SuspensionSettings" class="form-control" rows="3" placeholder="أدخل إعدادات التوقيف">@Model.SuspensionSettings</textarea>
-                                <span asp-validation-for="SuspensionSettings" class="text-danger"></span>
-                            </div>
-                            
-                            <div class="col-md-12">
-                                <label asp-for="ErrorMessage" class="v-label">
-                                    رسالة الخطأ
-                                </label>
-                                <textarea asp-for="ErrorMessage" class="form-control" rows="3" placeholder="أدخل رسالة الخطأ إن وجدت">@Model.ErrorMessage</textarea>
-                                <span asp-validation-for="ErrorMessage" class="text-danger"></span>
-                            </div>
-                            
-                            <!-- قسم الشبكة -->
-                            <div class="col-md-12 mt-4">
-                                <label class="form-label fw-bold d-block text-center h4"> الشبكة (حدد الشبكة التي تريد تشغيلها مع المزود)<span class="text-danger">*</span> </label>
-                                <div class="network-scroll-container">
-                                  <div class="d-flex flex-wrap gap-2 justify-content-center">
-                                    <!-- يمن موبايل -->
-                                    <div class="network-box" style="background:#ff6961;">
-                                      <div class="network-header">يمن موبايل</div>
-                                      <label><input type="checkbox" name="networks" value="mobile"> باقات يمن موبايل</label>
-                                      <label><input type="checkbox" name="networks" value="mblnce"> رصيد يمن موبايل</label>
-                                      <label><input type="checkbox" name="networks" value="moblfore"> شحن فوري يمن موبايل</label>
-                                      <label><input type="checkbox" name="networks" value="m_b_checksolfa"> فحص السلفة يمن موبايل</label>
-                                      <label><input type="checkbox" name="networks" value="m_o_b_i_l_e_gomla"> موبايل جملة</label>
-                                      <label><input type="checkbox" name="networks" value="ri_al_m_ob_ile"> رصيد ريال موبايل الالكتروني</label>
-                                    </div>
-                                    <!-- سبافون -->
-                                    <div class="network-box" style="background:#87ceeb;">
-                                      <div class="network-header">سبافون</div>
-                                      <label><input type="checkbox" name="networks" value="saba"> فوري سبافون شمال</label>
-                                      <label><input type="checkbox" name="networks" value="sbay"> فوري سبافون جنوب</label>
-                                      <label><input type="checkbox" name="networks" value="s_a_b_a_offer"> باقات سبافون</label>
-                                      <label><input type="checkbox" name="networks" value="s_a_b_a_units"> وحدات سبافون</label>
-                                      <label><input type="checkbox" name="networks" value="s_a_b_a_gomla"> سبافون جملة</label>
-                                      <label><input type="checkbox" name="networks" value="sbayoffer"> باقات سبأفون جنوب</label>
-                                      <label><input type="checkbox" name="networks" value="s_e_b_a_p_s_t"> سبأفون فوترة</label>
-                                      <label><input type="checkbox" name="networks" value="y_rqb_sa"> استعلام سبأفون مباشر</label>
-                                      <label><input type="checkbox" name="networks" value="sa__b_as__im"> شرائح جديد مباشر</label>
-                                    </div>
-                                    <!-- YOU -->
-                                    <div class="network-box" style="background:#f7d358;">
-                                      <div class="network-header">YOU-يو</div>
-                                      <label><input type="checkbox" name="networks" value="mtn"> فوري يو</label>
-                                      <label><input type="checkbox" name="networks" value="_s_mr_t_nm_"> يو الشاحن الذكي</label>
-                                      <label><input type="checkbox" name="networks" value="m_t_n_offer"> باقات يو</label>
-                                      <label><input type="checkbox" name="networks" value="ym_yg_nt_ofr"> باقات يو الموحدة</label>
-                                      <label><input type="checkbox" name="networks" value="m_t_n_gomla"> يو جملة</label>
-                                      <label><input type="checkbox" name="networks" value="m_tn_post"> يو فوترة</label>
-                                      <label><input type="checkbox" name="networks" value="yousim"> شرائح جديد مباشر</label>
-                                      <label><input type="checkbox" name="networks" value="youresim"> بدل فاقد مباشر</label>
-                                      <button class="btn btn-warning btn-sm mt-1 w-100 fw-bold" type="button" onclick="slminfo('#mfodnvis3234544')">خصص باقات</button>
-                                      <div class="dvdn" id="mfodnvis3234544" style="display:none; background: rgba(255,255,255,0.9); padding: 5px; border-radius: 5px; margin-top: 5px;">
-                                        <label><input type="checkbox" name="mtnofferss[]" value="PREMIXPLUS"> مكس بلس</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="PRE400Min"> مكالمات 400 دقيقة</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="PRETawfeer"> توفير اليومية</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="PRE_750_SMS"> باقة رسايل 750 رسالة</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="WeeklyPRE600Min"> مكالمات 600 دقيقة الأسبوعية</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="WeeklyPRE2GB"> باقة 2 جيجاالأسبوعية</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="POSSN250MB"> فوترة 500 ميجا</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Sawa_250_PRE"> سوا250 دقيقة300 رسالة الشهرية</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="PREMIX300"> مكس (300دقيقة 400 رسالة 100 ميجا ) دفع مسبق</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="PREMIX600"> مكس (600 دقيقة - 700 رسالة - 300 ميجا ) دفع مسبق</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="PREWhatsApp"> واتساب بلا حدود</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="PREWeeklyMix"> مكس الاسبوعية</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart_0.5GB_4G_PRE"> سمارت 0.5 جيجا فورجي (24 ساعة )</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart_1GB_4G_PRE"> سمارت 1 جيجا فورجي (48 ساعة)</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart_5GB_4G_PRE"> سمارت 5 جيجا فورجي (14 يوم)</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart_8GB_4G_PRE"> سمارت 8 جيجا فورجي( 30 يوم)</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Mix_1.5GB_4G_PRE"> مكس 1.5 جيجا فورجي( 72 ساعة )</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Mix_6GB_4G_PRE"> مكس 6 جيجا فورجي (30 يوم)</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Mix_12Giga_4G_PRE"> باقة السعر الموحد فورجي ماكس 12جيجا</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Mix_5Giga_4G_PRE"> باقة السعر الموحد فورجي ماكس 5جيجا</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Mix_10000_PRE"> باقة السعر الموحد مكس 10000</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Mix_5000_PRE"> باقة السعر الموحد مكس 5000</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Mix_4GB_4G_PRE"> باقه السعر الموحد 4 جيجا فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Helal1Giga4G_PRE"> باقة هلال 1جيجا فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Helal2Giga4G_PRE"> باقة هلال 2جيجا فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Helal3Giga4G_PRE"> باقات هلال 3جيجا فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="WafferPlus10_4G_POS"> باقة وفر بلس 10 جيجا السعر الموحد</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Sawa_300_PRE"> باقة سوا 300 السعر الموحد</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart3Giga4G_PRE"> سمارت 3 جيجا فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Mix30Giga4G_PRE"> مكس 30 جيجا فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Waffer_9G_4G_PRE"> وفر 9 جيجا فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart3Giga_3G_PRE"> باقه السعر الموحد سمارت فورجي اليوميه</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart4Giga_4G_PRE"> باقه السعر الموحد سمارت فورجي الاسبوعيه</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart15Giga_4G_PRE"> فورجي سمارت15جيجا - السعر الموحد</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart1G2G_PRE"> باقه توجي سمارت نت1جيجا الشهرية دفع مسبق</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart20Giga_4G_PRE"> باقة سمارت 20 جيجا 4G-فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="WafferPlus10_4G_PRE"> باقة وفر بلس 10 جيجا 4G-فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="PRE_Mix_10Giga4G"> باقة مكس الشهرية 10 جيجا فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Sawa_73_PRE"> باقة سوا 73 - الاسبوعية</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Sawa_250_Plus_PRE"> باقة سوا 250 بلس - شهرية</label>
-                                      </div>
-                                    </div>
-                                    <!-- MTN -->
-                                    <div class="network-box" style="background:#98fb98;">
-                                      <div class="network-header">MTN</div>
-                                      <label><input type="checkbox" name="networks" value="mtnsaba"> فوري MTN شمال</label>
-                                      <label><input type="checkbox" name="networks" value="mtnsbay"> فوري MTN جنوب</label>
-                                      <label><input type="checkbox" name="networks" value="m_t_n_offer"> باقات MTN</label>
-                                      <label><input type="checkbox" name="networks" value="m_t_n_units"> وحدات MTN</label>
-                                      <label><input type="checkbox" name="networks" value="m_t_n_gomla"> MTN جملة</label>
-                                      <label><input type="checkbox" name="networks" value="mtnpost"> MTN فوترة</label>
-                                      <label><input type="checkbox" name="networks" value="mtnsim"> شرائح جديد مباشر</label>
-                                      <label><input type="checkbox" name="networks" value="mtnresim"> بدل فاقد مباشر</label>
-                                      <button class="btn btn-success btn-sm mt-1 w-100 fw-bold" type="button" onclick="slminfo('#mfodnvis3234545')">خصص باقات</button>
-                                      <div class="dvdn" id="mfodnvis3234545" style="display:none; background: rgba(255,255,255,0.9); padding: 5px; border-radius: 5px; margin-top: 5px;">
-                                        <label><input type="checkbox" name="mtnofferss[]" value="PREMIXPLUS"> مكس بلس</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="PRE400Min"> مكالمات 400 دقيقة</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="PRETawfeer"> توفير اليومية</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="PRE_750_SMS"> باقة رسايل 750 رسالة</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="WeeklyPRE600Min"> مكالمات 600 دقيقة الأسبوعية</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="WeeklyPRE2GB"> باقة 2 جيجاالأسبوعية</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="POSSN250MB"> فوترة 500 ميجا</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Sawa_250_PRE"> سوا250 دقيقة300 رسالة الشهرية</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="PREMIX300"> مكس (300دقيقة 400 رسالة 100 ميجا ) دفع مسبق</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="PREMIX600"> مكس (600 دقيقة - 700 رسالة - 300 ميجا ) دفع مسبق</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="PREWhatsApp"> واتساب بلا حدود</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="PREWeeklyMix"> مكس الاسبوعية</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart_0.5GB_4G_PRE"> سمارت 0.5 جيجا فورجي (24 ساعة )</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart_1GB_4G_PRE"> سمارت 1 جيجا فورجي (48 ساعة)</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart_5GB_4G_PRE"> سمارت 5 جيجا فورجي (14 يوم)</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart_8GB_4G_PRE"> سمارت 8 جيجا فورجي( 30 يوم)</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Mix_1.5GB_4G_PRE"> مكس 1.5 جيجا فورجي( 72 ساعة )</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Mix_6GB_4G_PRE"> مكس 6 جيجا فورجي (30 يوم)</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Mix_12Giga_4G_PRE"> باقة السعر الموحد فورجي ماكس 12جيجا</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Mix_5Giga_4G_PRE"> باقة السعر الموحد فورجي ماكس 5جيجا</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Mix_10000_PRE"> باقة السعر الموحد مكس 10000</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Mix_5000_PRE"> باقة السعر الموحد مكس 5000</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Mix_4GB_4G_PRE"> باقه السعر الموحد 4 جيجا فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Helal1Giga4G_PRE"> باقة هلال 1جيجا فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Helal2Giga4G_PRE"> باقة هلال 2جيجا فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Helal3Giga4G_PRE"> باقات هلال 3جيجا فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="WafferPlus10_4G_POS"> باقة وفر بلس 10 جيجا السعر الموحد</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Sawa_300_PRE"> باقة سوا 300 السعر الموحد</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart3Giga4G_PRE"> سمارت 3 جيجا فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Mix30Giga4G_PRE"> مكس 30 جيجا فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Waffer_9G_4G_PRE"> وفر 9 جيجا فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart3Giga_3G_PRE"> باقه السعر الموحد سمارت فورجي اليوميه</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart4Giga_4G_PRE"> باقه السعر الموحد سمارت فورجي الاسبوعيه</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart15Giga_4G_PRE"> فورجي سمارت15جيجا - السعر الموحد</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart1G2G_PRE"> باقه توجي سمارت نت1جيجا الشهرية دفع مسبق</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Smart20Giga_4G_PRE"> باقة سمارت 20 جيجا 4G-فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="WafferPlus10_4G_PRE"> باقة وفر بلس 10 جيجا 4G-فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="PRE_Mix_10Giga4G"> باقة مكس الشهرية 10 جيجا فورجي</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Sawa_73_PRE"> باقة سوا 73 - الاسبوعية</label>
-                                        <label><input type="checkbox" name="mtnofferss[]" value="Sawa_250_Plus_PRE"> باقة سوا 250 بلس - شهرية</label>
-                                      </div>
-                                    </div>
-                                    <!-- اليمن فورجي -->
-                                    <div class="network-box" style="background:#ffb6c1;">
-                                      <div class="network-header">اليمن فورجي</div>
-                                      <label><input type="checkbox" name="networks" value="y_e_m_e_n_forgi"> يمن فورجي</label>
-                                    </div>
-                                    <!-- الثابت والنت + يمن فورجي -->
-                                    <div class="network-box" style="background:#6a5acd;">
-                                      <div class="network-header">الثابت والنت + يمن فورجي</div>
-                                      <label><input type="checkbox" name="networks" value="line"> الهاتف الثابت</label>
-                                      <label><input type="checkbox" name="networks" value="adsl"> الانترنت الارضي</label>
-                                      <label><input type="checkbox" name="networks" value="l_i_n_e"> الهاتف الثابت فئات</label>
-                                      <label><input type="checkbox" name="networks" value="a_d_s_l"> الانترنت الارضي فئات</label>
-                                      <label><input type="checkbox" name="networks" value="ypm_4gr"> يمن فورجي</label>
-                                    </div>
-                                    <!-- واي -->
-                                    <div class="network-box" style="background:#20b2aa;">
-                                      <div class="network-header">واي</div>
-                                      <label><input type="checkbox" name="networks" value="why"> شحن فوري واي</label>
-                                      <label><input type="checkbox" name="networks" value="wH_OyffR"> باقات واي</label>
-                                      <label><input type="checkbox" name="networks" value="w_hy_nums"> استعلام ارقام واي</label>
-                                      <label><input type="checkbox" name="networks" value="w_h_y_chknm"> فحص رقم واي</label>
-                                      <label><input type="checkbox" name="networks" value="w_h_y_sim"> تفعيل شريحة واي</label>
-                                    </div>
-                                    <!-- اخرى -->
-                                    <div class="network-box" style="background:#caa24a;">
-                                      <div class="network-header">اخرى</div>
-                                      <label><input type="checkbox" name="networks" value="sim"> الشرائح | الخدمات اليدوي</label>
-                                      <label><input type="checkbox" name="networks" value="sendmoney"> ارسال حوالة</label>
-                                      <label><input type="checkbox" name="networks" value="rcvmoney"> استلام حوالة</label>
-                                      <label><input type="checkbox" name="networks" value="adenet"> عدن نت</label>
-                                      <label><input type="checkbox" name="networks" value="argam"> بنك الكروت والارقام</label>
-                                      <label><input type="checkbox" name="networks" value="elc_tpad"> سداد الكهرباء</label>
-                                      <label><input type="checkbox" name="networks" value="wa_trpad"> سداد الماء</label>
-                                      <label><input type="checkbox" name="networks" value="pstwfyi"> يمن واي فاي</label>
-                                      <label><input type="checkbox" name="networks" value="yrwats"> رسائل الواتس</label>
-                                      <label><input type="checkbox" name="networks" value="a_cS_Sy_nC"> مزامنة النظام المحاسبي</label>
-                                    </div>
-                                    <!-- 🎮 الألعاب -->
-                                    <div class="network-box" style="background:#56b1ff;" id="gamesBox">
-                                      <div class="network-header">🎮 الألعاب</div>
-                                      <button class="btn btn-sm btn-dark mt-2 w-100 fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#gamesList" aria-expanded="false" aria-controls="gamesList"> 📂 عرض الألعاب </button>
-                                      <div id="gamesList" class="collapse" style="margin-top:8px; max-height:360px; overflow-y:auto;">
-                                        <label><input type="checkbox" name="ns[]" value="pubg"> بوبجي PUBG Mobile</label>
-                                        <label><input type="checkbox" name="ns[]" value="freefire"> فري فاير Free Fire</label>
-                                        <label><input type="checkbox" name="ns[]" value="legends"> Mobile Legends</label>
-                                        <label><input type="checkbox" name="ns[]" value="loardstelmble"> لوردز موبايل</label>
-                                        <label><input type="checkbox" name="ns[]" value="clashroial"> كلاش رويال</label>
-                                        <label><input type="checkbox" name="ns[]" value="genshmbacket"> جنش امباكت</label>
-                                        <label><input type="checkbox" name="ns[]" value="clashofclanz"> كلاش أوف كلانز</label>
-                                        <label><input type="checkbox" name="ns[]" value="newstatepobg"> PUBG: NEW STATE</label>
-                                        <label><input type="checkbox" name="ns[]" value="praolstars"> براول ستارز</label>
-                                        <label><input type="checkbox" name="ns[]" value="hidadijwaher"> هاي داي جواهر</label>
-                                        <label><input type="checkbox" name="ns[]" value="ddihadi"> هاي دي عمله ذهبيه</label>
-                                        <label><input type="checkbox" name="ns[]" value="calloffdyoty"> كول أوف ديوتي</label>
-                                        <label><input type="checkbox" name="ns[]" value="pompitch"> بوم بيتش</label>
-                                        <label><input type="checkbox" name="ns[]" value="toktok"> تيك توك</label>
-                                        <label><input type="checkbox" name="ns[]" value="plotvip"> بلوت VIP</label>
-                                        <label><input type="checkbox" name="ns[]" value="yalaluod"> YALLA LUOD</label>
-                                        <label><input type="checkbox" name="ns[]" value="xboxgm"> XBOX</label>
-                                        <label><input type="checkbox" name="ns[]" value="salateenintgam"> انتقام السلاطين</label>
-                                        <label><input type="checkbox" name="ns[]" value="apexlegened"> Apex lagends</label>
-                                        <label><input type="checkbox" name="ns[]" value="tahdikings"> تحدي الملوك</label>
-                                        <label><input type="checkbox" name="ns[]" value="brj_eght"> البرج 18</label>
-                                        <label><input type="checkbox" name="ns[]" value="fth_4_du"> الفاتحون</label>
-                                        <label><input type="checkbox" name="ns[]" value="tb_y_o_p5_s"> توب توب TopTop</label>
-                                        <label><input type="checkbox" name="ns[]" value="8_p_oo_l"> 8 ballPool</label>
-                                        <label><input type="checkbox" name="ns[]" value="vb8_mNs"> تيثر Tether لعبه</label>
-                                        <label><input type="checkbox" name="ns[]" value="L_aM_i"> لامي</label>
-                                        <label><input type="checkbox" name="ns[]" value="oO_H_Laa"> اوهلا</label>
-                                        <label><input type="checkbox" name="ns[]" value="F_iF_aM_bL_E"> فيفا موبايل</label>
-                                        <label><input type="checkbox" name="ns[]" value="k_Wa_i_"> كواي</label>
-                                        <label><input type="checkbox" name="ns[]" value="mA_DinA_Ma_F_iA"> مدينة المافيا</label>
-                                        <label><input type="checkbox" name="ns[]" value="eE_Ff_oOt_bA_lLla"> eFootball</label>
-                                        <label><input type="checkbox" name="ns[]" value="FoRgSm_hgY7Wjq"> عروض الألعاب</label>
-                                        <label><input type="checkbox" name="ns[]" value="pP3R2T8s9Y"> بارتي ستا</label>
-                                        <label><input type="checkbox" name="ns[]" value="sR7wJk85abQR0"> عصر الاساطير</label>
-                                        <label><input type="checkbox" name="ns[]" value="uY7VL7_Yqaj"> PUBG Lite</label>
-                                        <label><input type="checkbox" name="ns[]" value="t4wJHZBDkZ"> فار لايت</label>
-                                        <label><input type="checkbox" name="ns[]" value="7tVyx5sX7p"> تود Tod</label>
-                                        <label><input type="checkbox" name="ns[]" value="vUmWanXUIR"> كينج اوف افلاون</label>
-                                        <label><input type="checkbox" name="ns[]" value="Nu87ewuOAb"> مدينة المافيا</label>
-                                        <label><input type="checkbox" name="ns[]" value="yVkuV0Gx"> روبوتات الحرب - War Robots</label>
-                                        <label><input type="checkbox" name="ns[]" value="O8V5BSn7"> بلود سترايك مينا - Blood Strike MENA</label>
-                                        <label><input type="checkbox" name="ns[]" value="mxVnij"> Honor of Kings</label>
-                                        <label><input type="checkbox" name="ns[]" value="wkM6mo"> توب وار</label>
-                                        <label><input type="checkbox" name="ns[]" value="Zo5pnM"> بارتي يو</label>
-                                        <label><input type="checkbox" name="ns[]" value="N6NNqK9U0E"> بيجي جو - Piggy go</label>
-                                        <label><input type="checkbox" name="ns[]" value="OXHni5l6Lw"> لودو كلوب - Ludo club</label>
-                                        <label><input type="checkbox" name="ns[]" value="xtmAIlbE6h"> فن بوكس لودو - Funbox ludo</label>
-                                        <label><input type="checkbox" name="ns[]" value="YH2MDkQj5k"> تان تان - Tan tan</label>
-                                        <label><input type="checkbox" name="ns[]" value="ehPLO2K7WD"> جولدن لودو - Golden ludo</label>
-                                      </div>
-                                    </div>
-                                    <!-- 💳 البطائق -->
-                                    <div class="network-box" style="background:#ff9f43;" id="cardsBox">
-                                      <div class="network-header">💳 البطائق</div>
-                                      <button class="btn btn-sm btn-dark mt-2 w-100 fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#cardsList" aria-expanded="false" aria-controls="cardsList"> 📂 عرض البطائق </button>
-                                      <div id="cardsList" class="collapse" style="margin-top:8px; max-height:360px; overflow-y:auto;">
-                                        <label><input type="checkbox" name="ns[]" value="googleplayusa"> جوجل بلاي امريكي Google Play Gift</label>
-                                        <label><input type="checkbox" name="ns[]" value="googleplaykorea"> جوجل بلاي كوري Google Play Gift Korea</label>
-                                        <label><input type="checkbox" name="ns[]" value="appstore"> اب ستور Apple Store Gift</label>
-                                        <label><input type="checkbox" name="ns[]" value="beinconnect"> beIN Connect</label>
-                                        <label><input type="checkbox" name="ns[]" value="razergold"> Razer Gold Gift</label>
-                                        <label><input type="checkbox" name="ns[]" value="crossfire"> CrossFire Gift</label>
-                                        <label><input type="checkbox" name="ns[]" value="plastationusa"> بلاستيشن امريكي</label>
-                                        <label><input type="checkbox" name="ns[]" value="plastationsar"> بلاستيشن سعودي</label>
-                                        <label><input type="checkbox" name="ns[]" value="visacard"> فيزا كارد</label>
-                                        <label><input type="checkbox" name="ns[]" value="mastercard"> ماستر كارد</label>
-                                        <label><input type="checkbox" name="ns[]" value="roblox"> روبلوكس</label>
-                                        <label><input type="checkbox" name="ns[]" value="fortnight"> فورتنايت</label>
-                                        <label><input type="checkbox" name="ns[]" value="krnshirol"> كرنشي رول</label>
-                                        <label><input type="checkbox" name="ns[]" value="maincraft"> ماين كرافت</label>
-                                        <label><input type="checkbox" name="ns[]" value="akoadpgi"> اكواد بوبجي</label>
-                                        <label><input type="checkbox" name="ns[]" value="akoadfifr"> اكواد فري فاير</label>
-                                        <label><input type="checkbox" name="ns[]" value="novaiptv"> نوڤا IP TV</label>
-                                        <label><input type="checkbox" name="ns[]" value="hdratv"> هيدرا TV</label>
-                                        <label><input type="checkbox" name="ns[]" value="ty9_YeR"> تيثر Tether</label>
-                                        <label><input type="checkbox" name="ns[]" value="tahdikings"> تحدي الملوك</label>
-                                        <label><input type="checkbox" name="ns[]" value="laordestlblme"> لوردز بطائق</label>
-                                        <label><input type="checkbox" name="ns[]" value="nE_tFlXs"> بطائق نتفلكس</label>
-                                        <label><input type="checkbox" name="ns[]" value="P9_IAplsHNS"> بلايستيشن اماراتي</label>
-                                        <label><input type="checkbox" name="ns[]" value="_TE7SJbkSL"> اتصالات الخليج</label>
-                                        <label><input type="checkbox" name="ns[]" value="nHAJAY3Ygq"> بطاقات سبيستون جو</label>
-                                        <label><input type="checkbox" name="ns[]" value="Pqk_uYQAKaf9"> اشتراكات يانغو بلاي</label>
-                                        <label><input type="checkbox" name="ns[]" value="vISBHXv3"> شي ان - Shein</label>
-                                        <label><input type="checkbox" name="ns[]" value="edGw5Gnh"> امازون - Amazon</label>
-                                        <label><input type="checkbox" name="ns[]" value="CDouEn2r"> ستيم - Steam</label>
-                                        <label><input type="checkbox" name="ns[]" value="MBsdriLN"> نون - Noon</label>
-                                        <label><input type="checkbox" name="ns[]" value="1Ci9uGYz"> ايباي - eBay</label>
-                                        <label><input type="checkbox" name="ns[]" value="5dwC51q0"> ايتونز سعودي</label>
-                                        <label><input type="checkbox" name="ns[]" value="seu76x7v"> ايتونز اماراتي</label>
-                                        <label><input type="checkbox" name="ns[]" value="fgBRu50v"> ايتونز امريكي</label>
-                                        <label><input type="checkbox" name="ns[]" value="ujuZU89z"> اكس بوكس سعودي</label>
-                                        <label><input type="checkbox" name="ns[]" value="1N1fEaib"> اكس بوكس امريكي</label>
-                                        <label><input type="checkbox" name="ns[]" value="6ZVZ9b"> موبايلي</label>
-                                        <label><input type="checkbox" name="ns[]" value="TYtGjj"> سوا</label>
-                                        <label><input type="checkbox" name="ns[]" value="o6qTa1"> زين</label>
-                                        <label><input type="checkbox" name="ns[]" value="xLv313vcLu"> بطائق اتصالات سوا السعودية</label>
-                                        <label><input type="checkbox" name="ns[]" value="zqS6Qu0rxq"> بطائق اتصالات موبايلي السعودية</label>
-                                        <label><input type="checkbox" name="ns[]" value="JOwFZRWYhs"> بطائق اتصالات زين السعودية</label>
-                                        <label><input type="checkbox" name="ns[]" value="uRyx4fqkeR"> بطائق اتصالات فيرجن السعودية</label>
-                                        <label><input type="checkbox" name="ns[]" value="W4Qsd0B8Y0"> بطائق اتصالات فيرندي السعودية</label>
-                                        <label><input type="checkbox" name="ns[]" value="card7ClLTJ"> بطائق اتصالات ليبارا السعودية</label>
-                                        <label><input type="checkbox" name="ns[]" value="etJibeCM5i"> بطائق اتصالات ايوا السعودية</label>
-                                        <label><input type="checkbox" name="ns[]" value="sec8JyHw6c"> بطائق سلام موبايل السعودية</label>
-                                        <label><input type="checkbox" name="ns[]" value="3RF6SOQ5V5"> بطائق اتصالات الاماراتية</label>
-                                        <label><input type="checkbox" name="ns[]" value="Up0hMH2nNj"> بطائق اتصالات فيرجن الامارات</label>
-                                        <label><input type="checkbox" name="ns[]" value="5JmWw0cy3x"> بطائق اتصالات دو الاماراتية</label>
-                                        <label><input type="checkbox" name="ns[]" value="Wx44UoCZTx"> بطائق اتصالات فودافون عمان</label>
-                                        <label><input type="checkbox" name="ns[]" value="kQ3o1xrAqN"> بطائق اتصالات اوريدو</label>
-                                        <label><input type="checkbox" name="ns[]" value="kjdUiwp0Rs"> بطائق سالك الاماراتية</label>
-                                        <label><input type="checkbox" name="ns[]" value="t8l3MlJWev"> نون السعودية</label>
-                                        <label><input type="checkbox" name="ns[]" value="F0kOBXi7Kv"> نون الامارات</label>
-                                        <label><input type="checkbox" name="ns[]" value="hm4jxuP3oZ"> بطائق ايباي أمريكي</label>
-                                        <label><input type="checkbox" name="ns[]" value="HIs6LUgBiv"> قسائم سويتر السعودية</label>
-                                        <label><input type="checkbox" name="ns[]" value="9ppbJrvnEd"> بطائق واشتراكات ننتيندو</label>
-                                        <label><input type="checkbox" name="ns[]" value="rPdylCRonm"> سبوتيفاي سعودي</label>
-                                        <label><input type="checkbox" name="ns[]" value="ybH3lUtpzL"> سبوتيفاي اماراتي</label>
-                                        <label><input type="checkbox" name="ns[]" value="VcicodhtHi"> بطائق اوفر واتش</label>
-                                        <label><input type="checkbox" name="ns[]" value="9QqEHQ4nQV"> اشتراكات ستارز بلاي</label>
-                                        <label><input type="checkbox" name="ns[]" value="OxKXNYV4XK"> BLU TV اشتراكات بلو</label>
-                                        <label><input type="checkbox" name="ns[]" value="qHRBc0Th4d"> بليزارد</label>
-                                        <label><input type="checkbox" name="ns[]" value="woUVQNOGjN"> Sling TV - سلينج تيڤي</label>
-                                        <label><input type="checkbox" name="ns[]" value="JDmhNAI5ew"> kigso بطائق لعبة كيقسو</label>
-                                        <label><input type="checkbox" name="ns[]" value="CVNjPTQTpQ"> اشتراكات واتش إت</label>
-                                        <label><input type="checkbox" name="ns[]" value="zi2xbieI6k"> بطائق امازون السعودية</label>
-                                        <label><input type="checkbox" name="ns[]" value="j81Fx76Lnt"> بطائق امازون الاماراتية</label>
-                                        <label><input type="checkbox" name="ns[]" value="ZBPKzpEffG"> سبيستون قو سعودي</label>
-                                        <label><input type="checkbox" name="ns[]" value="LuiAg6vdRp"> سبيستون قو اماراتي</label>
-                                        <label><input type="checkbox" name="ns[]" value="miO6fYHsVA"> Microsoft - مايكروسفت</label>
-                                        <label><input type="checkbox" name="ns[]" value="wuixOd4MfK"> بلاي ستيشن سعودي plastationsar</label>
-                                        <label><input type="checkbox" name="ns[]" value="KSdJpZ2gGu"> بلاي ستيشن اماراتي</label>
-                                        <label><input type="checkbox" name="ns[]" value="8AIcAMvhsW"> اكواد فري فاير</label>
-                                        <label><input type="checkbox" name="ns[]" value="BFq0mu6Xnk"> اكواد ببجي</label>
-                                        <label><input type="checkbox" name="ns[]" value="p3O6GxYLC1"> بطائق روبلكس</label>
-                                        <label><input type="checkbox" name="ns[]" value="ypYN7odmGE"> بطائق كروس فاير</label>
-                                        <label><input type="checkbox" name="ns[]" value="CgzIKXT4x2"> بطائق فورت نايت</label>
-                                        <label><input type="checkbox" name="ns[]" value="rIWY2fbI6J"> باقات سوا الشهرية</label>
-                                      </div>
-                                    </div>
-                                    <!-- 💰 المحافظ والبنوك -->
-                                    <div class="network-box" style="background:#20c997;" id="walletBox">
-                                      <div class="network-header">💰 المحافظ والبنوك</div>
-                                      <button class="btn btn-sm btn-dark mt-2 w-100 fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#walletList" aria-expanded="false" aria-controls="walletList"> 💳 عرض المحافظ والبنوك </button>
-                                      <div id="walletList" class="collapse" style="margin-top:8px; max-height:320px; overflow-y:auto;">
-                                        <label><input type="checkbox" name="ns[]" value="autorcv"> غذي حسابك بنفسك عبر شبكات الصرافة</label>
-                                        <label><input type="checkbox" name="ns[]" value="cashapp"> غذي حسابك بنفسك عبر محفظة كاش</label>
-                                        <label><input type="checkbox" name="ns[]" value="floosakcard"> كروت رصيد ف</label>
-                                        <label><input type="checkbox" name="ns[]" value="floosakbillcard"> شحن كرت رصيد ف</label>
-                                        <label><input type="checkbox" name="ns[]" value="floosak"> غذي حسابك بنفسك عبر محفظة فلوسك</label>
-                                        <label><input type="checkbox" name="ns[]" value="jawali"> غذي حسابك بنفسك عبر محفظة جوالي</label>
-                                        <label><input type="checkbox" name="ns[]" value="kurmi"> غذي حسابك بنفسك عبر بنك الكريمي حاسب</label>
-                                        <label><input type="checkbox" name="ns[]" value="kU_rMI"> غذي حسابك بنفسك عبر بنك الكريمي حاسب جنوب</label>
-                                        <label><input type="checkbox" name="ns[]" value="bankalamal"> غذي حسابك بنفسك عبر بيس بنك الأمل</label>
-                                        <label><input type="checkbox" name="ns[]" value="ban_KAl_Yamal"> غذي حسابك بنفسك عبر بيس بنك الأمل جنوب</label>
-                                        <label><input type="checkbox" name="ns[]" value="shamilmoney"> غذي حسابك بنفسك عبر محفظة شامل موني شمال</label>
-                                        <label><input type="checkbox" name="ns[]" value="ShaM_ilmOn_ey"> غذي حسابك بنفسك عبر محفظة شامل موني جنوب</label>
-                                        <label><input type="checkbox" name="ns[]" value="jaib"> غذي حسابك بنفسك عبر محفظة جيب</label>
-                                        <label><input type="checkbox" name="ns[]" value="ssaabbacaacch"> غذي حسابك بنفسك عبر محفظة سبأ كاش شمال</label>
-                                        <label><input type="checkbox" name="ns[]" value="sa_BaC_acH"> غذي حسابك بنفسك عبر محفظة سبأ كاش جنوب</label>
-                                        <label><input type="checkbox" name="ns[]" value="QuTa_iBI"> غذي حسابك بنفسك عبر محفظة القطيبي جنوب</label>
-                                        <label><input type="checkbox" name="ns[]" value="qutaibi"> غذي حسابك بنفسك عبر محفظة القطيبي شمال</label>
-                                      </div>
-                                    </div>
-                                    <!-- 📺 برامج الفيديو والتواصل -->
-                                    <div class="network-box" style="background:#fd7e14;" id="videoBox">
-                                      <div class="network-header">📺 برامج الفيديو والتواصل</div>
-                                      <button class="btn btn-sm btn-dark mt-2 w-100 fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#videoList" aria-expanded="false" aria-controls="videoList"> 🎬 عرض البرامج </button>
-                                      <div id="videoList" class="collapse" style="margin-top:8px; max-height:300px; overflow-y:auto;">
-                                        <label><input type="checkbox" name="ns[]" value="likee"> لايكي Likee</label>
-                                        <label><input type="checkbox" name="ns[]" value="nemotv"> نيمو TV</label>
-                                        <label><input type="checkbox" name="ns[]" value="flxnt"> نت فلكس</label>
-                                        <label><input type="checkbox" name="ns[]" value="shahidvip"> شاهد VIP</label>
-                                        <label><input type="checkbox" name="ns[]" value="gwaker"> جواكر</label>
-                                        <label><input type="checkbox" name="ns[]" value="toktok"> توك توك</label>
-                                        <label><input type="checkbox" name="ns[]" value="emolive"> ايمو لايف</label>
-                                        <label><input type="checkbox" name="ns[]" value="conzatkfo"> كونزات كفو</label>
-                                        <label><input type="checkbox" name="ns[]" value="2Zb0IPcm"> دعم تيك توك</label>
-                                        <label><input type="checkbox" name="ns[]" value="infM0oV5"> دعم انستجرام</label>
-                                        <label><input type="checkbox" name="ns[]" value="FqWuKLXh"> دعم يوتيوب</label>
-                                        <label><input type="checkbox" name="ns[]" value="CV_KwvYb"> دعم فيسبوك</label>
-                                      </div>
-                                    </div>
-                                    <!-- 🏦 شبكات الصرافة -->
-                                    <div class="network-box" style="background:#ffc107;" id="exchangeBox">
-                                      <div class="network-header">🏦 شبكات الصرافة</div>
-                                      <button class="btn btn-sm btn-dark mt-2 w-100 fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#exchangeList" aria-expanded="false" aria-controls="exchangeList"> 💱 عرض شبكات الصرافة </button>
-                                      <div id="exchangeList" class="collapse" style="margin-top:8px; max-height:330px; overflow-y:auto;">
-                                        <label><input type="checkbox" name="srafahns[]" value="164"> شركة النجم /مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="166"> شبكة الحزمي /مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="167"> شبكه يمن اكس برس /مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="168"> داديه/مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="169"> الحوشبي/مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="170"> سويد/مال اكسبرس/غير مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="171"> المحيط/المريسي/غير مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="172"> الياباني/غير مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="173"> الجزيرة اخوان/غير مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="174"> الهتار/ مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="175"> التوكل/غير مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="176"> عبدالقوي العامري/غير مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="177"> احمد العامري/مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="178"> المري/غير مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="179"> المميز/مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="180"> شركة البرق/مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="181"> الصيفي/غير مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="182"> الناصر/غير مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="183"> البسيري/غير مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="184"> الشركه العربيه/غير مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="185"> الحداد/غير مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="186"> الاكوع</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="187"> الامتياز/مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="188"> الشارقه/غير مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="189"> الصومعي/غير مباشر</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="190"> صنعاء الصلاحي (خاص باستلام حوالات الشمال)</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="191"> صنعاء شركه العمقي (خاص باستلام حوالات الشمال)</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="193"> النعمان (كويك)</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="194"> شركه لمع النجوم</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="195"> العالميه اكسبرس</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="197"> البراق</label>
-                                        <label><input type="checkbox" name="srafahns[]" value="198"> شبكة (تراسل) صنعاء</label>
-                                      </div>
-                                    </div>
-                                  </div>
-                                  
-                                  <!-- الأقسام السفلية -->
-                                  <div class="d-flex flex-wrap justify-content-center gap-2 mt-3">
-                                    <button class="btn btn-warning" type="button" onclick="slminfo('#mfodnvis352')">🏦 شبكات الصرافة</button>
-                                    <button class="btn btn-fuchsia" type="button" onclick="slminfo('#mfodnvis554443')">💰 المحافظ والبنوك</button>
-                                    <button class="btn btn-info" type="button" onclick="slminfo('#mfodnvis5544')">🎮 الألعاب</button>
-                                    <button class="btn btn-success" type="button" onclick="slminfo('#mfodnvis3524')">💳 البطاقات</button>
-                                    <button class="btn btn-danger" type="button" onclick="slminfo('#mfodnvis3453244')">📺 برامج الفيديو والتواصل</button>
-                                  </div>
-                                  
-                                  <!-- أقسام إضافية مخفية -->
-                                  <div class="dvdn" id="mfodnvis352" style="display:none; background: rgba(255,255,255,0.9); padding: 10px; border-radius: 5px; margin-top: 10px;">
-                                    <h5>شبكات الصرافة</h5>
-                                    <label><input type="checkbox" name="srafahns[]" value="164"> شركة النجم /مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="166"> شبكة الحزمي /مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="167"> شبكه يمن اكس برس /مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="168"> داديه/مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="169"> الحوشبي/مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="170"> سويد/مال اكسبرس/غير مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="171"> المحيط/المريسي/غير مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="172"> الياباني/غير مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="173"> الجزيرة اخوان/غير مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="174"> الهتار/ مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="175"> التوكل/غير مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="176"> عبدالقوي العامري/غير مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="177"> احمد العامري/مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="178"> المري/غير مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="179"> المميز/مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="180"> شركة البرق/مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="181"> الصيفي/غير مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="182"> الناصر/غير مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="183"> البسيري/غير مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="184"> الشركه العربيه/غير مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="185"> الحداد/غير مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="186"> الاكوع</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="187"> الامتياز/مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="188"> الشارقه/غير مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="189"> الصومعي/غير مباشر</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="190"> صنعاء الصلاحي (خاص باستلام حوالات الشمال)</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="191"> صنعاء شركه العمقي (خاص باستلام حوالات الشمال)</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="193"> النعمان (كويك)</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="194"> شركه لمع النجوم</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="195"> العالميه اكسبرس</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="197"> البراق</label>
-                                    <label><input type="checkbox" name="srafahns[]" value="198"> شبكة (تراسل) صنعاء</label>
-                                  </div>
-                                  
-                                  <div class="dvdn" id="mfodnvis554443" style="display:none; background: rgba(255,255,255,0.9); padding: 10px; border-radius: 5px; margin-top: 10px;">
-                                    <h5>المحافظ والبنوك</h5>
-                                    <label><input type="checkbox" name="ns[]" value="autorcv"> غذي حسابك بنفسك عبر شبكات الصرافة</label>
-                                    <label><input type="checkbox" name="ns[]" value="cashapp"> غذي حسابك بنفسك عبر محفظة كاش</label>
-                                    <label><input type="checkbox" name="ns[]" value="floosakcard"> كروت رصيد ف</label>
-                                    <label><input type="checkbox" name="ns[]" value="floosakbillcard"> شحن كرت رصيد ف</label>
-                                    <label><input type="checkbox" name="ns[]" value="floosak"> غذي حسابك بنفسك عبر محفظة فلوسك</label>
-                                    <label><input type="checkbox" name="ns[]" value="jawali"> غذي حسابك بنفسك عبر محفظة جوالي</label>
-                                    <label><input type="checkbox" name="ns[]" value="kurmi"> غذي حسابك بنفسك عبر بنك الكريمي حاسب</label>
-                                    <label><input type="checkbox" name="ns[]" value="kU_rMI"> غذي حسابك بنفسك عبر بنك الكريمي حاسب جنوب</label>
-                                    <label><input type="checkbox" name="ns[]" value="bankalamal"> غذي حسابك بنفسك عبر بيس بنك الأمل</label>
-                                    <label><input type="checkbox" name="ns[]" value="ban_KAl_Yamal"> غذي حسابك بنفسك عبر بيس بنك الأمل جنوب</label>
-                                    <label><input type="checkbox" name="ns[]" value="shamilmoney"> غذي حسابك بنفسك عبر محفظة شامل موني شمال</label>
-                                    <label><input type="checkbox" name="ns[]" value="ShaM_ilmOn_ey"> غذي حسابك بنفسك عبر محفظة شامل موني جنوب</label>
-                                    <label><input type="checkbox" name="ns[]" value="jaib"> غذي حسابك بنفسك عبر محفظة جيب</label>
-                                    <label><input type="checkbox" name="ns[]" value="ssaabbacaacch"> غذي حسابك بنفسك عبر محفظة سبأ كاش شمال</label>
-                                    <label><input type="checkbox" name="ns[]" value="sa_BaC_acH"> غذي حسابك بنفسك عبر محفظة سبأ كاش جنوب</label>
-                                    <label><input type="checkbox" name="ns[]" value="QuTa_iBI"> غذي حسابك بنفسك عبر محفظة القطيبي جنوب</label>
-                                    <label><input type="checkbox" name="ns[]" value="qutaibi"> غذي حسابك بنفسك عبر محفظة القطيبي شمال</label>
-                                  </div>
-                                  
-                                  <div class="dvdn" id="mfodnvis5544" style="display:none; background: rgba(255,255,255,0.9); padding: 10px; border-radius: 5px; margin-top: 10px;">
-                                    <h5>الألعاب</h5>
-                                    <label><input type="checkbox" name="ns[]" value="pubg"> بوبجي PUBG Mobile</label>
-                                    <label><input type="checkbox" name="ns[]" value="freefire"> فري فاير Free Fire</label>
-                                    <label><input type="checkbox" name="ns[]" value="legends"> Mobile Legends</label>
-                                    <label><input type="checkbox" name="ns[]" value="loardstelmble"> لوردز موبايل</label>
-                                    <label><input type="checkbox" name="ns[]" value="clashroial"> كلاش رويال</label>
-                                    <label><input type="checkbox" name="ns[]" value="genshmbacket"> جنش امباكت</label>
-                                    <label><input type="checkbox" name="ns[]" value="clashofclanz"> كلاش أوف كلانز</label>
-                                    <label><input type="checkbox" name="ns[]" value="newstatepobg"> PUBG: NEW STATE</label>
-                                    <label><input type="checkbox" name="ns[]" value="praolstars"> براول ستارز</label>
-                                    <label><input type="checkbox" name="ns[]" value="hidadijwaher"> هاي داي جواهر</label>
-                                    <label><input type="checkbox" name="ns[]" value="ddihadi"> هاي دي عمله ذهبيه</label>
-                                    <label><input type="checkbox" name="ns[]" value="calloffdyoty"> كول أوف ديوتي</label>
-                                    <label><input type="checkbox" name="ns[]" value="pompitch"> بوم بيتش</label>
-                                    <label><input type="checkbox" name="ns[]" value="toktok"> تيك توك</label>
-                                    <label><input type="checkbox" name="ns[]" value="plotvip"> بلوت VIP</label>
-                                    <label><input type="checkbox" name="ns[]" value="yalaluod"> YALLA LUOD</label>
-                                    <label><input type="checkbox" name="ns[]" value="xboxgm"> XBOX</label>
-                                    <label><input type="checkbox" name="ns[]" value="salateenintgam"> انتقام السلاطين</label>
-                                    <label><input type="checkbox" name="ns[]" value="apexlegened"> Apex lagends</label>
-                                    <label><input type="checkbox" name="ns[]" value="tahdikings"> تحدي الملوك</label>
-                                    <label><input type="checkbox" name="ns[]" value="brj_eght"> البرج 18</label>
-                                    <label><input type="checkbox" name="ns[]" value="fth_4_du"> الفاتحون</label>
-                                    <label><input type="checkbox" name="ns[]" value="tb_y_o_p5_s"> توب توب TopTop</label>
-                                    <label><input type="checkbox" name="ns[]" value="8_p_oo_l"> 8 ballPool</label>
-                                    <label><input type="checkbox" name="ns[]" value="vb8_mNs"> تيثر Tether لعبه</label>
-                                    <label><input type="checkbox" name="ns[]" value="L_aM_i"> لامي</label>
-                                    <label><input type="checkbox" name="ns[]" value="oO_H_Laa"> اوهلا</label>
-                                    <label><input type="checkbox" name="ns[]" value="F_iF_aM_bL_E"> فيفا موبايل</label>
-                                    <label><input type="checkbox" name="ns[]" value="k_Wa_i_"> كواي</label>
-                                    <label><input type="checkbox" name="ns[]" value="mA_DinA_Ma_F_iA"> مدينة المافيا</label>
-                                    <label><input type="checkbox" name="ns[]" value="eE_Ff_oOt_bA_lLla"> eFootball</label>
-                                    <label><input type="checkbox" name="ns[]" value="FoRgSm_hgY7Wjq"> عروض الألعاب</label>
-                                    <label><input type="checkbox" name="ns[]" value="pP3R2T8s9Y"> بارتي ستا</label>
-                                    <label><input type="checkbox" name="ns[]" value="sR7wJk85abQR0"> عصر الاساطير</label>
-                                    <label><input type="checkbox" name="ns[]" value="uY7VL7_Yqaj"> PUBG Lite</label>
-                                    <label><input type="checkbox" name="ns[]" value="t4wJHZBDkZ"> فار لايت</label>
-                                    <label><input type="checkbox" name="ns[]" value="7tVyx5sX7p"> تود Tod</label>
-                                    <label><input type="checkbox" name="ns[]" value="vUmWanXUIR"> كينج اوف افلاون</label>
-                                    <label><input type="checkbox" name="ns[]" value="Nu87ewuOAb"> مدينة المافيا</label>
-                                    <label><input type="checkbox" name="ns[]" value="yVkuV0Gx"> روبوتات الحرب - War Robots</label>
-                                    <label><input type="checkbox" name="ns[]" value="O8V5BSn7"> بلود سترايك مينا - Blood Strike MENA</label>
-                                    <label><input type="checkbox" name="ns[]" value="mxVnij"> Honor of Kings</label>
-                                    <label><input type="checkbox" name="ns[]" value="wkM6mo"> توب وار</label>
-                                    <label><input type="checkbox" name="ns[]" value="Zo5pnM"> بارتي يو</label>
-                                    <label><input type="checkbox" name="ns[]" value="N6NNqK9U0E"> بيجي جو - Piggy go</label>
-                                    <label><input type="checkbox" name="ns[]" value="OXHni5l6Lw"> لودو كلوب - Ludo club</label>
-                                    <label><input type="checkbox" name="ns[]" value="xtmAIlbE6h"> فن بوكس لودو - Funbox ludo</label>
-                                    <label><input type="checkbox" name="ns[]" value="YH2MDkQj5k"> تان تان - Tan tan</label>
-                                    <label><input type="checkbox" name="ns[]" value="ehPLO2K7WD"> جولدن لودو - Golden ludo</label>
-                                  </div>
-                                  
-                                  <div class="dvdn" id="mfodnvis3524" style="display:none; background: rgba(255,255,255,0.9); padding: 10px; border-radius: 5px; margin-top: 10px;">
-                                    <h5>البطائق</h5>
-                                    <label><input type="checkbox" name="ns[]" value="googleplayusa"> جوجل بلاي امريكي Google Play Gift</label>
-                                    <label><input type="checkbox" name="ns[]" value="googleplaykorea"> جوجل بلاي كوري Google Play Gift Korea</label>
-                                    <label><input type="checkbox" name="ns[]" value="appstore"> اب ستور Apple Store Gift</label>
-                                    <label><input type="checkbox" name="ns[]" value="beinconnect"> beIN Connect</label>
-                                    <label><input type="checkbox" name="ns[]" value="razergold"> Razer Gold Gift</label>
-                                    <label><input type="checkbox" name="ns[]" value="crossfire"> CrossFire Gift</label>
-                                    <label><input type="checkbox" name="ns[]" value="plastationusa"> بلاستيشن امريكي</label>
-                                    <label><input type="checkbox" name="ns[]" value="plastationsar"> بلاستيشن سعودي</label>
-                                    <label><input type="checkbox" name="ns[]" value="visacard"> فيزا كارد</label>
-                                    <label><input type="checkbox" name="ns[]" value="mastercard"> ماستر كارد</label>
-                                    <label><input type="checkbox" name="ns[]" value="roblox"> روبلوكس</label>
-                                    <label><input type="checkbox" name="ns[]" value="fortnight"> فورتنايت</label>
-                                    <label><input type="checkbox" name="ns[]" value="krnshirol"> كرنشي رول</label>
-                                    <label><input type="checkbox" name="ns[]" value="maincraft"> ماين كرافت</label>
-                                    <label><input type="checkbox" name="ns[]" value="akoadpgi"> اكواد بوبجي</label>
-                                    <label><input type="checkbox" name="ns[]" value="akoadfifr"> اكواد فري فاير</label>
-                                    <label><input type="checkbox" name="ns[]" value="novaiptv"> نوڤا IP TV</label>
-                                    <label><input type="checkbox" name="ns[]" value="hdratv"> هيدرا TV</label>
-                                    <label><input type="checkbox" name="ns[]" value="ty9_YeR"> تيثر Tether</label>
-                                    <label><input type="checkbox" name="ns[]" value="tahdikings"> تحدي الملوك</label>
-                                    <label><input type="checkbox" name="ns[]" value="laordestlblme"> لوردز بطائق</label>
-                                    <label><input type="checkbox" name="ns[]" value="nE_tFlXs"> بطائق نتفلكس</label>
-                                    <label><input type="checkbox" name="ns[]" value="P9_IAplsHNS"> بلايستيشن اماراتي</label>
-                                    <label><input type="checkbox" name="ns[]" value="_TE7SJbkSL"> اتصالات الخليج</label>
-                                    <label><input type="checkbox" name="ns[]" value="nHAJAY3Ygq"> بطاقات سبيستون جو</label>
-                                    <label><input type="checkbox" name="ns[]" value="Pqk_uYQAKaf9"> اشتراكات يانغو بلاي</label>
-                                    <label><input type="checkbox" name="ns[]" value="vISBHXv3"> شي ان - Shein</label>
-                                    <label><input type="checkbox" name="ns[]" value="edGw5Gnh"> امازون - Amazon</label>
-                                    <label><input type="checkbox" name="ns[]" value="CDouEn2r"> ستيم - Steam</label>
-                                    <label><input type="checkbox" name="ns[]" value="MBsdriLN"> نون - Noon</label>
-                                    <label><input type="checkbox" name="ns[]" value="1Ci9uGYz"> ايباي - eBay</label>
-                                    <label><input type="checkbox" name="ns[]" value="5dwC51q0"> ايتونز سعودي</label>
-                                    <label><input type="checkbox" name="ns[]" value="seu76x7v"> ايتونز اماراتي</label>
-                                    <label><input type="checkbox" name="ns[]" value="fgBRu50v"> ايتونز امريكي</label>
-                                    <label><input type="checkbox" name="ns[]" value="ujuZU89z"> اكس بوكس سعودي</label>
-                                    <label><input type="checkbox" name="ns[]" value="1N1fEaib"> اكس بوكس امريكي</label>
-                                    <label><input type="checkbox" name="ns[]" value="6ZVZ9b"> موبايلي</label>
-                                    <label><input type="checkbox" name="ns[]" value="TYtGjj"> سوا</label>
-                                    <label><input type="checkbox" name="ns[]" value="o6qTa1"> زين</label>
-                                    <label><input type="checkbox" name="ns[]" value="xLv313vcLu"> بطائق اتصالات سوا السعودية</label>
-                                    <label><input type="checkbox" name="ns[]" value="zqS6Qu0rxq"> بطائق اتصالات موبايلي السعودية</label>
-                                    <label><input type="checkbox" name="ns[]" value="JOwFZRWYhs"> بطائق اتصالات زين السعودية</label>
-                                    <label><input type="checkbox" name="ns[]" value="uRyx4fqkeR"> بطائق اتصالات فيرجن السعودية</label>
-                                    <label><input type="checkbox" name="ns[]" value="W4Qsd0B8Y0"> بطائق اتصالات فيرندي السعودية</label>
-                                    <label><input type="checkbox" name="ns[]" value="card7ClLTJ"> بطائق اتصالات ليبارا السعودية</label>
-                                    <label><input type="checkbox" name="ns[]" value="etJibeCM5i"> بطائق اتصالات ايوا السعودية</label>
-                                    <label><input type="checkbox" name="ns[]" value="sec8JyHw6c"> بطائق سلام موبايل السعودية</label>
-                                    <label><input type="checkbox" name="ns[]" value="3RF6SOQ5V5"> بطائق اتصالات الاماراتية</label>
-                                    <label><input type="checkbox" name="ns[]" value="Up0hMH2nNj"> بطائق اتصالات فيرجن الامارات</label>
-                                    <label><input type="checkbox" name="ns[]" value="5JmWw0cy3x"> بطائق اتصالات دو الاماراتية</label>
-                                    <label><input type="checkbox" name="ns[]" value="Wx44UoCZTx"> بطائق اتصالات فودافون عمان</label>
-                                    <label><input type="checkbox" name="ns[]" value="kQ3o1xrAqN"> بطائق اتصالات اوريدو</label>
-                                    <label><input type="checkbox" name="ns[]" value="kjdUiwp0Rs"> بطائق سالك الاماراتية</label>
-                                    <label><input type="checkbox" name="ns[]" value="t8l3MlJWev"> نون السعودية</label>
-                                    <label><input type="checkbox" name="ns[]" value="F0kOBXi7Kv"> نون الامارات</label>
-                                    <label><input type="checkbox" name="ns[]" value="hm4jxuP3oZ"> بطائق ايباي أمريكي</label>
-                                    <label><input type="checkbox" name="ns[]" value="HIs6LUgBiv"> قسائم سويتر السعودية</label>
-                                    <label><input type="checkbox" name="ns[]" value="9ppbJrvnEd"> بطائق واشتراكات ننتيندو</label>
-                                    <label><input type="checkbox" name="ns[]" value="rPdylCRonm"> سبوتيفاي سعودي</label>
-                                    <label><input type="checkbox" name="ns[]" value="ybH3lUtpzL"> سبوتيفاي اماراتي</label>
-                                    <label><input type="checkbox" name="ns[]" value="VcicodhtHi"> بطائق اوفر واتش</label>
-                                    <label><input type="checkbox" name="ns[]" value="9QqEHQ4nQV"> اشتراكات ستارز بلاي</label>
-                                    <label><input type="checkbox" name="ns[]" value="OxKXNYV4XK"> BLU TV اشتراكات بلو</label>
-                                    <label><input type="checkbox" name="ns[]" value="qHRBc0Th4d"> بليزارد</label>
-                                    <label><input type="checkbox" name="ns[]" value="woUVQNOGjN"> Sling TV - سلينج تيڤي</label>
-                                    <label><input type="checkbox" name="ns[]" value="JDmhNAI5ew"> kigso بطائق لعبة كيقسو</label>
-                                    <label><input type="checkbox" name="ns[]" value="CVNjPTQTpQ"> اشتراكات واتش إت</label>
-                                    <label><input type="checkbox" name="ns[]" value="zi2xbieI6k"> بطائق امازون السعودية</label>
-                                    <label><input type="checkbox" name="ns[]" value="j81Fx76Lnt"> بطائق امازون الاماراتية</label>
-                                    <label><input type="checkbox" name="ns[]" value="ZBPKzpEffG"> سبيستون قو سعودي</label>
-                                    <label><input type="checkbox" name="ns[]" value="LuiAg6vdRp"> سبيستون قو اماراتي</label>
-                                    <label><input type="checkbox" name="ns[]" value="miO6fYHsVA"> Microsoft - مايكروسفت</label>
-                                    <label><input type="checkbox" name="ns[]" value="wuixOd4MfK"> بلاي ستيشن سعودي plastationsar</label>
-                                    <label><input type="checkbox" name="ns[]" value="KSdJpZ2gGu"> بلاي ستيشن اماراتي</label>
-                                    <label><input type="checkbox" name="ns[]" value="8AIcAMvhsW"> اكواد فري فاير</label>
-                                    <label><input type="checkbox" name="ns[]" value="BFq0mu6Xnk"> اكواد ببجي</label>
-                                    <label><input type="checkbox" name="ns[]" value="p3O6GxYLC1"> بطائق روبلكس</label>
-                                    <label><input type="checkbox" name="ns[]" value="ypYN7odmGE"> بطائق كروس فاير</label>
-                                    <label><input type="checkbox" name="ns[]" value="CgzIKXT4x2"> بطائق فورت نايت</label>
-                                    <label><input type="checkbox" name="ns[]" value="rIWY2fbI6J"> باقات سوا الشهرية</label>
-                                  </div>
-                                  
-                                  <div class="dvdn" id="mfodnvis3453244" style="display:none; background: rgba(255,255,255,0.9); padding: 10px; border-radius: 5px; margin-top: 10px;">
-                                    <h5>برامج الفيديو والتواصل</h5>
-                                    <label><input type="checkbox" name="ns[]" value="likee"> لايكي Likee</label>
-                                    <label><input type="checkbox" name="ns[]" value="nemotv"> نيمو TV</label>
-                                    <label><input type="checkbox" name="ns[]" value="flxnt"> نت فلكس</label>
-                                    <label><input type="checkbox" name="ns[]" value="shahidvip"> شاهد VIP</label>
-                                    <label><input type="checkbox" name="ns[]" value="gwaker"> جواكر</label>
-                                    <label><input type="checkbox" name="ns[]" value="toktok"> توك توك</label>
-                                    <label><input type="checkbox" name="ns[]" value="emolive"> ايمو لايف</label>
-                                    <label><input type="checkbox" name="ns[]" value="conzatkfo"> كونزات كفو</label>
-                                    <label><input type="checkbox" name="ns[]" value="2Zb0IPcm"> دعم تيك توك</label>
-                                    <label><input type="checkbox" name="ns[]" value="infM0oV5"> دعم انستجرام</label>
-                                    <label><input type="checkbox" name="ns[]" value="FqWuKLXh"> دعم يوتيوب</label>
-                                    <label><input type="checkbox" name="ns[]" value="CV_KwvYb"> دعم فيسبوك</label>
-                                  </div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="mt-3">
-                        <button type="submit" class="btn btn-primary">
-                            <i class="fa fa-check me-1"></i> حفظ
-                        </button>
-                        <a asp-action="Index" class="btn btn-secondary">
-                            <i class="fa fa-arrow-right me-1"></i> رجوع إلى القائمة
-                        </a>
-                    </div>
-                </form>
+        </fieldset>
+        <fieldset class="v-fieldset">
+            <legend>إعدادات إضافية</legend>
+            <div class="v-grid-2">
+              <div class="v-group">
+                <label>الحالة (1 - شغال، 0 - متوقف) <span class="req">*</span></label>
+                <input type="number" min="0" max="1" class="form-control" name="Status" id="Status" value="@(Model.Status)" />
+              </div>
+              <div class="v-group">
+                <label>النوع <span class="req">*</span> <span class="hint" id="hintType">i (تعليمات)</span></label>
+                <input type="text" class="form-control" name="ProviderType" id="Type" value="@(Model.ProviderType ?? "")" />
+              </div>
+              <div class="v-group">
+                <label>حدد جهة الربط</label>
+                <div class="d-flex gap-4 align-items-center" style="height:42px;">
+                  <label class="m-0 fw-bold"><input type="radio" name="Direction" value="north" @(Model.Direction == "north" ? "checked" : "") /> شمال</label>
+                  <label class="m-0 fw-bold"><input type="radio" name="Direction" value="south" @(Model.Direction == "south" ? "checked" : "") /> جنوب</label>
+                </div>
+              </div>
+              <div class="v-group">
+                <label>أرقام حسابات عملاء للتنبيه مثل (3333,4444,5555)</label>
+                <input type="text" class="form-control" name="AlertCustomerAccounts" id="AlertCustomerAccounts" value="@(Model.AlertCustomerAccounts ?? "")" />
+              </div>
+              <div class="v-group">
+                <label>رقم الموبايل للتنبيه عبر الرسائل</label>
+                <input type="text" class="form-control" name="AlertMobile" id="AlertMobile" value="@(Model.AlertMobile ?? "")" />
+              </div>
+              <div class="v-group">
+                <label>أقل مبلغ تسديد (كل الشبكات) <span class="req">*</span></label>
+                <input type="number" class="form-control" name="MinPayAllNetworks" id="MinPayAllNetworks" value="@(Model.MinPayAllNetworks?.ToString() ?? "")" />
+              </div>
+              <div class="v-group">
+                <label>أكبر مبلغ تسديد (كل الشبكات) <span class="req">*</span></label>
+                <input type="number" class="form-control" name="MaxPayAllNetworks" id="MaxPayAllNetworks" value="@(Model.MaxPayAllNetworks?.ToString() ?? "")" />
+              </div>
+              <div class="v-group">
+                <label>إيقاف (1 - نعم، 0 - لا) <span class="req">*</span></label>
+                <input type="number" min="0" max="1" class="form-control" name="StopIfOverBalance" id="StopIfOverBalance" value="@(Model.StopIfOverBalance)" />
+                <div class="text-muted mt-1" style="font-size:.8rem;">إيقاف الربطية عندما يكون سعر المزود أكبر من السعر في النظام</div>
+              </div>
+              <div class="v-group">
+                <label>الرصيد <span class="req">*</span></label>
+                <input type="number" step="0.01" class="form-control" name="Balance" id="Balance" value="@(Model.Balance.ToString())" />
+              </div>
+              <div class="v-group">
+                <label>بداية الانترنت الأرضي والهاتف الثابت مثل (01,02)</label>
+                <input type="text" class="form-control" name="LandlinePrefixes" id="LandlinePrefixes" value="@(Model.LandlinePrefixes ?? "")" />
+              </div>
             </div>
+        </fieldset>
         </div>
-    </div>
+        <div class="sc-iframe-footer">
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-success">حفظ</button>
+            <button type="button" class="btn btn-outline-secondary" id="btnCancelEdit">إلغاء</button>
+          </div>
+          <div class="small text-muted">* الحقول المطلوبة يجب تعبئتها</div>
+        </div>
+    </form>
 </div>
-
-@section scripts {
-    <!-- date range picker js -->
-    <script src="~/plugins/daterangepicker/moment.min.js"></script>
-    <script src="~/plugins/daterangepicker/daterangepicker.js"></script>
-    
-    <!-- bootstrap-select JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
-    
-    <!-- UI Polish JS -->
-    <script src="~/js/ui-polish.js"></script>
-    
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // Initialize bootstrap select
-            $('.selectpicker').selectpicker();
+<script src="~/js/account-dropdown.js"></script>
+<script>
+  (function(){
+    function isClientMode(){
+      try { return new URLSearchParams(window.location.search).get('client') === '1'; } catch(_) { return false; }
+    }
+    function ensureServerFill(){
+      try{
+        var S = window.__scServer || {};
+        var setIfEmpty = function(id, val){
+          var el = document.getElementById(id);
+          if (el && (!el.value || el.value.trim() === '')) el.value = val ?? '';
+        };
+        setIfEmpty('ApiNo', S.apiNo);
+        setIfEmpty('Username', S.username);
+        setIfEmpty('Token', S.token);
+        setIfEmpty('Url', S.url);
+        setIfEmpty('AccountNo', S.accountNo);
+        setIfEmpty('Password', S.password);
+        var hidden = document.getElementById('AccountingSource');
+        if (hidden && (!hidden.value || hidden.value.trim()==='')) hidden.value = S.accountingSource ?? '';
+        // إن لم يتهيأ dropdown، أظهر قيمة نصية كمرجع
+        var dd = document.querySelector('#accountingSourceUnifiedDropdown');
+        if (dd && (!dd.firstElementChild) && (hidden && hidden.value)){
+          var p = document.createElement('div');
+          p.className = 'form-control';
+          p.textContent = hidden.value;
+          dd.appendChild(p);
+        }
+      }catch(_){}
+    }
+    function fillFromClientRow(){
+      var row = window.__scClientRow;
+      if (!row) return;
+      var set = function(id, val){ var el = document.getElementById(id); if(el){ el.value = (val ?? ''); } };
+      set('SystemName', row.providerName || row.name);
+      set('ApiNo', row.apiNo);
+      set('Username', row.username);
+      set('Token', row.token);
+      set('Url', row.url);
+      set('AccountNo', row.accountNo);
+      set('Password', row.password);
+      // حالة وجهة الربط
+      var st = document.getElementById('Status'); if (st && row.isWorking != null) st.value = row.isWorking ? 1 : 0;
+      var type = document.getElementById('Type'); if (type && row.type != null) type.value = row.type;
+      // الرصيد
+      var bal = document.getElementById('Balance'); if (bal && row.providerBalance != null) bal.value = row.providerBalance;
+      // الشبكات
+      var nets = Array.isArray(row.networks) ? row.networks : [];
+      if (nets.length){
+        document.querySelectorAll('input[name="Networks"]').forEach(function(cb){
+          if (nets.indexOf(cb.value) !== -1){ cb.checked = true; }
         });
-    </script>
-}
+        var hidden = document.getElementById('SupportedNetworks'); if (hidden) hidden.value = nets.join(',');
+      }
+    }
+    function initAccountDropdown(){
+      try {
+        if (window.createAccountDropdown && document.querySelector('#accountingSourceUnifiedDropdown')) {
+          if (window.__scAccDD && window.__scAccDD.clear) { window.__scAccDD.clear(); }
+          window.__scAccDD = window.createAccountDropdown({
+            container: '#accountingSourceUnifiedDropdown',
+            hiddenId: '#AccountingSource',
+            placeholder: 'بحث في الحسابات',
+            selectParents: false,
+            endpoint: '/AccountTree/GetAccountTree'
+          });
+        }
+      } catch(e){ console.error(e); }
+    }
+    function initNetToggles(){
+      document.addEventListener('click', function(e){
+        var t = e.target;
+        if (t && t.classList && t.classList.contains('net-toggle')) {
+          var box = t.closest('.net-box');
+          if (!box) return;
+          var body = box.querySelector('.net-body');
+          if (!body) return;
+          var collapsed = body.classList.contains('collapsed');
+          if (collapsed) {
+            body.classList.remove('collapsed');
+            t.textContent = 'إخفاء';
+          } else {
+            body.classList.add('collapsed');
+            t.textContent = 'إظهار المزيد';
+          }
+        }
+      }, false);
+    }
+    function prepareNetworksOnSubmit(){
+      var form = document.getElementById('editScForm');
+      if (!form) return;
+      form.addEventListener('submit', function(){
+        try{
+          var sel = [];
+          form.querySelectorAll('input[name="Networks"]:checked').forEach(function(cb){ sel.push(cb.value); });
+          var hidden = document.getElementById('SupportedNetworks');
+          if (hidden) hidden.value = sel.join(',');
+        }catch(e){}
+      });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', function(){
+        ensureServerFill();
+        if (isClientMode()) fillFromClientRow();
+        initAccountDropdown();
+        initNetToggles();
+        prepareNetworksOnSubmit();
+      });
+    } else {
+      ensureServerFill();
+      if (isClientMode()) fillFromClientRow();
+      initAccountDropdown();
+      initNetToggles();
+      prepareNetworksOnSubmit();
+    }
+    function closeParentModal() {
+      try {
+        var parentDoc = window.parent && window.parent.document;
+        if (!parentDoc) return;
+        var modalEl = parentDoc.getElementById('scModal');
+        if (!modalEl) return;
+        if (window.parent.bootstrap && window.parent.bootstrap.Modal) {
+          var inst = window.parent.bootstrap.Modal.getInstance(modalEl)
+            || window.parent.bootstrap.Modal.getOrCreateInstance(modalEl);
+          inst.hide();
+        } else {
+          modalEl.classList.remove('show');
+          modalEl.style.display = 'none';
+        }
+      } catch (e) {
+        console.error(e);
+      }
+    }
+    document.addEventListener('click', function (e) {
+      if (e.target && e.target.id === 'btnCancelEdit') {
+        e.preventDefault();
+        closeParentModal();
+      }
+    });
+  })();
+</script>

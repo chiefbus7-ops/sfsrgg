@@ -7,7 +7,9 @@ namespace Glory77.Models
     [Table("basic_settings")]
     public class BasicSetting
     {
-        public int Id { get; set; }
+        [Key]
+        [Column("id")]
+        public int Id { get; set; } = 1;
         
         // Transfer and charging services
         [Column("send_transfer_service_id")]
@@ -79,13 +81,13 @@ namespace Glory77.Models
         [Column("wifi_cards_sales_service_id")]
         public int? WifiCardsSalesServiceId { get; set; }
         
-        // Manual services numbers (dash separated)
         [Column("manual_services_numbers")]
-        public string ManualServicesNumbers { get; set; }
+        public string? ManualServicesNumbers { get; set; }
         
         // Default currency
+        [MaxLength(10)]
         [Column("default_currency")]
-        public string DefaultCurrency { get; set; }
+        public string? DefaultCurrency { get; set; } = "YER";
         
         // Default commission account
         [Column("default_commission_account_id")]
@@ -139,36 +141,36 @@ namespace Glory77.Models
         
         // Provider amount type
         [Column("provider_amount_type")]
-        public string ProviderAmountType { get; set; }
+        public string? ProviderAmountType { get; set; }
         
         // Feeder information
         [Column("feeder_name")]
-        public string FeederName { get; set; }
+        public string? FeederName { get; set; }
         
         [Column("feeder_phone")]
-        public string FeederPhone { get; set; }
+        public string? FeederPhone { get; set; }
         
         // Chat image upload token
         [Column("chat_image_upload_token")]
-        public string ChatImageUploadToken { get; set; }
+        public string? ChatImageUploadToken { get; set; }
         
         // Web app URL
         [Column("web_app_url")]
-        public string WebAppUrl { get; set; }
+        public string? WebAppUrl { get; set; }
         
         // Employee login notification accounts (comma separated)
         [Column("employee_login_notification_accounts")]
-        public string EmployeeLoginNotificationAccounts { get; set; }
+        public string? EmployeeLoginNotificationAccounts { get; set; }
         
         // WhatsApp confirmation devices (comma separated)
         [Column("whatsapp_confirmation_devices")]
-        public string WhatsappConfirmationDevices { get; set; }
+        public string? WhatsappConfirmationDevices { get; set; }
         
         // Timestamps
         [Column("created_at")]
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public DateTimeOffset CreatedAt { get; set; } = DateTimeOffset.Now;
         
         [Column("updated_at")]
-        public DateTime? UpdatedAt { get; set; }
+        public DateTime UpdatedAtUtc { get; set; } = DateTime.UtcNow;
     }
 }

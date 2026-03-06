@@ -5,8 +5,8 @@ namespace ASP.Net_Core_MVC.Full.Models
 {
     public class PermissionVm
     {
-        public string Key { get; set; }
-        public string DisplayName { get; set; }
-        public string Group { get; set; }
+        public string Key { get; set; } = string.Empty;
+        public string DisplayName { get; set; } = string.Empty;
+        public string Group { get; set; } = string.Empty;
     }
 }

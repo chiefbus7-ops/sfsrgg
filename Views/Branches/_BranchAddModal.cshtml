@@ -1,0 +1,93 @@
+@model ASP.Net_Core_MVC.Full.Models.BranchCreateVm
+
+<div class="modal fade app-modal modal-lgx" id="branchAddModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+
+            <!-- Header -->
+            <div class="modal-header bg-primary text-white d-flex justify-content-between align-items-center">
+                <h5 class="modal-title mb-0">
+                    الحسابات &gt; فروع الشركة
+                </h5>
+                <button type="button" class="btn-close btn-close-white m-0" data-bs-dismiss="modal"></button>
+            </div>
+
+            <!-- Body -->
+            <div class="modal-body">
+                <form id="branchForm">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" id="branchId" asp-for="Id" />
+
+                    <!-- اسم الفرع -->
+                    <div class="mb-3">
+                        <label class="form-label">اسم الفرع أو الوكيل <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" asp-for="Name" required>
+                    </div>
+
+                    <!-- العنوان -->
+                    <div class="mb-3">
+                        <label class="form-label">عنوان الفرع أو الوكيل <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" asp-for="Address" required>
+                    </div>
+
+                    <!-- الهاتف -->
+                    <div class="mb-3">
+                        <label class="form-label">رقم التلفون <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" asp-for="PhoneNumber" required>
+                    </div>
+
+                    <!-- اسم المدير -->
+                    <div class="mb-3">
+                        <label class="form-label">اسم المدير الثلاثي <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control" asp-for="ManagerName" required>
+                    </div>
+
+                    <!-- بيانات التحويل -->
+                    <div class="mb-3">
+                        <label class="form-label">بيانات التحويل</label>
+                        <textarea class="form-control" asp-for="BankDetails" rows="3"></textarea>
+                    </div>
+
+                    <!-- الشروط -->
+                    <div class="mb-3">
+                        <label class="form-label">الشروط</label>
+                        <textarea class="form-control" asp-for="Terms" rows="3"></textarea>
+                    </div>
+
+                    <!-- التعليمات -->
+                    <div class="mb-3">
+                        <label class="form-label">التعليمات</label>
+                        <textarea class="form-control" asp-for="Instructions" rows="3"></textarea>
+                    </div>
+
+                    <!-- ملاحظات -->
+                    <div class="mb-3">
+                        <label class="form-label">ملاحظات</label>
+                        <textarea class="form-control" asp-for="Description" rows="3"></textarea>
+                    </div>
+
+                    <!-- ترويسة الطباعة -->
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">ترويسة يمين للطباعة</label>
+                            <textarea class="form-control" asp-for="HeaderRight" rows="3"></textarea>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">ترويسة شمال للطباعة</label>
+                            <textarea class="form-control" asp-for="HeaderLeft" rows="3"></textarea>
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+
+            <!-- Footer -->
+            <div class="modal-footer">
+                <button type="button" class="btn btn-success" id="saveBranchBtn">
+                    حفظ
+                </button>
+            </div>
+
+        </div>
+    </div>
+</div>

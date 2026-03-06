@@ -1,0 +1,201 @@
+<!-- ====== الهيدر العربي مع الشريط المتحرك ====== -->
+<div class="header arabic-header">
+    <!-- الجزء العلوي من الهيدر -->
+    <div class="header-top">
+        <div class="header-left">
+            <div class="menu-icon">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            المجد ستار لتقنية المعلومات والأنظمة الذكية
+        </div>
+
+        <div class="header-right">
+            <div class="dropdown">
+                <button class="dropdown-btn" id="dropdownToggle">الدخول</button>
+                <ul class="dropdown-menu" id="dropdownMenu">
+                    <li><a href="@Url.Action("SignIn", "Auth2", new { type = "c" })">العملاء</a></li>
+                    <li><a href="@Url.Action("SignIn", "Auth2", new { type = "s" })">الموظفين</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- الشريط المتحرك المدمج -->
+    <div class="marquee-container integrated-marquee">
+        <div class="marquee-text" id="marquee-text">
+            مرحباً بكم في المجد ستار لتقنية المعلومات والأنظمة الذكية
+        </div>
+    </div>
+</div>
+
+<style>
+/* ====== الهيدر المدمج مع الشريط المتحرك ====== */
+.arabic-header {
+    background-color: #0f1941;
+    direction: rtl;
+    font-family: "Tahoma", sans-serif;
+}
+
+/* الجزء العلوي من الهيدر */
+.arabic-header .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 25px;
+}
+
+.arabic-header .header-left {
+    font-size: 24px;
+    font-weight: bold;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.arabic-header .header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    justify-content: flex-start; /* محاذاة العناصر إلى اليمين */
+}
+
+/* الشريط المتحرك المدمج */
+.arabic-header .integrated-marquee {
+    background-color: #1a237e !important; /* أزرق غامق */
+    background: #1a237e !important; /* أزرق غامق */
+    color: #fff;
+    padding: 8px 0;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.arabic-header .integrated-marquee .marquee-text {
+    position: absolute;
+    white-space: nowrap;
+    font-size: 18px;
+    font-weight: bold;
+    animation: scroll-right 18s linear infinite;
+    font-family: "Tahoma", sans-serif;
+    color: #fff;
+}
+
+/* حركة النص من اليمين إلى اليسار */
+@@keyframes scroll-right {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* توقف الحركة عند المرور */
+.arabic-header .integrated-marquee:hover .marquee-text {
+    animation-play-state: paused;
+}
+
+/* زر الدخول */
+.arabic-header .dropdown {
+    position: relative;
+}
+
+.arabic-header .dropdown-btn {
+    background: none;
+    border: none;
+    color: #fff;
+    font-size: 18px;
+    cursor: pointer;
+    font-weight: bold;
+    font-family: "Tahoma", sans-serif;
+}
+
+.arabic-header .dropdown-btn::after {
+    content: " ▼";
+    font-size: 14px;
+}
+
+/* القائمة المنسدلة */
+.arabic-header .dropdown-menu {
+    background-color: #0f1941;
+    border: 1px solid #fff;
+    border-radius: 0;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    min-width: 130px;
+    display: none;
+    z-index: 999;
+}
+
+.arabic-header .dropdown-menu.show {
+    display: block;
+}
+
+.arabic-header .dropdown-menu li {
+    margin: 0;
+}
+
+.arabic-header .dropdown-menu a {
+    color: #fff !important;
+    padding: 8px 15px;
+    display: block;
+    text-decoration: none;
+}
+
+.arabic-header .dropdown-menu a:hover {
+    background-color: #18275f;
+}
+
+/* أيقونة القائمة */
+.arabic-header .menu-icon {
+    width: 45px;
+    height: 30px;
+    background-color: #b48b8b; /* لون وردي باهت */
+    border-radius: 6px;
+    position: relative;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.arabic-header .menu-icon:hover {
+    background-color: #c39b9b;
+}
+
+.arabic-header .menu-icon span {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    height: 4px;
+    background-color: #fff;
+    border-radius: 3px;
+}
+
+.arabic-header .menu-icon span:nth-child(1) { top: 6px; }
+.arabic-header .menu-icon span:nth-child(2) { top: 13px; }
+.arabic-header .menu-icon span:nth-child(3) { top: 20px; }
+</style>
+
+<script>
+// تفعيل القائمة المنسدلة عند النقر فقط
+document.addEventListener("DOMContentLoaded", function () {
+    const toggleButton = document.getElementById("dropdownToggle");
+    const menu = document.getElementById("dropdownMenu");
+
+    toggleButton.addEventListener("click", function (e) {
+        e.stopPropagation();
+        menu.classList.toggle("show");
+    });
+
+    // إغلاق القائمة عند النقر خارجها
+    document.addEventListener("click", function (e) {
+        if (!menu.contains(e.target) && !toggleButton.contains(e.target)) {
+            menu.classList.remove("show");
+        }
+    });
+});
+</script>

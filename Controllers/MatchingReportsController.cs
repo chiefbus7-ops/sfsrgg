@@ -16,10 +16,9 @@ namespace Glory77.Controllers
         }
 
         // GET: MatchingReports
-        public async Task<IActionResult> Index()
+        public IActionResult Index()
         {
-            var applicationDbContext = _context.MatchingReports.Include(m => m.Provider);
-            return View(await applicationDbContext.ToListAsync());
+            return View();
         }
 
         // GET: MatchingReports/Details/5

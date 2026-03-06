@@ -1,876 +1,1679 @@
-@model Inspinia.Models.PaymentDistributionIndexVm
 @{
-    Layout = "_VerticalLayout";
-    ViewData["Title"] = " مبدا توزيع التسديدات";
-    ViewData["Direction"] = "rtl";
+    ViewBag.Title = "مبدا توزيع التسديدات  ";
+    ViewBag.SubTitle = "";
 }
 
-@section styles {
-    <!-- jstree css -->
-    <link href="~/plugins/jstree/style.min.css" rel="stylesheet" type="text/css">
-    <!-- date range picker css -->
-    <link href="~/plugins/daterangepicker/daterangepicker.css" rel="stylesheet" type="text/css">
-    <!-- datatables css -->
-    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
-    <link href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css" rel="stylesheet">
-    <!-- datatables buttons css -->
-    <link href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap5.min.css" rel="stylesheet">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
-    
-    <!-- bootstrap-select CSS -->
+@section styles
+{
+    <!-- Inline styles for YouWholesaleCategories -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css" />
-
-    <!-- UI Polish CSS -->
-    <link href="~/css/ui-polish.css" rel="stylesheet" type="text/css">
-    
-    <!-- Voucher Modal CSS -->
-    <link href="~/css/voucher-modal.css" rel="stylesheet" type="text/css">
-    
-    <!-- Payment Distribution CSS -->
-    <link href="~/css/payment-distribution.css" rel="stylesheet" type="text/css">
-    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <style>
-        body[dir="rtl"] * {
-            font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        :root {
+            --bg-page: #f4f6f9;
+            --bg-card: #ffffff;
+            --border-normal: #d0d5dd;
+            --border-focus: #2563eb;
+            --border-required: #dc2626;
+            --text-label: #374151;
+            --text-muted: #6b7280;
+            --text-input: #111827;
+            --bg-input: #ffffff;
+            --bg-input-disabled: #f3f4f6;
         }
-    </style>
-}
-
-<!-- Filter toggle button -->
-<div class="mb-2">
-    <button id="toggleFilters" type="button" class="btn btn-primary">
-        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
-    </button>
-</div>
-
-<!-- Filter section -->
-<div class="card mb-3" id="filterSection" style="display: none;">
-    <div class="card-body p-2">
-        <!-- Filter fields in grid layout (side by side) -->
-        <div class="row g-2 mb-2">
-            <div class="col-md">
-                <input type="text" class="form-control form-control-sm" placeholder="الرقم" id="filter-id">
-            </div>
-            <div class="col-md">
-                <input type="text" class="form-control form-control-sm" placeholder="رقم العميل" id="filter-customer-id">
-            </div>
-            <div class="col-md">
-                <input type="text" class="form-control form-control-sm" placeholder="العميل" id="filter-customer-name">
-            </div>
-            <div class="col-md">
-                <input type="text" class="form-control form-control-sm" placeholder="رقم المجموعة" id="filter-group-id">
-            </div>
-            <div class="col-md">
-                <input type="text" class="form-control form-control-sm" placeholder="اسم المجموعة" id="filter-group-name">
-            </div>
-            <div class="col-md">
-                <input type="text" class="form-control form-control-sm" placeholder="الشبكة" id="filter-network">
-            </div>
-            <div class="col-md">
-                <input type="text" class="form-control form-control-sm" placeholder="المزود" id="filter-provider">
-            </div>
-            <div class="col-md">
-                <select class="selectpicker form-control form-control-sm" id="filter-records" data-live-search="true" title="اختر السجلات">
-                    <option value="10">10</option>
-                    <option value="20">20</option>
-                    <option value="50">50</option>
-                    <option value="100">100</option>
-                </select>
-            </div>
-        </div>
+        [data-bs-theme="dark"] {
+            --bg-page: #1e293b;
+            --bg-card: #2d3748;
+            --border-normal: #4a5568;
+            --border-focus: #60a5fa;
+            --border-required: #ef4444;
+            --text-label: #aab8c5;
+            --text-muted: #93a1b6;
+            --text-input: #e2e8f0;
+            --bg-input: #2d3748;
+            --bg-input-disabled: #1f2937;
+        }
+        /* Custom styles for YouWholesaleCategories page */
+        #filterSection {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
         
-        <!-- Unified action buttons -->
-        <div class="row g-2">
-            <div class="col">
-                <button type="button" class="btn btn-secondary btn-sm" id="resetFilters">إعادة تعيين</button>
-                <button type="button" class="btn btn-primary btn-sm" id="applyFilters">بحث</button>
-                <!-- DataTables buttons will be inserted here by JavaScript -->
-                <div class="d-inline-block" id="datatables-buttons-container"></div>
-            </div>
+        [data-bs-theme="dark"] #filterSection {
+            background-color: #1e293b;
+        }
+        
+        #filterSection .form-label {
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+        
+        #filterSection .form-control-sm,
+        #filterSection .selectpicker {
+            font-size: 0.8rem !important;
+            padding: 0.25rem 0.5rem !important;
+            height: 30px !important;
+            line-height: 1.2 !important;
+        }
+        
+        #filterSection .input-group-sm .form-control,
+        #filterSection .input-group-sm .input-group-text {
+            height: 30px !important;
+            line-height: 1.2 !important;
+        }
+        
+        #filterSection .btn-sm {
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.6rem !important;
+        }
+        
+        #filterSection .input-group-sm .form-control,
+        #filterSection .input-group-sm .input-group-text {
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.4rem !important;
+            height: 30px !important;
+        }
+        
+        #filterSection .btn-sm {
+            font-size: 0.7rem !important;
+            padding: 0.15rem 0.5rem !important;
+            height: 26px !important;
+        }
+        
+        /* أزرار الفلترة - أصفر ونص أسود بنفس تنسيق InternetPackages */
+        #filterSection .filter-action-btns .btn {
+            background-color: #ffc107 !important;
+            border-color: #ffc107 !important;
+            color: #000000 !important;
+            font-size: 0.95rem !important;
+            font-weight: 600 !important;
+            padding: 0.5rem 1.25rem !important;
+            min-height: 38px !important;
+        }
+        #filterSection .filter-action-btns .btn:hover {
+            background-color: #e6ac00 !important;
+            border-color: #e6ac00 !important;
+            color: #000000 !important;
+        }
+        #filterSection .filter-action-btns .btn i {
+            font-size: 1rem !important;
+        }
+        [data-bs-theme="dark"] #filterSection .filter-action-btns .btn {
+            background-color: #ffc107 !important;
+            border-color: #ffc107 !important;
+            color: #000000 !important;
+        }
+        [data-bs-theme="dark"] #filterSection .filter-action-btns .btn:hover {
+            background-color: #e6ac00 !important;
+            border-color: #e6ac00 !important;
+            color: #000000 !important;
+        }
+        
+        #filterSection .d-flex.justify-content-end.gap-2.mt-3 {
+            justify-content: flex-start !important;
+            margin-top: 0.25rem !important;
+            gap: 0.3rem !important;
+        }
+        
+        /* ترتيب الأزرار والفلاتر بشكل مضغوط */
+        #filterSection .btn i {
+            margin-inline-end: 0.2rem !important;
+        }
+        
+        /* تنسيق الخلفية للتماشي مع الثيم الداكن */
+        #filterSection {
+            border-radius: 6px;
+        }
+        
+        /* Filter account tree dropdown - match form control size */
+        #filterSection .filter-account-tree .tree-dropdown .btn {
+            font-size: 0.875rem !important;
+            padding: 0.25rem 0.5rem !important;
+            min-height: 31px !important;
+        }
+        #filterSection .filter-account-tree .dropdown-menu {
+            max-height: 320px !important;
+        }
+        
+        /* Dark mode filter section */
+        [data-bs-theme="dark"] #filterSection {
+            background-color: #1e293b !important;
+            color: #fff !important;
+        }
+        
+        /* Light mode filter section */
+        [data-bs-theme="light"] #filterSection {
+            background-color: #f8f9fa !important;
+            color: #333 !important;
+        }
+        
+        /* Form controls in dark mode */
+        [data-bs-theme="dark"] #filterSection .form-control,
+        [data-bs-theme="dark"] #filterSection .selectpicker,
+        [data-bs-theme="dark"] #filterSection .input-group-text {
+            background-color: #2d3748 !important;
+            color: #e2e8f0 !important;
+            border-color: #4a5568 !important;
+        }
+        
+        /* Form controls in light mode */
+        [data-bs-theme="light"] #filterSection .form-control,
+        [data-bs-theme="light"] #filterSection .selectpicker,
+        [data-bs-theme="light"] #filterSection .input-group-text {
+            background-color: #fff !important;
+            color: #333 !important;
+            border-color: #d1d5db !important;
+        }
+        
+        /* Icon toolbar */
+        .icon-toolbar {
+            padding: 0.5rem;
+            background-color: #f8f9fa;
+            border-radius: 0.375rem;
+            margin-bottom: 1rem;
+        }
+        
+        [data-bs-theme="dark"] .icon-toolbar {
+            background-color: #1e293b;
+        }
+        
+        /* Table header styling to match Data page */
+        .table thead.thead-sm th {
+            background-color: #f8f9fa;
+            color: #495057;
+            font-weight: 600;
+            padding: 0.5rem 0.75rem;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        [data-bs-theme="dark"] .table thead.thead-sm th {
+            background-color: #1e293b;
+            color: #e9ecef;
+            border-bottom: 2px solid #293036;
+        }
+        
+        /* طباعة: إخفاء أدوات التحكم والفلاتر */
+        @@media print {
+            .icon-toolbar,
+            #filterSection { display: none !important; }
+        }
+
+        .v-fieldset {
+            border: 1.5px dashed #4dabf7;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .v-fieldset legend {
+            background-color: transparent;
+            width: auto;
+            padding: 0 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1c7ed6;
+            border: 1px dashed #4dabf7;
+            border-radius: 6px;
+            float: right;
+        }
+        [data-bs-theme="dark"] .v-fieldset {
+            border-color: #293036;
+        }
+        [data-bs-theme="dark"] .v-fieldset legend {
+            color: #aab8c5;
+            border-color: #293036;
+        }
+
+        .v-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px 16px;
+        }
+
+        .v-group label {
+            font-size: 0.75rem;
+            margin-bottom: 4px;
+            display: block;
+            color: var(--text-label);
+            font-weight: 600;
+        }
+        .v-group { position: relative; }
+        [data-bs-theme="dark"] .v-group label {
+            color: #aab8c5;
+        }
+
+        .v-group label span { color: var(--border-required); font-weight: 700; margin-inline-start: 2px; }
+        .v-inline { display: flex; gap: 6px; }
+
+        .v-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #495057;
+            margin-top: 10px;
+        }
+
+        /* nz-select mock styles */
+        .nz-select-mock { display: flex; align-items: center; justify-content: space-between; padding-inline: 12px; cursor: pointer; }
+
+        .nz-select-mock:hover {
+            border-color: #4096ff;
+        }
+
+        .nz-select-mock .nz-placeholder { color: var(--text-muted); }
+        .nz-select-mock.selected .nz-placeholder { color: var(--text-input); font-weight: 500; }
+
+        .nz-select-mock i {
+            font-size: 0.7rem;
+        }
+
+        [data-bs-theme="dark"] .nz-select-mock { background-color: #2d3748; border-color: #4a5568; color: #aab8c5; }
+        .voucher-modal .form-control:focus,
+        .voucher-modal .form-select:focus,
+        .nz-select-mock:focus,
+        .nz-select-mock.selected { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+        .voucher-modal .form-control:disabled,
+        .voucher-modal .form-select:disabled { background-color: var(--bg-input-disabled); color: var(--text-muted); border-color: #e5e7eb; cursor: not-allowed; }
+        .v-fieldset { border: 1.5px solid #c7d2fe; background-color: #f8fafc; }
+        .v-fieldset legend { background-color: #eef2ff; color: #1e40af; font-weight: 600; }
+
+        .nz-dropdown {
+            position: absolute;
+            width: 100%;
+            max-height: 260px;
+            background: #fff;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            margin-top: 4px;
+            z-index: 1055;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .nz-search {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #eee;
+            padding: 8px 10px;
+            font-size: 13px;
+            outline: none;
+        }
+        .nz-options {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .nz-options li {
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .nz-options li:hover {
+            background: #e6f4ff;
+        }
+        .nz-options li.active {
+            background: #bae0ff;
+        }
+        .nz-empty {
+            padding: 16px;
+            text-align: center;
+            font-size: 13px;
+            color: #999;
+        }
+        .voucher-modal .nz-dropdown {
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+            left: 0;
+            right: 0;
+            box-sizing: border-box;
+        }
+        .voucher-modal .v-group label {
+            font-size: 0.85rem !important;
+            font-weight: 700 !important;
+            color: #111827 !important;
+            margin-bottom: 6px;
+        }
+        [data-bs-theme="dark"] .voucher-modal .v-group label {
+            color: #f1f5f9 !important;
+        }
+        [data-bs-theme="dark"] .nz-dropdown {
+            background-color: var(--bg-card);
+            border-color: var(--border-normal);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+        }
+        [data-bs-theme="dark"] .nz-search {
+            background-color: var(--bg-input);
+            color: var(--text-input);
+            border-bottom-color: var(--border-normal);
+        }
+        [data-bs-theme="dark"] .nz-options li:hover {
+            background: #334155;
+        }
+        [data-bs-theme="dark"] .nz-empty {
+            color: var(--text-muted);
+        }
+        [data-bs-theme="dark"] .v-fieldset {
+            background-color: #1f2937;
+            border-color: var(--border-normal);
+        }
+        [data-bs-theme="dark"] .v-fieldset legend {
+            background-color: #0f172a;
+            color: var(--text-label);
+        }
+        
+        /* ===============================
+           Fix bootstrap-select dark mode
+           =============================== */
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle {
+            background-color: #2d3748 !important;   /* نفس خلفية input */
+            color: #e5e7eb !important;              /* لون النص */
+            border: 1.5px solid #4a5568 !important; /* نفس حدود input */
+            border-radius: 8px;
+        }
+        
+        /* النص placeholder */
+        [data-bs-theme="dark"] 
+        .bootstrap-select .filter-option-placeholder {
+            color: #9ca3af !important;
+        }
+        
+        /* عند التركيز */
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle:focus,
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle.show {
+            border-color: #60a5fa !important;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
+        }
+        
+        /* القائمة المنسدلة */
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu {
+            background-color: #1f2937;
+            color: #e5e7eb;
+            border: 1px solid #374151;
+        }
+        
+        /* عناصر القائمة */
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li a {
+            color: #e5e7eb;
+        }
+        
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li a:hover,
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li.active a {
+            background-color: #334155;
+            color: #ffffff;
+        }
+        
+        /* Pagination styling */
+        .pagination-compact .pagination {
+            gap: 4px;
+        }
+
+        .pagination-compact .page-link {
+            border-radius: 6px !important;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            color: #0d6efd;
+            background-color: transparent;
+            border: 1px solid #dee2e6;
+        }
+
+        .pagination-compact .page-item.active .page-link {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .pagination-compact .page-item.disabled .page-link {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination-compact .page-link:hover {
+            background-color: rgba(13,110,253,.1);
+        }
+
+        /* Dark mode */
+        [data-bs-theme="dark"] .pagination-compact .page-link {
+            color: #9ec5fe;
+            border-color: #334155;
+        }
+
+        [data-bs-theme="dark"] .pagination-compact .page-item.active .page-link {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
+        }
+
+        [data-bs-theme="dark"] .pagination-compact .page-link:hover {
+            background-color: rgba(37,99,235,.2);
+        }
+        
+        #addPaymentDistributionModal .modal-body{
+            padding:18px 18px 10px;
+            background:#f3f7fb;
+        }
+        #addPaymentDistributionModal .v-cap{
+            font-weight:800;
+            font-size:14px;
+            color:#0b3b77;
+            margin:6px 0 14px;
+            padding:10px 12px;
+            background:#eaf2ff;
+            border:1px solid #cfe0ff;
+            border-radius:10px;
+        }
+        #addPaymentDistributionModal .v-group{
+            padding:12px 12px 10px;
+            background:#ffffff;
+            border:1px solid #d8e3f2;
+            border-radius:12px;
+            box-shadow:0 1px 0 rgba(16,24,40,.04);
+        }
+        #addPaymentDistributionModal .v-label{
+            display:block;
+            margin:0 0 8px;
+            font-weight:800;
+            font-size:13px;
+            color:#0b4aa2;
+            line-height:1.3;
+        }
+        #addPaymentDistributionModal .form-control,
+        #addPaymentDistributionModal select.form-select{
+            height:46px;
+            border-radius:10px;
+            border:2px solid #d7e1f1;
+            background:#fff;
+            box-shadow:none;
+        }
+        #addPaymentDistributionModal .bootstrap-select > .dropdown-toggle{
+            height:46px;
+            border-radius:10px;
+            border:2px solid #d7e1f1;
+            background:#fff;
+            padding:10px 12px;
+            box-shadow:none !important;
+        }
+        #addPaymentDistributionModal .net-grid{
+            display:grid;
+            grid-template-columns: repeat(3, minmax(0,1fr));
+            gap:10px 12px;
+        }
+        #addPaymentDistributionModal .net-item{
+            display:flex;
+            align-items:center;
+            gap:8px;
+            padding:8px 10px;
+            background:#ffffff;
+            border:1px solid #d8e3f2;
+            border-radius:10px;
+            font-size:.92rem;
+            font-weight:600;
+            color:#0f172a;
+        }
+        [data-bs-theme="dark"] #addPaymentDistributionModal .v-group{
+            background:#111827; border-color:#334155;
+        }
+        [data-bs-theme="dark"] #addPaymentDistributionModal .v-cap{
+            background:#0f172a; border-color:#334155; color:#9ec5fe;
+        }
+        [data-bs-theme="dark"] #addPaymentDistributionModal .form-control,
+        [data-bs-theme="dark"] #addPaymentDistributionModal .form-select,
+        [data-bs-theme="dark"] #addPaymentDistributionModal .bootstrap-select > .dropdown-toggle{
+            background:#1f2937 !important; color:#e5e7eb !important; border-color:#334155 !important;
+        }
+        [data-bs-theme="dark"] #addPaymentDistributionModal .modal-body{
+            background:#0f172a !important;
+        }
+        [data-bs-theme="dark"] #addPaymentDistributionModal .net-item{
+            background:#111827; border-color:#334155; color:#e5e7eb;
+        }
+
+        /* نفس تنسيق نافذة الإضافة لواجهة المشاهدة */
+        #viewPaymentDistributionModal .modal-body{
+            padding:18px 18px 10px;
+            background:#f3f7fb;
+        }
+        #viewPaymentDistributionModal .v-cap{
+            font-weight:800;
+            font-size:14px;
+            color:#0b3b77;
+            margin:6px 0 14px;
+            padding:10px 12px;
+            background:#eaf2ff;
+            border:1px solid #cfe0ff;
+            border-radius:10px;
+        }
+        #viewPaymentDistributionModal .v-group{
+            padding:12px 12px 10px;
+            background:#ffffff;
+            border:1px solid #d8e3f2;
+            border-radius:12px;
+            box-shadow:0 1px 0 rgba(16,24,40,.04);
+        }
+        #viewPaymentDistributionModal .v-label{
+            display:block;
+            margin:0 0 8px;
+            font-weight:800;
+            font-size:13px;
+            color:#0b4aa2;
+            line-height:1.3;
+        }
+        #viewPaymentDistributionModal .form-control,
+        #viewPaymentDistributionModal select.form-select{
+            height:46px;
+            border-radius:10px;
+            border:2px solid #d7e1f1;
+            background:#fff;
+            box-shadow:none;
+        }
+        #viewPaymentDistributionModal .bootstrap-select > .dropdown-toggle{
+            height:46px;
+            border-radius:10px;
+            border:2px solid #d7e1f1;
+            background:#fff;
+            padding:10px 12px;
+            box-shadow:none !important;
+        }
+        #viewPaymentDistributionModal .net-grid{
+            display:grid;
+            grid-template-columns: repeat(3, minmax(0,1fr));
+            gap:10px 12px;
+        }
+        #viewPaymentDistributionModal .net-item{
+            display:flex;
+            align-items:center;
+            gap:8px;
+            padding:8px 10px;
+            background:#ffffff;
+            border:1px solid #d8e3f2;
+            border-radius:10px;
+            font-size:.92rem;
+            font-weight:600;
+            color:#0f172a;
+        }
+        [data-bs-theme="dark"] #viewPaymentDistributionModal .v-group{
+            background:#111827; border-color:#334155;
+        }
+        [data-bs-theme="dark"] #viewPaymentDistributionModal .v-cap{
+            background:#0f172a; border-color:#334155; color:#9ec5fe;
+        }
+        [data-bs-theme="dark"] #viewPaymentDistributionModal .form-control,
+        [data-bs-theme="dark"] #viewPaymentDistributionModal .form-select,
+        [data-bs-theme="dark"] #viewPaymentDistributionModal .bootstrap-select > .dropdown-toggle{
+            background:#1f2937 !important; color:#e5e7eb !important; border-color:#334155 !important;
+        }
+        [data-bs-theme="dark"] #viewPaymentDistributionModal .modal-body{
+            background:#0f172a !important;
+        }
+        [data-bs-theme="dark"] #viewPaymentDistributionModal .net-item{
+            background:#111827; border-color:#334155; color:#e5e7eb;
+        }
+
+        /* أبعاد نافذة شركات النقل مطابقة لشركات الحوالات */
+        #addCompanyModal .modal-dialog {
+            max-width: 95%;
+            width: 1200px;
+            min-height: 580px;
+        }
+        #addCompanyModal .modal-content {
+            min-height: 580px;
+        }
+        #addCompanyModal .modal-body {
+            padding: 1.5rem 2rem;
+            min-height: 420px;
+        }
+        #addCompanyModal .modal-header {
+            padding: 1rem 1.5rem;
+            background-color: #1ab394;
+            color: #fff;
+            border-bottom: 1px solid #16987e;
+        }
+        #addCompanyModal .modal-header .modal-title {
+            color: #fff;
+        }
+        #addCompanyModal .modal-header .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+        [data-bs-theme="dark"] #addCompanyModal .modal-header {
+            border-bottom-color: rgba(255,255,255,.08);
+        }
+        #addCompanyModal .modal-footer {
+            padding: 1rem 1.5rem;
+        }
+  </style>
+}
+ 
+
+<div class="container-fluid">
+
+    @await Html.PartialAsync("~/Views/Shared/Partials/_PageTitle.cshtml")
+
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header justify-content-between">
+                    <h4 class="card-title"></h4>
+                </div>
+
+                <!-- Filter toggle button -->
+                <div class="mb-2">
+                    <button id="toggleFilters" type="button" class="btn btn-primary">
+                        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
+                    </button>
+                </div>
+
+                <!-- قسم الفلاتر -->
+                <div class="card shadow-sm mb-3" id="filterSection" style="display: none;">
+                  <div class="card-body p-4">
+                    <form id="filtersForm" class="row g-3 align-items-center">
+                      @Html.AntiForgeryToken()
+                      <div class="col-md-2">
+                        <label for="filter-id" class="form-label mb-1">الرقم</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-id" placeholder="رقم السجل">
+                      </div>
+                      <div class="col-md-2">
+                        <label for="filter-customerNumber" class="form-label mb-1">رقم العميل</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-customerNumber" placeholder="رقم العميل">
+                      </div>
+                      <div class="col-md-3">
+                        <label for="filter-customerName" class="form-label mb-1">العميل</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-customerName" placeholder="اسم العميل">
+                      </div>
+                      <div class="col-md-2">
+                        <label for="filter-groupNumber" class="form-label mb-1">رقم المجموعة</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-groupNumber" placeholder="رقم المجموعة">
+                      </div>
+                      <div class="col-md-3">
+                        <label for="filter-groupName" class="form-label mb-1">اسم المجموعة</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-groupName" placeholder="اسم المجموعة">
+                      </div>
+                      <div class="col-md-4">
+                        <label for="filter-network" class="form-label mb-1">الشبكة</label>
+                        <select class="selectpicker form-control form-control-sm" id="filter-network" title="اختر الشبكة">
+                            <option value="">الكل</option>
+                            <option>باقات يمن موبايل</option>
+                            <option>رصيد يمن موبايل</option>
+                            <option>شحن فوري يمن موبايل</option>
+                            <option>فحص السلفة يمن موبايل</option>
+                            <option>فوري يو</option>
+                            <option>باقات يو</option>
+                            <option>باقات يو الموحدة</option>
+                            <option>فوري سبافون شمال</option>
+                            <option>فوري سبافون جنوب</option>
+                            <option>باقات سبأفون</option>
+                            <option>باقات سبأفون جنوب</option>
+                            <option>وحدات سبافون</option>
+                            <option>شحن فوري واي</option>
+                            <option>باقات واي</option>
+                            <option>الهاتف الثابت</option>
+                            <option>الهاتف الثابت فئات</option>
+                            <option>الانترنت الأرضي</option>
+                            <option>الانترنت الارضي فئات</option>
+                            <option>يمن فورجي</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label for="filter-provider" class="form-label mb-1">المزود</label>
+                        <select class="selectpicker form-control form-control-sm" id="filter-provider" title="اختر المزود">
+                            <option value="">الكل</option>
+                            <option>جراند كول</option>
+                            <option>صنعاء كاش</option>
+                            <option>اتصالاتي</option>
+                            <option>المجد كاش</option>
+                            <option>المياس للاتصالات</option>
+                            <option>ركن الأمين تيليكوم</option>
+                        </select>
+                      </div>
+                      <div class="col-md-4">
+                        <label for="filter-records" class="form-label mb-1">عدد السجلات</label>
+                        <select class="selectpicker form-control form-control-sm" id="filter-records" title="اختر السجلات">
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                            <option value="30" selected>30</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                      </div>
+                      <div class="col-12 mt-3 pt-3 border-top border-secondary">
+                        <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 filter-action-btns">
+                          <button type="button" class="btn px-4 py-2" id="applyFilters"><i class="fa fa-search me-1"></i>بحث</button>
+                          <button type="button" class="btn px-4 py-2" id="printResults"><i class="fa fa-print me-1"></i>طباعة</button>
+                          <button type="button" class="btn px-4 py-2" id="exportExcel"><i class="fa fa-file-excel me-1"></i>تصدير إكسل</button>
+                          <button type="reset" class="btn px-4 py-2" id="resetFilters"><i class="fa fa-rotate-left me-1"></i>إعادة تعيين</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
+                <!-- شريط الأيقونات -->
+                <div class="icon-toolbar d-flex flex-wrap gap-2 p-2 border rounded bg-light shadow-sm">
+
+                  <button class="btn btn-secondary btn-sm" title="تحديد الكل"><i class="fa fa-square-check"></i></button>
+
+                  <button class="btn btn-danger btn-sm" title="حذف"><i class="fa fa-trash"></i></button>
+
+                  <button class="btn btn-success btn-sm" title="إضافة"><i class="fa fa-circle-plus"></i></button>
+
+                  <button class="btn btn-primary btn-sm" title="مشاهدة"><i class="fa fa-eye"></i></button>
+
+                  <button class="btn btn-warning btn-sm" title="تحديث"><i class="fa fa-pencil"></i></button>
+
+                </div>
+
+                <div class="card-body">
+                    <div class="table-wrapper">
+                    <table id="transportCompaniesTable" class="table table-striped align-middle mb-0 table-condensed" style="width:100%" dir="rtl">
+                        <thead class="thead-sm text-uppercase fs-xxs">
+                            <tr>
+                                <th class="text-center" width="40px">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="selectAll">
+                                    </div>
+                                </th>
+                                <th>الرقم</th>
+                                <th>رقم العميل</th>
+                                <th>العميل</th>
+                                <th>رقم المجموعة</th>
+                                <th>اسم المجموعة</th>
+                                <th>الشبكة</th>
+                                <th>المزود</th>
+                                <th style="width: 100px; text-align: center;">المزيد</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    </div>
+                    <div class="row align-items-center mt-2 w-100 mx-0">
+                        <div class="col-md-12 text-center">
+                            <nav id="pagination" class="pagination-compact" dir="ltr"></nav>
+                        </div>
+                    </div>
+                </div> <!-- end card-body-->
+            </div> <!-- end card-->
         </div>
     </div>
+
 </div>
 
-<!-- Action buttons -->
-<div class="mb-3">
-  <div class="d-flex gap-2 flex-wrap">
-    <a href="#" class="btn btn-sm btn-outline-danger" title="حذف">
-      <i class="ti ti-trash"></i>
-    </a>
-    <a href="#" class="btn btn-sm btn-outline-success" title="إضافة" data-bs-toggle="modal" data-bs-target="#modal-distribution">
-      <i class="ti ti-plus"></i>
-    </a>
-    <a href="#" class="btn btn-sm btn-outline-primary" title="تعديل" id="topEditButton" data-bs-toggle="modal" data-bs-target="#editPrincipleModal">
-      <i class="ti ti-pencil"></i>
-    </a>
-    <a href="#" class="btn btn-sm btn-outline-info" title="смотреть" id="topViewButton" data-bs-toggle="modal" data-bs-target="#viewPrincipleModal">
-      <i class="ti ti-eye"></i>
-    </a>
-  </div>
-</div>
 
-<div class="card">
-    <div class="card-header">
-        <div class="d-flex align-items-center">
-            <h5 class="card-title mb-0 fw-bold">@ViewData["Title"]</h5>
-            <div class="me-auto">
-                <!-- Refresh button -->
-                <button type="button" class="btn btn-sm btn-outline-secondary ms-2" id="refreshBtn" title="تحديث">
-                    <i class="ti ti-refresh"></i>
-                </button>
-            </div>
-        </div>
-    </div>
-    <div class="card-body">
-        <div class="table-responsive">
-            <table id="categoriesTable" class="table table-striped table-bordered dt-responsive nowrap w-100">
-                <thead>
-                    <tr>
-                        <th class="text-center" width="40px">
-                            <div class="form-check"><input type="checkbox" class="form-check-input" id="selectAll"></div>
-                        </th>
-                        <th>الرقم</th>
-                        <th>رقم العميل</th>
-                        <th>العميل</th>
-                        <th>رقم المجموعة</th>
-                        <th>اسم المجموعة</th>
-                        <th>الشبكة</th>
-                        <th>المزود</th>
-                        <th style="width: 100px; text-align: center;">المزيد</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    @foreach (var principle in Model.PaymentDistributions)
-                    {
-                    <tr>
-                        <td class="text-center">
-                            <div class="form-check"><input type="checkbox" class="form-check-input category-checkbox" value="@principle.Id"></div>
-                        </td>
-                        <td>@principle.Id</td>
-                        <td>1001</td>
-                        <td>العميل الأول</td>
-                        <td>2001</td>
-                        <td>مجموعة العملاء الأولى</td>
-                        <td>يمن موبايل, سبافون</td>
-                        <td>المزود الأساسي</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="edit" data-bs-toggle="modal" data-bs-target="#editPrincipleModal"><i class="ti ti-pencil me-1"></i> تعديل</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="view" data-bs-toggle="modal" data-bs-target="#viewPrincipleModal"><i class="ti ti-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#"><i class="ti ti-trash me-1"></i> حذف</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    }
-                </tbody>
-            </table>
-        </div>
-    </div>
-</div>
 
-<!-- Add Principle Modal -->
-<div class="modal fade" id="addPrincipleModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+<!-- Add Payment Distribution Modal -->
+<div class="modal fade app-modal" id="addPaymentDistributionModal" tabindex="-1" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
     <div class="modal-content" dir="rtl">
-
-      <!-- الهيدر -->
-      <div class="modal-header">
-        <h5 class="modal-title">دليل البيانات &gt; توزيع التسديدات</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="اغلاق"></button>
+      <div class="modal-header d-flex align-items-center" dir="rtl">
+        <div class="flex-grow-1 text-start">
+          <button type="button" class="btn-close custom-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="flex-grow-1 text-end">
+          <h5 class="modal-title mb-0">الإعدادات &gt; مبدأ توزيع التسديدات</h5>
+        </div>
       </div>
-
-      <!-- النموذج -->
-      <form id="addPrincipleForm">
-        <div class="modal-body">
-          <div class="container-fluid">
-            <div class="row">
-              <!-- Left Column -->
-              <div class="col-md-6">
-                <!-- اسم المبدأ* -->
-                <div class="mb-3">
-                  <label for="principleName" class="form-label fw-bold">اسم المبدأ <span class="text-danger">*</span></label>
-                  <input type="text" id="principleName" name="principleName" class="form-control" placeholder="اسم المبدأ" required>
-                </div>
-
-                <!-- الوصف* -->
-                <div class="mb-3">
-                  <label for="description" class="form-label fw-bold">الوصف <span class="text-danger">*</span></label>
-                  <textarea id="description" name="description" class="form-control" rows="5" placeholder="الوصف" required></textarea>
+      <div class="modal-body voucher-modal">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="alert alert-warning">
+                <i class="fas fa-exclamation-triangle"></i>
+                ملاحظة: يجب اختيار اما مجموعة أو عميل/وكيل . لا يجب اختيار المجموعة والعميل في نفس الوقت!
+              </div>
+              <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                اختر المجموعة (مجموعة التسعيرات)
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12 mb-3">
+              <div class="v-section">
+                <div class="v-cap">معلومات المجموعة</div>
+                <div class="field">
+                  <label class="mlabel">المجموعة</label>
+                  <select class="selectpicker form-control" data-live-search="true" title="اختر المجموعة">
+                    <option>بدون مجموعة</option>
+                    <option>عميل مميز</option>
+                    <option>الوكيل المميز</option>
+                    <option>الوكلاء والتطبيقات</option>
+                    <option>التطبيقات الأم</option>
+                    <option>المحلات</option>
+                    <option>جراند كول تيليكوم</option>
+                    <option>يمن موبايل صنعاء كاش</option>
+                    <option>المجد تيليكوم</option>
+                    <option>كوماكس</option>
+                    <option>تساهيل</option>
+                    <option>الأمين تيليكوم</option>
+                    <option>سبأفون و يو و النت وفورجي</option>
+                  </select>
                 </div>
               </div>
-
-              <!-- Right Column -->
-              <div class="col-md-6">
-                <!-- الحالة -->
-                <div class="mb-3">
-                  <label class="form-label fw-bold">الحالة</label>
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="status" id="statusActive" value="1" checked>
-                    <label class="form-check-label" for="statusActive">نشط</label>
-                  </div>
-                  <div class="form-check">
-                    <input class="form-check-input" type="radio" name="status" id="statusInactive" value="0">
-                    <label class="form-check-label" for="statusInactive">غير نشط</label>
-                  </div>
+            </div>
+            <div class="col-md-12 mb-3">
+              <div class="v-section">
+                <div class="v-cap">معلومات العميل</div>
+                <div class="field">
+                  <label class="mlabel">أو اختر عميل</label>
+                  <select class="selectpicker form-control" data-live-search="true" title="اختر العميل">
+                    <option>1/ متجر قوقل بلاي - Google Play</option>
+                    <option>2/ أيمن أحمد قاسم ظافر - متداول</option>
+                    <option>3/ محمد عبدالرحمن الوشلي - طبيب</option>
+                    <option>4/ مازن أحمد ناصر الوشلي - المدير</option>
+                    <option>5/ شيماء عبدالرحمن يحيى الوشلي - زوجة المدير</option>
+                    <option>7/ عبدالله يحيى محمد جحاف - خاص</option>
+                    <option>9/ عبدالقادر ضيف الله ناجي صالح شوكه - HD للتصوير الرقمي</option>
+                    <option>12/ علي عبده مهدي الشويل - بقالة العامري</option>
+                    <option>15/ محمد عبدالله حسن محمد - بقالة الحي الراقي</option>
+                    <option>20/ عبدالمنعم صادق يحيى الأخرم - نفقات الكيف</option>
+                    <option>35/ عرفات أحمد يحيى الوشلي - نجم المدينة</option>
+                    <option>60/ خالد عبدالسلام محمد السنحاني - صنعاء كاش</option>
+                    <option>68/ أحمد عبدالرحمن قاسم شويل - الأمين تيليكوم</option>
+                  </select>
                 </div>
-
-                <!-- ملاحظات -->
-                <div class="mb-3">
-                  <label for="notes" class="form-label fw-bold">ملاحظات</label>
-                  <textarea id="notes" name="notes" class="form-control" rows="5" placeholder="ملاحظات"></textarea>
+              </div>
+            </div>
+            <div class="col-md-12 mb-3">
+              <div class="v-section">
+                <div class="v-cap">معلومات المزود</div>
+                <div class="field required">
+                  <label class="mlabel">المزود<span style="color:red">*</span></label>
+                  <select class="selectpicker form-control" data-live-search="true" title="اختر المزود">
+                    <option>جراند كول / باقات يمن موبايل - رصيد يمن موبايل - شحن فوري يمن موبايل - فحص السلفة يمن موبايل</option>
+                    <option>صنعاء كاش / يمن موبايل - سبأفون - يو - واي - فورجي - ألعاب - بطائق - تيك توك - فيزا كارد</option>
+                    <option>اتصالاتي / خدمات الاتصالات المتنوعة</option>
+                    <option>المجد كاش / باقات يو - شحن فوري يو - يو فوترة</option>
+                    <option>المياس للاتصالات / باقات يمن موبايل - سبأفون - يو - واي - فورجي</option>
+                    <option>ركن الأمين تيليكوم / شحن فوري يمن موبايل - يو - سبأفون - فورجي - واي</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12 mb-3">
+              <div class="v-section">
+                <div class="v-cap">الشبكات</div>
+                <div class="v-group">
+                  <label class="v-label">الشبكة (حدد الشبكة التي تريد تشغيلها مع المزود)<span style="color:red">*</span></label>
+                  <fieldset class="v-fieldset">
+                    <legend>قائمة الشبكات</legend>
+                    <div class="net-grid">
+                      <div class="net-item"><input type="checkbox"> <span>باقات يمن موبايل</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>رصيد يمن موبايل</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>شحن فوري يمن موبايل</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>فحص السلفة يمن موبايل</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>فوري يو</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>باقات يو</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>باقات يو الموحدة</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>فوري سبافون شمال</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>فوري سبافون جنوب</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>باقات سبأفون</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>باقات سبأفون جنوب</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>وحدات سبافون</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>شحن فوري واي</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>باقات واي</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>الهاتف الثابت</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>الهاتف الثابت فئات</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>الانترنت الأرضي</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>الانترنت الارضي فئات</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>يمن فورجي</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>يو جملة</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>سبافون جملة</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>موبايل جملة</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>جملة الشرائح | الخدمات اليدوي</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>رصيد ريال موبايل الالكتروني</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>عدن نت</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>يو فوترة</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>بنك الكروت والارقام</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>ارسال حوالة</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>استلام حوالة</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>ارسال حوالة كريمي</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>شدات بوبجي</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>سداد الكهرباء</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>سداد الماء</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>شرائح جديد يو</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>بدل فاقد يو</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>شرائح جديد سبافون</span></div>
+                    </div>
+                  </fieldset>
                 </div>
               </div>
             </div>
           </div>
         </div>
-
-        <!-- الفوتر -->
-        <div class="modal-footer">
-          <small class="text-muted me-auto">الحقول بعلامة <span class="v-req">*</span> مطلوبة</small>
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
-          <button type="submit" class="btn btn-primary">
-            <i class="ti ti-check me-1"></i>حفظ
-          </button>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success">حفظ</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Edit Payment Distribution Modal -->
+<div class="modal fade app-modal" id="editPaymentDistributionModal" tabindex="-1" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content" dir="rtl">
+      <div class="modal-header d-flex align-items-center" dir="rtl">
+        <div class="flex-grow-1 text-start">
+          <button type="button" class="btn-close custom-close" data-bs-dismiss="modal" aria-label="Close"></button>
         </div>
-      </form>
-
-    </div>
-  </div>
-</div>
-
-<!-- Edit Principle Modal -->
-<div class="modal fade" id="editPrincipleModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
-  <div class="modal-dialog modal-xl">
-    <div class="modal-content border-0">
-      
-      <!-- الهيدر -->
-      <div class="modal-header border-bottom-0">
-        <h5 class="modal-title fw-bold">الإعدادات > مبدأ توزيع التسديدات</h5>
-        <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+        <div class="flex-grow-1 text-end">
+          <h5 class="modal-title mb-0">الإعدادات &gt; مبدأ توزيع التسديدات</h5>
+        </div>
       </div>
-
-      <!-- النموذج -->
-      <div class="modal-body">
-        <form id="editPrincipleForm">
-          
-          <!-- ملاحظات -->
-          <div class="alert alert-warning p-2">ملاحظة: يجب اختيار إما مجموعة أو عميل/وكيل. لا يجب اختيار كليهما في نفس الوقت!</div>
-          <div class="alert alert-warning p-2">اختر المجموعة (مجموعة التسعيرات)</div>
-
-          <!-- اختيار المجموعة -->
-          <div class="mb-3">
-            <label class="form-label fw-bold">المجموعة</label>
-            <select name="editGroupid" id="editGroupid" class="form-select selectpicker" data-live-search="true" title="اختر المجموعة">
-              <option value="0">بدون مجموعة</option>
-              <option value="29">عميل مميز</option>
-              <option value="32">الوكيل المميز</option>
-              <option value="35">الوكلاء والتطبيقات</option>
-              <option value="36">التطبيقات الأم</option>
-              <option value="40">جراند كول تيليكوم</option>
-              <option value="41">يمن موبايل صنعاء كاش</option>
-              <option value="42">المجد تيليكوم</option>
-              <option value="43">كو ماكس</option>
-              <option value="44">تساهيل</option>
-              <option value="45">المحلات</option>
-              <option value="46">الأمين تيليكوم</option>
-            </select>
-          </div>
-
-          <!-- اختيار العميل -->
-          <div class="mb-3">
-            <label class="form-label fw-bold">أو اختر عميل</label>
-            <select name="editClientid" id="editClientid" class="form-select selectpicker" data-live-search="true" title="اختر العميل">
-              <option value="">اختر العميل</option>
-              <option value="1">1/ متجر قوقل بلاي - Google play</option>
-              <option value="2">2/ أيمن أحمد قاسم ظافر - متداول</option>
-              <option value="3">3/ محمد عبدالرحمن الوشلي - طبيب</option>
-              <option value="4">4/ مازن أحمد ناصر الوشلي - المدير</option>
-              <option value="5">5/ شيماء عبدالرحمن الوشلي - مرة المدير</option>
-              <option value="7">7/ عبدالله يحيى جحاف - خاص</option>
-              <option value="8">8/ محمد إبراهيم فضائل - تموينات</option>
-            </select>
-          </div>
-
-          <!-- اختيار المزود -->
-          <div class="mb-3">
-            <label class="form-label fw-bold">المزود *</label>
-            <select name="editProvider" id="editProvider" class="form-select selectpicker" data-live-search="true" title="اختر المزود">
-              <option value="">اختر المزود</option>
-              <option value="129">جراند كول / باقات يمن موبايل</option>
-              <option value="130">صنعاء كاش / باقات يمن موبايل - سبافون - يو</option>
-              <option value="131">اتصالاتي</option>
-              <option value="132">المجد كاش</option>
-              <option value="133">توايس تيليكوم</option>
-              <option value="134">المياس للاتصالات</option>
-              <option value="135">ركن الأمين تيليكوم</option>
-            </select>
-          </div>
-
-          <!-- الشبكات -->
-          <div class="mb-3">
-            <label class="form-label fw-bold">الشبكة (حدد الشبكة التي تريد تشغيلها مع المزود)*</label>
-            <div class="d-flex flex-wrap gap-3">
-              <label><input type="checkbox" name="editNs[]" value="mobile"> باقات يمن موبايل</label>
-              <label><input type="checkbox" name="editNs[]" value="mblnce"> رصيد يمن موبايل</label>
-              <label><input type="checkbox" name="editNs[]" value="moblfore"> شحن فوري يمن موبايل</label>
-              <label><input type="checkbox" name="editNs[]" value="selfcheck"> فحص السلفة يمن موبايل</label>
-              <label><input type="checkbox" name="editNs[]" value="mtn"> فوري يو</label>
-              <label><input type="checkbox" name="editNs[]" value="mtndata"> باقات يو</label>
-              <label><input type="checkbox" name="editNs[]" value="mtndatau"> باقات يو الموحدة</label>
-              <label><input type="checkbox" name="editNs[]" value="saba"> فوري سبافون شمال</label>
-              <label><input type="checkbox" name="editNs[]" value="sabsouth"> فوري سبافون جنوب</label>
-              <label><input type="checkbox" name="editNs[]" value="sabadata"> باقات سبافون</label>
-              <label><input type="checkbox" name="editNs[]" value="sabadatau"> وحدات سبافون</label>
-              <label><input type="checkbox" name="editNs[]" value="sabafore"> شحن فوري واي</label>
-              <label><input type="checkbox" name="editNs[]" value="sabaland"> باقات واي</label>
-              <label><input type="checkbox" name="editNs[]" value="sabalandu"> الهاتف الثابت</label>
-              <label><input type="checkbox" name="editNs[]" value="sabainternet"> الانترنت الارضي</label>
-              <label><input type="checkbox" name="editNs[]" value="sabainternetu"> الهاتف الثابت فئات</label>
-              <label><input type="checkbox" name="ns[]" value="sabaforgi"> الانترنت الارضي فئات</label>
-              <label><input type="checkbox" name="forgiy"> يمن فورجي</label>
-              <label><input type="checkbox" name="ns[]" value="sabawholesale"> يو جملة</label>
-              <label><input type="checkbox" name="ns[]" value="mblwholesale"> سبافون جملة</label>
-              <label><input type="checkbox" name="ns[]" value="simwholesale"> موبايل جملة</label>
-              <label><input type="checkbox" name="ns[]" value="simreplace"> الشرائح|الخدمات اليدوي</label>
-              <label><input type="checkbox" name="ns[]" value="wsend"> ارسال حوالة</label>
-              <label><input type="checkbox" name="ns[]" value="wreceive"> استلام حوالة</label>
-              <label><input type="checkbox" name="ns[]" value="mobiler"> رصيد ريال موبايل الالكتروني</label>
-              <label><input type="checkbox" name="ns[]" value="sabasouthdata"> باقات سبائفون جنوب</label>
-              <label><input type="checkbox" name="adenet"> عدن نت</label>
-              <label><input type="checkbox" name="ns[]" value="yufatora"> يو فوترة</label>
-              <label><input type="checkbox" name="ns[]" value="bankcard"> بنك الكروت والارقام</label>
-              <label><input type="checkbox" name="ns[]" value="wsendk"> ارسال حوالة كريمي</label>
-              <label><input type="checkbox" name="ns[]" value="pubg"> شدات بوبجي</label>
-              <label><input type="checkbox" name="ns[]" value="elc_tpad"> سداد الكهرباء</label>
-              <label><input type="checkbox" name="ns[]" value="wa_trpad"> سداد الماء</label>
-              <label><input type="checkbox" name="ns[]" value="simnewy"> شرائح جديد يو</label>
-              <label><input type="checkbox" name="ns[]" value="simreplacey"> بدل فاقد يو</label>
-              <label><input type="checkbox" name="ns[]" value="simnewsaba"> شرائح جديد سبافون</label>
+      <div class="modal-body voucher-modal">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="alert alert-warning">ملاحظة: يجب اختيار اما مجموعة أو عميل/وكيل . لا يجب اختيار المجموعة والعميل في نفس الوقت!</div>
+              <div class="alert alert-info">اختر المجموعة (مجموعة التسعيرات)</div>
             </div>
           </div>
-
-        </form>
-      </div>
-      
-      <!-- ذيل النافذة -->
-      <div class="modal-footer border-top-0">
-        <button type="submit" class="btn btn-primary" form="editPrincipleForm">حفظ</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- View Principle Modal -->
-<div class="modal fade" id="viewPrincipleModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
-  <div class="modal-dialog modal-xl">
-    <div class="modal-content border-0">
-      
-      <!-- الهيدر -->
-      <div class="modal-header border-bottom-0">
-        <h5 class="modal-title fw-bold">الإعدادات > مبدأ توزيع التسديدات</h5>
-        <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="إغلاق"></button>
-      </div>
-
-      <!-- جسم النافذة -->
-      <div class="modal-body">
-        <form id="viewPrincipleForm">
-          
-          <!-- ملاحظات -->
-          <div class="alert alert-warning p-2">ملاحظة: يجب اختيار إما مجموعة أو عميل/وكيل. لا يجب اختيار كليهما في نفس الوقت!</div>
-          <div class="alert alert-warning p-2">اختر المجموعة (مجموعة التسعيرات)</div>
-
-          <!-- اختيار المجموعة -->
-          <div class="mb-3">
-            <label class="form-label fw-bold">المجموعة</label>
-            <div class="form-control-plaintext" id="viewGroupid"></div>
-          </div>
-
-          <!-- اختيار العميل -->
-          <div class="mb-3">
-            <label class="form-label fw-bold">أو اختر عميل</label>
-            <div class="form-control-plaintext" id="viewClientid"></div>
-          </div>
-
-          <!-- اختيار المزود -->
-          <div class="mb-3">
-            <label class="form-label fw-bold">المزود *</label>
-            <div class="form-control-plaintext" id="viewProvider"></div>
-          </div>
-
-          <!-- الشبكات -->
-          <div class="mb-3">
-            <label class="form-label fw-bold">الشبكة (حدد الشبكة التي تريد تشغيلها مع المزود)*</label>
-            <div class="form-control-plaintext" id="viewNetworks"></div>
-          </div>
-
-        </form>
-      </div>
-      
-      <!-- ذيل النافذة -->
-      <div class="modal-footer border-top-0">
-        <button type="button" class="btn btn-primary" id="editFromViewBtn">
-          <i class="ti ti-pencil me-1"></i>تعديل
-        </button>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- نافذة منبثقة - مبدأ توزيع التسديدات -->
-<div class="modal fade" id="modal-distribution" tabindex="-1" aria-labelledby="modalTitle" aria-hidden="true" data-bs-backdrop="static" data-bs-keyboard="false">
-  <div class="modal-dialog modal-xl">
-    <div class="modal-content border-0">
-      
-      <!-- رأس النافذة -->
-      <div class="modal-header border-bottom-0">
-        <h5 class="modal-title fw-bold" id="modalTitle">الإعدادات > مبدأ توزيع التسديدات</h5>
-        <button type="button" class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="إغلاق"></button>
-      </div>
-
-      <!-- جسم النافذة -->
-      <div class="modal-body">
-        <form id="formadd" name="formadd" method="post" enctype="multipart/form-data">
-
-          <!-- ملاحظات -->
-          <div class="alert alert-warning p-2">ملاحظة: يجب اختيار إما مجموعة أو عميل/وكيل. لا يجب اختيار كليهما في نفس الوقت!</div>
-          <div class="alert alert-warning p-2">اختر المجموعة (مجموعة التسعيرات)</div>
-
-          <!-- اختيار المجموعة -->
-          <div class="mb-3">
-            <label class="form-label fw-bold">المجموعة</label>
-            <select name="groupid" id="groupid" class="form-select selectpicker" data-live-search="true" title="اختر المجموعة">
-              <option value="0">بدون مجموعة</option>
-              <option value="29">عميل مميز</option>
-              <option value="32">الوكيل المميز</option>
-              <option value="35">الوكلاء والتطبيقات</option>
-              <option value="36">التطبيقات الأم</option>
-              <option value="40">جراند كول تيليكوم</option>
-              <option value="41">يمن موبايل صنعاء كاش</option>
-              <option value="42">المجد تيليكوم</option>
-              <option value="43">كو ماكس</option>
-              <option value="44">تساهيل</option>
-              <option value="45">المحلات</option>
-              <option value="46">الأمين تيليكوم</option>
-            </select>
-          </div>
-
-          <!-- اختيار العميل -->
-          <div class="mb-3">
-            <label class="form-label fw-bold">أو اختر عميل</label>
-            <select name="clientid" id="clientid" class="form-select selectpicker" data-live-search="true" title="اختر العميل">
-              <option value="">اختر العميل</option>
-              <option value="1">1/ متجر قوقل بلاي - Google play</option>
-              <option value="2">2/ أيمن أحمد قاسم ظافر - متداول</option>
-              <option value="3">3/ محمد عبدالرحمن الوشلي - طبيب</option>
-              <option value="4">4/ مازن أحمد ناصر الوشلي - المدير</option>
-              <option value="5">5/ شيماء عبدالرحمن الوشلي - مرة المدير</option>
-              <option value="7">7/ عبدالله يحيى جحاف - خاص</option>
-              <option value="8">8/ محمد إبراهيم فضائل - تموينات</option>
-            </select>
-          </div>
-
-          <!-- اختيار المزود -->
-          <div class="mb-3">
-            <label class="form-label fw-bold">المزود *</label>
-            <select name="provider" id="provider" class="form-select selectpicker" data-live-search="true" title="اختر المزود">
-              <option value="">اختر المزود</option>
-              <option value="129">جراند كول / باقات يمن موبايل</option>
-              <option value="130">صنعاء كاش / باقات يمن موبايل - سبافون - يو</option>
-              <option value="131">اتصالاتي</option>
-              <option value="132">المجد كاش</option>
-              <option value="133">توايس تيليكوم</option>
-              <option value="134">المياس للاتصالات</option>
-              <option value="135">ركن الأمين تيليكوم</option>
-            </select>
-          </div>
-
-          <!-- الشبكات -->
-          <div class="mb-3">
-            <label class="form-label fw-bold">الشبكة (حدد الشبكة التي تريد تشغيلها مع المزود)*</label>
-            <div class="d-flex flex-wrap gap-3">
-              <label><input type="checkbox" name="ns[]" value="mobile"> باقات يمن موبايل</label>
-              <label><input type="checkbox" name="ns[]" value="mblnce"> رصيد يمن موبايل</label>
-              <label><input type="checkbox" name="ns[]" value="moblfore"> شحن فوري يمن موبايل</label>
-              <label><input type="checkbox" name="ns[]" value="selfcheck"> فحص السلفة يمن موبايل</label>
-              <label><input type="checkbox" name="ns[]" value="mtn"> فوري يو</label>
-              <label><input type="checkbox" name="ns[]" value="mtndata"> باقات يو</label>
-              <label><input type="checkbox" name="ns[]" value="mtndatau"> باقات يو الموحدة</label>
-              <label><input type="checkbox" name="ns[]" value="saba"> فوري سبافون شمال</label>
-              <label><input type="checkbox" name="ns[]" value="sabsouth"> فوري سبافون جنوب</label>
-              <label><input type="checkbox" name="ns[]" value="sabadata"> باقات سبافون</label>
-              <label><input type="checkbox" name="ns[]" value="sabadatau"> وحدات سبافون</label>
-              <label><input type="checkbox" name="ns[]" value="sabafore"> شحن فوري واي</label>
-              <label><input type="checkbox" name="ns[]" value="sabaland"> باقات واي</label>
-              <label><input type="checkbox" name="ns[]" value="sabalandu"> الهاتف الثابت</label>
-              <label><input type="checkbox" name="ns[]" value="sabainternet"> الانترنت الارضي</label>
-              <label><input type="checkbox" name="ns[]" value="sabainternetu"> الهاتف الثابت فئات</label>
-              <label><input type="checkbox" name="ns[]" value="sabaforgi"> الانترنت الارضي فئات</label>
-              <label><input type="checkbox" name="forgiy"> يمن فورجي</label>
-              <label><input type="checkbox" name="ns[]" value="sabawholesale"> يو جملة</label>
-              <label><input type="checkbox" name="ns[]" value="mblwholesale"> سبافون جملة</label>
-              <label><input type="checkbox" name="ns[]" value="simwholesale"> موبايل جملة</label>
-              <label><input type="checkbox" name="ns[]" value="simreplace"> الشرائح|الخدمات اليدوي</label>
-              <label><input type="checkbox" name="ns[]" value="wsend"> ارسال حوالة</label>
-              <label><input type="checkbox" name="ns[]" value="wreceive"> استلام حوالة</label>
-              <label><input type="checkbox" name="ns[]" value="mobiler"> رصيد ريال موبايل الالكتروني</label>
-              <label><input type="checkbox" name="ns[]" value="sabasouthdata"> باقات سبائفون جنوب</label>
-              <label><input type="checkbox" name="adenet"> عدن نت</label>
-              <label><input type="checkbox" name="ns[]" value="yufatora"> يو فوترة</label>
-              <label><input type="checkbox" name="ns[]" value="bankcard"> بنك الكروت والارقام</label>
-              <label><input type="checkbox" name="ns[]" value="wsendk"> ارسال حوالة كريمي</label>
-              <label><input type="checkbox" name="ns[]" value="pubg"> شدات بوبجي</label>
-              <label><input type="checkbox" name="ns[]" value="elc_tpad"> سداد الكهرباء</label>
-              <label><input type="checkbox" name="ns[]" value="wa_trpad"> سداد الماء</label>
-              <label><input type="checkbox" name="ns[]" value="simnewy"> شرائح جديد يو</label>
-              <label><input type="checkbox" name="ns[]" value="simreplacey"> بدل فاقد يو</label>
-              <label><input type="checkbox" name="ns[]" value="simnewsaba"> شرائح جديد سبافون</label>
+          <div class="row">
+            <div class="col-md-12 mb-3">
+              <div class="v-section">
+                <div class="v-cap">معلومات المجموعة</div>
+                <div class="field">
+                  <label class="mlabel">المجموعة</label>
+                  <select id="editGroupSelect" class="selectpicker form-control" data-live-search="true" title="اختر المجموعة">
+                    <option>بدون مجموعة</option>
+                    <option>عميل مميز</option>
+                    <option>الوكيل المميز</option>
+                    <option>الوكلاء والتطبيقات</option>
+                    <option>التطبيقات الأم</option>
+                    <option>المحلات</option>
+                    <option>جراند كول تيليكوم</option>
+                    <option>يمن موبايل صنعاء كاش</option>
+                    <option>المجد تيليكوم</option>
+                    <option>كوماكس</option>
+                    <option>تساهيل</option>
+                    <option>الأمين تيليكوم</option>
+                    <option>سبأفون و يو و النت وفورجي</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12 mb-3">
+              <div class="v-section">
+                <div class="v-cap">معلومات العميل</div>
+                <div class="field">
+                  <label class="mlabel">أو اختر عميل</label>
+                  <select id="editCustomerSelect" class="selectpicker form-control" data-live-search="true" title="اختر العميل">
+                    <option>1/ متجر قوقل بلاي - Google Play</option>
+                    <option>2/ أيمن أحمد قاسم ظافر - متداول</option>
+                    <option>3/ محمد عبدالرحمن الوشلي - طبيب</option>
+                    <option>4/ مازن أحمد ناصر الوشلي - المدير</option>
+                    <option>5/ شيماء عبدالرحمن يحيى الوشلي - زوجة المدير</option>
+                    <option>7/ عبدالله يحيى محمد جحاف - خاص</option>
+                    <option>9/ عبدالقادر ضيف الله ناجي صالح شوكه - HD للتصوير الرقمي</option>
+                    <option>12/ علي عبده مهدي الشويل - بقالة العامري</option>
+                    <option>15/ محمد عبدالله حسن محمد - بقالة الحي الراقي</option>
+                    <option>20/ عبدالمنعم صادق يحيى الأخرم - نفقات الكيف</option>
+                    <option>35/ عرفات أحمد يحيى الوشلي - نجم المدينة</option>
+                    <option>60/ خالد عبدالسلام محمد السنحاني - صنعاء كاش</option>
+                    <option>68/ أحمد عبدالرحمن قاسم شويل - الأمين تيليكوم</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12 mb-3">
+              <div class="v-section">
+                <div class="v-cap">معلومات المزود</div>
+                <div class="field required">
+                  <label class="mlabel">المزود<span style="color:red">*</span></label>
+                  <select id="editProviderSelect" class="selectpicker form-control" data-live-search="true" title="اختر المزود">
+                    <option>جراند كول / باقات يمن موبايل - رصيد يمن موبايل - شحن فوري يمن موبايل - فحص السلفة يمن موبايل</option>
+                    <option>صنعاء كاش / يمن موبايل - سبأفون - يو - واي - فورجي - ألعاب - بطائق - تيك توك - فيزا كارد</option>
+                    <option>اتصالاتي / خدمات الاتصالات المتنوعة</option>
+                    <option>المجد كاش / باقات يو - شحن فوري يو - يو فوترة</option>
+                    <option>المياس للاتصالات / باقات يمن موبايل - سبأفون - يو - واي - فورجي</option>
+                    <option>ركن الأمين تيليكوم / شحن فوري يمن موبايل - يو - سبأفون - فورجي - واي</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12 mb-3">
+              <div class="v-section">
+                <div class="v-cap">الشبكات</div>
+                <div class="v-group">
+                  <label class="v-label">الشبكة (حدد الشبكة التي تريد تشغيلها مع المزود)<span style="color:red">*</span></label>
+                  <fieldset class="v-fieldset">
+                    <legend>قائمة الشبكات</legend>
+                    <div class="net-grid" id="editNetGrid">
+                      <div class="net-item"><input type="checkbox"> <span>باقات يمن موبايل</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>رصيد يمن موبايل</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>شحن فوري يمن موبايل</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>فحص السلفة يمن موبايل</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>فوري يو</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>باقات يو</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>باقات يو الموحدة</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>فوري سبافون شمال</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>فوري سبافون جنوب</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>باقات سبأفون</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>باقات سبأفون جنوب</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>وحدات سبافون</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>شحن فوري واي</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>باقات واي</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>الهاتف الثابت</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>الهاتف الثابت فئات</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>الانترنت الأرضي</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>الانترنت الارضي فئات</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>يمن فورجي</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>يو جملة</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>سبافون جملة</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>موبايل جملة</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>جملة الشرائح | الخدمات اليدوي</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>رصيد ريال موبايل الالكتروني</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>عدن نت</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>يو فوترة</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>بنك الكروت والارقام</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>ارسال حوالة</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>استلام حوالة</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>ارسال حوالة كريمي</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>شدات بوبجي</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>سداد الكهرباء</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>سداد الماء</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>شرائح جديد يو</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>بدل فاقد يو</span></div>
+                      <div class="net-item"><input type="checkbox"> <span>شرائح جديد سبافون</span></div>
+                    </div>
+                  </fieldset>
+                </div>
+              </div>
             </div>
           </div>
-
-        </form>
+        </div>
       </div>
-      
-      <!-- ذيل النافذة -->
-      <div class="modal-footer border-top-0">
-        <button type="submit" class="btn btn-primary" form="formadd">حفظ</button>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-success">حفظ</button>
       </div>
     </div>
   </div>
 </div>
-
-<!-- تفعيل القوائم المنسدلة -->
-<script>
-  $(document).ready(function () {
-    $('.selectpicker').selectpicker();
-  });
-</script>
-
-@section Scripts {
-    <!-- jstree js -->
-    <script src="~/plugins/jstree/jstree.min.js"></script>
-    <!-- date range picker js -->
-    <script src="~/plugins/daterangepicker/moment.min.js"></script>
-    <script src="~/plugins/daterangepicker/daterangepicker.js"></script>
-    <!-- DataTables Js -->
-    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.bootstrap5.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.colVis.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
-    
-    <!-- bootstrap-select js -->
+<!-- View Payment Distribution Modal -->
+<div class="modal fade app-modal" id="viewPaymentDistributionModal" tabindex="-1" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content" dir="rtl">
+      <div class="modal-header d-flex align-items-center" dir="rtl">
+        <div class="flex-grow-1 text-start">
+          <button type="button" class="btn-close custom-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="flex-grow-1 text-end">
+          <h5 class="modal-title mb-0">الإعدادات &gt; مبدأ توزيع التسديدات</h5>
+        </div>
+      </div>
+      <div class="modal-body voucher-modal">
+        <div class="container-fluid">
+          <div class="row">
+            <div class="col-md-12">
+              <div class="alert alert-warning">
+                <i class="fas fa-info-circle"></i>
+                وضع المشاهدة: الحقول أدناه للقراءة فقط.
+              </div>
+              <div class="alert alert-info">
+                <i class="fas fa-info-circle"></i>
+                نفس تخطيط نافذة الإضافة مع تعطيل التعديل.
+              </div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-12 mb-3">
+              <div class="v-section">
+                <div class="v-cap">معلومات المجموعة</div>
+                <div class="field">
+                  <label class="mlabel">المجموعة</label>
+                  <select id="viewGroupSelect" class="selectpicker form-control" data-live-search="true" title="اختر المجموعة" disabled>
+                    <option>بدون مجموعة</option>
+                    <option>عميل مميز</option>
+                    <option>الوكيل المميز</option>
+                    <option>الوكلاء والتطبيقات</option>
+                    <option>التطبيقات الأم</option>
+                    <option>المحلات</option>
+                    <option>جراند كول تيليكوم</option>
+                    <option>يمن موبايل صنعاء كاش</option>
+                    <option>المجد تيليكوم</option>
+                    <option>كوماكس</option>
+                    <option>تساهيل</option>
+                    <option>الأمين تيليكوم</option>
+                    <option>سبأفون و يو و النت وفورجي</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12 mb-3">
+              <div class="v-section">
+                <div class="v-cap">معلومات العميل</div>
+                <div class="field">
+                  <label class="mlabel">أو اختر عميل</label>
+                  <select id="viewCustomerSelect" class="selectpicker form-control" data-live-search="true" title="اختر العميل" disabled>
+                    <option>1/ متجر قوقل بلاي - Google Play</option>
+                    <option>2/ أيمن أحمد قاسم ظافر - متداول</option>
+                    <option>3/ محمد عبدالرحمن الوشلي - طبيب</option>
+                    <option>4/ مازن أحمد ناصر الوشلي - المدير</option>
+                    <option>5/ شيماء عبدالرحمن يحيى الوشلي - زوجة المدير</option>
+                    <option>7/ عبدالله يحيى محمد جحاف - خاص</option>
+                    <option>9/ عبدالقادر ضيف الله ناجي صالح شوكه - HD للتصوير الرقمي</option>
+                    <option>12/ علي عبده مهدي الشويل - بقالة العامري</option>
+                    <option>15/ محمد عبدالله حسن محمد - بقالة الحي الراقي</option>
+                    <option>20/ عبدالمنعم صادق يحيى الأخرم - نفقات الكيف</option>
+                    <option>35/ عرفات أحمد يحيى الوشلي - نجم المدينة</option>
+                    <option>60/ خالد عبدالسلام محمد السنحاني - صنعاء كاش</option>
+                    <option>68/ أحمد عبدالرحمن قاسم شويل - الأمين تيليكوم</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12 mb-3">
+              <div class="v-section">
+                <div class="v-cap">معلومات المزود</div>
+                <div class="field required">
+                  <label class="mlabel">المزود<span style="color:red">*</span></label>
+                  <select id="viewProviderSelect" class="selectpicker form-control" data-live-search="true" title="اختر المزود" disabled>
+                    <option>جراند كول / باقات يمن موبايل - رصيد يمن موبايل - شحن فوري يمن موبايل - فحص السلفة يمن موبايل</option>
+                    <option>صنعاء كاش / يمن موبايل - سبأفون - يو - واي - فورجي - ألعاب - بطائق - تيك توك - فيزا كارد</option>
+                    <option>اتصالاتي / خدمات الاتصالات المتنوعة</option>
+                    <option>المجد كاش / باقات يو - شحن فوري يو - يو فوترة</option>
+                    <option>المياس للاتصالات / باقات يمن موبايل - سبأفون - يو - واي - فورجي</option>
+                    <option>ركن الأمين تيليكوم / شحن فوري يمن موبايل - يو - سبأفون - فورجي - واي</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-12 mb-3">
+              <div class="v-section">
+                <div class="v-cap">الشبكات</div>
+                <div class="v-group">
+                  <label class="v-label">الشبكة (حدد الشبكة التي تريد تشغيلها مع المزود)<span style="color:red">*</span></label>
+                  <fieldset class="v-fieldset">
+                    <legend>قائمة الشبكات</legend>
+                    <div class="net-grid" id="viewNetGrid">
+                      <div class="net-item"><input type="checkbox" disabled> <span>باقات يمن موبايل</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>رصيد يمن موبايل</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>شحن فوري يمن موبايل</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>فحص السلفة يمن موبايل</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>فوري يو</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>باقات يو</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>باقات يو الموحدة</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>فوري سبافون شمال</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>فوري سبافون جنوب</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>باقات سبأفون</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>باقات سبأفون جنوب</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>وحدات سبافون</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>شحن فوري واي</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>باقات واي</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>الهاتف الثابت</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>الهاتف الثابت فئات</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>الانترنت الأرضي</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>الانترنت الارضي فئات</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>يمن فورجي</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>يو جملة</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>سبافون جملة</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>موبايل جملة</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>جملة الشرائح | الخدمات اليدوي</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>رصيد ريال موبايل الالكتروني</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>عدن نت</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>يو فوترة</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>بنك الكروت والارقام</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>ارسال حوالة</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>استلام حوالة</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>ارسال حوالة كريمي</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>شدات بوبجي</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>سداد الكهرباء</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>سداد الماء</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>شرائح جديد يو</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>بدل فاقد يو</span></div>
+                      <div class="net-item"><input type="checkbox" disabled> <span>شرائح جديد سبافون</span></div>
+                    </div>
+                  </fieldset>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+@section scripts
+{
     <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
-
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
     <script>
-        $(document).ready(function () {
-            // Handle filter toggle button
-            $('#toggleFilters').on('click', function() {
-                var filterSection = $('#filterSection');
-                var icon = $(this).find('i');
-                var textSpan = $('#toggleFiltersText');
-                
-                if (filterSection.is(':visible')) {
-                    filterSection.slideUp(200);
-                    icon.removeClass('ti-filter').addClass('ti-filter-off');
-                    textSpan.text('إظهار الفلترة');
-                } else {
-                    filterSection.slideDown(200);
-                    icon.removeClass('ti-filter-off').addClass('ti-filter');
-                    textSpan.text('إخفاء الفلترة');
-                }
-            });
-            
-            // Variable to track the currently selected row
-            let selectedRow = null;
-            
-            // Initialize DataTable
-            const dt = $("#categoriesTable").DataTable({
-                paging: true,
-                lengthChange: false,
-                searching: false,
-                ordering: true,
-                info: true,
-                autoWidth: false,
-                responsive: true,
-                // Define columns to match the new table structure
-                columnDefs: [
-                    { targets: 0, width: "40px", className: "text-center" }, // Checkbox column
-                    { targets: 1, width: "auto" }, // ID column
-                    { targets: 2, width: "auto" }, // Customer ID column
-                    { targets: 3, width: "auto" }, // Customer column
-                    { targets: 4, width: "auto" }, // Group ID column
-                    { targets: 5, width: "auto" }, // Group Name column
-                    { targets: 6, width: "auto" }, // Network column
-                    { targets: 7, width: "auto" }, // Provider column
-                    { targets: 8, width: "100px", className: "text-center" } // Actions column
-                ],
-                // Add buttons extension
-                dom: 'frtip', // Remove 'B' from dom to prevent default button placement
-                buttons: [
-                    {
-                        extend: 'print',
-                        text: 'طباعه',
-                        className: 'btn btn-outline-secondary btn-sm',
-                        exportOptions: {
-                            columns: ':visible'
-                        }
-                    },
-                    {
-                        extend: 'colvis',
-                        text: 'تحديد الحقول',
-                        className: 'btn btn-outline-secondary btn-sm',
-                        collectionLayout: 'fixed two-column'
-                    },
-                    {
-                        extend: 'excelHtml5',
-                        text: 'تصدير اكسل',
-                        className: 'btn btn-outline-secondary btn-sm',
-                        exportOptions: {
-                            columns: ':visible'
-                        }
-                    }
-                ],
-                language: {
-                    emptyTable: "لا توجد بيانات",
-                    info: "إظهار _START_ إلى _END_ من _TOTAL_ سجل",
-                    infoEmpty: "إظهار 0 إلى 0 من 0",
-                    paginate: { first:"الأولى", last:"الأخيرة", next:"التالي", previous:"السابق" },
-                    buttons: {
-                        colvis: 'تحديد الحقول',
-                        print: 'طباعه',
-                        excel: 'تصدير اكسل'
-                    }
-                }
-            });
-            
-            // Move buttons to filter section
-            dt.buttons().container().appendTo('#datatables-buttons-container');
-            
-            // Ensure buttons are properly styled after initialization
-            setTimeout(function() {
-                $('.dt-buttons .btn').addClass('btn-sm');
-                // Show the buttons container
-                $('#datatables-buttons-container').show();
-            }, 500);
-            
-            // Initialize bootstrap-select for category selection with enhanced options
-            function initializeSelectPicker() {
-                $('.selectpicker').selectpicker({
-                    style: 'btn-light',
-                    liveSearch: true,
-                    liveSearchPlaceholder: 'ابحث...',
-                    noneSelectedText: 'لم يتم تحديد أي شيء',
-                    noneResultsText: 'لا توجد نتائج لـ {0}',
-                    selectAllText: 'تحديد الكل',
-                    deselectAllText: 'إلغاء تحديد الكل',
-                    dropupAuto: false,   // منع السلوك التلقائي
-                    width: '100%',
-                    container: 'body'    // إخراج القائمة خارج أي كارد/مودال
-                });
-            }
-            
-            // Initialize selectpickers when document is ready
-            initializeSelectPicker();
-            
-            // Re-initialize bootstrap-select when modals are shown or hidden
-            $('.modal').on('shown.bs.modal hidden.bs.modal', function () {
-                $('.selectpicker').selectpicker('refresh');
-            });
+    // Ensure bootstrap namespace is available
+    if (typeof bootstrap === 'undefined') {
+        console.error('Bootstrap JavaScript library is required but not loaded');
+    }
+    
+    $(function(){
+        window.lastFilters = null;
+        window.transportCompaniesData = [];
 
-            // Handle reset filters button
-            $('#resetFilters').on('click', function() {
-                // Reset all filter input fields
-                $('#filter-id').val('');
-                $('#filter-customer-id').val('');
-                $('#filter-customer-name').val('');
-                $('#filter-group-id').val('');
-                $('#filter-group-name').val('');
-                $('#filter-network').val('');
-                $('#filter-provider').val('');
-                $('#filter-records').selectpicker('val', '');
-                $('.selectpicker').selectpicker('refresh');
-                alert('تم إعادة تعيين الفلاتر');
+        function fetchPaymentDistributions(){
+            var url = '@Url.Action("GetAll", "PaymentDistribution")';
+            $.getJSON(url).done(function(res){
+                var list = [];
+                if (res && res.data && Array.isArray(res.data)) {
+                    for (var i=0;i<res.data.length;i++){
+                        var pd = res.data[i] || {};
+                        list.push({
+                            id: pd.id,
+                            customerNumber: pd.id,
+                            customerName: pd.principleName || '',
+                            groupNumber: '',
+                            groupName: '',
+                            network: '',
+                            provider: pd.description || ''
+                        });
+                    }
+                }
+                window.transportCompaniesData = list;
+                if (typeof window.loadTransportCompaniesTable === 'function') window.loadTransportCompaniesTable(window.lastFilters);
+            }).fail(function(){
+                window.transportCompaniesData = [];
+                if (typeof window.loadTransportCompaniesTable === 'function') window.loadTransportCompaniesTable(window.lastFilters);
             });
-            
-            // Handle apply filters button
-            $('#applyFilters').on('click', function() {
-                alert('تم تطبيق الفلاتر');
-                // In a real application, you would filter the DataTable here
+        }
+
+        function esc(v){ return v == null ? '' : $('<div>').text(v).html(); }
+        
+        function renderFooter(totalCount, pageSize, page) {
+            var totalPages = Math.max(1, Math.ceil((totalCount || 0) / (pageSize || 30)));
+            var html = '<ul class="pagination pagination-sm justify-content-center mb-0">';
+            html += '<li class="page-item ' + (page <= 1 ? 'disabled' : '') + '"><a class="page-link page-prev" href="#"><span aria-hidden="true">&laquo;</span><span class="d-none d-sm-inline ms-1">السابق</span></a></li>';
+            var start = Math.max(1, page - 2);
+            var end = Math.min(totalPages, page + 2);
+            for (var i = start; i <= end; i++) {
+                html += '<li class="page-item ' + (i === page ? 'active' : '') + '"><a class="page-link page-number" href="#" data-page="' + i + '">' + i + '</a></li>';
+            }
+            html += '<li class="page-item ' + (page >= totalPages ? 'disabled' : '') + '"><a class="page-link page-next" href="#"><span class="d-none d-sm-inline me-1">التالي</span><span aria-hidden="true">&raquo;</span></a></li>';
+            html += '</ul>';
+            $('#pagination').html(html);
+        }
+        function pdSelectByText($select, text){
+            var t = (text || '').trim();
+            var found = false;
+            $select.find('option').each(function(){
+                if ($(this).text().trim() === t){
+                    $(this).prop('selected', true);
+                    found = true;
+                    return false;
+                }
             });
-            
-            // Handle row selection
-            $('#categoriesTable tbody').on('click', 'tr', function(e) {
-                // Prevent row selection when clicking on action buttons or dropdowns
-                if ($(e.target).closest('.dropdown-toggle, .dropdown-menu, .btn').length) {
+            if (!found) {
+                $select.prop('selectedIndex', 0);
+            }
+            if ($.fn.selectpicker) $select.selectpicker('refresh');
+        }
+        function openEditPaymentDistribution(id){
+            var item = (window.transportCompaniesData || []).find(function(x){ return x && String(x.id) === String(id); });
+            if (!item){
+                Swal.fire({ icon:'error', title:'خطأ', text:'لم يتم العثور على البيانات' });
+                return;
+            }
+            window.currentPaymentDistributionItem = item;
+            var el = document.getElementById('editPaymentDistributionModal');
+            if ($.fn.selectpicker){
+                $('#editGroupSelect').selectpicker('refresh');
+                $('#editCustomerSelect').selectpicker('refresh');
+                $('#editProviderSelect').selectpicker('refresh');
+            }
+            pdSelectByText($('#editGroupSelect'), item.groupName || '');
+            pdSelectByText($('#editCustomerSelect'), item.customerName || '');
+            pdSelectByText($('#editProviderSelect'), item.provider || '');
+            $('#editNetGrid .net-item input[type="checkbox"]').prop('checked', false);
+            $('#editNetGrid .net-item').each(function(){
+                var txt = $(this).find('span').text().trim();
+                if (txt && item.network && txt === String(item.network).trim()){
+                    $(this).find('input[type="checkbox"]').prop('checked', true);
+                }
+            });
+            try {
+                if (window.AppModal && typeof window.AppModal.open === 'function') {
+                    window.AppModal.open('editPaymentDistributionModal');
+                } else if (window.bootstrap && typeof bootstrap.Modal === 'function') {
+                    bootstrap.Modal.getOrCreateInstance(el, { backdrop: 'static', keyboard: false }).show();
+                } else if (typeof $(el).modal === 'function') {
+                    $(el).modal({ backdrop: 'static', keyboard: false }).modal('show');
+                }
+            } catch(e){}
+        }
+        function openViewPaymentDistribution(id){
+            var item = (window.transportCompaniesData || []).find(function(x){ return x && String(x.id) === String(id); });
+            if (!item){
+                Swal.fire({ icon:'error', title:'خطأ', text:'لم يتم العثور على البيانات' });
+                return;
+            }
+            var el = document.getElementById('viewPaymentDistributionModal');
+            if ($.fn.selectpicker){
+                $('#viewGroupSelect').prop('disabled', false).selectpicker('refresh');
+                $('#viewCustomerSelect').prop('disabled', false).selectpicker('refresh');
+                $('#viewProviderSelect').prop('disabled', false).selectpicker('refresh');
+            }
+            pdSelectByText($('#viewGroupSelect'), item.groupName || '');
+            pdSelectByText($('#viewCustomerSelect'), item.customerName || '');
+            pdSelectByText($('#viewProviderSelect'), item.provider || '');
+            if ($.fn.selectpicker){
+                $('#viewGroupSelect').prop('disabled', true).selectpicker('refresh');
+                $('#viewCustomerSelect').prop('disabled', true).selectpicker('refresh');
+                $('#viewProviderSelect').prop('disabled', true).selectpicker('refresh');
+            } else {
+                $('#viewGroupSelect, #viewCustomerSelect, #viewProviderSelect').prop('disabled', true);
+            }
+            $('#viewNetGrid .net-item input[type="checkbox"]').prop({ checked:false, disabled:true });
+            $('#viewNetGrid .net-item').each(function(){
+                var txt = $(this).find('span').text().trim();
+                if (txt && item.network && txt === String(item.network).trim()){
+                    $(this).find('input[type="checkbox"]').prop({ checked:true, disabled:true });
+                }
+            });
+            try {
+                if (window.AppModal && typeof window.AppModal.open === 'function') {
+                    window.AppModal.open('viewPaymentDistributionModal');
+                } else if (window.bootstrap && typeof bootstrap.Modal === 'function') {
+                    bootstrap.Modal.getOrCreateInstance(el, { backdrop: 'static', keyboard: false }).show();
+                } else if (typeof $(el).modal === 'function') {
+                    $(el).modal({ backdrop: 'static', keyboard: false }).modal('show');
+                }
+            } catch(e){}
+        }
+        
+        function loadTransportCompaniesTable(filters){
+            var data = window.transportCompaniesData || [];
+            if(filters) {
+                if(filters.id) data = data.filter(d => (String(d.id || d.number || '')).includes(filters.id));
+                if(filters.customerNumber) data = data.filter(d => (String(d.customerNumber || '')).includes(filters.customerNumber));
+                if(filters.customerName) {
+                    var q = String(filters.customerName).toLowerCase();
+                    data = data.filter(d => (String(d.customerName || d.name || d.company || '').toLowerCase()).includes(q));
+                }
+                if(filters.groupNumber) data = data.filter(d => (String(d.groupNumber || '')).includes(filters.groupNumber));
+                if(filters.groupName) {
+                    var gq = String(filters.groupName).toLowerCase();
+                    data = data.filter(d => (String(d.groupName || '').toLowerCase()).includes(gq));
+                }
+                if(filters.network) data = data.filter(d => (String(d.network || '')).includes(filters.network));
+                if(filters.provider) data = data.filter(d => (String(d.provider || '')).includes(filters.provider));
+            }
+                var totalCount = data.length;
+            window.lastTotalCount = totalCount;
+                var pageSize = window.pageSize || 30;
+                var page = window.currentPage || 1;
+                var start = Math.max(0, (page - 1) * pageSize);
+                var end = Math.min(totalCount, start + pageSize);
+                var pageData = data.slice(start, end);
+                var rows = '';
+                for(var i=0;i<pageData.length;i++){
+                    var d = pageData[i] || {};
+                    rows += '<tr>'
+                          + '<td class="text-center"><input type="checkbox" value="'+ esc(d.id) +'"></td>'
+                          + '<td>'+ esc(d.id || d.number || '') +'</td>'
+                          + '<td>'+ esc(d.customerNumber || '') +'</td>'
+                          + '<td>'+ esc(d.customerName || d.name || d.company || '') +'</td>'
+                          + '<td>'+ esc(d.groupNumber || '') +'</td>'
+                          + '<td>'+ esc(d.groupName || '') +'</td>'
+                          + '<td>'+ esc(d.network || '') +'</td>'
+                          + '<td>'+ esc(d.provider || '') +'</td>'
+                          + '<td class="text-center"><div class="dropdown"><button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">المزيد</button><ul class="dropdown-menu"><li><a class="dropdown-item row-action-view" href="#" data-id="'+ esc(d.id) +'">مشاهدة</a></li><li><a class="dropdown-item row-action-edit" href="#" data-id="'+ esc(d.id) +'">تحديث</a></li><li><a class="dropdown-item text-danger row-action-delete" href="#" data-id="'+ esc(d.id) +'">حذف</a></li></ul></div></td>'
+                          + '</tr>';
+                }
+                if(rows === '') rows = '<tr><td colspan="9" class="text-center text-muted py-3">لا توجد بيانات</td></tr>';
+            $('#transportCompaniesTable tbody').html(rows);
+            document.querySelectorAll('#transportCompaniesTable .dropdown .dropdown-toggle').forEach(function(toggle) {
+                if (bootstrap.Dropdown.getInstance(toggle)) bootstrap.Dropdown.getInstance(toggle).dispose();
+                    new bootstrap.Dropdown(toggle);
+                });
+                renderFooter(totalCount, pageSize, page);
+        }
+        window.loadTransportCompaniesTable = loadTransportCompaniesTable;
+        fetchPaymentDistributions();
+        
+        $('.icon-toolbar .btn-success[title="إضافة"]').on('click', function(e) {
+            e.preventDefault();
+            var addModalEl = document.getElementById('addPaymentDistributionModal');
+            if (!addModalEl) return;
+            try {
+                if (window.AppModal && typeof window.AppModal.open === 'function') {
+                    window.AppModal.open('addPaymentDistributionModal');
                     return;
                 }
-                
-                // Toggle selection
-                if ($(this).hasClass('selected')) {
-                    $(this).removeClass('selected');
-                    selectedRow = null;
-                } else {
-                    // Remove selection from other rows
-                    $('#categoriesTable tbody tr.selected').removeClass('selected');
-                    $(this).addClass('selected');
-                    selectedRow = $(this);
+                if (window.bootstrap && typeof bootstrap.Modal === 'function') {
+                    bootstrap.Modal.getOrCreateInstance(addModalEl, { backdrop: 'static', keyboard: false }).show();
+                    return;
                 }
-                
-                // Enable/disable top action buttons based on selection
-                if (selectedRow) {
-                    $('#topEditButton, #topViewButton').removeClass('disabled');
-                } else {
-                    $('#topEditButton, #topViewButton').addClass('disabled');
+                if (typeof $(addModalEl).modal === 'function') {
+                    $(addModalEl).modal({ backdrop: 'static', keyboard: false }).modal('show');
+                    return;
                 }
-            });
-            
-            // Handle select all checkbox
-            $('#selectAll').on('change', function() {
-                const isChecked = $(this).is(':checked');
-                $('.category-checkbox').prop('checked', isChecked);
-                
-                // If all rows are selected, enable top action buttons
-                if (isChecked) {
-                    $('#topEditButton, #topViewButton').removeClass('disabled');
-                } else {
-                    $('#topEditButton, #topViewButton').addClass('disabled');
-                    selectedRow = null;
-                }
-            });
-            
-            // Handle individual checkbox selection
-            $('#categoriesTable tbody').on('change', '.category-checkbox', function() {
-                // If any checkbox is checked, enable top action buttons
-                if ($('.category-checkbox:checked').length > 0) {
-                    $('#topEditButton, #topViewButton').removeClass('disabled');
-                } else {
-                    $('#topEditButton, #topViewButton').addClass('disabled');
-                    selectedRow = null;
-                }
-            });
-            
-            // Handle top action buttons
-            $('#topEditButton').on('click', function(e) {
-                e.preventDefault();
-                if (selectedRow) {
-                    editPackage(selectedRow);
-                } else {
-                    alert('الرجاء تحديد صف أولاً');
-                }
-            });
-            
-            $('#topViewButton').on('click', function(e) {
-                e.preventDefault();
-                if (selectedRow) {
-                    viewPackage(selectedRow);
-                } else {
-                    alert('الرجاء تحديد صف أولاً');
-                }
-            });
-            
-            // Handle action buttons in the table
-            $('#categoriesTable').on('click', '[data-action]', function (e) {
-                e.preventDefault(); // Prevent default action
-                const action = $(this).data('action');
-                const row = $(this).closest('tr');
-                
-                switch (action) {
-                    case 'view':
-                        viewPackage(row);
-                        break;
-                    case 'edit':
-                        editPackage(row);
-                        break;
-                }
-            });
-            
-            // Function to view package
-            function viewPackage(row) {
-                // Get row data
-                var id = row.find('td:eq(1)').text();
-                var customerId = row.find('td:eq(2)').text();
-                var customerName = row.find('td:eq(3)').text();
-                var groupId = row.find('td:eq(4)').text();
-                var groupName = row.find('td:eq(5)').text();
-                var network = row.find('td:eq(6)').text();
-                var provider = row.find('td:eq(7)').text();
-                
-                // Populate view modal
-                $('#viewGroupid').text(groupName);
-                $('#viewClientid').text(customerName);
-                $('#viewProvider').text(provider);
-                $('#viewNetworks').text(network);
-                
-                $('#viewPrincipleModal').modal('show');
+                alert('يجب تحميل مكتبة Bootstrap JavaScript لفتح النافذة المنبثقة');
+            } catch (err) {
+                alert('حدث خطأ أثناء فتح النافذة. يرجى إعادة المحاولة.');
             }
-            
-            // Function to edit package
-            function editPackage(row) {
-                // Get row data
-                var id = row.find('td:eq(1)').text();
-                var customerId = row.find('td:eq(2)').text();
-                var customerName = row.find('td:eq(3)').text();
-                var groupId = row.find('td:eq(4)').text();
-                var groupName = row.find('td:eq(5)').text();
-                var network = row.find('td:eq(6)').text();
-                var provider = row.find('td:eq(7)').text();
-                
-                // Populate edit modal
-                $('#editGroupid').selectpicker('val', groupId);
-                $('#editClientid').selectpicker('val', customerId);
-                $('#editProvider').selectpicker('val', provider);
-                // Note: For networks, you would need to parse the network string and check the appropriate checkboxes
-                
-                $('#editPrincipleModal').modal('show');
+        });
+        
+        $('.icon-toolbar .btn-secondary[title="تحديد الكل"]').on('click', function() {
+            var checkboxes = $('#transportCompaniesTable tbody input[type="checkbox"]');
+            var allChecked = checkboxes.length === checkboxes.filter(':checked').length;
+            checkboxes.prop('checked', !allChecked);
+        });
+        
+        $('.icon-toolbar .btn-danger[title="حذف"]').on('click', function() {
+            var selectedRows = $('#transportCompaniesTable tbody input[type="checkbox"]:checked').length;
+            if (selectedRows === 0) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء تحديد سجل واحد على الأقل' });
+                return;
             }
-            
-            // Handle refresh button
-            $('#refreshBtn').on('click', function() {
-                location.reload();
-            });
-            
-            // Handle edit from view modal
-            $('#editFromViewBtn').on('click', function() {
-                $('#viewPrincipleModal').modal('hide');
-                // In a real implementation, you would pass the data to the edit modal
-                $('#editPrincipleModal').modal('show');
-            });
-            
-            // Handle form submissions
-            $('#formadd, #editPrincipleForm').on('submit', function(e) {
-                e.preventDefault();
-                
-                // Get form data
-                const form = $(this);
-                const formId = form.attr('id');
-                const isAddForm = formId === 'formadd';
-                
-                // Simple validation
-                if (isAddForm) {
-                    // Handle add form submission
-                    alert('تم إضافة المبدأ بنجاح!');
-                    $('#modal-distribution').modal('hide');
-                } else {
-                    // Handle edit form submission
-                    alert('تم تحديث المبدأ بنجاح!');
-                    $('#editPrincipleModal').modal('hide');
-                }
-                
-                // Reset form if it's the add form
-                if (isAddForm) {
-                    form[0].reset();
+            Swal.fire({ icon: 'warning', title: 'تأكيد الحذف', text: 'هل أنت متأكد من حذف السجلات المحددة؟', showCancelButton: true, confirmButtonText: 'حذف', cancelButtonText: 'إلغاء' }).then(function(result){
+                if(result && result.isConfirmed){
+                    Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم تفعيل حذف الفئات عند ربط الـ API' });
                 }
             });
         });
+        
+        $('.icon-toolbar .btn-primary[title="مشاهدة"]').on('click', function() {
+            var $sel = $('#transportCompaniesTable tbody input[type="checkbox"]:checked');
+            var selectedRows = $sel.length;
+            if (selectedRows === 0 || selectedRows > 1) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: selectedRows === 0 ? 'الرجاء تحديد سجل واحد' : 'الرجاء تحديد سجل واحد فقط' });
+                return;
+            }
+            var id = $sel.first().val() || '';
+            openViewPaymentDistribution(id);
+        });
+        
+        $('.icon-toolbar .btn-warning[title="تحديث"]').on('click', function() {
+            var $sel = $('#transportCompaniesTable tbody input[type="checkbox"]:checked');
+            var selectedRows = $sel.length;
+            if (selectedRows === 0 || selectedRows > 1) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: selectedRows === 0 ? 'الرجاء تحديد سجل واحد' : 'الرجاء تحديد سجل واحد فقط' });
+                return;
+            }
+            var id = $sel.first().val() || '';
+            openEditPaymentDistribution(id);
+        });
+
+        $('#transportCompaniesTable').on('click', '.row-action-view', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var id = $(this).data('id');
+            openViewPaymentDistribution(id);
+        });
+        $('#transportCompaniesTable').on('click', '.row-action-edit', function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            var id = $(this).data('id');
+            openEditPaymentDistribution(id);
+        });
+        $('#transportCompaniesTable').on('click', '.row-action-delete', function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم تفعيل حذف الفئة عند ربط الـ API' });
+        });
+    });
+    </script>
+
+    <script>
+    $(function(){
+        window.currentPage = 1;
+        window.pageSize = 30;
+        $('#toggleFilters').on('click', function(){
+            var s = $('#filterSection');
+            var t = $('#toggleFiltersText');
+            if(s.is(':visible')){
+                s.stop(true, true).css('display', 'none');
+                t.text('إظهار الفلترة');
+                $(this).html('<i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>');
+            } else {
+                s.stop(true, true).css('display', 'block');
+                t.text('إخفاء الفلترة');
+                $(this).html('<i class="ti ti-filter me-1"></i><span id="toggleFiltersText">إخفاء الفلترة</span>');
+            }
+        });
+        if ($.fn.selectpicker && $.fn.selectpicker.Constructor) {
+            $.fn.selectpicker.Constructor.BootstrapVersion = '5';
+        }
+        if ($.fn.selectpicker) {
+            $('.selectpicker').each(function(){
+                var $el = $(this);
+                $el.selectpicker({ liveSearch: true, width: '100%' });
+                $el.data('sp-init', true);
+            });
+        }
+        $('#applyFilters').on('click', function(){
+            var filters = {
+                id: $('#filter-id').val(),
+                customerNumber: $('#filter-customerNumber').val(),
+                customerName: $('#filter-customerName').val(),
+                groupNumber: $('#filter-groupNumber').val(),
+                groupName: $('#filter-groupName').val(),
+                network: $('#filter-network').val(),
+                provider: $('#filter-provider').val()
+            };
+            var rec = $('#filter-records').val();
+            if (rec) {
+                window.pageSize = parseInt(rec, 10) || 30;
+            }
+            window.currentPage = 1;
+            window.lastFilters = filters;
+            if (typeof window.loadTransportCompaniesTable === 'function') window.loadTransportCompaniesTable(filters);
+        });
+        $('#resetFilters').on('click', function() {
+            setTimeout(function() {
+                $('#filter-id').val('');
+                $('#filter-customerNumber').val('');
+                $('#filter-customerName').val('');
+                $('#filter-groupNumber').val('');
+                $('#filter-groupName').val('');
+                $('#filter-network').selectpicker('val', '');
+                $('#filter-provider').selectpicker('val', '');
+                $('#filter-records').selectpicker('val', '30');
+                $('.selectpicker').selectpicker('refresh');
+                window.currentPage = 1;
+                window.lastFilters = null;
+                window.pageSize = 30;
+                if (typeof window.loadTransportCompaniesTable === 'function') window.loadTransportCompaniesTable(null);
+            }, 100);
+        });
+        
+        $('#printResults').on('click', function(){
+            var $table = $('#transportCompaniesTable');
+            var headers = [];
+            $table.find('thead th').each(function(idx){
+                // تخطى خانة الاختيار الأولى
+                if (idx === 0) return;
+                headers.push($(this).text().trim());
+            });
+            var rows = [];
+            $table.find('tbody tr').each(function(){
+                var cols = [];
+                $(this).find('td').each(function(i){
+                    if (i === 0) return; // تخطى خانة الاختيار
+                    // بالنسبة لعمود المزيد، ضع نصاً ثابتاً
+                    if ($(this).find('.dropdown').length) {
+                        cols.push('المزيد');
+                    } else {
+                        cols.push($(this).text().trim());
+                    }
+                });
+                if (cols.length) rows.push(cols);
+            });
+            
+            var now = new Date();
+            var pad = n => (n<10?'0':'') + n;
+            var timestamp = pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds())+' , '+pad(now.getDate())+'/'+pad(now.getMonth()+1)+'/'+now.getFullYear();
+            var logoUrl = (window.appLogoPath) || '/images/logo.png';
+            
+            var html = '<!DOCTYPE html><html lang=\"ar\" dir=\"rtl\"><head><meta charset=\"utf-8\">'
+              + '<title>طباعة - مبدأ توزيع التسديدات</title>'
+              + '<style>'
+              + 'html,body{background:#e9f1f7;color:#0f172a;font-family:\"Tahoma\", Arial, sans-serif;direction:rtl;margin:0;padding:0;}'
+              + '.wrap{padding:18px;}'
+              + '.header{display:flex;align-items:center;justify-content:center;position:relative;margin-bottom:10px;}'
+              + '.header .logo{width:90px;height:90px;object-fit:contain;}'
+              + '.header .time{position:absolute;left:18px;top:50%;transform:translateY(-50%);font-weight:700;}'
+              + '.rule{height:2px;background:#0f172a;margin:6px 0 14px;}'
+              + 'table{width:100%;border-collapse:collapse;background:#f3f9ff;}'
+              + 'thead th{background:#d9e9f7;color:#0f172a;border:1px solid #c7d2fe;padding:8px;text-align:right;font-weight:800;}'
+              + 'tbody td{border:1px solid #cfe0ff;padding:8px;font-weight:600;color:#111827;}'
+              + '@@media print{.wrap{padding:8mm;} .header .logo{width:80px;height:80px}}'
+              + '</style></head><body><div class=\"wrap\">'
+              + '<div class=\"header\"><img class=\"logo\" src=\"'+logoUrl+'\" alt=\"logo\"><div class=\"time\">الوقت: '+timestamp+'</div></div>'
+              + '<div class=\"rule\"></div>'
+              + '<table><thead><tr>';
+            
+            for (var h=0; h<headers.length; h++){ html += '<th>'+headers[h]+'</th>'; }
+            html += '</tr></thead><tbody>';
+            for (var r=0; r<rows.length; r++){
+                html += '<tr>';
+                for (var c=0; c<rows[r].length; c++){
+                    html += '<td>'+ (rows[r][c] || '') +'</td>';
+                }
+                html += '</tr>';
+            }
+            html += '</tbody></table></div></body></html>';
+            
+            var w = window.open('', '_blank', 'width=1200,height=800');
+            if (!w) { alert('يمنع المتصفح النوافذ المنبثقة. الرجاء السماح بها للطباعة.'); return; }
+            w.document.open();
+            w.document.write(html);
+            w.document.close();
+            w.focus();
+            // تأخير بسيط لضمان تحميل الشعار قبل الطباعة
+            setTimeout(function(){ try { w.print(); } catch(e){} }, 300);
+        });
+        // حفظ النموذج (تجريبي لحين ربط الـ API)
+        // يمكن لاحقاً جمع القيم من حقول النموذج داخل الجزء الجزئي وإرسالها عبر Ajax
+        window.bootstrapIconsList = ['alarm','archive','arrow-down','arrow-left','arrow-right','arrow-up','badge','bag','bank','bell','book','bookmark','box','briefcase','brush','building','calendar','camera','cart','chat','check','check-circle','chevron-down','chevron-left','chevron-right','chevron-up','circle','clipboard','clock','cloud','code','collection','controller','credit-card','crown','cup','cursor','database','device-hdd','device-ssd','diamond','dice-1','dice-2','dice-3','dice-4','dice-5','dice-6','display','download','emoji-smile','emoji-frown','envelope','exclamation','eye','file-earmark','film','filter','fire','flag','flower1','flower2','flower3','folder','gear','gem','gift','globe','graph-up','grid','hand-thumbs-up','heart','house','image','inbox','info-circle','key','lightning','link','list','lock','mailbox','map','mic','moon','music-note-beamed','palette','pause','pencil','people','person','phone','play','plug','plus','puzzle','question-circle','receipt','save','search','send','share','shield','shield-check','shield-lock','signpost','star','sun','tag','telephone','trash','trophy','tv','umbrella','unlock','upload','wallet','wifi','wrench','x','x-circle','award','balloon','balloon-heart','bank2','basket','basket2','basket3','battery-charging','battery-full','battery-half','battery','bluetooth','bookmark-star','bootstrap','box-seam','box2','briefcase-fill','brush-fill','bucket','bucket-fill','building-add','building-check','building-down','building-exclamation','building-fill','building-gear','building-lock','building-slash','building-up','building-x','calendar-check','calendar-event','calendar-minus','calendar-plus','calendar-week','calendar-x','camera-fill','camera-reels','camera-video','camera-video-fill','camera-video-off','camera-video-off-fill','car-front','cart-check','cart-dash','cart-plus','cart-x','cash-stack','chat-dots','chat-fill','chat-heart','chat-left-dots','chat-left-fill','chat-left-quote','chat-left-text','chat-quote','chat-right-dots','chat-right-fill','chat-square-dots','chat-square-fill','chat-square-heart','chat-square-quote','chat-square-text','chat-text','check2','check2-all','check2-circle','check2-square','check-circle-fill','check-square','chevron-bar-down','chevron-bar-left','chevron-bar-right','chevron-bar-up','chevron-double-down','chevron-double-left','chevron-double-right','chevron-double-up','circle-fill','circle-half','cloud-download','cloud-fill','cloud-upload','controller','credit-card-2-back','credit-card-2-front','credit-card-fill','cursor-fill','cursor-text','diamond-fill','dice-1-fill','dice-2-fill','dice-3-fill','dice-4-fill','dice-5-fill','dice-6-fill','display-fill','droplet','droplet-fill','droplet-half','emoji-angry','emoji-dizzy','emoji-expressionless','emoji-frown-fill','emoji-heart-eyes','emoji-kiss','emoji-laughing','emoji-neutral','emoji-smile-fill','emoji-sunglasses','emoji-wink','emoji-wink-fill','envelope-at','envelope-check','envelope-dash','envelope-exclamation','envelope-fill','envelope-heart','envelope-open','envelope-plus','envelope-slash','envelope-x','exclamation-circle','exclamation-diamond','exclamation-octagon','exclamation-triangle','eye-fill','eye-slash','eye-slash-fill','facebook','file-earmark-arrow-down','file-earmark-arrow-up','file-earmark-bar-graph','file-earmark-binary','file-earmark-break','file-earmark-check','file-earmark-code','file-earmark-diff','file-earmark-excel','file-earmark-fill','file-earmark-image','file-earmark-lock','file-earmark-medical','file-earmark-minus','file-earmark-music','file-earmark-pdf','file-earmark-person','file-earmark-play','file-earmark-plus','file-earmark-post','file-earmark-ppt','file-earmark-richtext','file-earmark-ruled','file-earmark-slides','file-earmark-spreadsheet','file-earmark-text','file-earmark-word','file-earmark-x','file-earmark-zip','film','fingerprint','flag-fill','funnel','funnel-fill','gamepad','gamepad2','geocode','github','globe-americas','globe-asia-australia','globe-central-south-asia','globe-europe-africa','globe2','google','graph-down','graph-down-arrow','graph-up-arrow','grid-1x2','grid-1x2-fill','grid-3x2','grid-3x2-gap','grid-3x2-gap-fill','grid-3x3','grid-3x3-gap','grid-3x3-gap-fill','handbag','handbag-fill','hash','headphones','headset','heart-fill','heart-half','heart-pulse','house-add','house-check','house-dash','house-door','house-door-fill','house-down','house-exclamation','house-fill','house-gear','house-heart','house-heart-fill','house-lock','house-slash','house-up','house-x','images','instagram','key-fill','layout-sidebar','layout-split','layout-text-sidebar','layout-text-sidebar-reverse','layout-three-columns','layout-wtf','lightning-charge','lightning-charge-fill','lightning-fill','link-45deg','linkedin','list-check','list-ol','list-stars','list-task','list-ul','lock-fill','magic','mailbox2','map-fill','mic-fill','mic-mute','mic-mute-fill','moon-fill','moon-stars','moon-stars-fill','music-note','music-note-beamed','music-note-list','palette-fill','palette2','pause-fill','pc-display','pc-display-horizontal','pc-horizontal','pencil-fill','pencil-square','people-fill','person-add','person-badge','person-bounding-box','person-check','person-check-fill','person-dash','person-dash-fill','person-down','person-exclamation','person-fill','person-fill-add','person-fill-check','person-fill-dash','person-fill-down','person-fill-exclamation','person-fill-gear','person-fill-lock','person-fill-slash','person-fill-up','person-fill-x','person-gear','person-heart','person-hearts','person-lines-fill','person-lock','person-plus','person-plus-fill','person-rolodex','person-slash','person-square','person-vcard','person-vcard-fill','person-video','person-video2','person-video3','person-workspace','person-x','person-x-fill','phone-fill','phone-flip','phone-landscape','phone-landscape-fill','phone-vibrate','phone-vibrate-fill','play-btn','play-btn-fill','play-circle','play-circle-fill','play-fill','plug-fill','plus-circle','plus-circle-fill','plus-square','plus-square-fill','puzzle-fill','question-circle-fill','question-diamond','question-diamond-fill','question-octagon','question-octagon-fill','question-square','question-square-fill','receipt-cutoff','robot','send-check','send-dash','send-exclamation','send-fill','send-plus','send-slash','send-x','shield-exclamation','shield-fill','shield-fill-check','shield-fill-exclamation','shield-fill-minus','shield-fill-plus','shield-fill-x','shield-lock-fill','shield-minus','shield-plus','shield-shaded','shield-slash','shield-slash-fill','shield-x','signpost-2','signpost-2-fill','signpost-fill','signpost-split','signpost-split-fill','slack','smartwatch','smartwatch-outline','snapchat','sort-alpha-down','sort-alpha-down-alt','sort-alpha-up','sort-alpha-up-alt','sort-down','sort-down-alt','sort-numeric-down','sort-numeric-down-alt','sort-numeric-up','sort-numeric-up-alt','sort-up','sort-up-alt','soundwave','spellcheck','spotify','star-fill','star-half','steam','stickies','stickies-fill','sticky','sticky-fill','stop-btn','stop-btn-fill','stop-circle','stop-circle-fill','stop-fill','stopwatch','stopwatch-fill','strava','stripe','sun-fill','sunrise','sunrise-fill','sunset','sunset-fill','tablet','tablet-fill','tag-fill','telegram','telephone-fill','telephone-forward','telephone-forward-fill','telephone-inbound','telephone-inbound-fill','telephone-minus','telephone-minus-fill','telephone-outbound','telephone-outbound-fill','telephone-plus','telephone-plus-fill','telephone-x','telephone-x-fill','trash-fill','trash2','trash2-fill','trophy-fill','twitch','twitter','tv-fill','ubuntu','vimeo','vinyl','vinyl-fill','wallet-fill','wallet2','whatsapp','wifi-1','wifi-2','wifi-off','windows','x-circle-fill','x-diamond','x-diamond-fill','x-lg','x-octagon','x-octagon-fill','x-square','x-square-fill','youtube','zoom-in','zoom-out'];
+        // cleaned: إزالة منطق اختيار الأيقونات والشبكات والقوائم القديمة
+        $('#pagination').on('click', '.page-number', function(e){
+            e.preventDefault();
+            window.currentPage = parseInt($(this).data('page'), 10);
+            if (typeof window.loadTransportCompaniesTable === 'function') window.loadTransportCompaniesTable(window.lastFilters);
+        });
+        $('#pagination').on('click', '.page-prev', function(e){
+            e.preventDefault();
+            if (window.currentPage > 1){
+                window.currentPage--;
+                if (typeof window.loadTransportCompaniesTable === 'function') window.loadTransportCompaniesTable(window.lastFilters);
+            }
+        });
+        $('#pagination').on('click', '.page-next', function(e){
+            e.preventDefault();
+            var totalCount = window.lastTotalCount || 0;
+            var pageSize = window.pageSize || 30;
+            var totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+            if (window.currentPage < totalPages){
+                window.currentPage++;
+                if (typeof window.loadTransportCompaniesTable === 'function') window.loadTransportCompaniesTable(window.lastFilters);
+            }
+        });
+    });
     </script>
 }

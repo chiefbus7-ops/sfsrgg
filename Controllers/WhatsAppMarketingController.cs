@@ -1,56 +1,82 @@
 using Microsoft.AspNetCore.Mvc;
 using System;
-using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Inspinia.Models;
 using Microsoft.AspNetCore.Authorization;
+using Glory77.Data;
+using Microsoft.EntityFrameworkCore;
 
 namespace Inspinia.Controllers
 {
     [Authorize]
     public class WhatsAppMarketingController : Controller
     {
-        // GET: WhatsAppMarketing
-        public IActionResult Index()
+        private readonly ApplicationDbContext _db;
+        public WhatsAppMarketingController(ApplicationDbContext db)
         {
-            // Create sample data for demonstration
+            _db = db;
+        }
+
+        // GET: WhatsAppMarketing
+        public async Task<IActionResult> Index()
+        {
+            var list = await _db.WhatsAppMarketingCampaigns
+                .OrderByDescending(x => x.Id)
+                .ToListAsync();
             var viewModel = new WhatsAppMarketingIndexVm
             {
-                WhatsAppMarketingCampaigns = new List<WhatsAppMarketingCampaign>
-                {
-                    new WhatsAppMarketingCampaign
-                    {
-                        Id = 1,
-                        CampaignName = "عرض العيد",
-                        Message = "خصم خاص بمناسبة العيد على جميع الخدمات حتى 30% OFF",
-                        TargetGroup = "جميع العملاء",
-                        ScheduleDate = DateTime.Now.AddDays(1),
-                        Status = 1,
-                        Notes = "عرض العيد السنوي"
-                    },
-                    new WhatsAppMarketingCampaign
-                    {
-                        Id = 2,
-                        CampaignName = "عروض نهاية الأسبوع",
-                        Message = "عروض خاصة في عطلة نهاية الأسبوع، اكتشف المزيد الآن",
-                        TargetGroup = "العملاء النشطين",
-                        ScheduleDate = DateTime.Now.AddDays(2),
-                        Status = 1,
-                        Notes = "عروض نهاية الأسبوع"
-                    },
-                    new WhatsAppMarketingCampaign
-                    {
-                        Id = 3,
-                        CampaignName = "ترحيب بالعملاء الجدد",
-                        Message = "مرحباً بك في خدماتنا! احصل على خصم 20% على أول عملية",
-                        TargetGroup = "العملاء الجدد",
-                        ScheduleDate = DateTime.Now.AddDays(3),
-                        Status = 1,
-                        Notes = "رسالة ترحيب للعملاء الجدد"
-                    }
-                }
+                WhatsAppMarketingCampaigns = list
             };
-
             return View(viewModel);
+        }
+
+        [HttpGet]
+        public async Task<IActionResult> List()
+        {
+            var list = await _db.WhatsAppMarketingCampaigns
+                .OrderByDescending(x => x.Id).ToListAsync();
+            return Json(list);
+        }
+
+        [HttpPost]
+        public async Task<IActionResult> Create([FromBody] WhatsAppMarketingCampaign input)
+        {
+            if (input == null || string.IsNullOrWhiteSpace(input.CampaignName) || string.IsNullOrWhiteSpace(input.Message))
+                return BadRequest(new { ok = false, message = "CampaignName and Message are required" });
+            if (input.ScheduleDate == default) input.ScheduleDate = DateTime.UtcNow;
+            if (input.Status == 0) input.Status = 1;
+            _db.WhatsAppMarketingCampaigns.Add(input);
+            await _db.SaveChangesAsync();
+            return Ok(new { ok = true, id = input.Id });
+        }
+
+        [HttpPut]
+        public async Task<IActionResult> Edit([FromBody] WhatsAppMarketingCampaign input)
+        {
+            if (input == null || input.Id <= 0)
+                return BadRequest(new { ok = false, message = "Invalid id" });
+            var entity = await _db.WhatsAppMarketingCampaigns.FindAsync(input.Id);
+            if (entity == null) return NotFound(new { ok = false, message = "Not found" });
+            entity.CampaignName = input.CampaignName;
+            entity.TargetGroup = input.TargetGroup;
+            entity.Message = input.Message;
+            entity.ScheduleDate = input.ScheduleDate;
+            entity.Status = input.Status;
+            entity.Notes = input.Notes;
+            entity.Whatsapp = input.Whatsapp;
+            await _db.SaveChangesAsync();
+            return Ok(new { ok = true });
+        }
+
+        [HttpDelete]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var entity = await _db.WhatsAppMarketingCampaigns.FindAsync(id);
+            if (entity == null) return NotFound(new { ok = false });
+            _db.WhatsAppMarketingCampaigns.Remove(entity);
+            await _db.SaveChangesAsync();
+            return Ok(new { ok = true });
         }
     }
 }

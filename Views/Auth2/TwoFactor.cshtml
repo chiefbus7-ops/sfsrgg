@@ -1,0 +1,95 @@
+@{
+    ViewBag.Title = "TwoFactor";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+    // Set direction to RTL for Arabic
+    ViewData["Direction"] = "rtl";
+}
+
+@section styles
+{
+}
+
+    <partial name="~/Views/Shared/Partials/_AuthHeader.cshtml" />
+    
+    <div class="auth-box p-0 w-100">
+        <div class="row w-100 g-0">
+            <!-- Move the form column to the right for RTL -->
+            <div class="col-xl-auto order-xl-last">
+                <!--Auth Box content -->
+                <div class="card auth-box-form border-0 mb-0">
+                    <div class="card-body min-vh-100 d-flex flex-column justify-content-center">
+                        <div class="auth-brand mb-0 text-center">
+                            <a href="/">
+                                <img src="~/images/logo.png" alt="logo" height="32">
+                            </a>
+                        </div>
+
+                        <div class="mt-auto text-center">
+                            <h1 class="h4 text-gray-900 mb-2">مرحباً بكم في المجد ستار لتقنية المعلومات والأنظمة الذكية</h1>
+                            <h2 class="h5 text-gray-700 mb-4">التحقق بخطوتين</h2>
+                            <p class="text-muted mx-auto mb-5">مرحباً @TempData["UserName"]، يرجى إدخال رمز التحقق المكون من 6 أرقام</p>
+
+                            <div class="text-center mb-4">
+                                <h5 class="text-muted fs-base mb-3">لقد أرسلنا إليك رمز تحقق مكوناً من 6 أرقام إلى</h5>
+
+                                <div class="fw-bold fs-3">******6789</div>
+                            </div>
+
+                            <form id="twoFactorForm">
+                                <label class="form-label d-flex">أدخل رمز التحقق المكون من 6 أرقام <span class="text-danger">*</span></label>
+                                <div class="d-flex gap-2 mb-3 two-factor">
+                                    <input type="text" class="form-control py-2 bg-light bg-opacity-40 border-light text-center" required>
+                                    <input type="text" class="form-control py-2 bg-light bg-opacity-40 border-light text-center" required>
+                                    <input type="text" class="form-control py-2 bg-light bg-opacity-40 border-light text-center" required>
+                                    <input type="text" class="form-control py-2 bg-light bg-opacity-40 border-light text-center" required>
+                                    <input type="text" class="form-control py-2 bg-light bg-opacity-40 border-light text-center" required>
+                                    <input type="text" class="form-control py-2 bg-light bg-opacity-40 border-light text-center" required>
+                                </div>
+
+                                <div class="d-grid">
+                                    <button type="submit" class="btn btn-primary fw-semibold py-2">تأكيد</button>
+                                </div>
+                            </form>
+
+                            <p class="mt-4 text-muted text-center mb-4">لا تملك رمز؟ <a href="#" class="text-decoration-underline link-offset-2 fw-semibold">إعادة إرسال</a> أو <a href="#" class="text-decoration-underline link-offset-2 fw-semibold">اتصل بنا</a></p>
+                        </div>
+
+                        <p class="text-muted text-center mt-4 mb-0">
+                            العودة إلى <a href=@Url.Action("SignIn", "Auth2") class="text-decoration-underline link-offset-3 fw-semibold">تسجيل الدخول</a>
+                        </p>
+
+                        <p class="text-center text-muted mt-auto mb-0">
+                            إعداد وتطوير <span class="fw-semibold">ميتا تك للحلول البرمجية</span>
+                        </p>
+                    </div>
+                </div>
+                <!-- End Auth Box Content -->
+            </div>
+            <!-- Move the image column to the left for RTL -->
+            <div class="col order-xl-first">
+                <div class="h-100 position-relative card-side-img rounded-0 overflow-hidden" style="min-height: 100vh;">
+                    <div class="p-4 card-img-overlay auth-overlay d-flex align-items-end justify-content-center">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+@section scripts
+{
+ <!-- Two Factor Validator Js -->
+    <script src="~/js/pages/auth-two-factor.js"></script>
+    
+    <script>
+        // Simple auto-verification script
+        document.getElementById('twoFactorForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            // Simple delay to simulate verification
+            setTimeout(function() {
+                // Redirect to dashboard
+                window.location.href = '/Dashboards/Index1';
+            }, 1000);
+        });
+    </script>
+}

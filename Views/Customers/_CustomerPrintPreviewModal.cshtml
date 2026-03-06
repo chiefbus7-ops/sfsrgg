@@ -1,0 +1,185 @@
+@using ASP.Net_Core_MVC.Full.Models
+@using Microsoft.AspNetCore.Html
+@model CustomerPrintVm
+<div class="modal fade" id="customerPrintModal" tabindex="-1">
+  <div class="modal-dialog modal-xl modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header noprint">
+        <h5 class="modal-title">تفاصيل العميل – معاينة قبل الطباعة</h5>
+        <button class="btn-close ms-auto" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body section-to-print">
+        <div class="container" style="max-width:900px">
+          <div class="row g-3">
+            <div class="col-12">
+              <div class="card shadow-sm">
+                <div class="card-body">
+                  <h6 class="mb-3">البيانات الأساسية</h6>
+                  <div class="row g-2">
+                    <div class="col-4">الرقم</div><div class="col-8" id="pvNumber">@Model.Id</div>
+                    <div class="col-4">الاسم</div><div class="col-8" id="pvName">@Model.Name</div>
+                    <div class="col-4">نوع الحساب</div><div class="col-8" id="pvAccountType">@Model.Currency</div>
+                    <div class="col-4">اسم المحل</div><div class="col-8" id="pvStoreName">@(string.IsNullOrWhiteSpace(Model.StoreName) ? "—" : Model.StoreName)</div>
+                    <div class="col-4">رقم التلفون</div><div class="col-8" id="pvPhone">@Model.Phone</div>
+                    <div class="col-4">العنوان</div><div class="col-8" id="pvAddress">@Model.Address</div>
+                    <div class="col-4">تاريخ التسجيل</div><div class="col-8" id="pvCreatedAt">@Model.CreatedAt.ToString("yyyy-MM-dd HH:mm:ss")</div>
+                    <div class="col-4">الحالة</div><div class="col-8" id="pvStatus">@Model.Status</div>
+                  </div>
+                  <hr class="my-3" />
+                  <h6 class="mb-2"><i class="ti ti-user me-1"></i> بيانات الدخول</h6>
+                  <div class="row g-2">
+                    <div class="col-4">اسم المستخدم</div><div class="col-8" id="pvUsername">@Model.Username</div>
+                    <div class="col-4">ربط بالتأمين</div><div class="col-8" id="pvInsuranceLinked">@(Model.InsuranceLinked ? "مربوط" : "غير مربوط")</div>
+                  </div>
+                  <hr class="my-3" />
+                  <h6 class="mb-2"><i class="ti ti-device-mobile me-1"></i> بيانات الجهاز</h6>
+                  <div class="row g-2">
+                    <div class="col-4">الجهاز</div><div class="col-8" id="pvDeviceType">@Model.DeviceType</div>
+                    <div class="col-4">أرقام الأجهزة</div><div class="col-8" id="pvDeviceIds">@Model.DeviceIds</div>
+                  </div>
+                  <hr class="my-3" />
+                  <h6 class="mb-2"><i class="ti ti-building me-1"></i> بيانات الفرع والوكيل</h6>
+                  <div class="row g-2">
+                    <div class="col-4">الفرع</div><div class="col-8" id="pvIsBranch">@(Model.IsBranch ? "1" : "0")</div>
+                    <div class="col-4">رقم الوكيل</div><div class="col-8" id="pvAgentNumber">@Model.AgentNumber</div>
+                    <div class="col-4">الوكيل</div><div class="col-8" id="pvAgentName">@Model.AgentName</div>
+                  </div>
+                  <hr class="my-3" />
+                  <h6 class="mb-2"><i class="ti ti-users me-1"></i> بيانات المجموعة</h6>
+                  <div class="row g-2">
+                    <div class="col-4">اسم المجموعة</div><div class="col-8" id="pvGroupName">@Model.GroupName</div>
+                    <div class="col-4">رقم المجموعة</div><div class="col-8" id="pvGroupNumber">@Model.GroupNumber</div>
+                  </div>
+                  <hr class="my-3" />
+                  <h6 class="mb-2"><i class="ti ti-shield-check me-1"></i> الصلاحيات</h6>
+                  <div class="row g-2">
+                    <div class="col-4">صلاحية التاجر</div><div class="col-8" id="pvTraderPermission">@Model.TraderPermission</div>
+                  </div>
+                  <hr class="my-3" />
+                  <h6 class="mb-2"><i class="ti ti-plug me-1"></i> حالة الاتصال</h6>
+                  <div class="row g-2">
+                    <div class="col-4">حالة الاتصال</div><div class="col-8" id="pvConnected">@(Model.Connected ? "1" : "0")</div>
+                    <div class="col-4">آخر اتصال</div><div class="col-8" id="pvLastConnectedAt">@Model.LastConnectedAt?.ToString("yyyy-MM-dd HH:mm:ss")</div>
+                  </div>
+                  <hr class="my-3" />
+                  <h6 class="mb-2"><i class="ti ti-wallet me-1"></i> بيانات الحساب</h6>
+                  <div class="row g-2">
+                    <div class="col-4">عملة الحساب</div><div class="col-8" id="pvCurrency">@Model.Currency</div>
+                    <div class="col-4">الرمز السري</div><div class="col-8" id="pvSecretCode">@Model.SecretCode</div>
+                    <div class="col-4">حذف القرض</div><div class="col-8" id="pvDeleteLoan">@(Model.DeleteLoan ? "1" : "0")</div>
+                  </div>
+                  <hr class="my-3" />
+                  <h6 class="mb-2"><i class="ti ti-apps me-1"></i> التطبيق</h6>
+                  <div class="row g-2">
+                    <div class="col-4">إصدار التطبيق</div><div class="col-8" id="pvAppVersion">@Model.AppVersion</div>
+                  </div>
+                  <hr class="my-3" />
+                  <h6 class="mb-2"><i class="ti ti-id me-1"></i> المرفقات</h6>
+                  <div class="row g-2">
+                    <div class="col-4">صور البطاقة</div><div class="col-8">@((string.IsNullOrWhiteSpace(Model.CardImageUrl) ? "غير متوفرة" : "متوفرة"))</div>
+                    @if (!string.IsNullOrWhiteSpace(Model.CardImageUrl)) {
+                      <div class="col-12">
+                        <img id="pvCardImage" src="@Model.CardImageUrl" class="img-fluid border rounded" style="max-width:300px" />
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 noprint">
+              <div class="card shadow-sm">
+                <div class="card-body">
+                  <h6 class="mb-3"><i class="ti ti-lock-open me-1"></i> إدارة الصلاحيات والإجراءات</h6>
+                  <div class="row g-2">
+                    <div class="col-md-4">
+                      <button class="btn btn-warning w-100" type="button" data-action="reset-password" data-id="@Model.Id">استعادة كلمة المرور</button>
+                    </div>
+                    <div class="col-md-4">
+                      <select class="form-select" id="agentSelector">
+                        @if (Model.Agents != null) { foreach (var a in Model.Agents) { <option value="@a.Value">@a.Text</option> } }
+                      </select>
+                    </div>
+                    <div class="col-md-4">
+                      <button class="btn btn-info w-100" type="button" data-action="change-agent" data-id="@Model.Id">تغيير الوكيل</button>
+                    </div>
+                    @if (Model.IsBranch) {
+                      <div class="col-12">
+                        <div class="alert alert-info">فرع تابع للوكيل: @Model.AgentName</div>
+                      </div>
+                    }
+                    <div class="col-md-6">
+                      <label class="form-label">مجموعة التسعيرة</label>
+                      <select class="form-select" id="clntgrprice">
+                        @if (Model.PriceGroups != null) { foreach (var g in Model.PriceGroups) { <option value="@g.Value">@g.Text</option> } }
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <button class="btn btn-primary w-100" type="button" data-action="save-price-group" data-id="@Model.Id">حفظ التسعيرة</button>
+                    </div>
+                    <div class="col-md-6">
+                      <button class="btn btn-success w-100" type="button" data-action="grant-distributor" data-id="@Model.Id">منح العميل صلاحية موزع</button>
+                    </div>
+                    <div class="col-md-6">
+                      <select class="form-select" id="clientgroupt" title="اختر الموزع">
+                        @if (Model.Distributors != null) { foreach (var d in Model.Distributors) { <option value="@d.Value">@d.Text</option> } }
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <button class="btn btn-secondary w-100" type="button" data-action="save-distributor" data-id="@Model.Id">حفظ</button>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="pvDeleteLoanCheck" @(Model.DeleteLoan ? "checked" : "") />
+                        <label class="form-check-label" for="pvDeleteLoanCheck">عدم مسح القرض عند اضافة تامين</label>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <input type="text" class="form-control" id="insuranceQuantity" placeholder="إضافة 1" />
+                    </div>
+                    <div class="col-md-6">
+                      <button class="btn btn-outline-primary w-100" type="button" data-action="save-insurance" data-id="@Model.Id">حفظ التأمين</button>
+                    </div>
+                    <div class="col-md-6">
+                      <button class="btn btn-outline-secondary w-100" type="button" data-action="request-job-balance" data-id="@Model.Id">طلب رصيد وظيفي للعميل</button>
+                    </div>
+                    <div class="col-md-6">
+                      <button class="btn btn-outline-danger w-100" type="button" data-action="revoke-branch" data-id="@Model.Id">إلغاء صلاحية الفرع للعميل</button>
+                    </div>
+                    <div class="col-md-6">
+                      <button class="btn btn-outline-danger w-100" type="button" data-action="revoke-trader" data-id="@Model.Id">إلغاء صلاحية التاجر للعميل</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer noprint">
+        <button class="btn btn-primary" type="button" onclick="window.print()">
+          <i class="ti ti-printer me-1"></i> طباعة
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+@functions{
+    IHtmlContent row(string label, object value)
+    {
+        return new HtmlString($"" +
+        "<div class='row border-bottom py-1'>" +
+        $"<div class='col-8'>{value ?? ""}</div>" +
+        $"<div class='col-4 text-muted fw-bold'>{label}</div>" +
+        "</div>");
+    }
+}
+
+<style>
+@@media print {
+    body * { visibility: hidden; }
+    .section-to-print, .section-to-print * { visibility: visible; }
+    .section-to-print { position: absolute; left: 0; top: 0; width: 100%; }
+    .noprint { display: none !important; }
+}
+</style>

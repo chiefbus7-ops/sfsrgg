@@ -1,0 +1,30 @@
+@model IEnumerable<ASP.Net_Core_MVC.Full.Models.TrustedCustomerRowVm>
+@foreach (var item in Model)
+{
+    <tr>
+        <td>
+            <div class="form-check">
+                <input class="form-check-input row-check" type="checkbox" data-id="@item.TrustedCustomerId">
+            </div>
+        </td>
+        <td>@item.TrustedCustomerId</td>
+        <td data-cid="@item.Id">@item.Name</td>
+        <td>@item.RegNo</td>
+        <td>@item.RegType</td>
+        <td>@item.RegDate</td>
+        <td>@item.RegPlace</td>
+        <td>
+            <div class="dropdown">
+                <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton@item.TrustedCustomerId" data-bs-toggle="dropdown" aria-expanded="false">
+                    المزيد
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton@item.TrustedCustomerId">
+                    <li><a class="dropdown-item view-customer" href="#" data-customer-id="@item.TrustedCustomerId"><i class="ti ti-eye"></i> مشاهدة</a></li>
+                    <li><a class="dropdown-item edit-customer" href="#" data-customer-id="@item.TrustedCustomerId" data-customer-name="@item.Name"><i class="ti ti-pencil"></i> تعديل</a></li>
+                    <li><a class="dropdown-item" href="#" data-action="print"><i class="ti ti-printer me-1"></i> طباعة</a></li>
+                    <li><a class="dropdown-item" href="#"><i class="ti ti-trash"></i> حذف</a></li>
+                </ul>
+            </div>
+        </td>
+    </tr>
+}

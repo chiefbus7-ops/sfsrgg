@@ -1,0 +1,332 @@
+/*
+ * تحسين تخطيط وتصميم القائمة الجانبية
+ * Enhanced Sidebar Layout and Design
+ * يستخدم متغيرات الثيمات للتوافق مع جميع الثيمات
+ */
+
+/* تحسين التخطيط العام للقائمة الجانبية */
+.sidenav-menu {
+    background: var(--ins-sidenav-bg) !important;
+    border-right: 1px solid var(--ins-sidenav-border-color) !important;
+    box-shadow: var(--ins-box-shadow, 0 0 20px rgba(0, 0, 0, 0.08)) !important;
+}
+
+/* تحسين عنوان القائمة */
+.side-nav-title {
+    color: var(--ins-sidenav-item-color) !important;
+    font-weight: 600 !important;
+    font-size: 11px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    padding: 20px 16px 8px 16px !important;
+    margin-bottom: 8px !important;
+    border-bottom: 1px solid rgba(var(--ins-sidenav-item-color), 0.1) !important;
+}
+
+/* تحسين محاذاة الأيقونات الأساسية */
+.sidenav-menu .side-nav-item .side-nav-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-start !important;
+    min-height: 48px !important; /* ارتفاع أكبر للمظهر الأنيق */
+    margin: 2px 12px !important; /* هوامش جانبية */
+    border-radius: 8px !important; /* زوايا مدورة */
+    padding: 12px 16px !important; /* حشو محسن */
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important; /* انتقال سلس */
+    position: relative !important;
+    background: transparent !important;
+}
+
+/* تأثيرات الحوم والحالة النشطة */
+.sidenav-menu .side-nav-item .side-nav-link:hover {
+    background: var(--ins-sidenav-item-hover-bg) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1) !important;
+    transform: translateX(-2px) !important;
+    color: var(--ins-sidenav-item-hover-color) !important;
+}
+
+.sidenav-menu .side-nav-item.active .side-nav-link,
+.sidenav-menu .side-nav-item .side-nav-link.active {
+    background: var(--ins-sidenav-item-active-bg) !important;
+    color: var(--ins-sidenav-item-active-color) !important;
+    box-shadow: 0 6px 20px rgba(var(--ins-primary-rgb, 26, 179, 148), 0.3) !important;
+    transform: translateX(-3px) !important;
+}
+
+.sidenav-menu .side-nav-item.active .side-nav-link .menu-icon i,
+.sidenav-menu .side-nav-item .side-nav-link.active .menu-icon i {
+    color: var(--ins-sidenav-item-active-color) !important;
+}
+
+/* ضبط حاوي الأيقونة لتكون متساوية */
+.sidenav-menu .side-nav-item .side-nav-link .menu-icon {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: var(--ins-sidenav-item-icon-size, 28px) !important;
+    height: var(--ins-sidenav-item-icon-size, 28px) !important;
+    min-width: var(--ins-sidenav-item-icon-size, 28px) !important;
+    flex-shrink: 0 !important; /* منع التقلص */
+    margin-left: 0 !important;
+    margin-right: var(--ins-sidenav-item-gap, 14px) !important;
+    border-radius: 6px !important; /* زوايا مدورة للأيقونة */
+    background: rgba(var(--ins-sidenav-item-color), 0.08) !important; /* خلفية خفيفة */
+    transition: all 0.3s ease !important;
+}
+
+/* ضبط الأيقونات نفسها */
+.sidenav-menu .side-nav-item .side-nav-link .menu-icon i {
+    font-size: 18px !important; /* حجم ثابت للأيقونات */
+    line-height: 1 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* ضبط أيقونات SVG */
+.sidenav-menu .side-nav-item .side-nav-link .menu-icon svg {
+    width: 18px !important;
+    height: 18px !important;
+    display: block !important;
+}
+
+/* ضبط النص ليكون محاذي بشكل صحيح */
+.sidenav-menu .side-nav-item .side-nav-link .menu-text {
+    flex: 1 !important;
+    line-height: 1.4 !important;
+    font-size: 14px !important;
+    display: flex !important;
+    align-items: center !important;
+}
+
+/* ضبط السهم - الآن في النهاية بعد النص */
+.sidenav-menu .side-nav-item .side-nav-link .menu-arrow {
+    margin-left: auto !important;
+    margin-right: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 16px !important;
+    height: 16px !important;
+    flex-shrink: 0 !important; /* منع التقلص */
+}
+
+/* تحسينات للقائمة المضغوطة */
+html[data-sidenav-size="compact"] .sidenav-menu .side-nav-item .side-nav-link {
+    flex-direction: column !important;
+    justify-content: center !important;
+    text-align: center !important;
+    padding: 12px 8px !important;
+    min-height: 60px !important;
+}
+
+html[data-sidenav-size="compact"] .sidenav-menu .side-nav-item .side-nav-link .menu-icon {
+    margin-right: 0 !important;
+    margin-bottom: 4px !important;
+    width: 24px !important;
+    height: 24px !important;
+}
+
+html[data-sidenav-size="compact"] .sidenav-menu .side-nav-item .side-nav-link .menu-text {
+    font-size: 11px !important;
+    line-height: 1.2 !important;
+    text-align: center !important;
+}
+
+/* تحسينات للقائمة المكثفة */
+html[data-sidenav-size="condensed"] .sidenav-menu .side-nav-item .side-nav-link {
+    justify-content: center !important;
+    padding: 12px 8px !important;
+}
+
+html[data-sidenav-size="condensed"] .sidenav-menu .side-nav-item .side-nav-link .menu-icon {
+    margin-right: 0 !important;
+    width: 24px !important;
+    height: 24px !important;
+}
+
+html[data-sidenav-size="condensed"] .sidenav-menu .side-nav-item .side-nav-link .menu-text {
+    display: none !important;
+}
+
+/* تحسينات للقائمة عند التمرير */
+html[data-sidenav-size="on-hover"] .sidenav-menu:not(:hover) .side-nav-item .side-nav-link {
+    justify-content: center !important;
+    padding: 12px 8px !important;
+}
+
+html[data-sidenav-size="on-hover"] .sidenav-menu:not(:hover) .side-nav-item .side-nav-link .menu-icon {
+    margin-right: 0 !important;
+    width: 24px !important;
+    height: 24px !important;
+}
+
+html[data-sidenav-size="on-hover"] .sidenav-menu:not(:hover) .side-nav-item .side-nav-link .menu-text {
+    display: none !important;
+}
+
+/* عند التمرير على القائمة المخفية */
+html[data-sidenav-size="on-hover"] .sidenav-menu:hover .side-nav-item .side-nav-link {
+    justify-content: flex-start !important;
+    padding: 10px 12px !important;
+}
+
+html[data-sidenav-size="on-hover"] .sidenav-menu:hover .side-nav-item .side-nav-link .menu-icon {
+    margin-right: 12px !important;
+}
+
+html[data-sidenav-size="on-hover"] .sidenav-menu:hover .side-nav-item .side-nav-link .menu-text {
+    display: flex !important;
+}
+
+/* تحسينات للقوائم الفرعية */
+.sidenav-menu .sub-menu {
+    background: rgba(var(--ins-sidenav-bg), 0.5) !important;
+    border-radius: 8px !important;
+    margin: 4px 12px !important;
+    padding: 8px 0 !important;
+    border-left: 3px solid var(--ins-primary) !important;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.05) !important;
+}
+
+.sidenav-menu .sub-menu .side-nav-item .side-nav-link {
+    padding: var(--ins-sidenav-sub-item-padding-y, 10px) var(--ins-sidenav-sub-item-padding-x, 20px) var(--ins-sidenav-sub-item-padding-y, 10px) 24px !important;
+    min-height: 42px !important;
+    margin: 1px 8px !important;
+    border-radius: 6px !important;
+    position: relative !important;
+    background: transparent !important;
+}
+
+.sidenav-menu .sub-menu .side-nav-item .side-nav-link:hover {
+    background: var(--ins-sidenav-item-hover-bg) !important;
+    transform: translateX(-1px) !important;
+    color: var(--ins-sidenav-item-hover-color) !important;
+}
+
+.sidenav-menu .sub-menu .side-nav-item.active .side-nav-link {
+    background: var(--ins-sidenav-item-active-bg) !important;
+    color: var(--ins-sidenav-item-active-color) !important;
+    box-shadow: 0 3px 10px rgba(var(--ins-primary-rgb, 26, 179, 148), 0.3) !important;
+}
+
+.sidenav-menu .sub-menu .side-nav-item .side-nav-link .menu-icon {
+    width: 22px !important;
+    height: 22px !important;
+    margin-right: var(--ins-sidenav-sub-item-gap, 12px) !important;
+    background: rgba(var(--ins-primary-rgb, 26, 179, 148), 0.1) !important;
+    border-radius: 4px !important;
+}
+
+.sidenav-menu .sub-menu .side-nav-item .side-nav-link .menu-icon i {
+    font-size: var(--ins-sidenav-sub-item-font-size, 14px) !important;
+    color: var(--ins-primary) !important;
+}
+
+.sidenav-menu .sub-menu .side-nav-item.active .side-nav-link .menu-icon i {
+    color: var(--ins-sidenav-item-active-color) !important;
+}
+
+/* تحسينات للوضع RTL - مع الترتيب الجديد: أيقونة، نص، سهم */
+html[dir="rtl"] .sidenav-menu .side-nav-item .side-nav-link .menu-icon {
+    margin-right: 0 !important;
+    margin-left: 12px !important;
+}
+
+html[dir="rtl"] .sidenav-menu .side-nav-item .side-nav-link .menu-arrow {
+    margin-right: auto !important;
+    margin-left: 0 !important;
+}
+
+html[dir="rtl"] .sidenav-menu .sub-menu .side-nav-item .side-nav-link {
+    padding-left: 48px !important;
+    padding-right: 12px !important;
+}
+
+html[dir="rtl"] .sidenav-menu .sub-menu .side-nav-item .side-nav-link .menu-icon {
+    margin-left: 10px !important;
+    margin-right: 0 !important;
+}
+
+/* تحسينات للانتقالات السلسة */
+.sidenav-menu .side-nav-item .side-nav-link,
+.sidenav-menu .side-nav-item .side-nav-link .menu-icon,
+.sidenav-menu .side-nav-item .side-nav-link .menu-text {
+    transition: all 0.25s ease-in-out !important;
+}
+
+/* تحسينات إضافية للترتيب الجديد */
+.sidenav-menu .side-nav-item .side-nav-link {
+    gap: 0 !important; /* إزالة أي فجوات تلقائية */
+}
+
+/* ضمان عدم تداخل العناصر */
+.sidenav-menu .side-nav-item .side-nav-link .menu-text {
+    margin-right: 8px !important; /* مسافة صغيرة قبل السهم */
+}
+
+/* للوضع RTL */
+html[dir="rtl"] .sidenav-menu .side-nav-item .side-nav-link .menu-text {
+    margin-left: 8px !important;
+    margin-right: 0 !important;
+}
+
+/* تم إزالة أنماط الوضع المظلم الثابتة - ستُدار تلقائياً بواسطة متغيرات الثيمات */
+
+/* إصلاح مشاكل المحاذاة في الشاشات الصغيرة */
+@media (max-width: 768px) {
+    .sidenav-menu .side-nav-item .side-nav-link {
+        padding: var(--ins-sidenav-item-padding-y, 10px) var(--ins-sidenav-item-padding-x, 12px) !important;
+        margin: 2px 8px !important;
+    }
+    
+    .sidenav-menu .side-nav-item .side-nav-link .menu-icon {
+        width: 24px !important;
+        height: 24px !important;
+        margin-right: 10px !important;
+    }
+    
+    .sidenav-menu .side-nav-item .side-nav-link .menu-icon i {
+        font-size: var(--ins-sidenav-item-font-size, 16px) !important;
+    }
+    
+    .sidenav-menu .side-nav-item .side-nav-link .menu-text {
+        margin-right: 6px !important;
+        font-size: var(--ins-sidenav-item-font-size, 13px) !important;
+    }
+    
+    .sidenav-menu .sub-menu .side-nav-item .side-nav-link {
+        padding: var(--ins-sidenav-sub-item-padding-y, 8px) var(--ins-sidenav-sub-item-padding-x, 16px) var(--ins-sidenav-sub-item-padding-y, 8px) 20px !important;
+        margin: 1px 6px !important;
+    }
+    
+    html[dir="rtl"] .sidenav-menu .side-nav-item .side-nav-link .menu-text {
+        margin-left: 6px !important;
+        margin-right: 0 !important;
+    }
+}
+
+/* تحسينات إضافية للتفاعل */
+.sidenav-menu .side-nav-item .side-nav-link .badge {
+    background: var(--ins-danger) !important;
+    color: var(--ins-white, #ffffff) !important;
+    border-radius: 12px !important;
+    font-size: 10px !important;
+    font-weight: 600 !important;
+    padding: 2px 6px !important;
+    margin-left: auto !important;
+    box-shadow: 0 2px 4px rgba(var(--ins-danger-rgb, 220, 53, 69), 0.3) !important;
+}
+
+/* تأثير النبض للعناصر النشطة */
+@keyframes pulse {
+    0% { box-shadow: 0 6px 20px rgba(var(--ins-primary-rgb, 26, 179, 148), 0.3); }
+    50% { box-shadow: 0 6px 25px rgba(var(--ins-primary-rgb, 26, 179, 148), 0.4); }
+    100% { box-shadow: 0 6px 20px rgba(var(--ins-primary-rgb, 26, 179, 148), 0.3); }
+}
+
+.sidenav-menu .side-nav-item.active .side-nav-link {
+    animation: pulse 2s infinite !important;
+}

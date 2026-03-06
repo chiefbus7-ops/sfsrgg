@@ -1,0 +1,252 @@
+@* نوافذ قفل الشاشة: إنشاء رمز أو إدخال رمز *@
+<div class="modal fade" id="lockScreenCreatePinModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" dir="rtl">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">إنشاء رمز قفل الشاشة</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted small">لم يُعرّف رمز قفل من قبل. أدخل رقماً سرياً (4 أحرف أو أرقام على الأقل) لاستخدامه عند قفل الشاشة.</p>
+                <div class="mb-3">
+                    <label class="form-label">الرمز السري <span class="text-danger">*</span></label>
+                    <input type="password" class="form-control" id="lockScreenNewPin" placeholder="أدخل الرمز" minlength="4" maxlength="20" autocomplete="off">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label">تأكيد الرمز <span class="text-danger">*</span></label>
+                    <input type="password" class="form-control" id="lockScreenConfirmPin" placeholder="أعد إدخال الرمز" minlength="4" maxlength="20" autocomplete="off">
+                </div>
+                <div id="lockScreenCreateError" class="text-danger small mb-2" style="display:none;"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                <button type="button" class="btn btn-primary" id="lockScreenCreateSubmit">حفظ وقفل الشاشة</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="lockScreenEnterPinModal" tabindex="-1" aria-hidden="true" data-bs-backdrop="static" dir="rtl">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">قفل الشاشة</h5>
+                <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="text-muted small">أدخل رمز قفل الشاشة للمتابعة.</p>
+                <div class="mb-3">
+                    <label class="form-label">رمز القفل <span class="text-danger">*</span></label>
+                    <input type="password" class="form-control" id="lockScreenEnterPin" placeholder="أدخل رمز القفل" autocomplete="off">
+                </div>
+                <div id="lockScreenEnterError" class="text-danger small mb-2" style="display:none;"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إلغاء</button>
+                <button type="button" class="btn btn-primary" id="lockScreenEnterSubmit">قفل الشاشة</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function () {
+    var metaToken = document.querySelector('meta[name="csrf-token"]');
+    var token = metaToken ? metaToken.getAttribute('content') : '';
+    if (!token) {
+        var tokenInput = document.querySelector('input[name="__RequestVerificationToken"]');
+        token = tokenInput ? tokenInput.value : '';
+    }
+    var headers = { 'Content-Type': 'application/json' };
+    if (token) headers['RequestVerificationToken'] = token;
+
+    function matchesSelector(el, selector) {
+        if (!el || el.nodeType !== 1) return false;
+        var proto = Element.prototype;
+        var fn = proto.matches || proto.msMatchesSelector || proto.webkitMatchesSelector;
+        return fn ? fn.call(el, selector) : false;
+    }
+
+    function closestMatch(el, selector) {
+        if (!el) return null;
+        if (el.closest) return el.closest(selector);
+        var node = el;
+        while (node && node.nodeType === 1) {
+            if (matchesSelector(node, selector)) return node;
+            node = node.parentElement;
+        }
+        return null;
+    }
+
+    function hideErrors() {
+        var e1 = document.getElementById('lockScreenCreateError');
+        var e2 = document.getElementById('lockScreenEnterError');
+        if (e1) { e1.style.display = 'none'; e1.textContent = ''; }
+        if (e2) { e2.style.display = 'none'; e2.textContent = ''; }
+    }
+    function showCreateError(msg) {
+        var el = document.getElementById('lockScreenCreateError');
+        if (el) { el.textContent = msg || ''; el.style.display = msg ? 'block' : 'none'; }
+    }
+    function showEnterError(msg) {
+        var el = document.getElementById('lockScreenEnterError');
+        if (el) { el.textContent = msg || ''; el.style.display = msg ? 'block' : 'none'; }
+    }
+
+    function openLockScreenFlow() {
+        var dropdownBtn = document.getElementById('lockScreenDropdownBtn');
+        var dropdown = dropdownBtn ? dropdownBtn.closest('.dropdown') : null;
+        if (dropdown && window.bootstrap && bootstrap.Dropdown) {
+            var toggle = dropdown.querySelector('[data-bs-toggle="dropdown"]');
+            if (toggle) {
+                var d = bootstrap.Dropdown.getInstance(toggle);
+                if (d) d.hide();
+            }
+        }
+        // جعل الدالة متاحة عالمياً للاستخدام الاحتياطي
+        window.openLockScreenFlow = openLockScreenFlow;
+        hideErrors();
+        var createModal = document.getElementById('lockScreenCreatePinModal');
+        var enterModal = document.getElementById('lockScreenEnterPinModal');
+        if (!window.bootstrap || !bootstrap.Modal) {
+            if (typeof alert === 'function') alert('تعذر فتح نافذة القفل بسبب تحميل ناقص للواجهة.');
+            return;
+        }
+        if (!createModal || !enterModal) {
+            if (typeof alert === 'function') alert('تعذر فتح نافذة القفل.');
+            return;
+        }
+        fetch('/Auth2/HasLockPin', { credentials: 'same-origin', headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+            .then(function (r) {
+                if (!r.ok) throw new Error('Network ' + r.status);
+                var ct = r.headers.get('content-type') || '';
+                if (ct.indexOf('application/json') === -1) throw new Error('Not JSON');
+                return r.json();
+            })
+            .then(function (data) {
+                if (data.hasPin) {
+                    var pinEl = document.getElementById('lockScreenEnterPin');
+                    if (pinEl) pinEl.value = '';
+                    (bootstrap.Modal.getOrCreateInstance(enterModal)).show();
+                } else {
+                    var newPin = document.getElementById('lockScreenNewPin');
+                    var confirmPin = document.getElementById('lockScreenConfirmPin');
+                    if (newPin) newPin.value = '';
+                    if (confirmPin) confirmPin.value = '';
+                    (bootstrap.Modal.getOrCreateInstance(createModal)).show();
+                }
+            })
+            .catch(function (err) {
+                if (typeof Swal !== 'undefined') Swal.fire({ icon: 'error', title: 'خطأ', text: 'تعذر التحقق من إعدادات القفل. تأكد من تسجيل الدخول.' });
+                else if (typeof alert === 'function') alert('تعذر التحقق من إعدادات القفل. تأكد من تسجيل الدخول.');
+            });
+    }
+
+    function onLockScreenClick(e) {
+        var trigger = closestMatch(e.target, '.js-lock-screen-trigger');
+        if (!trigger) return;
+        e.preventDefault();
+        e.stopPropagation();
+        openLockScreenFlow();
+    }
+
+    // مرحلة الالتقاط (capture: true) لاستقبال النقر قبل Bootstrap وإغلاق القائمة
+    function initLockScreen() {
+        document.addEventListener('click', onLockScreenClick, true);
+        // مستمعون مباشرين كاحتياط في حال فشل الالتقاط أو منع الانتشار
+        var btn1 = document.getElementById('lockScreenDropdownBtn');
+        if (btn1) {
+            btn1.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                openLockScreenFlow();
+            });
+        }
+        var btn2 = document.getElementById('lockScreenTrigger');
+        if (btn2) {
+            btn2.addEventListener('click', function (e) {
+                e.preventDefault();
+                e.stopPropagation();
+                openLockScreenFlow();
+            });
+        }
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initLockScreen);
+    } else {
+        initLockScreen();
+    }
+
+    var createSubmit = document.getElementById('lockScreenCreateSubmit');
+    if (createSubmit) createSubmit.addEventListener('click', function () {
+        var pin = (document.getElementById('lockScreenNewPin').value || '').trim();
+        var confirmPin = (document.getElementById('lockScreenConfirmPin').value || '').trim();
+        hideErrors();
+        if (pin.length < 4) { showCreateError('الرمز يجب أن يكون 4 أحرف أو أرقام على الأقل.'); return; }
+        if (pin !== confirmPin) { showCreateError('تأكيد الرمز غير مطابق.'); return; }
+        var btn = this;
+        btn.disabled = true;
+        fetch('/Auth2/SetLockPin', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: headers,
+            body: JSON.stringify({ pin: pin, confirmPin: confirmPin })
+        })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+                if (data.success) {
+                    return fetch('/Auth2/VerifyAndLock', {
+                        method: 'POST',
+                        credentials: 'same-origin',
+                        headers: headers,
+                        body: JSON.stringify({ pin: pin })
+                    }).then(function (res) { return res.json(); });
+                }
+                showCreateError(data.message || 'فشل حفظ الرمز.');
+                btn.disabled = false;
+            })
+            .then(function (data) {
+                btn.disabled = false;
+                if (data && data.success && data.redirectUrl) {
+                    var createInstance = bootstrap.Modal.getInstance(document.getElementById('lockScreenCreatePinModal'));
+                    if (createInstance) createInstance.hide();
+                    window.location.href = data.redirectUrl;
+                }
+            })
+            .catch(function () {
+                btn.disabled = false;
+                showCreateError('حدث خطأ. حاول مرة أخرى.');
+            });
+    });
+
+    var enterSubmit = document.getElementById('lockScreenEnterSubmit');
+    if (enterSubmit) enterSubmit.addEventListener('click', function () {
+        var pin = (document.getElementById('lockScreenEnterPin').value || '').trim();
+        hideErrors();
+        if (!pin) { showEnterError('يرجى إدخال رمز القفل.'); return; }
+        var btn = this;
+        btn.disabled = true;
+        fetch('/Auth2/VerifyAndLock', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: headers,
+            body: JSON.stringify({ pin: pin })
+        })
+            .then(function (r) { return r.json(); })
+            .then(function (data) {
+                btn.disabled = false;
+                if (data.success && data.redirectUrl) {
+                    var enterInstance = bootstrap.Modal.getInstance(document.getElementById('lockScreenEnterPinModal'));
+                    if (enterInstance) enterInstance.hide();
+                    window.location.href = data.redirectUrl;
+                } else {
+                    showEnterError(data.message || 'رمز القفل غير صحيح.');
+                }
+            })
+            .catch(function () {
+                btn.disabled = false;
+                showEnterError('حدث خطأ. حاول مرة أخرى.');
+            });
+    });
+})();
+</script>

@@ -1,0 +1,31 @@
+@model IEnumerable<dynamic>
+
+@foreach (var item in Model)
+{
+    <tr>
+        <td>
+            <div class="form-check">
+                <input class="form-check-input row-check" type="checkbox" data-id="@item.id">
+            </div>
+        </td>
+        <td>@item.id</td>
+        <td>@item.name</td>
+        <td>@item.phoneNumber</td>
+        <td>@item.address</td>
+        <td>@item.managerName</td>
+        <td>@item.createdAt</td>
+        <td>
+            <div class="dropdown">
+                <button class="btn btn-sm btn-secondary dropdown-toggle" type="button" id="dropdownMenuButton@(item.id)" data-bs-toggle="dropdown" aria-expanded="false">
+                    المزيد
+                </button>
+                <ul class="dropdown-menu" aria-labelledby="dropdownMenuButton@(item.id)">
+                    <li><a class="dropdown-item view-branch" href="#" data-branch-id="@item.id"><i class="ti ti-eye"></i> مشاهدة</a></li>
+                    <li><a class="dropdown-item edit-branch" href="#" data-branch-id="@item.id" data-branch-name="@item.name"><i class="ti ti-pencil"></i> تعديل</a></li>
+                    <li><a class="dropdown-item" href="#" data-action="print"><i class="ti ti-printer me-1"></i> طباعة</a></li>
+                    <li><a class="dropdown-item delete-branch" href="#" data-branch-id="@item.id"><i class="ti ti-trash"></i> حذف</a></li>
+                </ul>
+            </div>
+        </td>
+    </tr>
+}

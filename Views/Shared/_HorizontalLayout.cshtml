@@ -1,10 +1,11 @@
-﻿﻿﻿﻿
 <!DOCTYPE html>
 
 @{
     var html_attributes = ViewBag.HTMLAttributes != null ? ViewBag.HTMLAttributes : "";
     var html_class = ViewBag.HTMLClass != null ? ViewBag.HTMLClass : "";
-    var direction = ViewData["Direction"]?.ToString() ?? "rtl";
+    var direction = (ViewData.ContainsKey("Direction") && ViewData["Direction"] != null)
+        ? ViewData["Direction"].ToString()
+        : "rtl";
 }
 
 <html lang="ar" dir="@direction" data-layout="topnav" @html_attributes class="@html_class">
@@ -27,12 +28,15 @@
             @RenderBody()
 
             @await Html.PartialAsync("~/Views/Shared/Partials/_Footer.cshtml")
-        </div> 
-       
+        </div>
     </div>
+
+    @* Floating Action Buttons - خارج الـ wrapper لتبقى مثبتة على جانب الصفحة (viewport) وليس النافذة المنبثقة *@
+    @await Html.PartialAsync("~/Views/Shared/Partials/_FloatingIcons.cshtml")
 
     @await Html.PartialAsync("~/Views/Shared/Partials/_Customizer.cshtml")
     @await Html.PartialAsync("~/Views/Shared/Partials/_FooterScripts.cshtml")
+    @await Html.PartialAsync("~/Views/Shared/Partials/_LockScreenModals.cshtml")
 
     @RenderSection("scripts", required: false)
 

@@ -1,0 +1,614 @@
+@model Glory77.Models.CustomerJournal
+
+@{
+    Layout = null;
+    var isDebit = Model.Debit > 0;
+    var amount = isDebit ? Model.Debit : Model.Credit;
+    var documentType = isDebit ? "سند إشعار مدين" : "سند إشعار دائن";
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@documentType - @Model.Id</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            direction: rtl;
+            background: white;
+            padding: 20px;
+        }
+
+        .voucher-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            border: 3px solid #8B4513;
+            background: white;
+        }
+
+        /* Header Section */
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            background: linear-gradient(to left, #8B4513 0%, #D2691E 50%, #8B4513 100%);
+            border-bottom: 3px solid #654321;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 8px;
+            background: repeating-linear-gradient(
+                90deg,
+                #654321,
+                #654321 10px,
+                #D2691E 10px,
+                #D2691E 20px
+            );
+        }
+
+        .company-info {
+            flex: 1;
+            color: white;
+            text-align: right;
+        }
+
+        .company-info h1 {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .company-info .subtitle {
+            font-size: 14px;
+            margin-bottom: 8px;
+        }
+
+        .company-info .contact {
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 10px;
+        }
+
+        .company-info .contact span {
+            background: rgba(255,255,255,0.2);
+            padding: 2px 8px;
+            border-radius: 3px;
+        }
+
+        .company-logo {
+            width: 180px;
+            height: 90px;
+            background: white;
+            padding: 8px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .company-logo svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Title Section */
+        .title-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 15px 20px;
+            background: white;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .document-date {
+            background: white;
+            border: 2px solid #8B4513;
+            padding: 8px 15px;
+            border-radius: 8px;
+            min-width: 180px;
+        }
+
+        .document-date .label {
+            color: #D2691E;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .document-date .value {
+            color: #000;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .document-title {
+            flex: 1;
+            text-align: center;
+            margin: 0 20px;
+        }
+
+        .document-title h2 {
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            color: white;
+            padding: 12px 40px;
+            font-size: 26px;
+            font-weight: bold;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(139, 69, 19, 0.3);
+            display: inline-block;
+        }
+
+        .document-number {
+            background: white;
+            border: 2px solid #8B4513;
+            padding: 8px 15px;
+            border-radius: 8px;
+            min-width: 180px;
+            text-align: left;
+        }
+
+        .document-number .label {
+            color: #D2691E;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .document-number .value {
+            color: #000;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* Customer Info Section */
+        .customer-info {
+            display: flex;
+            padding: 15px 20px;
+            background: #f9f9f9;
+            border-bottom: 2px solid #ddd;
+            gap: 20px;
+        }
+
+        .info-box {
+            flex: 1;
+            background: white;
+            border: 2px solid #8B4513;
+            border-radius: 8px;
+            padding: 10px 15px;
+        }
+
+        .info-box .label {
+            color: #8B4513;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .info-box .value {
+            color: #000;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        /* Notice Text */
+        .notice-text {
+            padding: 15px 20px;
+            background: white;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .notice-text p {
+            background: #f0f8ff;
+            border: 2px solid #8B4513;
+            border-radius: 8px;
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Amount Table */
+        .amount-table {
+            padding: 15px 20px;
+            background: white;
+            border-bottom: 2px solid #ddd;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 10px;
+        }
+
+        table thead th {
+            background: #f5f5f5;
+            border: 2px solid #8B4513;
+            padding: 12px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        table tbody td {
+            border: 2px solid #8B4513;
+            padding: 12px;
+            text-align: center;
+            font-size: 16px;
+            font-weight: 600;
+            background: white;
+        }
+
+        .amount-words {
+            background: #f5f5f5;
+            border: 2px solid #8B4513;
+            border-radius: 8px;
+            padding: 12px 20px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        /* Details Section */
+        .details-section {
+            padding: 15px 20px;
+            background: white;
+            border-bottom: 2px solid #ddd;
+        }
+
+        .details-header {
+            background: #f5f5f5;
+            border: 2px solid #8B4513;
+            border-radius: 8px 8px 0 0;
+            padding: 10px 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .details-content {
+            border: 2px solid #8B4513;
+            border-top: none;
+            border-radius: 0 0 8px 8px;
+            padding: 15px 20px;
+            background: white;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            padding: 8px 0;
+        }
+
+        .detail-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #8B4513;
+            font-size: 14px;
+        }
+
+        .detail-value {
+            color: #333;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* Footer Section */
+        .footer-section {
+            display: flex;
+            padding: 20px;
+            background: white;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .qr-code {
+            width: 150px;
+            height: 150px;
+            border: 2px solid #8B4513;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            flex-shrink: 0;
+        }
+
+        .qr-code img {
+            width: 140px;
+            height: 140px;
+        }
+
+        .footer-notice {
+            flex: 1;
+            text-align: center;
+        }
+
+        .footer-notice p {
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            color: white;
+            padding: 15px 30px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(139, 69, 19, 0.3);
+        }
+
+        /* Print Styles */
+        @@media print {
+            body {
+                padding: 0;
+            }
+
+            .voucher-container {
+                border: none;
+                max-width: 100%;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        /* Print Button */
+        .print-button {
+            text-align: center;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .print-button button {
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(139, 69, 19, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .print-button button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(139, 69, 19, 0.4);
+        }
+
+        .print-button button:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="voucher-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="company-logo">
+                @* استبدل هذا بشعار شركتك الحقيقي:
+                <img src="~/images/company-logo.png" alt="Company Logo" style="width: 100%; height: 100%; object-fit: contain;">
+                *@
+                <!-- شعار افتراضي SVG -->
+                <svg viewBox="0 0 200 100" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="10" y="10" width="80" height="80" fill="#8B4513" transform="rotate(45 50 50)" opacity="0.7"/>
+                    <rect x="110" y="30" width="80" height="40" fill="#D2691E" opacity="0.8"/>
+                    <text x="100" y="60" font-family="Arial" font-size="24" font-weight="bold" text-anchor="middle" fill="#8B4513">
+                        المنتاب
+                    </text>
+                </svg>
+            </div>
+            <div class="company-info">
+                @* غيّر هذه المعلومات لتناسب شركتك *@
+                <h1>شركة المنتاب إخوات للصرافة والتحويلات</h1>
+                <div class="subtitle">AL-Montab Bros. Exchange & Transfers Co.</div>
+                <div class="contact">
+                    <span>📞 01337799 - 01336030</span>
+                    <span>📍 المركز الرئيسي : صنعاء - شارع التلفزيون</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Title Section -->
+        <div class="title-section">
+            <div class="document-date">
+                <div class="label">التاريخ :</div>
+                <div class="value">@Model.Date.ToString("dd-MM-yyyy")</div>
+            </div>
+            <div class="document-title">
+                <h2>@documentType</h2>
+            </div>
+            <div class="document-number">
+                <div class="label">رقم المستند :</div>
+                <div class="value">@Model.Id</div>
+            </div>
+        </div>
+
+        <!-- Customer Info -->
+        <div class="customer-info">
+            <div class="info-box">
+                <div class="label">السيد</div>
+                <div class="value">@(Model.Customer?.Name ?? "غير محدد")</div>
+            </div>
+            <div class="info-box">
+                <div class="label">رقم الحساب :</div>
+                <div class="value">@(Model.Customer?.Number ?? Model.CustomerId.ToString())</div>
+            </div>
+        </div>
+
+        <!-- Notice Text -->
+        <div class="notice-text">
+            <p>نود إشعاركم أننا قيدنا على حسابكم لدينا حسب التفاصيل التالية</p>
+        </div>
+
+        <!-- Amount Table -->
+        <div class="amount-table">
+            <table>
+                <thead>
+                    <tr>
+                        <th>مبلغ الحساب</th>
+                        <th>عملة الحساب</th>
+                        <th>العمولة</th>
+                        <th>الإجمالي</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>@amount.ToString("N0")</td>
+                        <td>@(Model.Currency?.Code ?? "ريال يمني")</td>
+                        <td>@((amount * 0.01m).ToString("N0")) @(Model.Currency?.Code ?? "ريال يمني")</td>
+                        <td>@((amount * 1.01m).ToString("N0"))</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div class="amount-words">
+                @{
+                    var totalAmount = amount * 1.01m;
+                    var words = ConvertNumberToArabicWords((long)totalAmount);
+                }
+                @words @(Model.Currency?.NameAr ?? "ريال يمني") لا غير
+            </div>
+        </div>
+
+        <!-- Details Section -->
+        <div class="details-section">
+            <div class="details-header">البيان</div>
+            <div class="details-content">
+                <div class="detail-row">
+                    <div>
+                        <span class="detail-label">المرسل: </span>
+                        <span class="detail-value">@(Model.Customer?.Name ?? "غير محدد")</span>
+                    </div>
+                    <div>
+                        <span class="detail-label">رقم الجوالة: </span>
+                        <span class="detail-value">@(Model.Source?.AccountNumber ?? "")</span>
+                    </div>
+                </div>
+                <div class="detail-row">
+                    <div>
+                        <span class="detail-label">المستقبل: </span>
+                        <span class="detail-value">@(Model.CreatedBy ?? "غير محدد")</span>
+                    </div>
+                    <div>
+                        <span class="detail-label">الجهة: </span>
+                        <span class="detail-value">@(Model.Source?.AccountName ?? "الإدارة")</span>
+                    </div>
+                </div>
+                @if (!string.IsNullOrWhiteSpace(Model.Note))
+                {
+                    <div class="detail-row">
+                        <div style="width: 100%;">
+                            <span class="detail-label">ملاحظات: </span>
+                            <span class="detail-value">@Model.Note</span>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer-section">
+            <div class="qr-code">
+                <!-- QR Code -->
+                <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Simple QR Code representation -->
+                    <rect width="100" height="100" fill="white"/>
+                    @for (int i = 0; i < 10; i++)
+                    {
+                        for (int j = 0; j < 10; j++)
+                        {
+                            var shouldFill = (i + j + Model.Id) % 3 == 0;
+                            if (shouldFill)
+                            {
+                                <rect x="@(i * 10)" y="@(j * 10)" width="10" height="10" fill="black"/>
+                            }
+                        }
+                    }
+                </svg>
+            </div>
+            <div class="footer-notice">
+                <p>هذا الإشعار آلي ولا يحتاج ختم أو توقيع</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Print Button -->
+    <div class="print-button no-print">
+        <button onclick="window.print()">🖨️ طباعة</button>
+        <button onclick="window.close()" style="background: #666; margin-right: 10px;">✖ إغلاق</button>
+    </div>
+
+    <script>
+        // Auto print on load (optional)
+        // window.onload = function() { window.print(); }
+    </script>
+</body>
+</html>
+
+@functions {
+    public static string ConvertNumberToArabicWords(long number)
+    {
+        if (number == 0) return "صفر";
+        
+        string[] ones = { "", "واحد", "اثنان", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة" };
+        string[] tens = { "", "عشرة", "عشرون", "ثلاثون", "أربعون", "خمسون", "ستون", "سبعون", "ثمانون", "تسعون" };
+        string[] hundreds = { "", "مائة", "مائتان", "ثلاثمائة", "أربعمائة", "خمسمائة", "ستمائة", "سبعمائة", "ثمانمائة", "تسعمائة" };
+        string[] thousands = { "", "ألف", "ألفان", "آلاف" };
+        
+        if (number < 10) return ones[number];
+        if (number < 100)
+        {
+            int tensDigit = (int)(number / 10);
+            int onesDigit = (int)(number % 10);
+            if (onesDigit == 0) return tens[tensDigit];
+            return ones[onesDigit] + " و" + tens[tensDigit];
+        }
+        if (number < 1000)
+        {
+            int hundredsDigit = (int)(number / 100);
+            int remainder = (int)(number % 100);
+            if (remainder == 0) return hundreds[hundredsDigit];
+            return hundreds[hundredsDigit] + " و" + ConvertNumberToArabicWords(remainder);
+        }
+        if (number < 1000000)
+        {
+            int thousandsDigit = (int)(number / 1000);
+            int remainder = (int)(number % 1000);
+            string thousandWord = thousandsDigit == 1 ? "ألف" : 
+                                  thousandsDigit == 2 ? "ألفان" :
+                                  thousandsDigit < 10 ? ones[thousandsDigit] + " آلاف" :
+                                  ConvertNumberToArabicWords(thousandsDigit) + " ألف";
+            if (remainder == 0) return thousandWord;
+            return thousandWord + " و" + ConvertNumberToArabicWords(remainder);
+        }
+        
+        return number.ToString("N0");
+    }
+}

@@ -168,7 +168,7 @@ server {
     ssl_certificate_key /path/to/private.key;
     
     location / {
-        proxy_pass http://localhost:5000;
+        proxy_pass http://localhost:2299;
         proxy_http_version 1.1;
         proxy_set_header Upgrade $http_upgrade;
         proxy_set_header Connection keep-alive;
@@ -217,7 +217,7 @@ tar -czf uploads_backup_$(date +%Y%m%d).tar.gz /var/www/glory77/wwwroot/uploads/
 sudo systemctl status glory77.service
 
 # فحص المنافذ
-sudo netstat -tlnp | grep :5000
+sudo netstat -tlnp | grep :2299
 
 # فحص العمليات
 ps aux | grep dotnet

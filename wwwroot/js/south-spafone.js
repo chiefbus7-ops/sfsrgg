@@ -63,7 +63,27 @@ $(document).ready(function () {
             }
         ],
         "language": {
-            "url": "https://cdn.datatables.net/plug-ins/1.13.8/i18n/ar.json"
+            "emptyTable": "لا توجد بيانات متاحة في الجدول",
+            "info": "عرض _START_ إلى _END_ من أصل _TOTAL_ مدخل",
+            "infoEmpty": "يعرض 0 إلى 0 من أصل 0 مدخل",
+            "infoFiltered": "(مرشح من مجموع _MAX_ مدخل)",
+            "infoPostFix": "",
+            "thousands": ",",
+            "lengthMenu": "عرض _MENU_ مدخل",
+            "loadingRecords": "جارٍ التحميل...",
+            "processing": "جارٍ المعالجة...",
+            "search": "ابحث:",
+            "zeroRecords": "لم يعثر على أية سجلات",
+            "paginate": {
+                "first": "الأول",
+                "last": "الأخير",
+                "next": "التالي",
+                "previous": "السابق"
+            },
+            "aria": {
+                "sortAscending": ": تفعيل لترتيب العمود تصاعدياً",
+                "sortDescending": ": تفعيل لترتيب العمود تنازلياً"
+            }
         },
         "order": [[1, "asc"]],
         "pageLength": 30,

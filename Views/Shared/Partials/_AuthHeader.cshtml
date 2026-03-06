@@ -1,0 +1,62 @@
+@{
+    // Auth Header Partial View - Enhanced Professional Design
+}
+
+<!-- Link to external CSS file - Load early for better performance -->
+<link rel="stylesheet" href="~/css/auth-header.css?v=@DateTime.Now.Ticks" />
+
+<div class="auth-header" dir="rtl">
+    <div class="container-fluid">
+        <div class="navbar-header">
+            <!-- Right Section - Brand Text and Menu Icon -->
+            <div class="right-section">
+                <!-- Mobile Toggle Button -->
+                <div class="menu-icon" id="btn-mtoggle">
+                    <div class="menu-line"></div>
+                </div>
+                <span class="brand-text">المجد ستار لتقنية المعلومات والأنظمة الذكية</span>
+            </div>
+            
+            <!-- Left Section - Login Menu -->
+            <div class="left-section">
+                <!-- Navigation Menu -->
+                <div class="nav-item dropdown">
+                    <select class="login-select">
+                        <option value="">الدخول</option>
+                        <option value="@Url.Action("SignIn", "Auth2", new { type = "c" })">العملاء</option>
+                        <option value="@Url.Action("SignIn", "Auth2", new { type = "s" })">الموظفين</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- شريط متحرك أسفل الهيدر -->
+<div class="moving-banner" dir="rtl">
+    <div class="banner-content">
+        <span class="banner-text">
+            🌟 مرحباً بكم في نظام المجد للإدارة المتقدمة 
+            • خدمات متميزة وحلول تقنية متطورة 
+            • نحن نخدمكم على مدار الساعة 
+            • للدعم الفني اتصل بنا: 123-456-789 
+            🌟
+        </span>
+    </div>
+</div>
+
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Handle login select change
+        const loginSelect = document.querySelector('.login-select');
+        if (loginSelect) {
+            loginSelect.addEventListener('change', function() {
+                if (this.value) {
+                    window.location.href = this.value;
+                }
+            });
+        }
+    });
+</script>

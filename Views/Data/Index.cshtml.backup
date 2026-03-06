@@ -1,0 +1,579 @@
+@{
+    ViewBag.Title = "ادارة البيانات";
+    ViewBag.SubTitle = "البيانات";
+    ViewBag.RootCrumbText = "صفحة البيانات";
+}
+
+@section styles
+{
+    <!-- Datatables css -->
+    <link href="~/plugins/datatables/responsive.bootstrap5.min.css" rel="stylesheet" type="text/css">
+    <link href="~/plugins/datatables/fixedHeader.bootstrap5.min.css" rel="stylesheet" type="text/css">
+    
+    <style>
+        /* Table responsive with horizontal scrolling */
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        /* Compress table content to fit */
+        .table {
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+        
+        .table th, .table td {
+            padding: 0.4rem 0.5rem;
+            vertical-align: middle;
+        }
+        
+        /* Ensure checkbox column is compact */
+        .table th:first-child, .table td:first-child {
+            width: 30px;
+            text-align: center;
+        }
+        
+        .table th:first-child input, .table td:first-child input {
+            transform: scale(0.9);
+        }
+        
+        /* Compress action button column */
+        .table th:last-child, .table td:last-child {
+            width: 80px;
+            text-align: center;
+        }
+        
+        .table td:last-child .btn {
+            padding: 0.2rem 0.4rem;
+            font-size: 0.75rem;
+        }
+        
+        /* Fixed header styling */
+        .table thead th {
+            position: sticky;
+            top: 0;
+            font-weight: 600;
+        }
+        
+        /* Ensure table fits within container */
+        #fixed-header-data {
+            width: 100%;
+            table-layout: auto;
+        }
+        
+        /* Toolbar styling - responsive to light/dark mode */
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 12px 0;
+            margin-bottom: 15px;
+        }
+        
+        .toolbar .btn-toolbar {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 14px;
+            border: 1px solid;
+        }
+        
+        /* Light mode toolbar buttons */
+        [data-bs-theme="light"] .toolbar .btn-toolbar {
+            background: #f8f9fa;
+            border-color: #e5e7eb;
+            color: #374151;
+        }
+        
+        [data-bs-theme="light"] .toolbar .btn-toolbar:hover {
+            background: #e9ecef;
+            border-color: #d1d5db;
+        }
+        
+        /* Dark mode toolbar buttons */
+        [data-bs-theme="dark"] .toolbar .btn-toolbar {
+            background: #2d3748;
+            border-color: #4a5568;
+            color: #e2e8f0;
+        }
+        
+        [data-bs-theme="dark"] .toolbar .btn-toolbar:hover {
+            background: #4a5568;
+            border-color: #718096;
+        }
+        
+        .toolbar .btn-toolbar i {
+            font-size: 16px;
+        }
+        
+        .toolbar .btn-toolbar span {
+            margin-left: 5px;
+        }
+        
+        /* Table card styling - responsive to light/dark mode */
+        .table-dark-card {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,.05);
+        }
+        
+        [data-bs-theme="light"] .table-dark-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+        }
+        
+        [data-bs-theme="dark"] .table-dark-card {
+            background: #1a202c;
+            border: 1px solid #2d3748;
+        }
+        
+        .table-dark-card table {
+            width: 100% !important;
+            border-collapse: collapse;
+            font-size: 13px; /* تصغير الخط ليتسع المحتوى */
+            table-layout: auto !important;
+        }
+        
+        [data-bs-theme="light"] .table-dark-card table {
+            color: #374151;
+        }
+        
+        [data-bs-theme="dark"] .table-dark-card table {
+            color: #e2e8f0;
+        }
+        
+        /* Table header styling - responsive to light/dark mode */
+        .table-dark-card thead th {
+            padding: 10px 8px; /* تقليل المساحة الداخلية */
+            text-align: center;
+            font-weight: 600;
+            border-bottom: 1px solid;
+            white-space: normal !important;
+            word-wrap: break-word;
+            /* عرض مضغوط للأعمدة */
+            min-width: 80px;
+            max-width: 150px; /* تحديد عرض أقصى */
+        }
+        
+        [data-bs-theme="light"] .table-dark-card thead th {
+            background: linear-gradient(180deg, #f3f4f6, #e5e7eb);
+            color: #111827;
+            border-bottom-color: #d1d5db;
+        }
+        
+        [data-bs-theme="dark"] .table-dark-card thead th {
+            background: linear-gradient(180deg, #2d3748, #4a5568);
+            color: #e2e8f0;
+            border-bottom-color: #718096;
+        }
+        
+        /* Table body styling - responsive to light/dark mode */
+        .table-dark-card tbody tr {
+            transition: background 0.2s;
+        }
+        
+        [data-bs-theme="light"] .table-dark-card tbody tr {
+            background: #fff;
+        }
+        
+        [data-bs-theme="dark"] .table-dark-card tbody tr {
+            background: #1a202c;
+        }
+        
+        [data-bs-theme="light"] .table-dark-card tbody tr:nth-child(even) {
+            background: #f9fafb;
+        }
+        
+        [data-bs-theme="dark"] .table-dark-card tbody tr:nth-child(even) {
+            background: #2d3748;
+        }
+        
+        [data-bs-theme="light"] .table-dark-card tbody tr:hover {
+            background: #f3f4f6;
+        }
+        
+        [data-bs-theme="dark"] .table-dark-card tbody tr:hover {
+            background: #4a5568;
+        }
+        
+        .table-dark-card td {
+            padding: 10px 8px; /* تقليل المساحة الداخلية */
+            text-align: center;
+            border-bottom: 1px solid;
+            white-space: normal !important;
+            word-wrap: break-word;
+            min-width: 80px;
+            max-width: 150px; /* تحديد عرض أقصى */
+            line-height: 1.3;
+        }
+        
+        [data-bs-theme="light"] .table-dark-card td {
+            border-bottom-color: #e5e7eb;
+        }
+        
+        [data-bs-theme="dark"] .table-dark-card td {
+            border-bottom-color: #4a5568;
+        }
+        
+        /* RTL adjustments */
+        [dir="rtl"] .toolbar .btn-toolbar span {
+            margin-left: 0;
+            margin-right: 5px;
+        }
+    </style>
+}
+
+<div class="container-fluid">
+
+    @await Html.PartialAsync("~/Views/Shared/Partials/_PageTitle.cshtml")
+
+    <div class="row justify-content-center">
+        <div class="col-xxl-10">
+            <div class="card table-dark-card">
+                <div class="card-header justify-content-between">
+                    <h4 class="card-title">ادارة البيانات</h4>
+                    <a href="https://datatables.net/extensions/fixedheader/examples/styling/bootstrap5" target="_blank" class="icon-link icon-link-hover link-primary fw-semibold">View Docs <i class="ti ti-arrow-right bi align-middle fs-lg"></i></a>
+                </div>
+
+                <div class="card-body">
+                    <!-- Toolbar with Tabler Icons -->
+                    <div class="toolbar">
+                        <div class="btn-toolbar" title="تحديد الكل">
+                            <i class="ti ti-square"></i>
+                            <span>تحديد الكل</span>
+                        </div>
+                        <div class="btn-toolbar" title="ربط للتجهيز">
+                            <i class="ti ti-pin"></i>
+                            <span>تثبيت</span>
+                        </div>
+                        <div class="btn-toolbar" title="إلغاء الربط">
+                            <i class="ti ti-lock-open"></i>
+                            <span>فتح القفل</span>
+                        </div>
+                        <div class="btn-toolbar" title="عرض التفاصيل">
+                            <i class="ti ti-eye"></i>
+                            <span>عرض</span>
+                        </div>
+                        <div class="btn-toolbar" title="جاهز">
+                            <i class="ti ti-check"></i>
+                            <span>جاهز</span>
+                        </div>
+                        <div class="btn-toolbar" title="إلغاء العملية">
+                            <i class="ti ti-ban"></i>
+                            <span>إلغاء</span>
+                        </div>
+                        <div class="btn-toolbar" title="إضافة سلفة">
+                            <i class="ti ti-square-plus"></i>
+                            <span>إضافة سلفة</span>
+                        </div>
+                        <div class="btn-toolbar" title="حذف">
+                            <i class="ti ti-trash"></i>
+                            <span>حذف</span>
+                        </div>
+                        <div class="btn-toolbar" title="إلغاء الجاهزية">
+                            <i class="ti ti-circle-off"></i>
+                            <span>إلغاء الجاهزية</span>
+                        </div>
+                        <div class="btn-toolbar" title="إضافة عملية">
+                            <i class="ti ti-circle-plus"></i>
+                            <span>إضافة عملية</span>
+                        </div>
+                        <div class="btn-toolbar" title="إرجاع العملية">
+                            <i class="ti ti-arrow-left"></i>
+                            <span>إرجاع</span>
+                        </div>
+                        <div class="btn-toolbar" title="تحديد السعر">
+                            <i class="ti ti-currency-dollar"></i>
+                            <span>تحديد السعر</span>
+                        </div>
+                        <div class="btn-toolbar" title="إضافة عملية شراء">
+                            <i class="ti ti-shopping-cart-plus"></i>
+                            <span>إضافة شراء</span>
+                        </div>
+                        <div class="btn-toolbar" title="طباعة">
+                            <i class="ti ti-printer"></i>
+                            <span>طباعة</span>
+                        </div>
+                        <div class="btn-toolbar" title="تحديث الحالة">
+                            <i class="ti ti-arrows-diagonal"></i>
+                            <span>تحديث الحالة</span>
+                        </div>
+                        <div class="btn-toolbar" title="إرجاع الكروت">
+                            <i class="ti ti-arrow-back-up-double"></i>
+                            <span>إرجاع الكروت</span>
+                        </div>
+                    </div>
+                    
+                    <table id="fixed-header-data" class="table table-striped dt-responsive align-middle mb-0">
+                        <thead class="thead-sm text-uppercase fs-xxs">
+                            <tr>
+                                <th><input type="checkbox" id="select-all" class="form-check-input"></th>
+                                <th>id</th>
+                                <th>الخدمة</th>
+                                <th>الجهاز</th>
+                                <th>البطاقة</th>
+                                <th>ربط التنفيذ</th>
+                                <th>رقم التلفون</th>
+                                <th>الشريحة/الجهاز</th>
+                                <th>تاريخ التقديم</th>
+                                <th>المراجعة</th>
+                                <th>الجاهزية</th>
+                                <th>العميل</th>
+                                <th>سعر العملية</th>
+                                <th>السعر الفعلي</th>
+                                <th>المبلغ الاضافي</th>
+                                <th>التكلفة</th>
+                                <th>العملة</th>
+                                <th>رقم العميل</th>
+                                <th>المزيد</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="checkbox" class="row-select form-check-input"></td>
+                                <td>1</td>
+                                <td>خدمة الإنترنت</td>
+                                <td>جهاز محمول</td>
+                                <td>بطاقة ذكية</td>
+                                <td>مربوط</td>
+                                <td>0791234567</td>
+                                <td>شريحة بيانات</td>
+                                <td>2023-10-15</td>
+                                <td>تمت المراجعة</td>
+                                <td>جاهز</td>
+                                <td>العميل الأول</td>
+                                <td>100.00</td>
+                                <td>95.00</td>
+                                <td>5.00</td>
+                                <td>80.00</td>
+                                <td>دينار</td>
+                                <td>CL001</td>
+                                <td><button class="btn btn-sm btn-outline-primary">عرض</button></td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-select form-check-input"></td>
+                                <td>2</td>
+                                <td>خدمة الهاتف</td>
+                                <td>جهاز ثابت</td>
+                                <td>بطاقة عادية</td>
+                                <td>غير مربوط</td>
+                                <td>0797654321</td>
+                                <td>جهاز ذكي</td>
+                                <td>2023-10-16</td>
+                                <td>قيد المراجعة</td>
+                                <td>غير جاهز</td>
+                                <td>العميل الثاني</td>
+                                <td>150.00</td>
+                                <td>140.00</td>
+                                <td>10.00</td>
+                                <td>120.00</td>
+                                <td>دينار</td>
+                                <td>CL002</td>
+                                <td><button class="btn btn-sm btn-outline-primary">عرض</button></td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-select form-check-input"></td>
+                                <td>3</td>
+                                <td>خدمة الكهرباء</td>
+                                <td>عداد ذكي</td>
+                                <td>بطاقة رقمية</td>
+                                <td>مربوط</td>
+                                <td>0781122334</td>
+                                <td>جهاز تحكم</td>
+                                <td>2023-10-17</td>
+                                <td>تمت المراجعة</td>
+                                <td>جاهز</td>
+                                <td>العميل الثالث</td>
+                                <td>200.00</td>
+                                <td>190.00</td>
+                                <td>10.00</td>
+                                <td>170.00</td>
+                                <td>دينار</td>
+                                <td>CL003</td>
+                                <td><button class="btn btn-sm btn-outline-primary">عرض</button></td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-select form-check-input"></td>
+                                <td>4</td>
+                                <td>خدمة المياه</td>
+                                <td>عداد مائي</td>
+                                <td>بطاقة عادية</td>
+                                <td>غير مربوط</td>
+                                <td>0773344556</td>
+                                <td>جهاز استشعار</td>
+                                <td>2023-10-18</td>
+                                <td>قيد المراجعة</td>
+                                <td>غير جاهز</td>
+                                <td>العميل الرابع</td>
+                                <td>75.00</td>
+                                <td>70.00</td>
+                                <td>5.00</td>
+                                <td>60.00</td>
+                                <td>دينار</td>
+                                <td>CL004</td>
+                                <td><button class="btn btn-sm btn-outline-primary">عرض</button></td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-select form-check-input"></td>
+                                <td>5</td>
+                                <td>خدمة الغاز</td>
+                                <td>عداد غاز</td>
+                                <td>بطاقة ذكية</td>
+                                <td>مربوط</td>
+                                <td>0795566778</td>
+                                <td>جهاز تحكم</td>
+                                <td>2023-10-19</td>
+                                <td>تمت المراجعة</td>
+                                <td>جاهز</td>
+                                <td>العميل الخامس</td>
+                                <td>120.00</td>
+                                <td>115.00</td>
+                                <td>5.00</td>
+                                <td>100.00</td>
+                                <td>دينار</td>
+                                <td>CL005</td>
+                                <td><button class="btn btn-sm btn-outline-primary">عرض</button></td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-select form-check-input"></td>
+                                <td>6</td>
+                                <td>خدمة الإنترنت</td>
+                                <td>جهاز محمول</td>
+                                <td>بطاقة عادية</td>
+                                <td>غير مربوط</td>
+                                <td>0791234567</td>
+                                <td>شريحة بيانات</td>
+                                <td>2023-10-20</td>
+                                <td>تمت المراجعة</td>
+                                <td>جاهز</td>
+                                <td>العميل السادس</td>
+                                <td>100.00</td>
+                                <td>95.00</td>
+                                <td>5.00</td>
+                                <td>80.00</td>
+                                <td>دينار</td>
+                                <td>CL006</td>
+                                <td><button class="btn btn-sm btn-outline-primary">عرض</button></td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-select form-check-input"></td>
+                                <td>7</td>
+                                <td>خدمة الهاتف</td>
+                                <td>جهاز ثابت</td>
+                                <td>بطاقة ذكية</td>
+                                <td>مربوط</td>
+                                <td>0797654321</td>
+                                <td>جهاز ذكي</td>
+                                <td>2023-10-21</td>
+                                <td>قيد المراجعة</td>
+                                <td>غير جاهز</td>
+                                <td>العميل السابع</td>
+                                <td>150.00</td>
+                                <td>140.00</td>
+                                <td>10.00</td>
+                                <td>120.00</td>
+                                <td>دينار</td>
+                                <td>CL007</td>
+                                <td><button class="btn btn-sm btn-outline-primary">عرض</button></td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-select form-check-input"></td>
+                                <td>8</td>
+                                <td>خدمة الكهرباء</td>
+                                <td>عداد ذكي</td>
+                                <td>بطاقة عادية</td>
+                                <td>غير مربوط</td>
+                                <td>0781122334</td>
+                                <td>جهاز تحكم</td>
+                                <td>2023-10-22</td>
+                                <td>تمت المراجعة</td>
+                                <td>جاهز</td>
+                                <td>العميل الثامن</td>
+                                <td>200.00</td>
+                                <td>190.00</td>
+                                <td>10.00</td>
+                                <td>170.00</td>
+                                <td>دينار</td>
+                                <td>CL008</td>
+                                <td><button class="btn btn-sm btn-outline-primary">عرض</button></td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-select form-check-input"></td>
+                                <td>9</td>
+                                <td>خدمة المياه</td>
+                                <td>عداد مائي</td>
+                                <td>بطاقة رقمية</td>
+                                <td>مربوط</td>
+                                <td>0773344556</td>
+                                <td>جهاز استشعار</td>
+                                <td>2023-10-23</td>
+                                <td>قيد المراجعة</td>
+                                <td>غير جاهز</td>
+                                <td>العميل التاسع</td>
+                                <td>75.00</td>
+                                <td>70.00</td>
+                                <td>5.00</td>
+                                <td>60.00</td>
+                                <td>دينار</td>
+                                <td>CL009</td>
+                                <td><button class="btn btn-sm btn-outline-primary">عرض</button></td>
+                            </tr>
+                            <tr>
+                                <td><input type="checkbox" class="row-select form-check-input"></td>
+                                <td>10</td>
+                                <td>خدمة الغاز</td>
+                                <td>عداد غاز</td>
+                                <td>بطاقة عادية</td>
+                                <td>غير مربوط</td>
+                                <td>0795566778</td>
+                                <td>جهاز تحكم</td>
+                                <td>2023-10-24</td>
+                                <td>تمت المراجعة</td>
+                                <td>جاهز</td>
+                                <td>العميل العاشر</td>
+                                <td>120.00</td>
+                                <td>115.00</td>
+                                <td>5.00</td>
+                                <td>100.00</td>
+                                <td>دينار</td>
+                                <td>CL010</td>
+                                <td><button class="btn btn-sm btn-outline-primary">عرض</button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div> <!-- end card-body-->
+            </div> <!-- end card-->
+        </div>
+    </div>
+</div>
+
+@section scripts
+{
+    <!-- Datatables js -->
+    <script src="~/plugins/datatables/dataTables.min.js"></script>
+    <script src="~/plugins/datatables/dataTables.bootstrap5.min.js"></script>
+    <script src="~/plugins/datatables/dataTables.responsive.min.js"></script>
+    <script src="~/plugins/datatables/responsive.bootstrap5.min.js"></script>
+    <script src="~/plugins/datatables/dataTables.fixedHeader.min.js"></script>
+    <script src="~/plugins/datatables/fixedHeader.bootstrap5.min.js"></script>
+
+    <!-- Page js -->
+    <!-- تم إيقاف سكربت الصفحة لمنع تهيئة DataTables على هذه الصفحة -->
+    <!-- <script src="~/js/pages/datatables-fixed-header.js"></script> -->
+    
+    <!-- تم إزالة التهيئة المباشرة لـ DataTables لمنع إعادة التهيئة -->
+
+    <!-- إبقاء وظيفة التحديد الكلي بدون علاقة بـ DataTables -->
+    <script>
+        $(function() {
+            $('#select-all').on('change', function() {
+                $('.row-select').prop('checked', this.checked);
+            });
+        });
+    </script>
+}

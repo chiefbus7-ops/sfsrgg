@@ -1,1161 +1,864 @@
 @{
-    Layout = "_VerticalLayout";
-    ViewData["Title"] = "دليل مناطق الماء";
-    ViewData["Direction"] = "rtl";
+    ViewBag.Title = " دليل مناطق الماء ";
+    ViewBag.SubTitle = "";
 }
 
-@section styles {
-    <!-- date range picker css -->
-    <link href="~/plugins/daterangepickerangepicker/daterangepicker.css" rel="stylesheet" type="text/css">
-    <!-- datatables css -->
-    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet">
-    <link href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css" rel="stylesheet">
-    <!-- datatables buttons css -->
-    <link href="https://cdn.datatables.net/buttons/2.4.1/css/buttons.bootstrap5.min.css" rel="stylesheet">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
-    
-    <!-- bootstrap-select CSS -->
+@section styles
+{
+    <!-- Inline styles for YouWholesaleCategories -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css" />
-
-    <!-- UI Polish CSS -->
-    <link href="~/css/ui-polish.css" rel="stylesheet" type="text/css">
-    
-    <!-- Voucher Modal CSS -->
-    <link href="~/css/voucher-modal.css" rel="stylesheet" type="text/css">
-    
-    <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
     <style>
-        body[dir="rtl"] * {
-            font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        :root {
+            --bg-page: #f4f6f9;
+            --bg-card: #ffffff;
+            --border-normal: #d0d5dd;
+            --border-focus: #2563eb;
+            --border-required: #dc2626;
+            --text-label: #374151;
+            --text-muted: #6b7280;
+            --text-input: #111827;
+            --bg-input: #ffffff;
+            --bg-input-disabled: #f3f4f6;
         }
-        
-        /* تعديل الجدول لإزالة المسافة بين الرأس والمحتوى */
-        .table-bordered thead th {
-            border-bottom-width: 1px;
+        [data-bs-theme="dark"] {
+            --bg-page: #1e293b;
+            --bg-card: #2d3748;
+            --border-normal: #4a5568;
+            --border-focus: #60a5fa;
+            --border-required: #ef4444;
+            --text-label: #aab8c5;
+            --text-muted: #93a1b6;
+            --text-input: #e2e8f0;
+            --bg-input: #2d3748;
+            --bg-input-disabled: #1f2937;
         }
-        
-        .table-bordered tbody tr:first-child td {
-            border-top: none;
-        }
-        
-        .table {
-            margin-bottom: 0;
-        }
-        
-        /* Select all checkboxes styling */
-        .form-check-input:checked {
-            background-color: #1ab394;
-            border-color: #1ab394;
-        }
-        
-        /* Alert styling for better visibility */
-        .alert-warning {
-            background-color: #fff3cd;
-            border-color: #ffeaa7;
-            color: #856404;
-        }
-        
-        .alert-danger {
-            background-color: #f8d7da;
-            border-color: #f5c6cb;
-            color: #721c24;
-        }
-        
-        /* Dark mode alert adjustments */
-        [data-bs-theme="dark"] .alert-warning {
-            background-color: #664d03;
-            border-color: #7d5f04;
-            color: #ffecb5;
-        }
-        
-        [data-bs-theme="dark"] .alert-danger {
-            background-color: #721c24;
-            border-color: #842029;
-            color: #f8d7da;
-        }
-        
-        /* Tree view container */
-        #categories-tree {
-            min-height: 400px;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            padding: 10px;
-        }
-        
-        /* Table card styling */
-        .table-dark-card {
-            background: #fff;
-            border-radius: 10px;
-            overflow: hidden;
-            border: 1px solid #e5e7eb;
-            box-shadow: 0 4px 20px rgba(0,0,0,.05);
-        }
-
-        .table-dark-card table {
-            width: 100%;
-            border-collapse: collapse;
-            color: #374151;
-            font-size: 14px;
-        }
-
-        .table-dark-card thead {
-            background: linear-gradient(180deg, #f3f4f6, #e5e7eb);
-        }
-        
-        .table-dark-card thead th {
-            padding: 12px 14px;
-            text-align: center;
-            font-weight: 600;
-            color: #111827;
-            border-bottom: 1px solid #d1d5db;
-            white-space: nowrap;
-        }
-
-        .table-dark-card tbody tr {
-            background: #fff;
-            transition: background 0.2s;
-        }
-        
-        .table-dark-card tbody tr:nth-child(even) {
-            background: #f9fafb;
-        }
-        
-        .table-dark-card tbody tr:hover {
-            background: #f3f4f6;
-        }
-        
-        .table-dark-card td {
-            padding: 12px 14px;
-            text-align: center;
-            border-bottom: 1px solid #e5e7eb;
-        }
-
-        .btn-more {
-            border: 1px solid #d1d5db;
-            background: transparent;
-            color: #3b82f6;
-            padding: 4px 10px;
-            border-radius: 6px;
-            font-size: 13px;
-            cursor: pointer;
-        }
-        
-        .btn-more:hover {
-            background: #2563eb;
-            color: #fff;
-            border-color: #2563eb;
-        }
-
-        /* Dark mode table styles */
-        [data-bs-theme="dark"] .table-dark-card {
-            background: #111827;
-            border: 1px solid #1f2937;
-            box-shadow: 0 4px 20px rgba(0,0,0,.4);
-        }
-
-        [data-bs-theme="dark"] .table-dark-card table {
-            color: #e5e7eb;
-        }
-
-        [data-bs-theme="dark"] .table-dark-card thead {
-            background: linear-gradient(180deg, #1e293b, #111827);
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card thead th {
-            color: #f9fafb;
-            border-bottom: 1px solid #374151;
-        }
-
-        [data-bs-theme="dark"] .table-dark-card tbody tr {
-            background: #111827;
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card tbody tr:nth-child(even) {
-            background: #1a2234;
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card tbody tr:hover {
-            background: #1f2937;
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card td {
-            border-bottom: 1px solid #1f2937;
-        }
-
-        [data-bs-theme="dark"] .btn-more {
-            border: 1px solid #374151;
-            color: #93c5fd;
-        }
-        
-        [data-bs-theme="dark"] .btn-more:hover {
-            background: #2563eb;
-            color: #fff;
-            border-color: #2563eb;
-        }
-        
-        /* Light mode pagination */
-        .pagination-dark {
-            display: flex;
-            justify-content: center;
-            margin-top: 12px;
-            gap: 4px;
-        }
-        
-        .pagination-dark button {
-            background: #f9fafb;
-            border: 1px solid #e5e7eb;
-            color: #111827;
-            padding: 6px 12px;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-        
-        .pagination-dark button.active {
-            background: #10b981;
-            border-color: #10b981;
-            color: #fff;
-        }
-        
-        .pagination-dark button:hover:not(.active) {
-            background: #2563eb;
-            border-color: #2563eb;
-            color: #fff;
-        }
-
-        /* Dark mode pagination */
-        [data-bs-theme="dark"] .pagination-dark button {
-            background: #1e293b;
-            border: 1px solid #374151;
-            color: #f9fafb;
-        }
-        [data-bs-theme="dark"] .pagination-dark button.active {
-            background: #10b981;
-            border-color: #10b981;
-        }
-        
-        [data-bs-theme="dark"] .pagination-dark button:hover:not(.active) {
-            background: #2563eb;
-            border-color: #2563eb;
-        }
-        
-        /* Modal header styling - using project's primary color */
-        .modal-header {
-            background-color: #1ab394; /* Project's primary color */
-            color: white;
-            border-bottom: 1px solid #16987e;
-        }
-        
-        /* Modal title styling */
-        .modal-header .modal-title {
-            font-weight: 500;
-            color: white;
-        }
-        
-        /* Close button styling for modal headers */
-        .modal-header .btn-close {
-            filter: invert(1) grayscale(100%) brightness(200%);
-        }
-        
-        /* Modal footer styling - using a lighter shade */
-        .modal-footer {
-            background-color: #f0f8f8; /* Light teal background */
-            border-top: 1px solid #d1e8e8;
-        }
-        
-        /* Primary buttons in modals */
-        .modal-footer .btn-primary {
-            background-color: #1ab394;
-            border-color: #1ab394;
-        }
-        
-        .modal-footer .btn-primary:hover {
-            background-color: #16987e;
-            border-color: #16987e;
-        }
-        
-        /* Form styling */
-        .v-section {
-            background: #f8f9fa;
+        /* Custom styles for YouWholesaleCategories page */
+        #filterSection {
+            background-color: #f8f9fa;
             border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 20px;
-            border: 1px solid #e9ecef;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
         }
         
-        [data-bs-theme="dark"] .v-section {
-            background: #1e1f27;
-            border-color: #293036;
+        [data-bs-theme="dark"] #filterSection {
+            background-color: #1e293b;
         }
         
-        .v-cap {
-            font-weight: 600;
-            margin-bottom: 15px;
+        #filterSection .form-label {
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+        
+        #filterSection .form-control-sm,
+        #filterSection .selectpicker {
+            font-size: 0.8rem !important;
+            padding: 0.25rem 0.5rem !important;
+            height: 30px !important;
+            line-height: 1.2 !important;
+        }
+        
+        #filterSection .input-group-sm .form-control,
+        #filterSection .input-group-sm .input-group-text {
+            height: 30px !important;
+            line-height: 1.2 !important;
+        }
+        
+        #filterSection .btn-sm {
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.6rem !important;
+        }
+        
+        #filterSection .input-group-sm .form-control,
+        #filterSection .input-group-sm .input-group-text {
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.4rem !important;
+            height: 30px !important;
+        }
+        
+        #filterSection .btn-sm {
+            font-size: 0.7rem !important;
+            padding: 0.15rem 0.5rem !important;
+            height: 26px !important;
+        }
+        
+        /* أزرار الفلترة - أصفر ونص أسود بنفس تنسيق InternetPackages */
+        #filterSection .filter-action-btns .btn {
+            background-color: #ffc107 !important;
+            border-color: #ffc107 !important;
+            color: #000000 !important;
+            font-size: 0.95rem !important;
+            font-weight: 600 !important;
+            padding: 0.5rem 1.25rem !important;
+            min-height: 38px !important;
+        }
+        #filterSection .filter-action-btns .btn:hover {
+            background-color: #e6ac00 !important;
+            border-color: #e6ac00 !important;
+            color: #000000 !important;
+        }
+        #filterSection .filter-action-btns .btn i {
+            font-size: 1rem !important;
+        }
+        [data-bs-theme="dark"] #filterSection .filter-action-btns .btn {
+            background-color: #ffc107 !important;
+            border-color: #ffc107 !important;
+            color: #000000 !important;
+        }
+        [data-bs-theme="dark"] #filterSection .filter-action-btns .btn:hover {
+            background-color: #e6ac00 !important;
+            border-color: #e6ac00 !important;
+            color: #000000 !important;
+        }
+        
+        #filterSection .d-flex.justify-content-end.gap-2.mt-3 {
+            justify-content: flex-start !important;
+            margin-top: 0.25rem !important;
+            gap: 0.3rem !important;
+        }
+        
+        /* ترتيب الأزرار والفلاتر بشكل مضغوط */
+        #filterSection .btn i {
+            margin-inline-end: 0.2rem !important;
+        }
+        
+        /* تنسيق الخلفية للتماشي مع الثيم الداكن */
+        #filterSection {
+            border-radius: 6px;
+        }
+        
+        /* Filter account tree dropdown - match form control size */
+        #filterSection .filter-account-tree .tree-dropdown .btn {
+            font-size: 0.875rem !important;
+            padding: 0.25rem 0.5rem !important;
+            min-height: 31px !important;
+        }
+        #filterSection .filter-account-tree .dropdown-menu {
+            max-height: 320px !important;
+        }
+        
+        /* Dark mode filter section */
+        [data-bs-theme="dark"] #filterSection {
+            background-color: #1e293b !important;
+            color: #fff !important;
+        }
+        
+        /* Light mode filter section */
+        [data-bs-theme="light"] #filterSection {
+            background-color: #f8f9fa !important;
+            color: #333 !important;
+        }
+        
+        /* Form controls in dark mode */
+        [data-bs-theme="dark"] #filterSection .form-control,
+        [data-bs-theme="dark"] #filterSection .selectpicker,
+        [data-bs-theme="dark"] #filterSection .input-group-text {
+            background-color: #2d3748 !important;
+            color: #e2e8f0 !important;
+            border-color: #4a5568 !important;
+        }
+        
+        /* Form controls in light mode */
+        [data-bs-theme="light"] #filterSection .form-control,
+        [data-bs-theme="light"] #filterSection .selectpicker,
+        [data-bs-theme="light"] #filterSection .input-group-text {
+            background-color: #fff !important;
+            color: #333 !important;
+            border-color: #d1d5db !important;
+        }
+        
+        /* Icon toolbar */
+        .icon-toolbar {
+            padding: 0.5rem;
+            background-color: #f8f9fa;
+            border-radius: 0.375rem;
+            margin-bottom: 1rem;
+        }
+        
+        [data-bs-theme="dark"] .icon-toolbar {
+            background-color: #1e293b;
+        }
+        
+        /* Table header styling to match Data page */
+        .table thead.thead-sm th {
+            background-color: #f8f9fa;
             color: #495057;
-            font-size: 16px;
-        }
-        
-        [data-bs-theme="dark"] .v-cap {
-            color: #aab8c5;
-        }
-        
-        .v-label {
             font-weight: 600;
-            color: #111827;
-            margin-bottom: 5px;
-            display: block;
-        }
-        
-        [data-bs-theme="dark"] .v-label {
-            color: #e5e7eb;
-        }
-        
-        /* Note highlight */
-        .note-highlight {
-            background-color: #fff9db;
-            border-left: 4px solid #ffd43b;
-            padding: 10px;
-            margin-top: 10px;
-            border-radius: 0 4px 4px 0;
-            font-size: 13px;
-        }
-        
-        [data-bs-theme="dark"] .note-highlight {
-            background-color: #373016;
-            border-left: 4px solid #facc15;
-            color: #fef3c7;
-        }
-        
-        /* DataTables styling */
-        table.dataTable thead th {
+            padding: 0.5rem 0.75rem;
             border-bottom: 2px solid #dee2e6;
         }
         
-        table.dataTable tfoot th {
-            border-top: 2px solid #dee2e6;
+        [data-bs-theme="dark"] .table thead.thead-sm th {
+            background-color: #1e293b;
+            color: #e9ecef;
+            border-bottom: 2px solid #293036;
         }
         
-        table.dataTable.no-footer {
-            border-bottom: 1px solid #dee2e6;
-        }
-        
-        [data-bs-theme="dark"] table.dataTable thead th {
-            border-bottom: 2px solid #374151;
-        }
-        
-        [data-bs-theme="dark"] table.dataTable tfoot th {
-            border-top: 2px solid #374151;
-        }
-        
-        [data-bs-theme="dark"] table.dataTable.no-footer {
-            border-bottom: 1px solid #374151;
-        }
-        
-        /* DataTables info and pagination */
-        .dataTables_info,
-        .dataTables_paginate {
-            margin-top: 15px !important;
-            padding-top: 0 !important;
-        }
-        
-        /* DataTables odd and even row styling */
-        table.dataTable tbody tr.odd,
-        table.dataTable.stripe tbody tr.odd {
-            background-color: #f8f9fa;
-        }
-        
-        [data-bs-theme="dark"] table.dataTable tbody tr.odd,
-        [data-bs-theme="dark"] table.dataTable.stripe tbody tr.odd {
-            background-color: #1a2234;
-        }
-        
-        table.dataTable tbody tr.even,
-        table.dataTable.stripe tbody tr.even {
-            background-color: #ffffff;
-        }
-        
-        [data-bs-theme="dark"] table.dataTable tbody tr.even,
-        [data-bs-theme="dark"] table.dataTable.stripe tbody tr.even {
-            background-color: #111827;
-        }
-        
-        table.dataTable tbody tr.odd:hover,
-        table.dataTable.stripe tbody tr.odd:hover,
-        table.dataTable tbody tr.even:hover,
-        table.dataTable.stripe tbody tr.even:hover {
-            background-color: #e9ecef !important;
-        }
-        
-        [data-bs-theme="dark"] table.dataTable tbody tr.odd:hover,
-        [data-bs-theme="dark"] table.dataTable.stripe tbody tr.odd:hover,
-        [data-bs-theme="dark"] table.dataTable tbody tr.even:hover,
-        [data-bs-theme="dark"] table.dataTable.stripe tbody tr.even:hover {
-            background-color: #1f2937 !important;
-        }
-        
-        table.dataTable.display tbody tr.odd > .sorting_1,
-        table.dataTable.order-column.stripe tbody tr.odd > .sorting_1 {
-            background-color: #f1f3f4;
-        }
-        
-        [data-bs-theme="dark"] table.dataTable.display tbody tr.odd > .sorting_1,
-        [data-bs-theme="dark"] table.dataTable.order-column.stripe tbody tr.odd > .sorting_1 {
-            background-color: #1a2234;
-        }
-        
-        table.dataTable.display tbody tr.even > .sorting_1,
-        table.dataTable.order-column.stripe tbody tr.even > .sorting_1 {
-            background-color: #f8f9fa;
-        }
-        
-        [data-bs-theme="dark"] table.dataTable.display tbody tr.even > .sorting_1,
-        [data-bs-theme="dark"] table.dataTable.order-column.stripe tbody tr.even > .sorting_1 {
-            background-color: #111827;
-        }
-        
-        /* DataTables selected row styling */
-        table.dataTable tbody tr.selected,
-        table.dataTable.display tbody tr.selected {
-            background-color: #e6f7ff !important;
-        }
-        
-        [data-bs-theme="dark"] table.dataTable tbody tr.selected,
-        [data-bs-theme="dark"] table.dataTable.display tbody tr.selected {
-            background-color: #1a2234 !important;
-        }
-        
-        table.dataTable tbody tr.selected > td,
-        table.dataTable.display tbody tr.selected > td {
-            background-color: inherit !important;
-        }
-        
-        table.dataTable.stripe tbody > tr.odd.selected,
-        table.dataTable.stripe tbody > tr.odd > .selected,
-        table.dataTable.display tbody > tr.odd.selected,
-        table.dataTable.display tbody > tr.odd > .selected,
-        table.dataTable.stripe tbody > tr.odd.selected > td,
-        table.dataTable.stripe tbody > tr.odd > .selected > td,
-        table.dataTable.display tbody > tr.odd.selected > td,
-        table.dataTable.display tbody > tr.odd > .selected > td {
-            background-color: #e6f7ff !important;
-        }
-        
-        [data-bs-theme="dark"] table.dataTable.stripe tbody > tr.odd.selected,
-        [data-bs-theme="dark"] table.dataTable.stripe tbody > tr.odd > .selected,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.odd.selected,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.odd > .selected,
-        [data-bs-theme="dark"] table.dataTable.stripe tbody > tr.odd.selected > td,
-        [data-bs-theme="dark"] table.dataTable.stripe tbody > tr.odd > .selected > td,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.odd.selected > td,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.odd > .selected > td {
-            background-color: #1a2234 !important;
-        }
-        
-        table.dataTable tbody > tr.even.selected,
-        table.dataTable tbody > tr.even > .selected,
-        table.dataTable.display tbody > tr.even.selected,
-        table.dataTable.display tbody > tr.even > .selected,
-        table.dataTable tbody > tr.even.selected > td,
-        table.dataTable tbody > tr.even > .selected > td,
-        table.dataTable.display tbody > tr.even.selected > td,
-        table.dataTable.display tbody > tr.even > .selected > td {
-            background-color: #ffffff !important;
-        }
-        
-        [data-bs-theme="dark"] table.dataTable tbody > tr.even.selected,
-        [data-bs-theme="dark"] table.dataTable tbody > tr.even > .selected,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.even.selected,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.even > .selected,
-        [data-bs-theme="dark"] table.dataTable tbody > tr.even.selected > td,
-        [data-bs-theme="dark"] table.dataTable tbody > tr.even > .selected > td,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.even.selected > td,
-        [data-bs-theme="dark"] table.dataTable.display tbody > tr.even > .selected > td {
-            background-color: #111827 !important;
-        }
-        
-        /* DataTables focus and hover effects */
-        table.dataTable thead th,
-        table.dataTable thead td,
-        table.dataTable tbody td,
-        table.dataTable tbody th {
-            outline: none !important;
-            box-shadow: none !important;
-        }
-        
-        table.dataTable thead th:focus,
-        table.dataTable thead td:focus,
-        table.dataTable thead th:active,
-        table.dataTable thead td:active,
-        table.dataTable tbody td:focus,
-        table.dataTable tbody th:focus,
-        table.dataTable tbody td:active,
-        table.dataTable tbody th:active {
-            outline: none !important;
-            box-shadow: none !important;
-            background-color: inherit !important;
-        }
-        
-        /* DataTables sorting arrows */
-        table.dataTable thead .sorting,
-        table.dataTable thead .sorting_asc,
-        table.dataTable thead .sorting_desc,
-        table.dataTable thead .sorting_asc_disabled,
-        table.dataTable thead .sorting_desc_disabled {
-            outline: none !important;
-            box-shadow: none !important;
-        }
-        
-        /* DataTables selection background */
-        table.dataTable tbody tr:hover,
-        table.dataTable tbody tr:hover td {
-            background-color: inherit !important;
-        }
-        
-        /* Custom hover */
-        .table-dark-card tbody tr:hover {
-            background: #f3f4f6 !important;
-        }
-        
-        [data-bs-theme="dark"] .table-dark-card tbody tr:hover {
-            background: #1f2937 !important;
-        }
-        
-        /* Calendar z-index fix */
-        .flatpickr-calendar {
-            z-index: 200000 !important;
-        }
-        
-        /* Disabled top action buttons */
-        .btn-outline-primary.disabled,
-        .btn-outline-info.disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-        
-        /* CKEditor validation */
-        .ck-editor.is-invalid .ck-editor__editable {
-            border-color: #e02d2d !important;
-            box-shadow: 0 0 0 0.2rem rgba(224, 45, 45, 0.25) !important;
-        }
-        
-        /* Fix modal scrolling */
-        .modal-dialog-scrollable .modal-content {
-            max-height: calc(100vh - 2rem);
-        }
-        
-        .modal-dialog-scrollable .modal-body,
-        .modal-body {
-            max-height: 75vh;
-            overflow-y: auto;
-        }
-        
-        /* Ensure all form elements are visible within modal */
-        .modal-body .mb-3 {
-            margin-bottom: 1.5rem;
-        }
-        
-        /* Fix for icon picker overflow */
-        .icon-picker {
-            max-height: 300px;
-            overflow-y: auto;
-        }
-        
-        /* Ensure color pickers are visible */
-        .form-control-color {
-            height: 40px;
-            padding: 5px;
-        }
-        
-        /* Ensure the file input section is visible */
-        .mb-3.mt-3 {
-            margin-bottom: 1rem !important;
-            margin-top: 1rem !important;
-        }
-        
-        /* تكبير النصوص داخل النافذة المنبثقة */
-        .modal-content {
-            font-size: 16px; /* حجم الخط الأساسي */
-            line-height: 1.8; /* تباعد الأسطر لسهولة القراءة */
+        /* طباعة: إخفاء أدوات التحكم والفلاتر */
+        @@media print {
+            .icon-toolbar,
+            #filterSection { display: none !important; }
         }
 
-        /* العناوين */
-        .modal-header .modal-title {
-            font-size: 22px;
+        .v-fieldset {
+            border: 1.5px dashed #4dabf7;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .v-fieldset legend {
+            background-color: transparent;
+            width: auto;
+            padding: 0 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1c7ed6;
+            border: 1px dashed #4dabf7;
+            border-radius: 6px;
+            float: right;
+        }
+        [data-bs-theme="dark"] .v-fieldset {
+            border-color: #293036;
+        }
+        [data-bs-theme="dark"] .v-fieldset legend {
+            color: #aab8c5;
+            border-color: #293036;
+        }
+
+        .v-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px 16px;
+        }
+
+        .v-group label {
+            font-size: 0.75rem;
+            margin-bottom: 4px;
+            display: block;
+            color: var(--text-label);
+            font-weight: 600;
+        }
+        .v-group { position: relative; }
+        [data-bs-theme="dark"] .v-group label {
+            color: #aab8c5;
+        }
+
+        .v-group label span { color: var(--border-required); font-weight: 700; margin-inline-start: 2px; }
+        .v-inline { display: flex; gap: 6px; }
+
+        .v-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #495057;
+            margin-top: 10px;
+        }
+
+        /* nz-select mock styles */
+        .nz-select-mock { display: flex; align-items: center; justify-content: space-between; padding-inline: 12px; cursor: pointer; }
+
+        .nz-select-mock:hover {
+            border-color: #4096ff;
+        }
+
+        .nz-select-mock .nz-placeholder { color: var(--text-muted); }
+        .nz-select-mock.selected .nz-placeholder { color: var(--text-input); font-weight: 500; }
+
+        .nz-select-mock i {
+            font-size: 0.7rem;
+        }
+
+        [data-bs-theme="dark"] .nz-select-mock { background-color: #2d3748; border-color: #4a5568; color: #aab8c5; }
+        .voucher-modal .form-control:focus,
+        .voucher-modal .form-select:focus,
+        .nz-select-mock:focus,
+        .nz-select-mock.selected { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+        .voucher-modal .form-control:disabled,
+        .voucher-modal .form-select:disabled { background-color: var(--bg-input-disabled); color: var(--text-muted); border-color: #e5e7eb; cursor: not-allowed; }
+        .v-fieldset { border: 1.5px solid #c7d2fe; background-color: #f8fafc; }
+        .v-fieldset legend { background-color: #eef2ff; color: #1e40af; font-weight: 600; }
+
+        .nz-dropdown {
+            position: absolute;
+            width: 100%;
+            max-height: 260px;
+            background: #fff;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            margin-top: 4px;
+            z-index: 1055;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .nz-search {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #eee;
+            padding: 8px 10px;
+            font-size: 13px;
+            outline: none;
+        }
+        .nz-options {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .nz-options li {
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .nz-options li:hover {
+            background: #e6f4ff;
+        }
+        .nz-options li.active {
+            background: #bae0ff;
+        }
+        .nz-empty {
+            padding: 16px;
+            text-align: center;
+            font-size: 13px;
+            color: #999;
+        }
+        .voucher-modal .nz-dropdown {
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+            left: 0;
+            right: 0;
+            box-sizing: border-box;
+        }
+        .voucher-modal .v-group label {
+            font-size: 0.85rem !important;
+            font-weight: 700 !important;
+            color: #111827 !important;
+            margin-bottom: 6px;
+        }
+        [data-bs-theme="dark"] .voucher-modal .v-group label {
+            color: #f1f5f9 !important;
+        }
+        [data-bs-theme="dark"] .nz-dropdown {
+            background-color: var(--bg-card);
+            border-color: var(--border-normal);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+        }
+        [data-bs-theme="dark"] .nz-search {
+            background-color: var(--bg-input);
+            color: var(--text-input);
+            border-bottom-color: var(--border-normal);
+        }
+        [data-bs-theme="dark"] .nz-options li:hover {
+            background: #334155;
+        }
+        [data-bs-theme="dark"] .nz-empty {
+            color: var(--text-muted);
+        }
+        [data-bs-theme="dark"] .v-fieldset {
+            background-color: #1f2937;
+            border-color: var(--border-normal);
+        }
+        [data-bs-theme="dark"] .v-fieldset legend {
+            background-color: #0f172a;
+            color: var(--text-label);
+        }
+        
+        /* ===============================
+           Fix bootstrap-select dark mode
+           =============================== */
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle {
+            background-color: #2d3748 !important;   /* نفس خلفية input */
+            color: #e5e7eb !important;              /* لون النص */
+            border: 1.5px solid #4a5568 !important; /* نفس حدود input */
+            border-radius: 8px;
+        }
+        
+        /* النص placeholder */
+        [data-bs-theme="dark"] 
+        .bootstrap-select .filter-option-placeholder {
+            color: #9ca3af !important;
+        }
+        
+        /* عند التركيز */
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle:focus,
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle.show {
+            border-color: #60a5fa !important;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
+        }
+        
+        /* القائمة المنسدلة */
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu {
+            background-color: #1f2937;
+            color: #e5e7eb;
+            border: 1px solid #374151;
+        }
+        
+        /* عناصر القائمة */
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li a {
+            color: #e5e7eb;
+        }
+        
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li a:hover,
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li.active a {
+            background-color: #334155;
+            color: #ffffff;
+        }
+        
+        /* Pagination styling */
+        .pagination-compact .pagination {
+            gap: 4px;
+        }
+
+        .pagination-compact .page-link {
+            border-radius: 6px !important;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            color: #0d6efd;
+            background-color: transparent;
+            border: 1px solid #dee2e6;
+        }
+
+        .pagination-compact .page-item.active .page-link {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            color: #fff;
             font-weight: bold;
         }
 
-        /* النصوص المساعدة الصغيرة */
-        .modal-body small,
-        .modal-body .form-text {
-            font-size: 14px;
-            color: #555; /* لون أقوى */
+        .pagination-compact .page-item.disabled .page-link {
+            opacity: 0.5;
+            cursor: not-allowed;
         }
 
-        /* الحقول */
-        .modal-body .form-control,
-        .modal-body .form-select {
-            font-size: 16px;
-            padding: 10px 12px;
+        .pagination-compact .page-link:hover {
+            background-color: rgba(13,110,253,.1);
         }
 
-        /* التكبير داخل Textarea */
-        .modal-body textarea {
-            font-size: 16px;
-            padding: 12px;
+        /* Dark mode */
+        [data-bs-theme="dark"] .pagination-compact .page-link {
+            color: #9ec5fe;
+            border-color: #334155;
         }
 
-        /* زر الحفظ والإغلاق */
-        .modal-footer .btn {
-            font-size: 15px;
-            padding: 8px 20px;
+        [data-bs-theme="dark"] .pagination-compact .page-item.active .page-link {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
         }
-        
-        /* Image preview enhancement */
-        #areasTable td img:hover {
-            transform: scale(2);
-            transition: transform 0.2s;
-            z-index: 1000;
-            position: relative;
+
+        [data-bs-theme="dark"] .pagination-compact .page-link:hover {
+            background-color: rgba(37,99,235,.2);
         }
-    </style>
+
+        /* أبعاد نافذة شركات النقل مطابقة لشركات الحوالات */
+        #addCompanyModal .modal-dialog {
+            max-width: none;
+            width: 1200px;
+            min-width: 1200px;
+            min-height: 580px;
+        }
+        #addCompanyModal .modal-content {
+            min-height: 580px;
+        }
+        #addCompanyModal .modal-body {
+            padding: 1.5rem 2rem;
+            min-height: 420px;
+        }
+        #addCompanyModal .modal-header {
+            padding: 1rem 1.5rem;
+            background-color: #1ab394;
+            color: #fff;
+            border-bottom: 1px solid #16987e;
+        }
+        #addCompanyModal .modal-header .modal-title {
+            color: #fff;
+        }
+        #addCompanyModal .modal-header .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+        [data-bs-theme="dark"] #addCompanyModal .modal-header {
+            border-bottom-color: rgba(255,255,255,.08);
+        }
+        #addCompanyModal .modal-footer {
+            padding: 1rem 1.5rem;
+        }
+  </style>
 }
+ 
 
-<!-- Filter toggle button -->
-<div class="mb-2">
-    <button id="toggleFilters" type="button" class="btn btn-primary">
-        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
-    </button>
-</div>
+<div class="container-fluid">
 
-<!-- Filter section -->
-<div class="card mb-3" id="filterSection" style="display: none;">
-    <div class="card-body p-2">
-        <!-- DataTables Buttons Container -->
-        <div class="row g-2 mb-2">
-            <div class="col-12" id="datatables-buttons-container">
-                <!-- DataTables buttons will be inserted here by JavaScript -->
-            </div>
-        </div>
-        
-        <!-- Filter fields in grid layout (side by side) -->
-        <div class="row g-2 mb-2">
-            <div class="col-md">
-                <input type="text" class="form-control form-control-sm" placeholder="الرقم" id="filter-number">
-            </div>
-            <div class="col-md">
-                <input type="text" class="form-control form-control-sm" placeholder="رقم منطقة الماء" id="filter-area-number">
-            </div>
-            <div class="col-md">
-                <input type="text" class="form-control form-control-sm" placeholder="اسم منطقة الماء" id="filter-area-name">
-            </div>
-            <div class="col-md">
-                <select class="selectpicker form-control form-control-sm" id="filter-records" data-live-search="true" title="اختر السجلات">
-                    <option value="10">10</option>
-                    <option value="20">20</option>
-                    <option value="50">50</option>
-                    <option value="100">100</option>
-                </select>
-            </div>
-        </div>
-        
-        <!-- Unified action buttons -->
-        <div class="row g-2">
-            <div class="col">
-                <button type="button" class="btn btn-secondary btn-sm" id="resetFilters">إعادة تعيين</button>
-                <button type="button" class="btn btn-primary btn-sm" id="applyFilters">بحث</button>
-            </div>
-        </div>
-    </div>
-</div>
+    @await Html.PartialAsync("~/Views/Shared/Partials/_PageTitle.cshtml")
 
-<!-- Action buttons -->
-<div class="mb-3">
-    <div class="d-flex gap-2 flex-wrap">
-        <a href="#" class="btn btn-sm btn-outline-danger" title="حذف">
-            <i class="fa fa-trash"></i>
-        </a>
-        <!-- زر لفتح النافذة -->
-        <button type="button" class="btn btn-sm btn-outline-success" title="إضافة" data-bs-toggle="modal" data-bs-target="#addAreaModal">
-            <i class="fa fa-plus"></i>
-        </button>
-        <a href="#" class="btn btn-sm btn-outline-primary" title="تعديل" id="topEditButton">
-            <i class="fa fa-pencil"></i>
-        </a>
-        <a href="#" class="btn btn-sm btn-outline-info" title="مشاهدة" id="topViewButton">
-            <i class="fa fa-eye"></i>
-        </a>
-        <button id="refreshBtn" class="btn btn-sm btn-outline-secondary">
-            <i class="fa fa-refresh"></i>
-        </button>
-    </div>
-</div>
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header justify-content-between">
+                    <h4 class="card-title"></h4>
+                </div>
 
-<div class="card">
-    <div class="card-header">
-        <div class="d-flex align-items-center">
-            <h5 class="card-title mb-0 fw-bold">@ViewData["Title"]</h5>
-        </div>
-    </div>
-    <div class="card-body">
-        <div class="table-responsive">
-            <table id="areasTable" class="table table-striped table-bordered dt-responsive nowrap w-100">
-                <thead>
-                    <tr>
-                        <th>الرقم</th>
-                        <th>رقم منطقة الماء</th>
-                        <th>اسم منطقة الماء</th>
-                        <th style="width: 100px; text-align: center;">المزيد</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>2001</td>
-                        <td>منطقة صنعاء</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>2</td>
-                        <td>2002</td>
-                        <td>منطقة عدن</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>3</td>
-                        <td>2003</td>
-                        <td>منطقة تعز</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>4</td>
-                        <td>2004</td>
-                        <td>منطقة حضرموت</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                    <tr>
-                        <td>5</td>
-                        <td>2005</td>
-                        <td>منطقة إب</td>
-                        <td style="text-align: center;">
-                            <div class="dropdown">
-                                <button class="btn btn-sm btn-outline-primary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-                                    للمزيد
-                                </button>
-                                <ul class="dropdown-menu dropdown-menu-end">
-                                    <li><a class="dropdown-item" href="#" data-action="view"><i class="fa fa-eye me-1"></i> مشاهدة</a></li>
-                                    <li><a class="dropdown-item" href="#" data-action="edit"><i class="fa fa-pencil me-1"></i> تعديل</a></li>
-                                </ul>
-                            </div>
-                        </td>
-                    </tr>
-                </tbody>
-            </table>
+                <!-- Filter toggle button -->
+                <div class="mb-2">
+                    <button id="toggleFilters" type="button" class="btn btn-primary">
+                        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
+                    </button>
+                </div>
+
+                <!-- قسم الفلاتر -->
+                <div class="card shadow-sm mb-3" id="filterSection" style="display: none;">
+                  <div class="card-body p-4">
+                    <form id="filtersForm" class="row g-3 align-items-center">
+                      @Html.AntiForgeryToken()
+                      <div class="col-md-3">
+                        <label for="filter-number" class="form-label mb-1">الرقم</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-number" placeholder="الرقم">
+                      </div>
+                      <div class="col-md-3">
+                        <label for="filter-area-number" class="form-label mb-1">رقم المنطقة</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-area-number" placeholder="رقم المنطقة">
+                      </div>
+                      <div class="col-md-3">
+                        <label for="filter-area-name" class="form-label mb-1">اسم المنطقة</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-area-name" placeholder="اسم المنطقة">
+                      </div>
+                      <div class="col-md-2">
+                        <label for="filter-records" class="form-label mb-1">عدد السجلات</label>
+                        <select class="selectpicker form-control form-control-sm" id="filter-records" title="اختر السجلات">
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                            <option value="30" selected>30</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                      </div>
+                      <div class="col-12 mt-3 pt-3 border-top border-secondary">
+                        <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 filter-action-btns">
+                          <button type="button" class="btn px-4 py-2" id="applyFilters"><i class="fa fa-search me-1"></i>بحث</button>
+                          <button type="button" class="btn px-4 py-2" id="printResults"><i class="fa fa-print me-1"></i>طباعة</button>
+                          <button type="button" class="btn px-4 py-2" id="exportExcel"><i class="fa fa-file-excel me-1"></i>تصدير إكسل</button>
+                          <button type="reset" class="btn px-4 py-2" id="resetFilters"><i class="fa fa-rotate-left me-1"></i>إعادة تعيين</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
+                <!-- شريط الأيقونات -->
+                <div class="icon-toolbar d-flex flex-wrap gap-2 p-2 border rounded bg-light shadow-sm">
+
+                  <button class="btn btn-secondary btn-sm" title="تحديد الكل"><i class="fa fa-square-check"></i></button>
+
+                  <button class="btn btn-danger btn-sm" title="حذف"><i class="fa fa-trash"></i></button>
+
+                  <button class="btn btn-success btn-sm" title="إضافة"><i class="fa fa-circle-plus"></i></button>
+
+                  <button class="btn btn-primary btn-sm" title="مشاهدة"><i class="fa fa-eye"></i></button>
+
+                  <button class="btn btn-warning btn-sm" title="تحديث"><i class="fa fa-pencil"></i></button>
+
+                </div>
+
+                <div class="card-body">
+                    <div class="table-wrapper">
+                    <table id="transportCompaniesTable" class="table table-striped align-middle mb-0 table-condensed" style="width:100%" dir="rtl">
+                        <thead class="thead-sm text-uppercase fs-xxs">
+                            <tr>
+                                <th class="text-center" width="40px">
+                                    <div class="form-check">
+                                        <input type="checkbox" class="form-check-input" id="selectAll">
+                                    </div>
+                                </th>
+                                <th>الرقم</th>
+                                <th>رقم المنطقة</th>
+                                <th>اسم المنطقة</th>
+                                <th style="width: 100px; text-align: center;">المزيد</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    </div>
+                    <div class="row align-items-center mt-2 w-100 mx-0">
+                        <div class="col-md-12 text-center">
+                            <nav id="pagination" class="pagination-compact" dir="ltr"></nav>
+                        </div>
+                    </div>
+                </div> <!-- end card-body-->
+            </div> <!-- end card-->
         </div>
     </div>
+
 </div>
 
-<!-- Add Area Modal -->
-<div class="modal fade" id="addAreaModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-scrollable">
+
+
+<!-- Add Package Modal -->
+<div class="modal fade app-modal" id="addCompanyModal" tabindex="-1" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
     <div class="modal-content" dir="rtl">
-
-      <!-- الهيدر -->
-      <div class="modal-header bg-primary text-white">
-        <h5 class="modal-title">دليل البيانات &gt; مناطق الماء</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+      <div class="modal-header d-flex align-items-center" dir="rtl">
+        <div class="flex-grow-1 text-start">
+          <button type="button" class="btn-close custom-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="flex-grow-1 text-end">
+          <h5 class="modal-title mb-0">دليل البيانات &gt; مناطق الكهرباء</h5>
+        </div>
       </div>
-
-      <!-- النموذج -->
-      <form id="addAreaForm">
+      <form id="addElectricityAreaForm">
         <div class="modal-body">
-          <!-- رقم منطقة الماء -->
-          <div class="mb-3">
-            <label for="areaCode" class="form-label fw-bold">رقم منطقة الماء <span class="text-danger">*</span></label>
-            <input type="text" id="areaCode" name="areaCode" class="form-control" placeholder="رقم منطقة الماء" required>
-          </div>
-
-          <!-- اسم منطقة الماء -->
-          <div class="mb-3">
-            <label for="areaName" class="form-label fw-bold">اسم منطقة الماء <span class="text-danger">*</span></label>
-            <input type="text" id="areaName" name="areaName" class="form-control" placeholder="اسم منطقة الماء" required>
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="areaNumber" class="form-label fw-bold">رقم المنطقة <span class="text-danger">*</span></label>
+              <input type="text" id="areaNumber" name="areaNumber" class="form-control" placeholder="رقم المنطقة" required>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label for="areaName" class="form-label fw-bold">اسم المنطقة <span class="text-danger">*</span></label>
+              <input type="text" id="areaName" name="areaName" class="form-control" placeholder="اسم المنطقة" required>
+            </div>
           </div>
         </div>
-
-        <!-- الفوتر -->
         <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
           <button type="submit" class="btn btn-success">حفظ</button>
         </div>
       </form>
-
     </div>
   </div>
 </div>
-
-<!-- Edit Area Modal -->
-<div class="modal fade" id="editAreaModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-scrollable">
-    <div class="modal-content" dir="rtl">
-
-      <!-- الهيدر -->
-      <div class="modal-header bg-primary text-white">
-        <h5 class="modal-title">دليل البيانات &gt; مناطق الماء</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
-      </div>
-
-      <!-- النموذج -->
-      <form id="editAreaForm">
-        <div class="modal-body">
-          <input type="hidden" id="editAreaId" name="areaId">
-          
-          <!-- رقم منطقة الماء -->
-          <div class="mb-3">
-            <label for="editAreaCode" class="form-label fw-bold">رقم منطقة الماء <span class="text-danger">*</span></label>
-            <input type="text" id="editAreaCode" name="areaCode" class="form-control" placeholder="رقم منطقة الماء" required>
-          </div>
-
-          <!-- اسم منطقة الماء -->
-          <div class="mb-3">
-            <label for="editAreaName" class="form-label fw-bold">اسم منطقة الماء <span class="text-danger">*</span></label>
-            <input type="text" id="editAreaName" name="areaName" class="form-control" placeholder="اسم منطقة الماء" required>
-          </div>
-        </div>
-
-        <!-- الفوتر -->
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
-          <button type="submit" class="btn btn-success">حفظ</button>
-        </div>
-      </form>
-
-    </div>
-  </div>
-</div>
-
-<!-- View Area Modal -->
-<div class="modal fade" id="viewAreaModal" tabindex="-1" aria-hidden="true">
-  <div class="modal-dialog modal-dialog-scrollable">
-    <div class="modal-content" dir="rtl">
-
-      <!-- الهيدر -->
-      <div class="modal-header bg-primary text-white">
-        <h5 class="modal-title">دليل البيانات &gt; مناطق الماء</h5>
-        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
-      </div>
-
-      <!-- النموذج -->
-      <div class="modal-body">
-        <div class="v-section">
-          <div class="v-cap">معلومات المنطقة</div>
-          <div class="row g-3">
-            <div class="col-md-12">
-              <label class="v-label">الرقم</label>
-              <div class="form-control-plaintext" id="viewAreaNumber"></div>
-            </div>
-            
-            <div class="col-md-12">
-              <label class="v-label">رقم منطقة الماء</label>
-              <div class="form-control-plaintext" id="viewAreaType"></div>
-            </div>
-            
-            <div class="col-md-12">
-              <label class="v-label">اسم منطقة الماء</label>
-              <div class="form-control-plaintext" id="viewAreaName"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- الفوتر -->
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
-      </div>
-    </div>
-  </div>
-</div>
-
-@section scripts {
-    <!-- jstree js -->
-    <!-- date range picker js -->
-    <script src="~/plugins/daterangepicker/moment.min.js"></script>
-    <script src="~/plugins/daterangepicker/daterangepicker.js"></script>
-    <!-- datatables js -->
-    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
-    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
-    <script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
-    <!-- datatables buttons js -->
-    <script src="https://cdn.datatables.net/buttons/2.4.1/js/dataTables.buttons.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.bootstrap5.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/pdfmake.min.js"></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.1.36/vfs_fonts.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.html5.min.js"></script>
-    <script src="https://cdn.datatables.net/buttons/2.4.1/js/buttons.print.min.js"></script>
-    <!-- bootstrap-select js -->
+@section scripts
+{
     <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/i18n/defaults-ar_AR.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     
     <script>
-        $(document).ready(function() {
-            // Set Bootstrap version for selectpicker
+    // Ensure bootstrap namespace is available
+    if (typeof bootstrap === 'undefined') {
+        console.error('Bootstrap JavaScript library is required but not loaded');
+    }
+    
+    $(function(){
+        window.lastFilters = null;
+        window.transportCompaniesData = [];
+
+        function esc(v){ return v == null ? '' : $('<div>').text(v).html(); }
+        
+        function renderFooter(totalCount, pageSize, page) {
+            var totalPages = Math.max(1, Math.ceil((totalCount || 0) / (pageSize || 30)));
+            var html = '<ul class="pagination pagination-sm justify-content-center mb-0">';
+            html += '<li class="page-item ' + (page <= 1 ? 'disabled' : '') + '"><a class="page-link page-prev" href="#"><span aria-hidden="true">&laquo;</span><span class="d-none d-sm-inline ms-1">السابق</span></a></li>';
+            var start = Math.max(1, page - 2);
+            var end = Math.min(totalPages, page + 2);
+            for (var i = start; i <= end; i++) {
+                html += '<li class="page-item ' + (i === page ? 'active' : '') + '"><a class="page-link page-number" href="#" data-page="' + i + '">' + i + '</a></li>';
+            }
+            html += '<li class="page-item ' + (page >= totalPages ? 'disabled' : '') + '"><a class="page-link page-next" href="#"><span class="d-none d-sm-inline me-1">التالي</span><span aria-hidden="true">&raquo;</span></a></li>';
+            html += '</ul>';
+            $('#pagination').html(html);
+        }
+        
+        function loadTransportCompaniesTable(filters){
+            var data = window.transportCompaniesData || [];
+            if(filters) {
+                if(filters.number) data = data.filter(d => (String(d.id || d.number || '')).includes(filters.number));
+                if(filters.areaNumber) data = data.filter(d => (String(d.areaNumber || d.areaId || '')).includes(filters.areaNumber));
+                if(filters.areaName) data = data.filter(d => (String(d.name || d.company || '')).includes(filters.areaName));
+            }
+                var totalCount = data.length;
+            window.lastTotalCount = totalCount;
+                var pageSize = window.pageSize || 30;
+                var page = window.currentPage || 1;
+                var start = Math.max(0, (page - 1) * pageSize);
+                var end = Math.min(totalCount, start + pageSize);
+                var pageData = data.slice(start, end);
+                var rows = '';
+                for(var i=0;i<pageData.length;i++){
+                    var d = pageData[i] || {};
+                rows += '<tr>'
+                      + '<td class="text-center"><input type="checkbox"></td>'
+                      + '<td>'+ esc(d.id || d.number || '') +'</td>'
+                      + '<td>'+ esc(d.areaNumber || d.areaId || '') +'</td>'
+                      + '<td>'+ esc(d.name || d.company || '') +'</td>'
+                      + '<td class="text-center"><div class="dropdown"><button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">المزيد</button><ul class="dropdown-menu"><li><a class="dropdown-item row-action-view" href="#" data-id="'+ esc(d.id) +'">مشاهدة</a></li><li><a class="dropdown-item row-action-edit" href="#" data-id="'+ esc(d.id) +'">تحديث</a></li><li><a class="dropdown-item text-danger row-action-delete" href="#" data-id="'+ esc(d.id) +'">حذف</a></li></ul></div></td>'
+                      + '</tr>';
+            }
+            if(rows === '') rows = '<tr><td colspan="5" class="text-center text-muted py-3">لا توجد بيانات</td></tr>';
+            $('#transportCompaniesTable tbody').html(rows);
+            document.querySelectorAll('#transportCompaniesTable .dropdown .dropdown-toggle').forEach(function(toggle) {
+                if (bootstrap.Dropdown.getInstance(toggle)) bootstrap.Dropdown.getInstance(toggle).dispose();
+                    new bootstrap.Dropdown(toggle);
+                });
+                renderFooter(totalCount, pageSize, page);
+        }
+        window.loadTransportCompaniesTable = loadTransportCompaniesTable;
+        loadTransportCompaniesTable();
+        
+        $('.icon-toolbar .btn-success[title="إضافة"]').on('click', function(e) {
+            e.preventDefault();
+            var addModalEl = document.getElementById('addCompanyModal');
+            if (!addModalEl) return;
+            try {
+                if (window.AppModal && typeof window.AppModal.open === 'function') {
+                    window.AppModal.open('addCompanyModal');
+                    return;
+                }
+                if (window.bootstrap && typeof bootstrap.Modal === 'function') {
+                    bootstrap.Modal.getOrCreateInstance(addModalEl, { backdrop: 'static', keyboard: false }).show();
+                    return;
+                }
+                if (typeof $(addModalEl).modal === 'function') {
+                    $(addModalEl).modal({ backdrop: 'static', keyboard: false }).modal('show');
+                    return;
+                }
+                alert('يجب تحميل مكتبة Bootstrap JavaScript لفتح النافذة المنبثقة');
+            } catch (err) {
+                alert('حدث خطأ أثناء فتح النافذة. يرجى إعادة المحاولة.');
+            }
+        });
+        
+        $('.icon-toolbar .btn-secondary[title="تحديد الكل"]').on('click', function() {
+            var checkboxes = $('#transportCompaniesTable tbody input[type="checkbox"]');
+            var allChecked = checkboxes.length === checkboxes.filter(':checked').length;
+            checkboxes.prop('checked', !allChecked);
+        });
+        
+        $('.icon-toolbar .btn-danger[title="حذف"]').on('click', function() {
+            var selectedRows = $('#transportCompaniesTable tbody input[type="checkbox"]:checked').length;
+            if (selectedRows === 0) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: 'الرجاء تحديد سجل واحد على الأقل' });
+                return;
+            }
+            Swal.fire({ icon: 'warning', title: 'تأكيد الحذف', text: 'هل أنت متأكد من حذف السجلات المحددة؟', showCancelButton: true, confirmButtonText: 'حذف', cancelButtonText: 'إلغاء' }).then(function(result){
+                if(result && result.isConfirmed){
+                    Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم تفعيل حذف الفئات عند ربط الـ API' });
+                }
+            });
+        });
+        
+        $('.icon-toolbar .btn-primary[title="مشاهدة"]').on('click', function() {
+            var selectedRows = $('#transportCompaniesTable tbody input[type="checkbox"]:checked').length;
+            if (selectedRows === 0 || selectedRows > 1) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: selectedRows === 0 ? 'الرجاء تحديد سجل واحد' : 'الرجاء تحديد سجل واحد فقط' });
+                return;
+            }
+            Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم تفعيل مشاهدة الفئة عند ربط الـ API' });
+        });
+        
+        $('.icon-toolbar .btn-warning[title="تحديث"]').on('click', function() {
+            var selectedRows = $('#wholesaleCategoriesTable tbody input[type="checkbox"]:checked').length;
+            if (selectedRows === 0 || selectedRows > 1) {
+                Swal.fire({ icon: 'warning', title: 'تحذير', text: selectedRows === 0 ? 'الرجاء تحديد سجل واحد' : 'الرجاء تحديد سجل واحد فقط' });
+                return;
+            }
+            Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم تفعيل تحديث الفئة عند ربط الـ API' });
+        });
+
+        $('#transportCompaniesTable').on('click', '.row-action-view', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم تفعيل مشاهدة الفئة عند ربط الـ API' });
+        });
+        $('#transportCompaniesTable').on('click', '.row-action-edit', function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم تفعيل تحديث الفئة عند ربط الـ API' });
+        });
+        $('#transportCompaniesTable').on('click', '.row-action-delete', function(e){
+            e.preventDefault();
+            e.stopPropagation();
+            Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم تفعيل حذف الفئة عند ربط الـ API' });
+        });
+    });
+    </script>
+
+    <script>
+    $(function(){
+        window.currentPage = 1;
+        window.pageSize = 30;
+        $('#toggleFilters').on('click', function(){
+            var s = $('#filterSection');
+            var t = $('#toggleFiltersText');
+            if(s.is(':visible')){
+                s.stop(true, true).css('display', 'none');
+                t.text('إظهار الفلترة');
+                $(this).html('<i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>');
+            } else {
+                s.stop(true, true).css('display', 'block');
+                t.text('إخفاء الفلترة');
+                $(this).html('<i class="ti ti-filter me-1"></i><span id="toggleFiltersText">إخفاء الفلترة</span>');
+            }
+        });
+        if ($.fn.selectpicker && $.fn.selectpicker.Constructor) {
             $.fn.selectpicker.Constructor.BootstrapVersion = '5';
-            
-            // Initialize DataTable
-            var table = $('#areasTable').DataTable({
-                responsive: true,
-                pageLength: 10,
-                dom: 'lrtip', // Include pagination controls
-                language: {
-                    url: "//cdn.datatables.net/plug-ins/1.13.6/i18n/ar.json",
-                    emptyTable: "لا توجد بيانات",
-                    info: "إظهار _START_ إلى _END_ من _TOTAL_ سجل",
-                    infoEmpty: "إظهار 0 إلى 0 من 0",
-                    paginate: { first:"الأولى", last:"الأخيرة", next:"التالي", previous:"السابق" }
-                },
-                buttons: [
-                    {
-                        extend: 'print',
-                        text: 'طباعه',
-                        className: 'btn btn-outline-secondary btn-sm',
-                        exportOptions: {
-                            columns: ':visible'
-                        }
-                    },
-                    {
-                        extend: 'colvis',
-                        text: 'تحديد الحقول',
-                        className: 'btn btn-outline-secondary btn-sm',
-                        collectionLayout: 'fixed two-column',
-                        postfixButtons: ['colvisRestore']
-                    },
-                    {
-                        extend: 'excelHtml5',
-                        text: 'تصدير اكسل',
-                        className: 'btn btn-outline-secondary btn-sm',
-                        exportOptions: {
-                            columns: ':visible'
-                        }
-                    }
-                ]
+        }
+        if ($.fn.selectpicker) {
+            $('.selectpicker').each(function(){
+                var $el = $(this);
+                $el.selectpicker({ liveSearch: true, width: '100%' });
+                $el.data('sp-init', true);
             });
-            
-            // Move buttons to filter section
-            table.buttons().container().appendTo('#datatables-buttons-container');
-            
-            // Toggle filter section
-            $('#toggleFilters').click(function() {
-                $('#filterSection').slideToggle();
-                var icon = $(this).find('i');
-                var text = $('#toggleFiltersText');
-                if (icon.hasClass('ti-filter-off')) {
-                    icon.removeClass('ti-filter-off').addClass('ti-filter');
-                    text.text('إخفاء الفلترة');
-                } else {
-                    icon.removeClass('ti-filter').addClass('ti-filter-off');
-                    text.text('إظهار الفلترة');
-                }
-            });
-            
-            // Select all checkboxes
-            $('#selectAll').click(function() {
-                $('.area-checkbox').prop('checked', this.checked);
-            });
-            
-            // Refresh button
-            $('#refreshBtn').click(function() {
-                location.reload();
-            });
-            
-            // Initialize bootstrap select
-            $('.selectpicker').selectpicker();
-            
-            // Initialize selectpickers in modals when they are shown
-            $('#addAreaModal, #editAreaModal').on('shown.bs.modal', function () {
-                $('.selectpicker', this).selectpicker('render');
-            });
-            
-            // Handle action buttons
-            $('#topEditButton').click(function(e) {
-                e.preventDefault();
-                var checkedBoxes = $('.area-checkbox:checked');
-                if (checkedBoxes.length === 0) {
-                    alert('الرجاء تحديد منطقة واحدة على الأقل للتعديل');
-                    return;
-                }
-                
-                // For now, we'll just edit the first selected item
-                var firstChecked = checkedBoxes.first();
-                var row = firstChecked.closest('tr');
-                if (row.hasClass('child')) {
-                    row = row.prev();
-                }
-                
-                // Get row data
-                var areaId = firstChecked.val();
-                var areaNumber = row.find('td:eq(0)').text();
-                var areaCode = row.find('td:eq(1)').text();
-                var areaName = row.find('td:eq(2)').text();
-                
-                // Populate edit modal
-                $('#editAreaId').val(areaId);
-                $('#editAreaCode').val(areaCode);
-                $('#editAreaName').val(areaName);
-                
-                // Show edit modal
-                $('#editAreaModal').modal('show');
-            });
-            
-            $('#topViewButton').click(function(e) {
-                e.preventDefault();
-                var checkedBoxes = $('.area-checkbox:checked');
-                if (checkedBoxes.length === 0) {
-                    alert('الرجاء تحديد منطقة واحدة على الأقل للمشاهدة');
-                    return;
-                }
-                
-                // For now, we'll just view the first selected item
-                var firstChecked = checkedBoxes.first();
-                var row = firstChecked.closest('tr');
-                if (row.hasClass('child')) {
-                    row = row.prev();
-                }
-                
-                // Get row data
-                var areaNumber = row.find('td:eq(0)').text();
-                var areaCode = row.find('td:eq(1)').text();
-                var areaName = row.find('td:eq(2)').text();
-                
-                // Populate view modal
-                $('#viewAreaNumber').text(areaNumber);
-                $('#viewAreaType').text(areaCode);
-                $('#viewAreaName').text(areaName);
-                
-                // Show view modal
-                $('#viewAreaModal').modal('show');
-            });
-            
-            // Handle dropdown actions
-            $('#areasTable').on('click', '[data-action="edit"]', function(e) {
-                e.preventDefault();
-                var row = $(this).closest('tr');
-                if (row.hasClass('child')) {
-                    row = row.prev();
-                }
-                
-                // Get row data
-                var areaId = row.find('.area-checkbox').val();
-                var areaNumber = row.find('td:eq(0)').text();
-                var areaCode = row.find('td:eq(1)').text();
-                var areaName = row.find('td:eq(2)').text();
-                
-                // Populate edit modal
-                $('#editAreaId').val(areaId);
-                $('#editAreaCode').val(areaCode);
-                $('#editAreaName').val(areaName);
-                
-                // Show edit modal
-                $('#editAreaModal').modal('show');
-            });
-            
-            $('#areasTable').on('click', '[data-action="view"]', function(e) {
-                e.preventDefault();
-                var row = $(this).closest('tr');
-                if (row.hasClass('child')) {
-                    row = row.prev();
-                }
-                
-                // Get row data
-                var areaNumber = row.find('td:eq(0)').text();
-                var areaCode = row.find('td:eq(1)').text();
-                var areaName = row.find('td:eq(2)').text();
-                
-                // Populate view modal
-                $('#viewAreaNumber').text(areaNumber);
-                $('#viewAreaType').text(areaCode);
-                $('#viewAreaName').text(areaName);
-                
-                // Show view modal
-                $('#viewAreaModal').modal('show');
-            });
-            
-            // Handle form submissions
-            $('#addAreaForm').on('submit', function(e) {
-                e.preventDefault();
-                
-                // In a real application, you would submit the form data via AJAX
-                alert('تم إضافة المنطقة بنجاح!');
-                $('#addAreaModal').modal('hide');
-                this.reset();
-                $('.selectpicker').selectpicker('refresh');
-            });
-            
-            $('#editAreaForm').on('submit', function(e) {
-                e.preventDefault();
-                
-                // In a real application, you would submit the form data via AJAX
-                alert('تم تحديث المنطقة بنجاح!');
-                $('#editAreaModal').modal('hide');
-            });
-            
-            // Handle reset filters button
-            $('#resetFilters').on('click', function() {
-                // Reset all filter input fields
+        }
+        $('#applyFilters').on('click', function(){
+            var filters = {
+                number: $('#filter-number').val(),
+                areaNumber: $('#filter-area-number').val(),
+                areaName: $('#filter-area-name').val()
+            };
+            var rec = $('#filter-records').val();
+            if (rec) {
+                window.pageSize = parseInt(rec, 10) || 30;
+            }
+            window.currentPage = 1;
+            window.lastFilters = filters;
+            if (typeof window.loadTransportCompaniesTable === 'function') window.loadTransportCompaniesTable(filters);
+        });
+        $('#resetFilters').on('click', function() {
+            setTimeout(function() {
                 $('#filter-number').val('');
                 $('#filter-area-number').val('');
                 $('#filter-area-name').val('');
-                $('#filter-records').selectpicker('val', '');
+                $('#filter-records').selectpicker('val', '30');
                 $('.selectpicker').selectpicker('refresh');
-                alert('تم إعادة تعيين الفلاتر');
-            });
-            
-            // Handle apply filters button (you can implement actual filtering logic here)
-            $('#applyFilters').on('click', function() {
-                alert('تم تطبيق الفلاتر');
-                // In a real application, you would filter the DataTable here
-            });
+                window.currentPage = 1;
+                window.lastFilters = null;
+                window.pageSize = 30;
+                if (typeof window.loadTransportCompaniesTable === 'function') window.loadTransportCompaniesTable(null);
+            }, 100);
         });
+        $('#addElectricityAreaForm').on('submit', function(e){
+            e.preventDefault();
+            Swal.fire({ icon: 'info', title: 'قريباً', text: 'سيتم تفعيل حفظ مناطق الكهرباء عند ربط الـ API' });
+        });
+        $('#addCompanyModal').on('hidden.bs.modal', function () {
+            $('#addElectricityAreaForm')[0].reset();
+        });
+        window.bootstrapIconsList = ['alarm','archive','arrow-down','arrow-left','arrow-right','arrow-up','badge','bag','bank','bell','book','bookmark','box','briefcase','brush','building','calendar','camera','cart','chat','check','check-circle','chevron-down','chevron-left','chevron-right','chevron-up','circle','clipboard','clock','cloud','code','collection','controller','credit-card','crown','cup','cursor','database','device-hdd','device-ssd','diamond','dice-1','dice-2','dice-3','dice-4','dice-5','dice-6','display','download','emoji-smile','emoji-frown','envelope','exclamation','eye','file-earmark','film','filter','fire','flag','flower1','flower2','flower3','folder','gear','gem','gift','globe','graph-up','grid','hand-thumbs-up','heart','house','image','inbox','info-circle','key','lightning','link','list','lock','mailbox','map','mic','moon','music-note-beamed','palette','pause','pencil','people','person','phone','play','plug','plus','puzzle','question-circle','receipt','save','search','send','share','shield','shield-check','shield-lock','signpost','star','sun','tag','telephone','trash','trophy','tv','umbrella','unlock','upload','wallet','wifi','wrench','x','x-circle','award','balloon','balloon-heart','bank2','basket','basket2','basket3','battery-charging','battery-full','battery-half','battery','bluetooth','bookmark-star','bootstrap','box-seam','box2','briefcase-fill','brush-fill','bucket','bucket-fill','building-add','building-check','building-down','building-exclamation','building-fill','building-gear','building-lock','building-slash','building-up','building-x','calendar-check','calendar-event','calendar-minus','calendar-plus','calendar-week','calendar-x','camera-fill','camera-reels','camera-video','camera-video-fill','camera-video-off','camera-video-off-fill','car-front','cart-check','cart-dash','cart-plus','cart-x','cash-stack','chat-dots','chat-fill','chat-heart','chat-left-dots','chat-left-fill','chat-left-quote','chat-left-text','chat-quote','chat-right-dots','chat-right-fill','chat-square-dots','chat-square-fill','chat-square-heart','chat-square-quote','chat-square-text','chat-text','check2','check2-all','check2-circle','check2-square','check-circle-fill','check-square','chevron-bar-down','chevron-bar-left','chevron-bar-right','chevron-bar-up','chevron-double-down','chevron-double-left','chevron-double-right','chevron-double-up','circle-fill','circle-half','cloud-download','cloud-fill','cloud-upload','controller','credit-card-2-back','credit-card-2-front','credit-card-fill','cursor-fill','cursor-text','diamond-fill','dice-1-fill','dice-2-fill','dice-3-fill','dice-4-fill','dice-5-fill','dice-6-fill','display-fill','droplet','droplet-fill','droplet-half','emoji-angry','emoji-dizzy','emoji-expressionless','emoji-frown-fill','emoji-heart-eyes','emoji-kiss','emoji-laughing','emoji-neutral','emoji-smile-fill','emoji-sunglasses','emoji-wink','emoji-wink-fill','envelope-at','envelope-check','envelope-dash','envelope-exclamation','envelope-fill','envelope-heart','envelope-open','envelope-plus','envelope-slash','envelope-x','exclamation-circle','exclamation-diamond','exclamation-octagon','exclamation-triangle','eye-fill','eye-slash','eye-slash-fill','facebook','file-earmark-arrow-down','file-earmark-arrow-up','file-earmark-bar-graph','file-earmark-binary','file-earmark-break','file-earmark-check','file-earmark-code','file-earmark-diff','file-earmark-excel','file-earmark-fill','file-earmark-image','file-earmark-lock','file-earmark-medical','file-earmark-minus','file-earmark-music','file-earmark-pdf','file-earmark-person','file-earmark-play','file-earmark-plus','file-earmark-post','file-earmark-ppt','file-earmark-richtext','file-earmark-ruled','file-earmark-slides','file-earmark-spreadsheet','file-earmark-text','file-earmark-word','file-earmark-x','file-earmark-zip','film','fingerprint','flag-fill','funnel','funnel-fill','gamepad','gamepad2','geocode','github','globe-americas','globe-asia-australia','globe-central-south-asia','globe-europe-africa','globe2','google','graph-down','graph-down-arrow','graph-up-arrow','grid-1x2','grid-1x2-fill','grid-3x2','grid-3x2-gap','grid-3x2-gap-fill','grid-3x3','grid-3x3-gap','grid-3x3-gap-fill','handbag','handbag-fill','hash','headphones','headset','heart-fill','heart-half','heart-pulse','house-add','house-check','house-dash','house-door','house-door-fill','house-down','house-exclamation','house-fill','house-gear','house-heart','house-heart-fill','house-lock','house-slash','house-up','house-x','images','instagram','key-fill','layout-sidebar','layout-split','layout-text-sidebar','layout-text-sidebar-reverse','layout-three-columns','layout-wtf','lightning-charge','lightning-charge-fill','lightning-fill','link-45deg','linkedin','list-check','list-ol','list-stars','list-task','list-ul','lock-fill','magic','mailbox2','map-fill','mic-fill','mic-mute','mic-mute-fill','moon-fill','moon-stars','moon-stars-fill','music-note','music-note-beamed','music-note-list','palette-fill','palette2','pause-fill','pc-display','pc-display-horizontal','pc-horizontal','pencil-fill','pencil-square','people-fill','person-add','person-badge','person-bounding-box','person-check','person-check-fill','person-dash','person-dash-fill','person-down','person-exclamation','person-fill','person-fill-add','person-fill-check','person-fill-dash','person-fill-down','person-fill-exclamation','person-fill-gear','person-fill-lock','person-fill-slash','person-fill-up','person-fill-x','person-gear','person-heart','person-hearts','person-lines-fill','person-lock','person-plus','person-plus-fill','person-rolodex','person-slash','person-square','person-vcard','person-vcard-fill','person-video','person-video2','person-video3','person-workspace','person-x','person-x-fill','phone-fill','phone-flip','phone-landscape','phone-landscape-fill','phone-vibrate','phone-vibrate-fill','play-btn','play-btn-fill','play-circle','play-circle-fill','play-fill','plug-fill','plus-circle','plus-circle-fill','plus-square','plus-square-fill','puzzle-fill','question-circle-fill','question-diamond','question-diamond-fill','question-octagon','question-octagon-fill','question-square','question-square-fill','receipt-cutoff','robot','send-check','send-dash','send-exclamation','send-fill','send-plus','send-slash','send-x','shield-exclamation','shield-fill','shield-fill-check','shield-fill-exclamation','shield-fill-minus','shield-fill-plus','shield-fill-x','shield-lock-fill','shield-minus','shield-plus','shield-shaded','shield-slash','shield-slash-fill','shield-x','signpost-2','signpost-2-fill','signpost-fill','signpost-split','signpost-split-fill','slack','smartwatch','smartwatch-outline','snapchat','sort-alpha-down','sort-alpha-down-alt','sort-alpha-up','sort-alpha-up-alt','sort-down','sort-down-alt','sort-numeric-down','sort-numeric-down-alt','sort-numeric-up','sort-numeric-up-alt','sort-up','sort-up-alt','soundwave','spellcheck','spotify','star-fill','star-half','steam','stickies','stickies-fill','sticky','sticky-fill','stop-btn','stop-btn-fill','stop-circle','stop-circle-fill','stop-fill','stopwatch','stopwatch-fill','strava','stripe','sun-fill','sunrise','sunrise-fill','sunset','sunset-fill','tablet','tablet-fill','tag-fill','telegram','telephone-fill','telephone-forward','telephone-forward-fill','telephone-inbound','telephone-inbound-fill','telephone-minus','telephone-minus-fill','telephone-outbound','telephone-outbound-fill','telephone-plus','telephone-plus-fill','telephone-x','telephone-x-fill','trash-fill','trash2','trash2-fill','trophy-fill','twitch','twitter','tv-fill','ubuntu','vimeo','vinyl','vinyl-fill','wallet-fill','wallet2','whatsapp','wifi-1','wifi-2','wifi-off','windows','x-circle-fill','x-diamond','x-diamond-fill','x-lg','x-octagon','x-octagon-fill','x-square','x-square-fill','youtube','zoom-in','zoom-out'];
+        // cleaned: إزالة منطق اختيار الأيقونات والشبكات والقوائم القديمة
+        $('#pagination').on('click', '.page-number', function(e){
+            e.preventDefault();
+            window.currentPage = parseInt($(this).data('page'), 10);
+            if (typeof window.loadTransportCompaniesTable === 'function') window.loadTransportCompaniesTable(window.lastFilters);
+        });
+        $('#pagination').on('click', '.page-prev', function(e){
+            e.preventDefault();
+            if (window.currentPage > 1){
+                window.currentPage--;
+                if (typeof window.loadTransportCompaniesTable === 'function') window.loadTransportCompaniesTable(window.lastFilters);
+            }
+        });
+        $('#pagination').on('click', '.page-next', function(e){
+            e.preventDefault();
+            var totalCount = window.lastTotalCount || 0;
+            var pageSize = window.pageSize || 30;
+            var totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
+            if (window.currentPage < totalPages){
+                window.currentPage++;
+                if (typeof window.loadTransportCompaniesTable === 'function') window.loadTransportCompaniesTable(window.lastFilters);
+            }
+        });
+    });
     </script>
 }

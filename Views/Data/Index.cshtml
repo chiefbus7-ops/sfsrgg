@@ -1,0 +1,768 @@
+
+@{
+    ViewBag.Title = " ادارة البيانات ";
+    ViewBag.SubTitle = "";
+}
+
+@section styles
+{
+    <link rel="preconnect" href="https://cdn.jsdelivr.net">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com">
+    
+    <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css">
+    
+    <link rel="preload" as="style" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css" />
+    
+    <link rel="preload" as="style" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    
+    
+    
+    
+        <style>
+            .table-condensed th,
+            .table-condensed td {
+                padding: 0.25rem !important;
+            }
+            
+            .table-condensed {
+                width: 100% !important;
+            }
+        
+        .table-condensed th,
+        .table-condensed td {
+            white-space: nowrap !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+        }
+        
+        /* Style for checkbox column */
+        .table-condensed th:first-child,
+        .table-condensed td:first-child {
+            width: 30px !important;
+            text-align: center !important;
+        }
+        
+        .table-condensed input[type="checkbox"] {
+            margin: 0 !important;
+            vertical-align: middle !important;
+        }
+        
+        /* Reduce spacing between filter fields */
+        #filterSection .row.g-3 {
+            --bs-gutter-x: 0.5rem;
+            --bs-gutter-y: 0.5rem;
+        }
+        
+        #filterSection .col-md-2 {
+            padding-right: 0.25rem;
+            padding-left: 0.25rem;
+        }
+        
+        #filterSection .form-label {
+            margin-bottom: 0.25rem;
+            font-size: 0.8rem;
+        }
+        
+        #filterSection .form-control-sm, 
+        #filterSection .selectpicker {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.8rem;
+        }
+        
+        #filterSection .input-group-sm .form-control, 
+        #filterSection .input-group-sm .input-group-text {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.8rem;
+        }
+        
+        #filterSection .btn-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.8rem;
+        }
+        
+        /* منع تمدد الجدول: عرض كامل مع لف للنص */
+            #fixed-header-data {
+                width: 100% !important;
+                table-layout: fixed !important;
+            }
+
+            #fixed-header-data th, 
+            #fixed-header-data td {
+                white-space: normal !important;
+                overflow-wrap: anywhere !important;
+                word-break: break-word !important;
+                text-overflow: clip !important;
+                padding: 0.25rem 0.4rem !important;
+                text-align: center;
+                font-size: 0.75rem !important;
+                line-height: 1.1 !important;
+            }
+
+            .table-wrapper {
+                width: 100%;
+                overflow-x: visible !important;
+            }
+
+        /* ضبط مظهر الجدول */
+        #fixed-header-data thead {
+            background-color: #1e293b;
+            color: #f8fafc;
+        }
+        
+        /* ====== رأس الجدول (thead) حسب وضع الثيم ====== */
+
+        /* الوضع الداكن */
+        [data-bs-theme="dark"] #fixed-header-data thead {
+            background-color: #1e293b !important; /* رمادي داكن */
+            color: #f8fafc !important;
+            border-bottom: 2px solid #334155 !important;
+        }
+
+        /* الوضع النهاري */
+        [data-bs-theme="light"] #fixed-header-data thead {
+            background-color: #e9ecef !important; /* رمادي فاتح مثل Bootstrap */
+            color: #212529 !important;
+            border-bottom: 2px solid #dee2e6 !important;
+        }
+
+        /* تحسين مظهر خلايا الرأس في الوضع النهاري */
+        [data-bs-theme="light"] #fixed-header-data th {
+            background-color: #f8f9fa !important;
+            color: #212529 !important;
+            font-weight: 600;
+        }
+
+        /* تحسين مظهر خلايا الرأس في الوضع الداكن */
+        [data-bs-theme="dark"] #fixed-header-data th {
+            background-color: #1e293b !important;
+            color: #f1f5f9 !important;
+            font-weight: 500;
+        }
+
+        .card-body {
+            overflow: visible !important;
+        }
+        /* تثبيت رأس الجدول بدون مكونات إضافية */
+        .table-wrapper { position: relative; }
+        #fixed-header-data thead th {
+            position: sticky; top: 0; z-index: 10;
+            background: inherit; /* يحافظ على لون الثيم */
+            padding: 0.2rem 0.35rem !important;
+            font-size: 0.72rem !important;
+            line-height: 1.05 !important;
+        }
+        
+        /* إخفاء علامة الاستفهام وغيرها من عناصر DataTables */
+        .dataTables_info,
+        .dataTables_paginate .paginate_button.disabled,
+        .dataTables_length,
+        .dataTables_filter label {
+            display: none !important;
+        }
+
+        
+        
+        /* 🔹 ضغط حقول الفلترة لتظهر مضغوطة ومنسقة مثل الصورة */
+        #filterSection {
+            padding: 0.5rem 0.75rem !important;
+        }
+
+        #filterSection .card-body {
+            padding: 0.75rem !important;
+        }
+
+        #filterSection .row.g-3 {
+            --bs-gutter-x: 0.25rem !important; /* تقليل المسافة الأفقية */
+            --bs-gutter-y: 0.25rem !important; /* تقليل المسافة الرأسية */
+        }
+
+        #filterSection .col-md-2,
+        #filterSection .col-md-3,
+        #filterSection .col-md-4 {
+            padding-left: 0.25rem !important;
+            padding-right: 0.25rem !important;
+        }
+
+        #filterSection .form-label {
+            font-size: 0.75rem !important;
+            margin-bottom: 0.15rem !important;
+            color: #e2e8f0 !important;
+        }
+
+        #filterSection .form-control-sm,
+        #filterSection .selectpicker {
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.4rem !important;
+            height: 30px !important;
+            line-height: 1.2 !important;
+        }
+
+        #filterSection .btn-sm {
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.6rem !important;
+        }
+
+        #filterSection .input-group-sm .form-control,
+        #filterSection .input-group-sm .input-group-text {
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.4rem !important;
+            height: 30px !important;
+        }
+
+        /* جعل الأزرار النهائية بنفس الحجم والمستوى */
+        #filterSection .d-flex.justify-content-end.gap-2.mt-3 {
+            margin-top: 0.5rem !important;
+        }
+        
+        /* تحسين الضغط النهائي للفلاتر لتصبح مثل الواجهة المرفقة */
+        #filterSection .card-body {
+            padding: 0.25rem 0.5rem !important;
+        }
+
+        #filterSection form {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.25rem 0.3rem !important;
+        }
+
+        #filterSection .col-md-2,
+        #filterSection .col-md-3,
+        #filterSection .col-md-4 {
+            flex: 0 0 auto;
+            width: auto !important; /* يجعل الحقول تأخذ عرضها الطبيعي فقط */
+            min-width: 130px;
+        }
+
+        #filterSection .form-label {
+            display: none !important; /* إخفاء العناوين فوق الحقول لتقليل الطول */
+        }
+
+        #filterSection .form-control-sm,
+        #filterSection .selectpicker {
+            font-size: 0.7rem !important;
+            padding: 0.15rem 0.35rem !important;
+            height: 26px !important;
+            line-height: 1.1 !important;
+        }
+
+        #filterSection .input-group-sm .form-control,
+        #filterSection .input-group-sm .input-group-text {
+            height: 26px !important;
+            padding: 0.15rem 0.35rem !important;
+        }
+
+        #filterSection .btn-sm {
+            font-size: 0.7rem !important;
+            padding: 0.15rem 0.5rem !important;
+            height: 26px !important;
+        }
+
+        #filterSection .d-flex.justify-content-end.gap-2.mt-3 {
+            justify-content: flex-start !important;
+            margin-top: 0.25rem !important;
+            gap: 0.3rem !important;
+        }
+
+        /* ترتيب الأزرار والفلاتر بشكل مضغوط */
+        #filterSection .btn i {
+            margin-inline-end: 0.2rem !important;
+        }
+
+        /* تنسيق الخلفية للتماشي مع الثيم الداكن */
+        #filterSection {
+            border-radius: 6px;
+        }
+        
+        /* Dark mode filter section */
+        [data-bs-theme="dark"] #filterSection {
+            background-color: #1e293b !important;
+            color: #fff !important;
+        }
+        
+        /* Light mode filter section */
+        [data-bs-theme="light"] #filterSection {
+            background-color: #f8f9fa !important;
+            color: #333 !important;
+        }
+        
+        /* Form controls in dark mode */
+        [data-bs-theme="dark"] #filterSection .form-control,
+        [data-bs-theme="dark"] #filterSection .selectpicker,
+        [data-bs-theme="dark"] #filterSection .input-group-text {
+            background-color: #2d3748 !important;
+            color: #e2e8f0 !important;
+            border-color: #4a5568 !important;
+        }
+        
+        /* Form controls in light mode */
+        [data-bs-theme="light"] #filterSection .form-control,
+        [data-bs-theme="light"] #filterSection .selectpicker,
+        [data-bs-theme="light"] #filterSection .input-group-text {
+            background-color: #fff !important;
+            color: #333 !important;
+            border-color: #d1d5db !important;
+        }
+        /* طباعة: إخفاء أدوات التحكم والفلاتر */
+        @@media print {
+            .icon-toolbar,
+            #filterSection { display: none !important; }
+        }
+    </style>
+}
+
+<div class="container-fluid">
+
+    @await Html.PartialAsync("~/Views/Shared/Partials/_PageTitle.cshtml")
+
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header justify-content-between">
+                    <h4 class="card-title"></h4>
+                </div>
+
+                <!-- Filter toggle button -->
+                <div class="mb-2">
+                    <button id="toggleFilters" type="button" class="btn btn-primary">
+                        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
+                    </button>
+                </div>
+
+                <!-- ✅ قسم الفلاتر الكامل -->
+                <div class="card shadow-sm mb-3" id="filterSection" style="display: none;">
+                  <div class="card-body p-4">
+                    <form id="filtersForm" class="row g-3 align-items-center">
+                        @Html.AntiForgeryToken()
+
+                      <!-- 🔹 الصف الأول -->
+                      <div class="col-md-2">
+                        <label for="filter-client" class="form-label mb-1">العملاء</label>
+                        <select id="filter-client" class="selectpicker form-control"
+                                data-live-search="true" data-live-search-placeholder="بحث..."
+                                data-none-selected-text="العملاء" data-header="العملاء"
+                                title="العملاء" data-width="100%">
+                          <option value="">العملاء</option>
+                          <option>أحمد محمد - محل أحمد</option>
+                          <option>سارة عبدالله - محل سارة</option>
+                          <option>محمد علي - محل محمد</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-2">
+                        <label for="filter-employee" class="form-label mb-1">الموظفين</label>
+                        <select id="filter-employee" class="selectpicker form-control"
+                                data-live-search="true" title="الموظفين" data-width="100%">
+                          <option value="">الموظفين</option>
+                          <option>بدون موظف</option>
+                          <option>المدير</option>
+                          <option>محمد عبدالرحمن يحيى الوشلي</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-2">
+                        <label for="filter-service" class="form-label mb-1">الخدمات</label>
+                        <select id="filter-service" class="selectpicker form-control"
+                                data-live-search="true" title="الخدمات" data-width="100%">
+                          <option value="">الخدمات</option>
+                          <option>إنترنت منزلي</option>
+                          <option>سيم كارد</option>
+                          <option>Wifi منزلي</option>
+                          <option>نقل رقم</option>
+                          <option>تفعيل باقة</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-2">
+                        <label for="filter-ready" class="form-label mb-1">الجاهزية</label>
+                        <select id="filter-ready" class="selectpicker form-control"
+                                data-live-search="true" title="الجاهزية" data-width="100%">
+                          <option value="">الجاهزية</option>
+                          <option>الكل</option>
+                          <option>الجاهزة</option>
+                          <option>غير جاهزة</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-2">
+                        <label for="filter-review" class="form-label mb-1">المراجعة</label>
+                        <select id="filter-review" class="selectpicker form-control"
+                                data-live-search="true" title="المراجعة" data-width="100%">
+                          <option value="">المراجعة</option>
+                          <option>الكل</option>
+                          <option>الملغية</option>
+                          <option>المقيدة</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-2">
+                        <label for="filter-date-type" class="form-label mb-1">حسب تاريخ</label>
+                        <select id="filter-date-type" class="selectpicker form-control"
+                                data-live-search="true" title="حسب تاريخ" data-width="100%">
+                          <option value="">حسب تاريخ</option>
+                          <option>التقديم</option>
+                          <option>التنفيذ</option>
+                        </select>
+                      </div>
+
+                      <!-- 🔹 الصف الثاني -->
+                      <div class="col-md-2">
+                        <div class="input-group input-group-sm">
+                          <input type="text" id="filter-date-from" class="form-control" placeholder="يوم / شهر / سنة" autocomplete="off">
+                          <span class="input-group-text" id="filter-date-from-btn"><i class="bi bi-calendar-date"></i></span>
+                        </div>
+                      </div>
+
+                      <div class="col-md-2">
+                        <div class="input-group input-group-sm">
+                          <input type="text" id="filter-date-to" class="form-control" placeholder="يوم / شهر / سنة" autocomplete="off">
+                          <span class="input-group-text" id="filter-date-to-btn"><i class="bi bi-calendar3"></i></span>
+                        </div>
+                      </div>
+
+                      <div class="col-md-2"><input type="text" class="form-control form-control-sm" id="filter-phone" placeholder="رقم التلفون"></div>
+                      <div class="col-md-2"><input type="text" class="form-control form-control-sm" id="filter-card" placeholder="رقم البطاقة"></div>
+                      <div class="col-md-2"><input type="text" class="form-control form-control-sm" id="filter-operation" placeholder="رقم العملية"></div>
+
+                      <div class="col-md-2">
+                        <label for="filter-agent" class="form-label mb-1">الوكلاء</label>
+                        <select id="filter-agent" class="selectpicker form-control"
+                                data-live-search="true" title="الوكلاء" data-width="100%">
+                          <option value="">الوكلاء</option>
+                          <option>محمد عبدالرحمن الوشلي</option>
+                          <option>علي عبده مهدي الشويل</option>
+                          <option>هاشم علي محمد سلبه</option>
+                        </select>
+                      </div>
+
+                      <!-- 🔹 الصف الثالث -->
+                      <div class="col-md-2">
+                        <label for="filter-simtype-select" class="form-label mb-1">نوع الشريحة</label>
+                        <select id="filter-simtype-select" class="selectpicker form-control"
+                                data-live-search="true" title="نوع الشريحة" data-width="100%">
+                          <option value="">نوع الشريحة</option>
+                          <option>الكل</option>
+                          <option>شريحة</option>
+                          <option>برمجة</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-2">
+                        <label for="filter-transfer-company" class="form-label mb-1">شركات الحوالات</label>
+                        <select id="filter-transfer-company" class="selectpicker form-control"
+                                data-live-search="true" title="شركات الحوالات" data-width="100%">
+                          <option value="">شركات الحوالات</option>
+                          <option>شركة النجم</option>
+                          <option>شبكة الحزمي</option>
+                          <option>يمن إكس برس</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-2">
+                        <label for="filter-wifi" class="form-label mb-1">شبكات الواي فاي</label>
+                        <select id="filter-wifi" class="selectpicker form-control"
+                                data-live-search="true" title="شبكات الواي فاي" data-width="100%">
+                          <option value="">كل الشبكات</option>
+                          <option>الاميز تيليكوم</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-2">
+                        <label for="filter-card-category" class="form-label mb-1">فئات كروت واي فاي</label>
+                        <select id="filter-card-category" class="selectpicker form-control"
+                                data-live-search="true" title="فئات كروت واي فاي" data-width="100%">
+                          <option value="">كل الفئات</option>
+                          <option>٥٠٠ ميجا</option>
+                          <option>٢٠٠٠ ميجا</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-2">
+                        <label for="filter-type" class="form-label mb-1">النوع</label>
+                        <select id="filter-type" class="selectpicker form-control"
+                                data-live-search="true" title="النوع" data-width="100%">
+                          <option value="">النوع</option>
+                          <option>الكل</option>
+                          <option>دفع مسبق</option>
+                          <option>فوترة</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-2">
+                        <label for="deviceType" class="form-label mb-1">الجهاز</label>
+                        <select id="deviceType" class="selectpicker form-control"
+                                data-live-search="true" title="الجهاز" data-width="100%">
+                          <option value="">الجهاز</option>
+                          <option>الكل</option>
+                          <option>تطبيق</option>
+                          <option>ويب</option>
+                          <option>واتسابي</option>
+                        </select>
+                      </div>
+
+                      <!-- 🔹 الصف الرابع -->
+                      <div class="col-md-2"><input type="text" class="form-control form-control-sm" id="filter-clientid" placeholder="الزبون أو الصنف"></div>
+                      <div class="col-md-2"><input type="number" class="form-control form-control-sm" id="filter-amount" placeholder="المبلغ"></div>
+                      <div class="col-md-2"><input type="text" class="form-control form-control-sm" id="filter-ref" placeholder="رقم المرجع"></div>
+
+                      <div class="col-md-2">
+                        <label for="filter-fee" class="form-label mb-1">حساب العمولة</label>
+                        <select id="filter-fee" class="selectpicker form-control"
+                                data-live-search="true" title="حساب العمولة" data-width="100%">
+                          <option value="">حساب العمولة</option>
+                          <option>المزودين</option>
+                          <option>جراند كول</option>
+                          <option>الكريمي</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-2">
+                        <label for="filter-sum" class="form-label mb-1">حساب المبلغ</label>
+                        <select id="filter-sum" class="selectpicker form-control"
+                                data-live-search="true" title="حساب المبلغ" data-width="100%">
+                          <option value="">حساب المبلغ</option>
+                          <option>الإيرادات</option>
+                          <option>المصروفات</option>
+                          <option>نقد</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-2">
+                        <label for="filter-transport" class="form-label mb-1">شركات النقل</label>
+                        <select id="filter-transport" class="selectpicker form-control"
+                                data-live-search="true" title="شركات النقل" data-width="100%">
+                          <option value="">شركات النقل</option>
+                          <option>شركة الغيث</option>
+                          <option>شركة الوشلي للنقل</option>
+                        </select>
+                      </div>
+
+                      <!-- 🔹 الصف الخامس -->
+                      <div class="col-md-2">
+                        <label for="filter-cityfrom" class="form-label mb-1">من مدينة</label>
+                        <select id="filter-cityfrom" class="selectpicker form-control"
+                                data-live-search="true" title="من مدينة" data-width="100%">
+                          <option value="">من مدينة</option>
+                          <option>صنعاء</option>
+                          <option>عدن</option>
+                          <option>تعز</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-2">
+                        <label for="filter-cityto" class="form-label mb-1">إلى مدينة</label>
+                        <select id="filter-cityto" class="selectpicker form-control"
+                                data-live-search="true" title="إلى مدينة" data-width="100%">
+                          <option value="">إلى مدينة</option>
+                          <option>صنعاء</option>
+                          <option>عدن</option>
+                          <option>تعز</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-4"><input type="text" class="form-control form-control-sm" id="filter-notes" placeholder="الملاحظات / سبب الإلغاء"></div>
+                      <div class="col-md-2"><input type="text" class="form-control form-control-sm" id="filter-network" placeholder="الشبكة (أول رقمين مثل: 77)"></div>
+
+                      <div class="col-md-2">
+                        <label for="filter-year" class="form-label mb-1">السنة</label>
+                        <select id="filter-year" class="selectpicker form-control"
+                                data-live-search="true" title="السنة" data-width="100%">
+                          <option value="">السنة</option>
+                          <option>2023</option>
+                          <option>2024</option>
+                          <option selected>2025</option>
+                        </select>
+                      </div>
+
+                      <div class="col-md-2">
+                        <label for="filter-limit" class="form-label mb-1">عدد العناصر</label>
+                        <select id="filter-limit" class="selectpicker form-control"
+                                data-live-search="true" title="عدد العناصر" data-width="100%">
+                          <option value="">عدد العناصر</option>
+                          <option>30</option>
+                          <option>50</option>
+                          <option>100</option>
+                        </select>
+                      </div>
+
+                      <!-- 🔹 أزرار التحكم -->
+                      <div class="col-12 d-flex justify-content-end gap-2 mt-3">
+                        <button type="button" class="btn btn-primary btn-sm" id="applyFilters"><i class="fa fa-search me-1"></i> بحث</button>
+                        <button type="button" class="btn btn-success btn-sm" id="printResults"><i class="fa fa-print me-1"></i> طباعة</button>
+                        <button type="button" class="btn btn-info btn-sm" id="exportExcel"><i class="fa fa-file-excel me-1"></i> تصدير إكسل</button>
+                        <button type="reset" class="btn btn-secondary btn-sm" id="resetFilters"><i class="fa fa-rotate-left me-1"></i> إعادة تعيين</button>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
+                <!-- شريط الأيقونات -->
+                <div class="icon-toolbar d-flex flex-wrap gap-2 p-2 border rounded bg-light shadow-sm">
+
+                  <button type="button" class="btn btn-secondary btn-sm" title="تحديد الكل"><i class="fa fa-square-check"></i></button>
+
+                  @if (User.IsInRole("Admin") || User.IsInRole("Manager")) { <button type="button" class="btn btn-info btn-sm" title="ربط للتجهيز"><i class="fa fa-thumbtack"></i></button> }
+
+                  @if (User.IsInRole("Admin") || User.IsInRole("Manager")) { <button type="button" class="btn btn-warning btn-sm" title="الغاء الربط"><i class="fa fa-unlock"></i></button> }
+
+                  <button type="button" class="btn btn-primary btn-sm" title="مشاهدة"><i class="fa fa-eye"></i></button>
+
+                  @if (User.IsInRole("Admin") || User.IsInRole("Manager")) { <button type="button" class="btn btn-success btn-sm" title="جاهز"><i class="fa fa-check"></i></button> }
+
+                  @if (User.IsInRole("Admin") || User.IsInRole("Manager")) { <button type="button" class="btn btn-danger btn-sm" title="الغاء العملية"><i class="fa fa-ban"></i></button> }
+
+                  @if (User.IsInRole("Admin") || User.IsInRole("Manager")) { <button type="button" class="btn btn-success btn-sm" title="اضافة سلفة"><i class="fa fa-plus-square"></i></button> }
+
+                  @if (User.IsInRole("Admin") || User.IsInRole("Manager")) { <button type="button" class="btn btn-danger btn-sm" title="حذف"><i class="fa fa-trash"></i></button> }
+
+                  @if (User.IsInRole("Admin") || User.IsInRole("Manager")) { <button type="button" class="btn btn-warning btn-sm" title="الغاء الجاهزية"><i class="fa fa-stop-circle"></i></button> }
+
+                  @if (User.IsInRole("Admin") || User.IsInRole("Manager")) { <button type="button" class="btn btn-success btn-sm" title="اضافة"><i class="fa fa-circle-plus"></i></button> }
+
+                  @if (User.IsInRole("Admin") || User.IsInRole("Manager")) { <button type="button" class="btn btn-warning btn-sm" title="ارجاع العملية"><i class="fa fa-arrow-left"></i></button> }
+
+                  @if (User.IsInRole("Admin") || User.IsInRole("Manager")) { <button type="button" class="btn btn-secondary btn-sm" title="تحديد السعر"><i class="fa fa-dollar-sign"></i></button> }
+
+                  @if (User.IsInRole("Admin") || User.IsInRole("Manager")) { <button type="button" class="btn btn-info btn-sm" title="اضافة مبلغ"><i class="fa fa-cart-plus"></i></button> }
+
+                  <button type="button" class="btn btn-primary btn-sm" title="طباعة"><i class="fa fa-print"></i></button>
+
+                  <button type="button" class="btn btn-secondary btn-sm" title="فحص حالة العملية"><i class="fa fa-expand"></i></button>
+
+                  @if (User.IsInRole("Admin") || User.IsInRole("Manager")) { <button type="button" class="btn btn-dark btn-sm" title="ارجاع الكروت الى غير مستخدم"><i class="fa fa-reply-all"></i></button> }
+
+                </div>
+
+                <div class="card-body">
+                    <div class="table-wrapper">
+                    <table id="fixed-header-data" class="table table-striped align-middle mb-0 table-condensed" style="width:100%" dir="rtl">
+                        <thead class="thead-sm text-uppercase fs-xxs">
+                            <tr>
+                                <th><i class="ti ti-checkbox"></i></th>
+                                <th>ID</th>
+                                <th>الخدمة</th>
+                                <th>الجهاز</th>
+                                <th>البطاقة</th>
+                                <th>ربط التنفيذ</th>
+                                <th>رقم التلفون</th>
+                                <th>الشريحة/الجهاز</th>
+                                <th>تاريخ التقديم</th>
+                                <th>المراجعة</th>
+                                <th>الجاهزية</th>
+                                <th>العميل</th>
+                                <th>سعر العملية</th>
+                                <th>السعر الفعلي</th>
+                                <th>المبلغ الاضافي</th>
+                                <th>التكلفة</th>
+                                <th>العملة</th>
+                                <th>رقم العميل</th>
+                                <th>المزيد</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    </div>
+                </div> <!-- end card-body-->
+            </div> <!-- end card-->
+        </div>
+    </div>
+
+</div>
+
+@section scripts
+{
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/locales/bootstrap-datepicker.ar.min.js"></script>
+    
+    <script>
+    $(function(){
+        function esc(v){ return v == null ? '' : $('<div>').text(v).html(); }
+        $.get('/api/v1/dashboard-metrics/data-items').done(function(r){
+            var data = (r && r.data) ? r.data : [];
+            var rows = '';
+            for(var i=0;i<data.length;i++){
+                var d = data[i] || {};
+                rows += '<tr>'+
+                    '<td class="text-center"><input type="checkbox"></td>'+
+                    '<td>'+ esc(d.id) +'</td>'+
+                    '<td>'+ esc(d.service) +'</td>'+
+                    '<td>'+ esc(d.device) +'</td>'+
+                    '<td>'+ esc(d.card) +'</td>'+
+                    '<td>'+ esc(d.executionLink) +'</td>'+
+                    '<td>'+ esc(d.phoneNumber) +'</td>'+
+                    '<td>'+ esc(d.simOrDevice) +'</td>'+
+                    '<td>'+ (d.submissionDate ? new Date(d.submissionDate).toLocaleDateString('ar-EG') : '') +'</td>'+
+                    '<td>'+ esc(d.review) +'</td>'+
+                    '<td>'+ esc(d.readiness) +'</td>'+
+                    '<td>'+ esc(d.customer) +'</td>'+
+                    '<td>'+ esc(d.processPrice) +'</td>'+
+                    '<td>'+ esc(d.actualPrice) +'</td>'+
+                    '<td>'+ esc(d.additionalAmount) +'</td>'+
+                    '<td>'+ esc(d.cost) +'</td>'+
+                    '<td>'+ esc(d.currency) +'</td>'+
+                    '<td>'+ esc(d.customerNumber) +'</td>'+
+                    '<td></td>'+
+                '</tr>';
+            }
+            if(rows === ''){
+                rows = '<tr><td colspan="19" class="text-center text-muted py-3">لا توجد بيانات</td></tr>';
+            }
+            $('#fixed-header-data tbody').html(rows);
+        }).fail(function(){
+            $('#fixed-header-data tbody').html('<tr><td colspan="19" class="text-center text-danger py-3">تعذر تحميل البيانات</td></tr>');
+        });
+    });
+    </script>
+
+    <!-- Filter functionality -->
+    <script>
+    $(function(){
+        $('#toggleFilters').on('click', function(){
+            var s = $('#filterSection');
+            var t = $('#toggleFiltersText');
+            var icon = $(this).find('i');
+            if(s.is(':visible')){
+                s.stop(true, true).css('display', 'none');
+                t.text('إظهار الفلترة');
+                icon.removeClass('ti-filter').addClass('ti-filter-off');
+                $(this).html('<i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>');
+            } else {
+                s.stop(true, true).css('display', 'block');
+                t.text('إخفاء الفلترة');
+                icon.removeClass('ti-filter-off').addClass('ti-filter');
+                $(this).html('<i class="ti ti-filter me-1"></i><span id="toggleFiltersText">إخفاء الفلترة</span>');
+            }
+        });
+
+        $('.selectpicker').selectpicker({
+            liveSearch: true,
+            style: 'btn-outline-primary btn-sm text-start'
+        });
+
+        $('#filter-date-from').datepicker({
+            format: 'dd/mm/yyyy',
+            todayHighlight: true,
+            autoclose: true,
+            language: 'ar'
+        });
+        $('#filter-date-to').datepicker({
+            format: 'dd/mm/yyyy',
+            todayHighlight: true,
+            autoclose: true,
+            language: 'ar'
+        });
+        $('#filter-date-from-btn').on('click', function(){ $('#filter-date-from').datepicker('show'); });
+        $('#filter-date-to-btn').on('click', function(){ $('#filter-date-to').datepicker('show'); });
+
+        $('#applyFilters').on('click', function(){
+            alert('تم تطبيق الفلترة');
+        });
+    });
+    </script>
+    
+}
+
+

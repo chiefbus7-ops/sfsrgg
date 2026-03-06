@@ -1,5 +1,5 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿@{
-    ViewBag.Title = "لوحة تحكم سداد";
+@{
+    ViewBag.Title = "لوحة تحكم السداد";
 }
 
 @section styles
@@ -18,7 +18,7 @@
             <div class="card">
                 <div class="card-header d-flex border-dashed justify-content-between align-items-center">
                     <h5 class="card-title">إجمالي شحن يمن موبايل</h5>
-                    <span class="badge badge-soft-success"> شهري</span>
+                    <span class="badge badge-soft-success">نشط</span>
                 </div>
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
@@ -26,8 +26,8 @@
                             <img src="~/images/networks/Yemen Mobile.png" alt="Yemen Mobile" class="img-fluid rounded border border-3 border-success" style="max-height: 60px; max-width: 60px;">
                         </div>
                         <div class="text-end">
-                            <h3 class="mb-2 fw-normal"><span data-target="62500">0</span> ريال</h3>
-                            <p class="mb-0 text-muted"><span>إجمالي شحن يمن موبايل الشهري</span></p>
+                            <h3 class="mb-2 fw-normal"><span id="yemenMobileTotal">0</span> ريال</h3>
+                            <p class="mb-0 text-muted"><span>إجمالي شحن يمن موبايل اليوم</span></p>
                         </div>
                     </div>
                 </div>
@@ -38,7 +38,7 @@
             <div class="card">
                 <div class="card-header d-flex border-dashed justify-content-between align-items-center">
                     <h5 class="card-title">إجمالي شحن YOU</h5>
-                    <span class="badge badge-soft-primary"> شهري</span>
+                    <span class="badge badge-soft-primary">نشط</span>
                 </div>
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
@@ -46,8 +46,8 @@
                             <img src="~/images/networks/YOU.png" alt="YOU" class="img-fluid rounded border border-3 border-primary" style="max-height: 60px; max-width: 60px;">
                         </div>
                         <div class="text-end">
-                            <h3 class="mb-2 fw-normal"><span data-target="45000">0</span> ريال</h3>
-                            <p class="mb-0 text-muted"><span>إجمالي شحن YOU الشهري</span></p>
+                            <h3 class="mb-2 fw-normal"><span id="youTotal">0</span> ريال</h3>
+                            <p class="mb-0 text-muted"><span>إجمالي شحن YOU اليوم</span></p>
                         </div>
                     </div>
                 </div>
@@ -58,7 +58,7 @@
             <div class="card">
                 <div class="card-header d-flex border-dashed justify-content-between align-items-center">
                     <h5 class="card-title">إجمالي شحن سبافون</h5>
-                    <span class="badge badge-soft-info"> شهري</span>
+                    <span class="badge badge-soft-info">نشط</span>
                 </div>
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
@@ -66,8 +66,8 @@
                             <img src="~/images/networks/Spafon.png" alt="Spafon" class="img-fluid rounded border border-3 border-info" style="max-height: 60px; max-width: 60px;">
                         </div>
                         <div class="text-end">
-                            <h3 class="mb-2 fw-normal"><span data-target="12723750">0</span> ريال</h3>
-                            <p class="mb-0 text-muted"><span>إجمالي شحن سبافون الشهري</span></p>
+                            <h3 class="mb-2 fw-normal"><span id="spafonTotal">0</span> ريال</h3>
+                            <p class="mb-0 text-muted"><span>إجمالي شحن سبافون اليوم</span></p>
                         </div>
                     </div>
                 </div>
@@ -77,8 +77,8 @@
         <div class="col">
             <div class="card">
                 <div class="card-header d-flex border-dashed justify-content-between align-items-center">
-                    <h5 class="card-title">إجمالي شحن واي</h5>
-                    <span class="badge badge-soft-warning"> شهري</span>
+                    <h5 class="card-title">إجمالي شحن آند</h5>
+                    <span class="badge badge-soft-warning">نشط</span>
                 </div>
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
@@ -86,8 +86,8 @@
                             <img src="~/images/networks/And.png" alt="And" class="img-fluid rounded border border-3 border-warning" style="max-height: 60px; max-width: 60px;">
                         </div>
                         <div class="text-end">
-                            <h3 class="mb-2 fw-normal"><span data-target="12582500">0</span> ريال</h3>
-                            <p class="mb-0 text-muted"><span>إجمالي شحن واي الشهري</span></p>
+                            <h3 class="mb-2 fw-normal"><span id="andTotal">0</span> ريال</h3>
+                            <p class="mb-0 text-muted"><span>إجمالي شحن آند اليوم</span></p>
                         </div>
                     </div>
                 </div>
@@ -100,14 +100,14 @@
         <div class="col">
             <div class="card">
                 <div class="card-header d-flex border-0 justify-content-between align-items-center">
-                    <h5 class="card-title">عدد المزودين</h5>
-                    <span class="badge badge-soft-success"> شهري</span>
+                    <h5 class="card-title">عدد الموردين</h5>
+                    <span class="badge badge-soft-success">نشط</span>
                 </div>
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <h3 class="mb-1 fw-normal"><span data-target="24">0</span> مزود</h3>
-                            <p class="mb-0 text-muted"><span>إجمالي عدد المزودين</span></p>
+                            <h3 class="mb-1 fw-normal"><span id="providersCount">0</span> مورد</h3>
+                            <p class="mb-0 text-muted"><span>إجمالي عدد الموردين</span></p>
                         </div>
                         <div class="bar-chart" style="min-height: 40px; width: 80px;"></div>
                     </div>
@@ -118,15 +118,15 @@
         <div class="col">
             <div class="card">
                 <div class="card-header d-flex border-0 justify-content-between align-items-center">
-                    <h5 class="card-title">معدل تدفق العمليات الجاهزة (الإجمالي)</h5>
-                    <span class="badge badge-soft-success"> +8.7%</span>
+                    <h5 class="card-title">معدل تدفق العمليات الجاهزة (المعاملات)</h5>
+                    <span class="badge badge-soft-success">+8.7%</span>
                 </div>
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div class="area-chart" style="min-height: 40px; width: 80px;"></div>
                         <div class="text-end">
-                            <h3 class="mb-1 fw-normal"><span data-target="245">0</span> عملية/ساعة</h3>
-                            <p class="mb-0 text-muted"><span>في الأسبوع الماضي</span></p>
+                            <h3 class="mb-1 fw-normal"><span data-target="245">0</span> معاملة/ساعة</h3>
+                            <p class="mb-0 text-muted"><span>في الساعات الأخيرة</span></p>
                         </div>
                     </div>
                 </div>
@@ -136,14 +136,14 @@
         <div class="col">
             <div class="card">
                 <div class="card-header d-flex border-0 justify-content-between align-items-center">
-                    <h5 class="card-title">مشروع ج - التفاعل</h5>
-                    <span class="badge badge-soft-warning"> شهري</span>
+                    <h5 class="card-title">المشروع ج - المشاركة</h5>
+                    <span class="badge badge-soft-warning">نشط</span>
                 </div>
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <h3 class="mb-1 fw-normal"><span data-target="145000000">0</span> ريال</h3>
-                            <p class="mb-0 text-muted"><span>التفاعل الشهري لمشروع ج</span></p>
+                            <p class="mb-0 text-muted"><span>المشاركة الإجمالية للمشروع ج</span></p>
                         </div>
                         <div class="bar-chart" style="min-height: 40px; width: 80px;"></div>
                     </div>
@@ -161,8 +161,8 @@
                     <div class="d-flex justify-content-between align-items-center">
                         <div class="area-chart" style="min-height: 40px; width: 80px;"></div>
                         <div class="text-end">
-                            <h3 class="mb-1 fw-normal"><span data-target="245">0</span> عملية/ساعة</h3>
-                            <p class="mb-0 text-muted"><span>في الأسبوع الماضي</span></p>
+                            <h3 class="mb-1 fw-normal"><span data-target="245">0</span> معاملة/ساعة</h3>
+                            <p class="mb-0 text-muted"><span>في الساعات الأخيرة</span></p>
                         </div>
                     </div>
                 </div>
@@ -172,15 +172,15 @@
         <div class="col">
             <div class="card">
                 <div class="card-header d-flex border-0 justify-content-between align-items-center">
-                    <h5 class="card-title">مشروع د - المصروفات</h5>
-                    <span class="badge badge-soft-danger"> شهري</span>
+                    <h5 class="card-title">المشروع د - المصروفات</h5>
+                    <span class="badge badge-soft-danger">نشط</span>
                 </div>
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div class="bar-chart" style="min-height: 40px; width: 80px;"></div>
                         <div class="text-end">
                             <h3 class="mb-1 fw-normal"><span data-target="175000000">0</span> ريال</h3>
-                            <p class="mb-0 text-muted"><span>المصروفات الشهرية لمشروع د</span></p>
+                            <p class="mb-0 text-muted"><span>المصروفات الإجمالية للمشروع د</span></p>
                         </div>
                     </div>
                 </div>
@@ -198,7 +198,7 @@
                         <div class="area-chart" style="min-height: 40px; width: 80px;"></div>
                         <div class="text-end">
                             <h3 class="mb-1 fw-normal"><span data-target="125">0</span> طلب</h3>
-                            <p class="mb-0 text-muted"><span>في الأسبوع الماضي</span></p>
+                            <p class="mb-0 text-muted"><span>في الساعات الأخيرة</span></p>
                         </div>
                     </div>
                 </div>
@@ -211,15 +211,15 @@
         <div class="col">
             <div class="card">
                 <div class="card-header d-flex border-0 justify-content-between align-items-center">
-                    <h5 class="card-title">أداء المزودين بالأمس</h5>
-                    <span class="badge badge-soft-success"> +12.5%</span>
+                    <h5 class="card-title">أداء الموردين أمس</h5>
+                    <span class="badge badge-soft-success">+12.5%</span>
                 </div>
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div class="bar-chart" style="min-height: 60px; width: 140px;"></div>
                         <div class="text-end">
                             <h3 class="mb-1 fw-normal"><span data-target="85">0</span>%</h3>
-                            <p class="mb-0 text-muted"><span>متوسط الأداء</span></p>
+                            <p class="mb-0 text-muted"><span>معدل النجاح</span></p>
                         </div>
                     </div>
                 </div>
@@ -229,14 +229,14 @@
         <div class="col">
             <div class="card">
                 <div class="card-header d-flex border-0 justify-content-between align-items-center">
-                    <h5 class="card-title">معدل تدفق التأمينات</h5>
+                    <h5 class="card-title">أداء يمن موبايل</h5>
                     <span class="badge badge-soft-success"> +5.4%</span>
                 </div>
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
-                            <h3 class="mb-1 fw-normal"><span data-target="155">0</span> تأمين/ساعة</h3>
-                            <p class="mb-0 text-muted"><span>في الأسبوع الماضي</span></p>
+                            <h3 class="mb-1 fw-normal"><span data-target="155">0</span> معاملة/ساعة</h3>
+                            <p class="mb-0 text-muted"><span>في الساعات الأخيرة</span></p>
                         </div>
                         <div class="bar-chart" style="min-height: 60px; width: 140px;"></div>
                     </div>
@@ -247,15 +247,15 @@
         <div class="col">
             <div class="card">
                 <div class="card-header d-flex border-0 justify-content-between align-items-center">
-                    <h5 class="card-title">معدل تدفق العمليات الجاهزة (قيد التنفيذ)</h5>
-                    <span class="badge badge-soft-success"> +8.7%</span>
+                    <h5 class="card-title">معدل تدفق العمليات الجاهزة (قيد المعالجة)</h5>
+                    <span class="badge badge-soft-success">+8.7%</span>
                 </div>
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div class="area-chart" style="min-height: 60px; width: 140px;"></div>
                         <div class="text-end">
-                            <h3 class="mb-1 fw-normal"><span data-target="245">0</span> عملية/ساعة</h3>
-                            <p class="mb-0 text-muted"><span>في الأسبوع الماضي</span></p>
+                            <h3 class="mb-1 fw-normal"><span data-target="245">0</span> معاملة/ساعة</h3>
+                            <p class="mb-0 text-muted"><span>في الساعات الأخيرة</span></p>
                         </div>
                     </div>
                 </div>
@@ -265,15 +265,15 @@
         <div class="col">
             <div class="card">
                 <div class="card-header d-flex border-0 justify-content-between align-items-center">
-                    <h5 class="card-title">معدل تدفق العمليات الملغاة</h5>
-                    <span class="badge badge-soft-danger"> +2.3%</span>
+                    <h5 class="card-title">معدل تدفق العمليات الجاهزة</h5>
+                    <span class="badge badge-soft-danger">+2.3%</span>
                 </div>
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div class="area-chart" style="min-height: 60px; width: 140px;"></div>
                         <div class="text-end">
-                            <h3 class="mb-1 fw-normal"><span data-target="12">0</span> عملية/ساعة</h3>
-                            <p class="mb-0 text-muted"><span>في الأسبوع الماضي</span></p>
+                            <h3 class="mb-1 fw-normal"><span data-target="12">0</span> معاملة/ساعة</h3>
+                            <p class="mb-0 text-muted"><span>في الساعات الأخيرة</span></p>
                         </div>
                     </div>
                 </div>
@@ -287,14 +287,14 @@
         <div class="col">
             <div class="card">
                 <div class="card-header d-flex border-0 justify-content-between align-items-center">
-                    <h5 class="card-title mb-0">إجمالي الإيرادات</h5>
+                    <h5 class="card-title mb-0">الإيرادات الشهرية</h5>
                     <span class="badge bg-success-subtle text-success">+8.2%</span>
                 </div>
                 <div class="card-body">
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <h3 class="mb-1 fw-normal"><span data-target="310000000">0</span> ريال</h3>
-                            <p class="mb-0 text-muted">هذا الربع</p>
+                            <p class="mb-0 text-muted">هذا الشهر</p>
                         </div>
                         <div class="text-center">
                             <img src="~/images/networks/Yemen Mobile.png" alt="Yemen Mobile" class="img-fluid rounded border border-3 border-success" style="max-height: 60px; max-width: 60px;">
@@ -308,7 +308,7 @@
         <div class="col">
             <div class="card">
                 <div class="card-header d-flex border-0 justify-content-between align-items-center">
-                    <h5 class="card-title mb-0">إجمالي المصروفات</h5>
+                    <h5 class="card-title mb-0">المصروفات الإجمالية</h5>
                     <span class="badge bg-danger-subtle text-danger">-2.1%</span>
                 </div>
                 <div class="card-body">
@@ -318,7 +318,7 @@
                         </div>
                         <div class="text-end ms-3">
                             <h3 class="mb-1 fw-normal"><span data-target="210000000">0</span> ريال</h3>
-                            <p class="mb-0 text-muted">هذا الربع</p>
+                            <p class="mb-0 text-muted">هذا الشهر</p>
                         </div>
                     </div>
                 </div>
@@ -336,7 +336,7 @@
                     <div class="d-flex justify-content-between align-items-center">
                         <div>
                             <h3 class="mb-1 fw-normal"><span data-target="100000000">0</span> ريال</h3>
-                            <p class="mb-0 text-muted">هذا الربع</p>
+                            <p class="mb-0 text-muted">هذا الشهر</p>
                         </div>
                         <div class="text-center">
                             <img src="~/images/networks/Spafon.png" alt="Spafon" class="img-fluid rounded border border-3 border-info" style="max-height: 60px; max-width: 60px;">
@@ -360,7 +360,7 @@
                         </div>
                         <div class="text-end ms-3">
                             <h3 class="mb-1 fw-normal"><span data-target="180000000">0</span> ريال</h3>
-                            <p class="mb-0 text-muted">هذا الربع</p>
+                            <p class="mb-0 text-muted">هذا الشهر</p>
                         </div>
                     </div>
                 </div>
@@ -383,7 +383,7 @@
                     <div class="p-3">
                         <h3 class="mb-3 fw-bold"><span data-target="125">0</span><span class="text-muted ms-1 fs-sm">طلب</span></h3>
                         <p class="mb-3">
-                            تدفق طلبات التسجيل الجديدة هذا الأسبوع يشير إلى نمو مستمر في قاعدة المستخدمين.
+                            معدل تدفق طلبات التسجيل خلال الساعات الأخيرة مع نمو مستمر في عدد الطلبات المستلمة.
                         </p>
                     </div>
                     <div id="registration-flow-chart" style="min-height: 120px;" class="mb-3"></div>
@@ -399,7 +399,7 @@
                             <div class="p-3">
                                 <h3 class="mb-3 fw-bold"><span data-target="421">0</span><span class="text-muted ms-1 fs-sm">طلب</span></h3>
                                 <p class="mb-0">
-                                    لقد تلقيت 421 طلب جديد، مما يشير إلى اتجاه مبيعات صحيحة خلال الفترة الماضية.
+                                    تم معالجة 421 طلب بنجاح خلال اليوم مع معدل نجاح عالي وأداء ممتاز للنظام.
                                 </p>
                             </div>
                             <div id="orders-chart" style="min-height: 120px;" class="mb-3"></div>
@@ -413,7 +413,7 @@
                             <div class="p-3 mb-3">
                                 <h3 class="mb-3 fw-bold"><span data-target="185">0</span><span class="text-white-50 ms-1 fs-sm">منتج</span></h3>
                                 <p class="mb-0 text-white-50">
-                                    لديك حالياً 185 منتجاً نشطاً متوفرة عبر مخزون متجرك.
+                                    يتوفر حاليًا 185 منتج متنوع للعملاء مع خيارات متعددة.
                                 </p>
                             </div>
                             <div id="product-chart" style="min-height: 120px;"></div>
@@ -426,7 +426,7 @@
                         <div class="card-body">
                             <h3 class="mb-3 fw-bold"><span data-target="3125000">0</span> ريال<span class="text-muted ms-1 fs-sm">ربح</span></h3>
                             <p class="mb-3">
-                                وصل ربحك الإجمالي إلى 3,125,000 ريال هذا الشهر، مما يُظهر نمواً تجارياً إيجابياً ومستقراً.
+                                تم تحقيق أرباح قدرها 3,125,000 ريال خلال الشهر مع نمو مستمر في الإيرادات والأرباح.
                             </p>
                             <div id="profit-chart" style="min-height: 120px;"></div>
                         </div>
@@ -442,7 +442,7 @@
         <div class="col-12">
             <div class="card">
                 <div class="card-header justify-content-between align-items-center">
-                    <h5 class="card-title">المعاملات في الجمهورية اليمنيه</h5>
+                    <h5 class="card-title">المعاملات في الأسواق العالمية</h5>
                     <div class="card-action">
                         <a href="#!" class="card-action-item" data-action="card-toggle"><i
                                 class="ti ti-chevron-up"></i></a>
@@ -466,14 +466,14 @@
                                             <th class="text-muted">طريقة الدفع</th>
                                         </tr>
                                     </thead>
-                                    <tbody>
+                                    <tbody id="recent-transactions-tbody">
                                         <tr>
                                             <td><a href="#!" class="link-reset fw-semibold">#TR-4587</a></td>
-                                            <td>#ORD-2001 - رصيد يمن موبايل</td>
-                                            <td>27 أبريل 2025 <small class="text-muted">02:15 مساءً</small></td>
+                                            <td>#ORD-2001 - شحن يمن موبايل</td>
+                                            <td>27 يناير 2025 <small class="text-muted">02:15 صباحًا</small></td>
                                             <td class="fw-semibold">15,000 ريال</td>
                                             <td><span class="badge badge-soft-success fs-xxs"><i
-                                                        class="ti ti-point-filled"></i> مدفوع</span></td>
+                                                        class="ti ti-point-filled"></i> مكتمل</span></td>
                                             <td>
                                                 <img src="~/images/cards/mastercard.svg" alt="" class="me-2"
                                                     height="28"> xxxx 1123
@@ -481,11 +481,11 @@
                                         </tr>
                                         <tr>
                                             <td><a href="#!" class="link-reset fw-semibold">#TR-4588</a></td>
-                                            <td>#ORD-2002 - رصيد YOU</td>
-                                            <td>26 أبريل 2025 <small class="text-muted">09:42 صباحاً</small></td>
+                                            <td>#ORD-2002 - شحن YOU</td>
+                                            <td>26 يناير 2025 <small class="text-muted">09:42 صباحًا</small></td>
                                             <td class="fw-semibold">8,500 ريال</td>
                                             <td><span class="badge badge-soft-success fs-xxs"><i
-                                                        class="ti ti-point-filled"></i> مدفوع</span></td>
+                                                        class="ti ti-point-filled"></i> مكتمل</span></td>
                                             <td>
                                                 <img src="~/images/cards/visa.svg" alt="" class="me-2" height="28"> xxxx
                                                 3490
@@ -493,11 +493,11 @@
                                         </tr>
                                         <tr>
                                             <td><a href="#!" class="link-reset fw-semibold">#TR-4589</a></td>
-                                            <td>#ORD-2003 - رصيد سبافون</td>
-                                            <td>25 أبريل 2025 <small class="text-muted">11:10 صباحاً</small></td>
+                                            <td>#ORD-2003 - شحن سبافون</td>
+                                            <td>25 يناير 2025 <small class="text-muted">11:10 صباحًا</small></td>
                                             <td class="fw-semibold">12,750 ريال</td>
                                             <td><span class="badge badge-soft-success fs-xxs"><i
-                                                        class="ti ti-point-filled"></i> مدفوع</span></td>
+                                                        class="ti ti-point-filled"></i> مكتمل</span></td>
                                             <td>
                                                 <img src="~/images/cards/american-express.svg" alt="" class="me-2"
                                                     height="28"> xxxx 8765
@@ -505,8 +505,8 @@
                                         </tr>
                                         <tr>
                                             <td><a href="#!" class="link-reset fw-semibold">#TR-4590</a></td>
-                                            <td>#ORD-2004 - رصيد And</td>
-                                            <td>24 أبريل 2025 <small class="text-muted">08:58 مساءً</small></td>
+                                            <td>#ORD-2004 - شحن And</td>
+                                            <td>24 يناير 2025 <small class="text-muted">08:58 صباحًا</small></td>
                                             <td class="fw-semibold">22,000 ريال</td>
                                             <td><span class="badge badge-soft-warning fs-xxs"><i
                                                         class="ti ti-point-filled"></i> معلق</span></td>
@@ -517,11 +517,11 @@
                                         </tr>
                                         <tr>
                                             <td><a href="#!" class="link-reset fw-semibold">#TR-4591</a></td>
-                                            <td>#ORD-2005 - رصيد يمن موبايل</td>
-                                            <td>23 أبريل 2025 <small class="text-muted">05:37 مساءً</small></td>
+                                            <td>#ORD-2005 - شحن يمن موبايل</td>
+                                            <td>23 يناير 2025 <small class="text-muted">05:37 صباحًا</small></td>
                                             <td class="fw-semibold">18,500 ريال</td>
                                             <td><span class="badge badge-soft-success fs-xxs"><i
-                                                        class="ti ti-point-filled"></i> مدفوع</span></td>
+                                                        class="ti ti-point-filled"></i> مكتمل</span></td>
                                             <td>
                                                 <img src="~/images/cards/visa.svg" alt="" class="me-2" height="28"> xxxx
                                                 9012
@@ -529,8 +529,8 @@
                                         </tr>
                                         <tr>
                                             <td><a href="#!" class="link-reset fw-semibold">#TR-4592</a></td>
-                                            <td>#ORD-2006 - رصيد YOU</td>
-                                            <td>22 أبريل 2025 <small class="text-muted">03:25 مساءً</small></td>
+                                            <td>#ORD-2006 - شحن YOU</td>
+                                            <td>22 يناير 2025 <small class="text-muted">03:25 صباحًا</small></td>
                                             <td class="fw-semibold">7,250 ريال</td>
                                             <td><span class="badge badge-soft-danger fs-xxs"><i
                                                         class="ti ti-point-filled"></i> فشل</span></td>
@@ -577,6 +577,30 @@
     
     <!-- Metrics Page js -->
     <script src="~/js/pages/metrics.js"></script>
+    <script>
+    (function(){
+        fetch('/api/dashboard-metrics/summary')
+            .then(function(r){return r.json()})
+            .then(function(d){
+                var map = {};
+                if (Array.isArray(d.totals)) {
+                    d.totals.forEach(function(t){ map[t.service] = t.total; });
+                }
+                function fmt(n){ try{ return Number(n||0).toLocaleString('ar-EG'); }catch(e){ return n||0; } }
+                var ym = document.getElementById('yemenMobileTotal');
+                var you = document.getElementById('youTotal');
+                var sp = document.getElementById('spafonTotal');
+                var and = document.getElementById('andTotal');
+                if (ym) ym.textContent = fmt(map['Yemen Mobile'] || map['يمن موبايل'] || 0);
+                if (you) you.textContent = fmt(map['YOU'] || map['يو'] || 0);
+                if (sp) sp.textContent = fmt(map['Spafon'] || map['سبافون'] || 0);
+                if (and) and.textContent = fmt(map['And'] || map['آند'] || 0);
+                var pc = document.getElementById('providersCount');
+                if (pc && typeof d.providersCount !== 'undefined') pc.textContent = fmt(d.providersCount);
+            })
+            .catch(function(){})
+    })();
+    </script>
     
     <!-- Balance Chart js -->
     <script>
@@ -836,7 +860,7 @@
                 // Check if this is the provider performance chart
                 const cardTitle = element.closest('.card').querySelector('.card-title').textContent;
                 
-                if (cardTitle.includes('أداء المزودين')) {
+                if (cardTitle.includes('أداء الموردين')) {
                     // Provider performance data
                     const providerData = [
                         { name: 'يمن موبايل', value: 92 },
@@ -874,16 +898,16 @@
                         }]
                     };
                     chart.setOption(option);
-                } else if (cardTitle.includes('معدل تدفق') && cardTitle.includes('التأمينات')) {
+                } else if (cardTitle.includes('معدل تدفق') && cardTitle.includes('المعالجة')) {
                     // Insurance flow rate data for the last week
                     const insuranceData = [
-                        { day: 'الاثنين', value: 140 },
-                        { day: 'الثلاثاء', value: 155 },
-                        { day: 'الأربعاء', value: 150 },
-                        { day: 'الخميس', value: 165 },
-                        { day: 'الجمعة', value: 170 },
-                        { day: 'السبت', value: 160 },
-                        { day: 'الأحد', value: 155 }
+                        { day: 'السبت', value: 140 },
+                        { day: 'الأحد', value: 155 },
+                        { day: 'الاثنين', value: 150 },
+                        { day: 'الثلاثاء', value: 165 },
+                        { day: 'الأربعاء', value: 170 },
+                        { day: 'الخميس', value: 160 },
+                        { day: 'الجمعة', value: 155 }
                     ];
 
                     const chart = echarts.init(element);
@@ -897,7 +921,7 @@
                         yAxis: { type: 'value', show: false },
                         tooltip: { 
                             show: true,
-                            formatter: '{b}: {c} تأمين/ساعة'
+                            formatter: '{b}: {c} معاملة/ساعة'
                         },
                         series: [{
                             type: 'bar',
@@ -950,13 +974,13 @@
                 if (cardTitle.includes('معدل تدفق') && cardTitle.includes('العمليات الجاهزة')) {
                     // Operations flow rate data for the last week (Ready Operations)
                     const flowData = [
-                        { day: 'الاثنين', value: 220 },
-                        { day: 'الثلاثاء', value: 235 },
-                        { day: 'الأربعاء', value: 250 },
-                        { day: 'الخميس', value: 245 },
-                        { day: 'الجمعة', value: 260 },
-                        { day: 'السبت', value: 275 },
-                        { day: 'الأحد', value: 245 }
+                        { day: 'السبت', value: 220 },
+                        { day: 'الأحد', value: 235 },
+                        { day: 'الاثنين', value: 250 },
+                        { day: 'الثلاثاء', value: 245 },
+                        { day: 'الأربعاء', value: 260 },
+                        { day: 'الخميس', value: 275 },
+                        { day: 'الجمعة', value: 245 }
                     ];
 
                     const chart = echarts.init(element);
@@ -973,7 +997,7 @@
                         },
                         tooltip: { 
                             show: true,
-                            formatter: '{b}: {c} عملية/ساعة'
+                            formatter: '{b}: {c} معاملة/ساعة'
                         },
                         series: [
                             {
@@ -996,16 +1020,16 @@
                         ]
                     };
                     chart.setOption(option);
-                } else if (cardTitle.includes('معدل تدفق') && cardTitle.includes('العمليات الملغاة')) {
+                } else if (cardTitle.includes('معدل تدفق') && cardTitle.includes('العمليات الجاهزة')) {
                     // Operations flow rate data for the last week (Canceled Operations)
                     const flowData = [
-                        { day: 'الاثنين', value: 8 },
-                        { day: 'الثلاثاء', value: 10 },
-                        { day: 'الأربعاء', value: 12 },
-                        { day: 'الخميس', value: 11 },
-                        { day: 'الجمعة', value: 14 },
-                        { day: 'السبت', value: 15 },
-                        { day: 'الأحد', value: 12 }
+                        { day: 'السبت', value: 8 },
+                        { day: 'الأحد', value: 10 },
+                        { day: 'الاثنين', value: 12 },
+                        { day: 'الثلاثاء', value: 11 },
+                        { day: 'الأربعاء', value: 14 },
+                        { day: 'الخميس', value: 15 },
+                        { day: 'الجمعة', value: 12 }
                     ];
 
                     const chart = echarts.init(element);
@@ -1022,7 +1046,7 @@
                         },
                         tooltip: { 
                             show: true,
-                            formatter: '{b}: {c} عملية/ساعة'
+                            formatter: '{b}: {c} معاملة/ساعة'
                         },
                         series: [
                             {
@@ -1062,7 +1086,7 @@
                         grid: {top: 0, bottom: 0, left: 0, right: 0},
                         xAxis: {
                             type: 'category',
-                            data: productData.map((_, index) => `التسمية ${index + 1}`),
+                            data: productData.map((_, index) => `المنتج ${index + 1}`),
                             show: false
                         },
                         yAxis: {
@@ -1122,13 +1146,13 @@
             if (registrationFlowChart) {
                 // Registration requests flow data for the last week
                 const registrationData = [
-                    { day: 'الاثنين', value: 18 },
-                    { day: 'الثلاثاء', value: 22 },
-                    { day: 'الأربعاء', value: 15 },
-                    { day: 'الخميس', value: 25 },
-                    { day: 'الجمعة', value: 30 },
-                    { day: 'السبت', value: 28 },
-                    { day: 'الأحد', value: 25 }
+                    { day: 'السبت', value: 18 },
+                    { day: 'الأحد', value: 22 },
+                    { day: 'الاثنين', value: 15 },
+                    { day: 'الثلاثاء', value: 25 },
+                    { day: 'الأربعاء', value: 30 },
+                    { day: 'الخميس', value: 28 },
+                    { day: 'الجمعة', value: 25 }
                 ];
 
                 const chart = echarts.init(registrationFlowChart);
@@ -1184,5 +1208,63 @@
             // Ensure content remains visible even if there are errors
             ensureContentVisibility();
         });
+    </script>
+    <script>
+        (function(){
+            function fmt(n){ try{ return Number(n||0).toLocaleString('ar-EG'); }catch(e){ return n||0; } }
+            function fmtDateIsoToAr(dt){ try{ var d = new Date(dt); return d.toLocaleString('ar-EG'); } catch(e){ return dt; } }
+
+            function refreshSummary(){
+                fetch('/api/dashboard-metrics/summary')
+                    .then(function(r){return r.json()})
+                    .then(function(d){
+                        var map = {};
+                        if (Array.isArray(d.totals)) {
+                            d.totals.forEach(function(t){ map[t.service] = t.total; });
+                        }
+                        var ym = document.getElementById('yemenMobileTotal');
+                        var you = document.getElementById('youTotal');
+                        var sp = document.getElementById('spafonTotal');
+                        var and = document.getElementById('andTotal');
+                        if (ym) ym.textContent = fmt(map['Yemen Mobile'] || map['يمن موبايل'] || 0);
+                        if (you) you.textContent = fmt(map['YOU'] || map['يو'] || 0);
+                        if (sp) sp.textContent = fmt(map['Spafon'] || map['سبافون'] || 0);
+                        if (and) and.textContent = fmt(map['And'] || map['آند'] || 0);
+                        var pc = document.getElementById('providersCount');
+                        if (pc && typeof d.providersCount !== 'undefined') pc.textContent = fmt(d.providersCount);
+                    })
+                    .catch(function(){})
+            }
+
+            function refreshTransactions(){
+                var tbody = document.getElementById('recent-transactions-tbody');
+                if (!tbody) return;
+                fetch('/api/dashboard-metrics/transactions?take=8')
+                    .then(function(r){return r.json()})
+                    .then(function(list){
+                        if (!Array.isArray(list)) return;
+                        var html = '';
+                        list.forEach(function(x){
+                            html += '<tr>' +
+                                '<td><a href="#" class="link-reset fw-semibold">#TR-'+ (x.id||'') +'</a></td>' +
+                                '<td>#ORD-'+ (x.reference||'') +' - '+ (x.service||'') +'</td>' +
+                                '<td>'+ fmtDateIsoToAr(x.createdAt) +'</td>' +
+                                '<td class="fw-semibold">'+ fmt(x.amount) +' '+ (x.currency||'') +'</td>' +
+                                '<td><span class="badge badge-soft-success fs-xxs"><i class="ti ti-point-filled"></i> مكتمل</span></td>' +
+                                '<td><img src="~/images/cards/visa.svg" alt="" class="me-2" height="28"> xxxx 0000</td>' +
+                                '</tr>';
+                        });
+                        tbody.innerHTML = html;
+                    })
+                    .catch(function(){})
+            }
+
+            document.addEventListener('DOMContentLoaded', function(){
+                refreshSummary();
+                refreshTransactions();
+                setInterval(refreshSummary, 30000);
+                setInterval(refreshTransactions, 30000);
+            });
+        })();
     </script>
 }

@@ -19,7 +19,7 @@ function generateRandomData() {
     return randomData;
 }
 
-function initDonutChart(element) {
+function initDashboard2DonutChart(element) {
 
     const productData = generateRandomData();
 
@@ -46,9 +46,9 @@ function initDonutChart(element) {
     })
 }
 
-const donutCharts = document.querySelectorAll('.donut-chart');
-if (donutCharts) {
-    donutCharts.forEach(initDonutChart)
+const dashboard2DonutCharts = document.querySelectorAll('.donut-chart');
+if (dashboard2DonutCharts) {
+    dashboard2DonutCharts.forEach(initDashboard2DonutChart)
 }
 
 

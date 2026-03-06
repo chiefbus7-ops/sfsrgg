@@ -1,0 +1,88 @@
+@model Inspinia.ViewComponents.PermissionTreeViewModel
+
+<div class="permission-tree">
+    <div class="accordion" id="permissionAccordion">
+        @for (int i = 0; i < Model.PagePermissions.Count; i++)
+        {
+            var pageGroup = Model.PagePermissions[i];
+            <div class="accordion-item">
+                <h2 class="accordion-header" id="heading-@pageGroup.PageId">
+                    <button class="accordion-button @(i == 0 ? "" : "collapsed")" type="button" 
+                            data-bs-toggle="collapse" data-bs-target="#collapse-@pageGroup.PageId" 
+                            aria-expanded="@(i == 0 ? "true" : "false")" aria-controls="collapse-@pageGroup.PageId">
+                        @pageGroup.PageTitle
+                    </button>
+                </h2>
+                <div id="collapse-@pageGroup.PageId" class="accordion-collapse collapse @(i == 0 ? "show" : "")" 
+                     aria-labelledby="heading-@pageGroup.PageId" data-bs-parent="#permissionAccordion">
+                    <div class="accordion-body">
+                        <div class="row">
+                            @foreach (var permission in pageGroup.Permissions)
+                            {
+                                <div class="col-md-6 mb-2">
+                                    <div class="form-check">
+                                        <input class="form-check-input permission-checkbox" 
+                                               type="checkbox" 
+                                               id="perm-@permission.PermissionId" 
+                                               data-permission-id="@permission.PermissionId"
+                                               @(permission.IsSelected ? "checked" : "")>
+                                        <label class="form-check-label" for="perm-@permission.PermissionId">
+                                            @permission.DisplayName
+                                        </label>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+    
+    <div class="mt-3">
+        <button type="button" class="btn btn-primary" id="savePermissionsBtn">حفظ الصلاحيات</button>
+        <button type="button" class="btn btn-secondary" id="selectAllPermissionsBtn">تحديد الكل</button>
+        <button type="button" class="btn btn-outline-secondary" id="deselectAllPermissionsBtn">إلغاء تحديد الكل</button>
+    </div>
+</div>
+
+<script>
+    $(document).ready(function() {
+        // Select all permissions
+        $('#selectAllPermissionsBtn').on('click', function() {
+            $('.permission-checkbox').prop('checked', true);
+        });
+        
+        // Deselect all permissions
+        $('#deselectAllPermissionsBtn').on('click', function() {
+            $('.permission-checkbox').prop('checked', false);
+        });
+        
+        // Save permissions
+        $('#savePermissionsBtn').on('click', function() {
+            var selectedPermissionIds = [];
+            $('.permission-checkbox:checked').each(function() {
+                selectedPermissionIds.push($(this).data('permission-id'));
+            });
+            
+            $.ajax({
+                url: '@Url.Action("UpdateEmployeePermissions", "Employees")',
+                type: 'POST',
+                data: {
+                    employeeId: @Model.EmployeeId,
+                    permissionIds: selectedPermissionIds
+                },
+                success: function(response) {
+                    if (response.success) {
+                        alert('تم حفظ الصلاحيات بنجاح');
+                    } else {
+                        alert('حدث خطأ: ' + response.message);
+                    }
+                },
+                error: function() {
+                    alert('حدث خطأ أثناء حفظ الصلاحيات');
+                }
+            });
+        });
+    });
+</script>

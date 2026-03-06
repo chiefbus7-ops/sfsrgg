@@ -1,0 +1,84 @@
+@model string
+
+<!-- Category form fields partial view -->
+<div class="v-section">
+  <div class="v-cap">التسديدات > فئات يو-YOU</div>
+  
+  <!-- Category Basic Information Section -->
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="v-label">اسم الفئة <span class="v-req">*</span></label>
+      <input class="v-input form-control" id="@(Model)-category-name" placeholder="ادخل اسم الفئة" type="text" required>
+      <div class="invalid-feedback">
+        الرجاء إدخال اسم الفئة
+      </div>
+    </div>
+    
+    <div class="col-md-6">
+      <label class="v-label">الوصف</label>
+      <input class="v-input form-control" id="@(Model)-description" placeholder="الوصف" type="text">
+    </div>
+    
+    <div class="col-md-6">
+      <label class="v-label">الحالة <span class="v-req">*</span></label>
+      <select class="v-input form-select" id="@(Model)-status" required>
+        <option value="">اختر الحالة</option>
+        <option value="1">مفعل</option>
+        <option value="0">غير مفعل</option>
+      </select>
+      <div class="invalid-feedback">
+        الرجاء اختيار الحالة
+      </div>
+    </div>
+    
+    <div class="col-md-6">
+      <label class="v-label">التصنيف الرئيسي</label>
+      <select class="selectpicker v-input" id="@(Model)-main-category" data-live-search="true" title="اختر التصنيف الرئيسي">
+        <option value="1">باقات يو</option>
+        <option value="2">باقات سبا</option>
+        <option value="3">باقات اتصالات</option>
+        <option value="4">باقات مكالمات</option>
+        <option value="5">باقات إنترنت</option>
+      </select>
+    </div>
+    
+    <div class="col-md-6">
+      <label class="v-label">الكود</label>
+      <input class="v-input form-control" id="@(Model)-code" placeholder="كود الفئة" type="text">
+    </div>
+    
+    <div class="col-md-6">
+      <label class="v-label">النوع <span class="v-req">*</span></label>
+      <select class="v-input form-select" id="@(Model)-type" required>
+        <option value="">اختر النوع</option>
+        <option value="1">مسبق الدفع</option>
+        <option value="2">آجل الدفع</option>
+        <option value="3">هدايا</option>
+      </select>
+      <div class="invalid-feedback">
+        الرجاء اختيار النوع
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Additional Details Section -->
+<div class="v-section">
+  <div class="v-cap">تفاصيل إضافية</div>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="v-label">السعر</label>
+      <input class="v-input form-control" id="@(Model)-price" placeholder="السعر" type="number" step="0.01">
+    </div>
+    
+    <div class="col-md-6">
+      <label class="v-label">الكمية</label>
+      <input class="v-input form-control" id="@(Model)-quantity" placeholder="الكمية" type="number">
+    </div>
+    
+    <div class="col-md-6">
+      <label class="v-label">ملاحظات</label>
+      <textarea class="v-input form-control" id="@(Model)-notes" placeholder="ملاحظات إضافية" rows="3"></textarea>
+    </div>
+  </div>
+</div>

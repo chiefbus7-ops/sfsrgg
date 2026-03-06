@@ -1,0 +1,179 @@
+/* Chat App Box styles (RTL, Cairo font) */
+.chatapp-wrapper {
+  position: fixed;
+  top: calc(var(--topbar-offset, 60px) + 0.5rem);
+  left: 50%; /* سيتم تجاوزه من JS بموضع ديناميكي بجانب الأيقونة */
+  transform: translateX(-12px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+
+  width: min(96vw, 900px);
+  z-index: 1046; /* فوق الأيقونات العائمة وتحت المودالات */
+
+  transition: transform 340ms cubic-bezier(0.22, 0.61, 0.36, 1),
+              opacity 260ms ease;
+  transform-origin: left center;
+}
+
+.chatapp-wrapper.is-visible {
+  transform: translateX(0);
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.chatapp-box {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 900px;
+  margin: 0; /* wrapper handles positioning */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+  background: #fff;
+  font-family: "Cairo", sans-serif;
+  direction: rtl;
+}
+
+/* ======= العنوان ======= */
+.chatapp-box .header-left-style {
+  background: #f8f9fa;
+  border-bottom: 1px solid #ddd;
+  padding: 8px;
+  text-align: center;
+}
+
+.chatapp-box .selector-title {
+  font-weight: bold;
+  color: #333;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.chatapp-box .selector-title i { color: #444; }
+
+.chatapp-box .selector-title .live {
+  background: red;
+  color: white;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-size: 12px;
+  margin-right: 8px;
+}
+
+/* ======= المحتوى ======= */
+.chatapp-box .chat-wrapper { display: flex; height: 600px; }
+
+/* ======= القائمة اليمنى (جهات الاتصال) ======= */
+.chatapp-box .sidebarchat {
+  width: 40%;
+  background: #f8f8f8;
+  border-left: 1px solid #ddd;
+  overflow-y: auto;
+}
+
+.chatapp-box .sidebarchat .header {
+  padding: 8px;
+  background: #f1f1f1;
+  border-bottom: 1px solid #ccc;
+}
+
+.chatapp-box .sidebarchat input {
+  width: 95%;
+  padding: 5px;
+  margin: 5px auto;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+.chatapp-box .div-clients { padding: 5px; }
+
+.chatapp-box .block-cid {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 5px;
+  padding: 6px;
+  margin-bottom: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.chatapp-box .block-cid:hover { background: #eaeaea; }
+.chatapp-box .block-cid label { font-weight: bold; color: #333; }
+
+/* ======= نافذة الرسائل ======= */
+.chatapp-box .contmsg {
+  width: 60%;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-right: 1px solid #ddd;
+}
+
+.chatapp-box .mheader {
+  background: #f1f1f1;
+  padding: 8px;
+  border-bottom: 1px solid #ccc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.chatapp-box .listmsgs {
+  flex: 1;
+  padding: 15px;
+  overflow-y: auto;
+  background: #f9f9f9;
+}
+
+.chatapp-box .bmsg {
+  background: #d4b48b;
+  color: #111;
+  border-radius: 20px;
+  padding: 10px 15px;
+  display: inline-block;
+  margin-bottom: 8px;
+  font-size: 15px;
+}
+
+.chatapp-box .bmsg .dt { font-size: 12px; color: #555; }
+
+/* ======= إدخال الرسالة ======= */
+.chatapp-box .boxmsg {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  padding: 10px;
+  border-top: 1px solid #ddd;
+}
+
+.chatapp-box .msginput {
+  flex: 1;
+  border: 1px solid #ccc;
+  border-radius: 20px;
+  padding: 8px 12px;
+  resize: none;
+  height: 40px;
+  margin-right: 8px;
+}
+
+.chatapp-box .btnsnd {
+  background: #00b894;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 15px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.chatapp-box .btnsnd:hover { background: #019170; }
+.chatapp-box .btnsnd i { margin-left: 4px; }
+.chatapp-box .falt { font-size: 18px; color: #4caf50; margin-right: 8px; cursor: pointer; }
+
+@media (max-width: 576px) {
+  .chatapp-wrapper { width: 96vw; transform: translateX(-10px); }
+  .chatapp-box .chat-wrapper { height: 520px; }
+}

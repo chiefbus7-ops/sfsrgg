@@ -1,170 +1,1123 @@
 [
   {
-    "pageKey": "employees",
-    "pageTitle": "الموظفين",
-    "options": [
-      { "key": "selectEmployeesAll", "displayName": "تحديد الكل", "isSelected": true },
-      { "key": "viewEmployees", "displayName": "مشاهدة", "isSelected": true },
-      { "key": "addEmployees", "displayName": "اضافة", "isSelected": true },
-      { "key": "updateEmployees", "displayName": "تحديث", "isSelected": false },
-      { "key": "deleteEmployees", "displayName": "حذف", "isSelected": false },
-      { "key": "defineEmployeesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+    "category": "إدارة النظام",
+    "pages": [
+      {
+        "pageKey": "employees",
+        "pageTitle": "الموظفين",
+        "options": [
+          { "key": "selectEmployeesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewEmployees", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addEmployees", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateEmployees", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteEmployees", "displayName": "حذف", "isSelected": false },
+          { "key": "defineEmployeesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "companyBranches",
+        "pageTitle": "فروع الشركة",
+        "options": [
+          { "key": "selectCompanyBranchesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewCompanyBranches", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addCompanyBranches", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateCompanyBranches", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteCompanyBranches", "displayName": "حذف", "isSelected": false },
+          { "key": "defineCompanyBranchesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "accountTree",
+        "pageTitle": "شجرة الحسابات",
+        "options": [
+          { "key": "selectAccountTreeAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewAccountTree", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addAccountTree", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateAccountTree", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteAccountTree", "displayName": "حذف", "isSelected": false },
+          { "key": "defineAccountTreePrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "systemLinks",
+        "pageTitle": "ربطيات الانظمة",
+        "options": [
+          { "key": "selectSystemLinksAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewSystemLinks", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addSystemLinks", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateSystemLinks", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteSystemLinks", "displayName": "حذف", "isSelected": false },
+          { "key": "viewUpdatePassword", "displayName": "مشاهدة وتعديل كلمة السر", "isSelected": false },
+          { "key": "viewUpdateUsername", "displayName": "مشاهدة وتعديل اسم الدخول", "isSelected": false },
+          { "key": "runSystemLink", "displayName": "تشغيل الربطية", "isSelected": false },
+          { "key": "stopSystemLink", "displayName": "ايقاف الربطية", "isSelected": false },
+          { "key": "orderSystemLinks", "displayName": "ترتيب الربطيات", "isSelected": false },
+          { "key": "balanceInquiry", "displayName": "استعلام عن الرصيد", "isSelected": false },
+          { "key": "runNetwork", "displayName": "تشغيل الشبكة", "isSelected": false },
+          { "key": "stopNetwork", "displayName": "ايقاف الشبكة", "isSelected": false },
+          { "key": "defineSystemLinksPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "basicSettings",
+        "pageTitle": "الاعدادات الاساسية",
+        "options": [
+          { "key": "selectBasicSettingsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewBasicSettings", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addBasicSettings", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateBasicSettings", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteBasicSettings", "displayName": "حذف", "isSelected": false },
+          { "key": "defineBasicSettingsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "settings",
+        "pageTitle": "الإعدادات",
+        "options": [
+          { "key": "selectSettingsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewSettings", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "updateSettings", "displayName": "تحديث", "isSelected": false },
+          { "key": "backupSettings", "displayName": "نسخ احتياطي", "isSelected": false },
+          { "key": "restoreSettings", "displayName": "استعادة", "isSelected": false }
+        ]
+      }
     ]
   },
   {
-    "pageKey": "customers",
-    "pageTitle": "العملاء",
-    "options": [
-      { "key": "selectCustomersAll", "displayName": "تحديد الكل", "isSelected": true },
-      { "key": "viewCustomers", "displayName": "مشاهدة", "isSelected": true },
-      { "key": "addCustomers", "displayName": "اضافة", "isSelected": true },
-      { "key": "updateCustomers", "displayName": "تحديث", "isSelected": false },
-      { "key": "deleteCustomers", "displayName": "حذف", "isSelected": false },
-      { "key": "defineCustomersPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+    "category": "إدارة العملاء",
+    "pages": [
+      {
+        "pageKey": "customers",
+        "pageTitle": "العملاء",
+        "options": [
+          { "key": "selectCustomersAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewCustomers", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addCustomers", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateCustomers", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteCustomers", "displayName": "حذف", "isSelected": false },
+          { "key": "linkInsurance", "displayName": "ربط بالتأمين", "isSelected": false },
+          { "key": "unlinkInsurance", "displayName": "الغاء الربط بالتأمين", "isSelected": false },
+          { "key": "activateCustomers", "displayName": "تفعيل", "isSelected": false },
+          { "key": "deactivateCustomers", "displayName": "الغاء التفعيل", "isSelected": false },
+          { "key": "addLoan", "displayName": "اضافة قرض", "isSelected": false },
+          { "key": "saveDeviceNumber", "displayName": "حفظ رقم الجهاز", "isSelected": false },
+          { "key": "servicePermissions", "displayName": "صلاحيات الخدمات", "isSelected": false },
+          { "key": "saveIP", "displayName": "حفظ الايبي", "isSelected": false },
+          { "key": "grantAppFeature", "displayName": "منح صلاحية ميزة تطبيقي", "isSelected": false },
+          { "key": "revokeAppFeature", "displayName": "الغاء صلاحية ميزة تطبيقي", "isSelected": false },
+          { "key": "grantWhatsApp", "displayName": "منح صلاحية واتسابي", "isSelected": false },
+          { "key": "revokeWhatsApp", "displayName": "الغاء صلاحية واتسابي", "isSelected": false },
+          { "key": "requestWhatsAppCode", "displayName": "طلب رمز سري واتسابي", "isSelected": false },
+          { "key": "deleteLoan", "displayName": "حذف القرض الي", "isSelected": false },
+          { "key": "viewAppCustomers", "displayName": "مشاهدة عملاء تطبيقي", "isSelected": false },
+          { "key": "stopBestCustomerNotification", "displayName": "ايقاف اشعار افضل عميل", "isSelected": false },
+          { "key": "chatUp", "displayName": "شآت آب", "isSelected": false },
+          { "key": "grantAgentPasswordReset", "displayName": "منح صلاحية استعادة كلمة السر للوكيل", "isSelected": false },
+          { "key": "revokeAgentPasswordReset", "displayName": "الغاء صلاحية استعادة كلمة السر للوكيل", "isSelected": false },
+          { "key": "grantDistributorToCustomer", "displayName": "منح صلاحية الموزع للعميل", "isSelected": false },
+          { "key": "saveDistributorRate", "displayName": "حفظ نسبة الموزع", "isSelected": false },
+          { "key": "addToDistributor", "displayName": "اضافة الى موزع", "isSelected": false },
+          { "key": "exportImportCustomerNumbers", "displayName": "تصدير ارقام العملاء واسيرادها في الهاتف", "isSelected": false },
+          { "key": "sendWhatsAppMessages", "displayName": "ارسال رسائل واتس للعملاء", "isSelected": false },
+          { "key": "addCustomersToCommissionGroups", "displayName": "اضافة العملاء لمجموعات نسب العمولات", "isSelected": false },
+          { "key": "editRateGroup", "displayName": "تعديل مجموعة التسعيرة", "isSelected": false },
+          { "key": "defineCustomersPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "verifiedCustomers",
+        "pageTitle": "العملاء الموثقين",
+        "options": [
+          { "key": "selectVerifiedCustomersAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewVerifiedCustomers", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addVerifiedCustomers", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateVerifiedCustomers", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteVerifiedCustomers", "displayName": "حذف", "isSelected": false },
+          { "key": "defineVerifiedCustomersPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "customerJournals",
+        "pageTitle": "يوميات العملاء",
+        "options": [
+          { "key": "selectCustomerJournalsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewCustomerJournals", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addCustomerJournals", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateCustomerJournals", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteCustomerJournals", "displayName": "حذف", "isSelected": false },
+          { "key": "editCustomerJournalsSameDay", "displayName": "تعديل في نفس اليوم", "isSelected": false },
+          { "key": "addCustomerJournalsNonTodayDate", "displayName": "اضافه بتاريخ غير تاريخ اليوم", "isSelected": false },
+          { "key": "defineCustomerJournalsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "customerEmployeeActivities",
+        "pageTitle": "أنشطة للعملاء والموظفين",
+        "options": [
+          { "key": "selectCustomerEmployeeActivitiesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewCustomerEmployeeActivities", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addCustomerEmployeeActivities", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateCustomerEmployeeActivities", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteCustomerEmployeeActivities", "displayName": "حذف", "isSelected": false },
+          { "key": "defineCustomerEmployeeActivitiesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "moneyTransferCompanies",
+        "pageTitle": "شركات الحوالات",
+        "options": [
+          { "key": "selectMoneyTransferCompaniesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewMoneyTransferCompanies", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addMoneyTransferCompanies", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateMoneyTransferCompanies", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteMoneyTransferCompanies", "displayName": "حذف", "isSelected": false },
+          { "key": "defineMoneyTransferCompaniesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      }
     ]
   },
   {
-    "pageKey": "devices",
-    "pageTitle": "الأجهزة",
-    "options": [
-      { "key": "selectDevicesAll", "displayName": "تحديد الكل", "isSelected": true },
-      { "key": "viewDevices", "displayName": "مشاهدة", "isSelected": true },
-      { "key": "addDevices", "displayName": "اضافة", "isSelected": true },
-      { "key": "updateDevices", "displayName": "تحديث", "isSelected": false },
-      { "key": "deleteDevices", "displayName": "حذف", "isSelected": false },
-      { "key": "defineDevicesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+    "category": "إدارة العمليات",
+    "pages": [
+      {
+        "pageKey": "data",
+        "pageTitle": "البيانات",
+        "options": [
+          { "key": "selectDataAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "linkPreparation", "displayName": "ربط للتجهيز", "isSelected": false },
+          { "key": "unlinkPreparation", "displayName": "الغاء الربط", "isSelected": false },
+          { "key": "viewData", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "readyData", "displayName": "جاهز", "isSelected": false },
+          { "key": "cancelOperation", "displayName": "الغاء العملية", "isSelected": false },
+          { "key": "addAdvance", "displayName": "اضافة سلفة", "isSelected": false },
+          { "key": "thisNumberBorrowed", "displayName": "هذا الرقم متسلف", "isSelected": false },
+          { "key": "deleteData", "displayName": "حذف", "isSelected": false },
+          { "key": "cancelReadiness", "displayName": "الغاء الجاهزية", "isSelected": false },
+          { "key": "addData", "displayName": "اضافة", "isSelected": true },
+          { "key": "returnOperation", "displayName": "ارجاع العملية", "isSelected": false },
+          { "key": "setPrice", "displayName": "تحديد السعر", "isSelected": false },
+          { "key": "messageData", "displayName": "مراسلة", "isSelected": false },
+          { "key": "addAmount", "displayName": "اضافة مبلغ", "isSelected": false },
+          { "key": "printData", "displayName": "طباعة", "isSelected": false },
+          { "key": "editCustomerName", "displayName": "تعديل اسم العميل", "isSelected": false },
+          { "key": "cancelRelatedOperations", "displayName": "الغاء العمليات فقط المرتبطه في ا لموظف", "isSelected": false },
+          { "key": "defineDataPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "insuranceAmounts",
+        "pageTitle": "مبالغ التأمين",
+        "options": [
+          { "key": "selectInsuranceAmountsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "deleteInsuranceAmounts", "displayName": "حذف", "isSelected": false },
+          { "key": "addInsuranceAmounts", "displayName": "اضافة", "isSelected": true },
+          { "key": "viewInsuranceAmounts", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "updateInsuranceAmounts", "displayName": "تحديث", "isSelected": false },
+          { "key": "updateSource", "displayName": "تحديث المصدر", "isSelected": false },
+          { "key": "bulkUpdateSource", "displayName": "التحديث الجماعي للمصدر الحسابي", "isSelected": false },
+          { "key": "updateSourceAllTimes", "displayName": "تحديث المصدر في كل الاوقات", "isSelected": false },
+          { "key": "updateDataAllTimes", "displayName": "تحديث البيان في كل الاوقات", "isSelected": false },
+          { "key": "updateData", "displayName": "تحديث البيان", "isSelected": false },
+          { "key": "reverseInsuranceAmount", "displayName": "عكس مبلغ التأمين", "isSelected": false },
+          { "key": "addNonTodayDate", "displayName": "اضافة بتأريخ غير تاريخ اليوم", "isSelected": false },
+          { "key": "defineInsuranceAmountsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "packages",
+        "pageTitle": "باقات الشرايح",
+        "options": [
+          { "key": "selectPackagesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "addPackages", "displayName": "اضافة", "isSelected": true },
+          { "key": "viewPackages", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "deletePackages", "displayName": "حذف", "isSelected": false },
+          { "key": "definePackagesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "numbers",
+        "pageTitle": "ارقام الشرايح",
+        "options": [
+          { "key": "selectNumbersAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewNumbers", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "deleteNumbers", "displayName": "حذف", "isSelected": false },
+          { "key": "deliverContracts", "displayName": "تسليم العقود", "isSelected": false },
+          { "key": "addNumbersFromCustomerAccount", "displayName": "اضافه شرائح فقط من حساب عميل", "isSelected": false },
+          { "key": "defineNumbersPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "invoices",
+        "pageTitle": "الفواتير",
+        "options": [
+          { "key": "selectInvoicesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewInvoices", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "viewInvoiceData", "displayName": "مشاهدة البيانات", "isSelected": false },
+          { "key": "defineInvoicesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "services",
+        "pageTitle": "الخدمات",
+        "options": [
+          { "key": "selectServicesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "deleteServices", "displayName": "حذف", "isSelected": false },
+          { "key": "viewServices", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addServices", "displayName": "اضافة", "isSelected": true },
+          { "key": "editServices", "displayName": "تحرير", "isSelected": false },
+          { "key": "defineServicesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "specialNumbers",
+        "pageTitle": "الارقام المميزة",
+        "options": [
+          { "key": "selectSpecialNumbersAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewSpecialNumbers", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addSpecialNumbers", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateSpecialNumbers", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteSpecialNumbers", "displayName": "حذف", "isSelected": false },
+          { "key": "defineSpecialNumbersPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "networkCards",
+        "pageTitle": "كروت الشبكات",
+        "options": [
+          { "key": "selectNetworkCardsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewNetworkCards", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addNetworkCards", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateNetworkCards", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteNetworkCards", "displayName": "حذف", "isSelected": false },
+          { "key": "defineNetworkCardsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "ticketPrices",
+        "pageTitle": "اسعار التذاكر",
+        "options": [
+          { "key": "selectTicketPricesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewTicketPrices", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addTicketPrices", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateTicketPrices", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteTicketPrices", "displayName": "حذف", "isSelected": false },
+          { "key": "defineTicketPricesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      }
     ]
   },
   {
-    "pageKey": "branches",
-    "pageTitle": "الفروع",
-    "options": [
-      { "key": "selectBranchesAll", "displayName": "تحديد الكل", "isSelected": true },
-      { "key": "viewBranches", "displayName": "مشاهدة", "isSelected": true },
-      { "key": "addBranches", "displayName": "اضافة", "isSelected": true },
-      { "key": "updateBranches", "displayName": "تحديث", "isSelected": false },
-      { "key": "deleteBranches", "displayName": "حذف", "isSelected": false },
-      { "key": "defineBranchesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+    "category": "إدارة الموظفين",
+    "pages": [
+      {
+        "pageKey": "employeeJournals",
+        "pageTitle": "يوميات الموظفين",
+        "options": [
+          { "key": "selectEmployeeJournalsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewEmployeeJournals", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addEmployeeJournals", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateEmployeeJournals", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteEmployeeJournals", "displayName": "حذف", "isSelected": false },
+          { "key": "defineEmployeeJournalsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "employeeDevices",
+        "pageTitle": "اجهزة الموظفين",
+        "options": [
+          { "key": "selectEmployeeDevicesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewEmployeeDevices", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addEmployeeDevices", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateEmployeeDevices", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteEmployeeDevices", "displayName": "حذف", "isSelected": false },
+          { "key": "defineEmployeeDevicesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "employeeLockers",
+        "pageTitle": "صيانف الموظفين",
+        "options": [
+          { "key": "selectEmployeeLockersAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewEmployeeLockers", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addEmployeeLockers", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateEmployeeLockers", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteEmployeeLockers", "displayName": "حذف", "isSelected": false },
+          { "key": "defineEmployeeLockersPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "employeeFunds",
+        "pageTitle": "صندوق الموظفين",
+        "options": [
+          { "key": "selectEmployeeFundsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewEmployeeFunds", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addEmployeeFunds", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateEmployeeFunds", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteEmployeeFunds", "displayName": "حذف", "isSelected": false },
+          { "key": "defineEmployeeFundsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      }
     ]
   },
   {
-    "pageKey": "services",
-    "pageTitle": "الخدمات",
-    "options": [
-      { "key": "selectServicesAll", "displayName": "تحديد الكل", "isSelected": true },
-      { "key": "viewServices", "displayName": "مشاهدة", "isSelected": true },
-      { "key": "addServices", "displayName": "اضافة", "isSelected": true },
-      { "key": "updateServices", "displayName": "تحديث", "isSelected": false },
-      { "key": "deleteServices", "displayName": "حذف", "isSelected": false },
-      { "key": "defineServicesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+    "category": "التقارير",
+    "pages": [
+      {
+        "pageKey": "reports",
+        "pageTitle": "التقارير",
+        "options": [
+          { "key": "selectReportsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewCustomerReport", "displayName": "تقرير العملاء", "isSelected": true },
+          { "key": "viewEmployeeReport", "displayName": "تقرير الموظفين", "isSelected": true },
+          { "key": "viewDailyCustomerReport", "displayName": "تقرير العملاء اليومي", "isSelected": true },
+          { "key": "viewCustomerAccountStatement", "displayName": "كشف حساب العملاء", "isSelected": true },
+          { "key": "viewAccountBalancesReport", "displayName": "تقرير الارصدة الحسابية", "isSelected": true },
+          { "key": "viewTotalsReport", "displayName": "تقرير اجماليات", "isSelected": true },
+          { "key": "viewTrialBalanceReport", "displayName": "تقرير ميزان المراجعة", "isSelected": true },
+          { "key": "viewGatewaysReport", "displayName": "تقرير البوابات", "isSelected": true },
+          { "key": "defineReportsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "dailyCommissions",
+        "pageTitle": "العمولات اليومية",
+        "options": [
+          { "key": "selectDailyCommissionsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewDailyCommissions", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "deleteDailyCommissions", "displayName": "حذف", "isSelected": false },
+          { "key": "defineDailyCommissionsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "monthlyCommissions",
+        "pageTitle": "العمولات الشهرية",
+        "options": [
+          { "key": "selectMonthlyCommissionsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewMonthlyCommissions", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "deleteMonthlyCommissions", "displayName": "حذف", "isSelected": false },
+          { "key": "exportMonthlyCommission", "displayName": "اخراج العمولة الشهرية", "isSelected": false },
+          { "key": "defineMonthlyCommissionsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      }
     ]
   },
   {
-    "pageKey": "reports",
-    "pageTitle": "التقارير",
-    "options": [
-      { "key": "selectReportsAll", "displayName": "تحديد الكل", "isSelected": true },
-      { "key": "viewReports", "displayName": "مشاهدة", "isSelected": true },
-      { "key": "generateReports", "displayName": "إنشاء التقارير", "isSelected": true },
-      { "key": "exportReports", "displayName": "تصدير", "isSelected": false },
-      { "key": "deleteReports", "displayName": "حذف", "isSelected": false }
+    "category": "الخدمات المتنوعة",
+    "pages": [
+      {
+        "pageKey": "sabafon",
+        "pageTitle": "سبأفون",
+        "options": [
+          { "key": "selectSabafonAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewSabafon", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addSabafon", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateSabafon", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteSabafon", "displayName": "حذف", "isSelected": false },
+          { "key": "defineSabafonPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "yemenMobile",
+        "pageTitle": "يمن موبايل",
+        "options": [
+          { "key": "selectYemenMobileAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewYemenMobile", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addYemenMobile", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateYemenMobile", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteYemenMobile", "displayName": "حذف", "isSelected": false },
+          { "key": "defineYemenMobilePrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "wholesaleRate",
+        "pageTitle": "نسبة الجملة",
+        "options": [
+          { "key": "selectWholesaleRateAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewWholesaleRate", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addWholesaleRate", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateWholesaleRate", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteWholesaleRate", "displayName": "حذف", "isSelected": false },
+          { "key": "defineWholesaleRatePrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "wifi",
+        "pageTitle": "واي",
+        "options": [
+          { "key": "selectWifiAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewWifi", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addWifi", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateWifi", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteWifi", "displayName": "حذف", "isSelected": false },
+          { "key": "defineWifiPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "serviceCategories",
+        "pageTitle": "فئات الخدمات",
+        "options": [
+          { "key": "selectServiceCategoriesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewServiceCategories", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addServiceCategories", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateServiceCategories", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteServiceCategories", "displayName": "حذف", "isSelected": false },
+          { "key": "defineServiceCategoriesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "youCategories",
+        "pageTitle": "فئات يو YOU",
+        "options": [
+          { "key": "selectYouCategoriesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewYouCategories", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addYouCategories", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateYouCategories", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteYouCategories", "displayName": "حذف", "isSelected": false },
+          { "key": "defineYouCategoriesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "internetCategories",
+        "pageTitle": "فئات الانترنت",
+        "options": [
+          { "key": "selectInternetCategoriesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewInternetCategories", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addInternetCategories", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateInternetCategories", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteInternetCategories", "displayName": "حذف", "isSelected": false },
+          { "key": "defineInternetCategoriesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "landlineCategories",
+        "pageTitle": "فئات الثابت",
+        "options": [
+          { "key": "selectLandlineCategoriesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewLandlineCategories", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addLandlineCategories", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateLandlineCategories", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteLandlineCategories", "displayName": "حذف", "isSelected": false },
+          { "key": "defineLandlineCategoriesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      }
     ]
   },
   {
-    "pageKey": "settings",
-    "pageTitle": "الإعدادات",
-    "options": [
-      { "key": "selectSettingsAll", "displayName": "تحديد الكل", "isSelected": true },
-      { "key": "viewSettings", "displayName": "مشاهدة", "isSelected": true },
-      { "key": "updateSettings", "displayName": "تحديث", "isSelected": false },
-      { "key": "backupSettings", "displayName": "نسخ احتياطي", "isSelected": false },
-      { "key": "restoreSettings", "displayName": "استعادة", "isSelected": false }
+    "category": "الألعاب والشحن",
+    "pages": [
+      {
+        "pageKey": "gameCategories",
+        "pageTitle": "فئات الالعاب",
+        "options": [
+          { "key": "selectGameCategoriesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewGameCategories", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addGameCategories", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateGameCategories", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteGameCategories", "displayName": "حذف", "isSelected": false },
+          { "key": "importGames", "displayName": "استيراد الالعاب", "isSelected": false },
+          { "key": "defineGameCategoriesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "pubgUc",
+        "pageTitle": "شدات بوبجي",
+        "options": [
+          { "key": "selectPubgUcAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewPubgUc", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addPubgUc", "displayName": "اضافة", "isSelected": true },
+          { "key": "updatePubgUc", "displayName": "تحديث", "isSelected": false },
+          { "key": "deletePubgUc", "displayName": "حذف", "isSelected": false },
+          { "key": "definePubgUcPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "freeFire",
+        "pageTitle": "فري فاير",
+        "options": [
+          { "key": "selectFreeFireAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewFreeFire", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addFreeFire", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateFreeFire", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteFreeFire", "displayName": "حذف", "isSelected": false },
+          { "key": "defineFreeFirePrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      }
     ]
   },
   {
-    "pageKey": "ticketPrices",
-    "pageTitle": "اسعار التذاكر",
-    "options": [
-      { "key": "selectTicketPricesAll", "displayName": "تحديد الكل", "isSelected": true },
-      { "key": "viewTicketPrices", "displayName": "مشاهدة", "isSelected": true },
-      { "key": "addTicketPrices", "displayName": "اضافة", "isSelected": true },
-      { "key": "updateTicketPrices", "displayName": "تحديث", "isSelected": false },
-      { "key": "deleteTicketPrices", "displayName": "حذف", "isSelected": false },
-      { "key": "defineTicketPricesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+    "category": "إدارة المخازن",
+    "pages": [
+      {
+        "pageKey": "warehouses",
+        "pageTitle": "المخازن",
+        "options": [
+          { "key": "selectWarehousesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewWarehouses", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addWarehouses", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateWarehouses", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteWarehouses", "displayName": "حذف", "isSelected": false },
+          { "key": "defineWarehousesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "items",
+        "pageTitle": "الاصناف",
+        "options": [
+          { "key": "selectItemsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewItems", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addItems", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateItems", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteItems", "displayName": "حذف", "isSelected": false },
+          { "key": "defineItemsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "productAttributes",
+        "pageTitle": "خصائص المنتجات",
+        "options": [
+          { "key": "selectProductAttributesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewProductAttributes", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addProductAttributes", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateProductAttributes", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteProductAttributes", "displayName": "حذف", "isSelected": false },
+          { "key": "defineProductAttributesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "openingBalances",
+        "pageTitle": "الارصدة الافتتاحية",
+        "options": [
+          { "key": "selectOpeningBalancesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewOpeningBalances", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addOpeningBalances", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateOpeningBalances", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteOpeningBalances", "displayName": "حذف", "isSelected": false },
+          { "key": "defineOpeningBalancesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      }
     ]
   },
   {
-    "pageKey": "moneyTransferCompanies",
-    "pageTitle": "شركات الحوالات",
-    "options": [
-      { "key": "selectMoneyTransferCompaniesAll", "displayName": "تحديد الكل", "isSelected": true },
-      { "key": "viewMoneyTransferCompanies", "displayName": "مشاهدة", "isSelected": true },
-      { "key": "addMoneyTransferCompanies", "displayName": "اضافة", "isSelected": true },
-      { "key": "updateMoneyTransferCompanies", "displayName": "تحديث", "isSelected": false },
-      { "key": "deleteMoneyTransferCompanies", "displayName": "حذف", "isSelected": false },
-      { "key": "defineMoneyTransferCompaniesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+    "category": "إدارة المبيعات والمشتريات",
+    "pages": [
+      {
+        "pageKey": "sales",
+        "pageTitle": "المبيعات",
+        "options": [
+          { "key": "selectSalesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewSales", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "deleteSales", "displayName": "حذف", "isSelected": false },
+          { "key": "defineSalesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "purchaseInvoices",
+        "pageTitle": "فواتير الشراء",
+        "options": [
+          { "key": "selectPurchaseInvoicesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewPurchaseInvoices", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addPurchaseInvoices", "displayName": "اضافة", "isSelected": true },
+          { "key": "updatePurchaseInvoices", "displayName": "تحديث", "isSelected": false },
+          { "key": "deletePurchaseInvoices", "displayName": "حذف", "isSelected": false },
+          { "key": "generateAutomaticInvoices", "displayName": "توليد الفواتير الاليه", "isSelected": false },
+          { "key": "editSameDay", "displayName": "تعديل في نفس اليوم", "isSelected": false },
+          { "key": "definePurchaseInvoicesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "salesInvoices",
+        "pageTitle": "فواتير البيع",
+        "options": [
+          { "key": "selectSalesInvoicesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewSalesInvoices", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addSalesInvoices", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateSalesInvoices", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteSalesInvoices", "displayName": "حذف", "isSelected": false },
+          { "key": "editSameDay", "displayName": "تعديل في نفس اليوم", "isSelected": false },
+          { "key": "defineSalesInvoicesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "purchaseReturns",
+        "pageTitle": "مرتجع مشتريات",
+        "options": [
+          { "key": "selectPurchaseReturnsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewPurchaseReturns", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addPurchaseReturns", "displayName": "اضافة", "isSelected": true },
+          { "key": "updatePurchaseReturns", "displayName": "تحديث", "isSelected": false },
+          { "key": "deletePurchaseReturns", "displayName": "حذف", "isSelected": false },
+          { "key": "editSameDayPurchaseReturns", "displayName": "تعديل في نفس اليوم", "isSelected": false },
+          { "key": "definePurchaseReturnsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "salesReturns",
+        "pageTitle": "مرتجع مبيعات",
+        "options": [
+          { "key": "selectSalesReturnsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewSalesReturns", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addSalesReturns", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateSalesReturns", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteSalesReturns", "displayName": "حذف", "isSelected": false },
+          { "key": "editSameDaySalesReturns", "displayName": "تعديل في نفس اليوم", "isSelected": false },
+          { "key": "defineSalesReturnsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      }
     ]
   },
   {
-    "pageKey": "specialNumbers",
-    "pageTitle": "الارقام المميزة",
-    "options": [
-      { "key": "selectSpecialNumbersAll", "displayName": "تحديد الكل", "isSelected": true },
-      { "key": "viewSpecialNumbers", "displayName": "مشاهدة", "isSelected": true },
-      { "key": "addSpecialNumbers", "displayName": "اضافة", "isSelected": true },
-      { "key": "updateSpecialNumbers", "displayName": "تحديث", "isSelected": false },
-      { "key": "deleteSpecialNumbers", "displayName": "حذف", "isSelected": false },
-      { "key": "defineSpecialNumbersPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+    "category": "إدارة الشبكات والمزودين",
+    "pages": [
+      {
+        "pageKey": "sabafonPackages",
+        "pageTitle": "باقات سبافون",
+        "options": [
+          { "key": "selectSabafonPackagesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewSabafonPackages", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addSabafonPackages", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateSabafonPackages", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteSabafonPackages", "displayName": "حذف", "isSelected": false },
+          { "key": "importSabafonPackages", "displayName": "استيراد", "isSelected": false },
+          { "key": "defineSabafonPackagesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "yemenMobilePackages",
+        "pageTitle": "باقات يمن موبايل",
+        "options": [
+          { "key": "selectYemenMobilePackagesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewYemenMobilePackages", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addYemenMobilePackages", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateYemenMobilePackages", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteYemenMobilePackages", "displayName": "حذف", "isSelected": false },
+          { "key": "importYemenMobilePackages", "displayName": "استيراد", "isSelected": false },
+          { "key": "defineYemenMobilePackagesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "youPackages",
+        "pageTitle": "باقات YOU",
+        "options": [
+          { "key": "selectYouPackagesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewYouPackages", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addYouPackages", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateYouPackages", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteYouPackages", "displayName": "حذف", "isSelected": false },
+          { "key": "importYouPackages", "displayName": "استيراد", "isSelected": false },
+          { "key": "defineYouPackagesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "baqatWai",
+        "pageTitle": "باقات واي",
+        "options": [
+          { "key": "selectBaqatWaiAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewBaqatWai", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addBaqatWai", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateBaqatWai", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteBaqatWai", "displayName": "حذف", "isSelected": false },
+          { "key": "importBaqatWai", "displayName": "استيراد", "isSelected": false },
+          { "key": "defineBaqatWaiPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "wifiCategories",
+        "pageTitle": "فئات Wifi",
+        "options": [
+          { "key": "selectWifiCategoriesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewWifiCategories", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addWifiCategories", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateWifiCategories", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteWifiCategories", "displayName": "حذف", "isSelected": false },
+          { "key": "defineWifiCategoriesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "wifiCards",
+        "pageTitle": "كروت Wifi",
+        "options": [
+          { "key": "selectWifiCardsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewWifiCards", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addWifiCards", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateWifiCards", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteWifiCards", "displayName": "حذف", "isSelected": false },
+          { "key": "defineWifiCardsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "yemenForjiPackages",
+        "pageTitle": "باقات يمن فورجي",
+        "options": [
+          { "key": "selectYemenForjiPackagesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewYemenForjiPackages", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addYemenForjiPackages", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateYemenForjiPackages", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteYemenForjiPackages", "displayName": "حذف", "isSelected": false },
+          { "key": "defineYemenForjiPackagesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "sabafonSouthPackages",
+        "pageTitle": "باقات سبأفون جنوب",
+        "options": [
+          { "key": "selectSabafonSouthPackagesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewSabafonSouthPackages", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addSabafonSouthPackages", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateSabafonSouthPackages", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteSabafonSouthPackages", "displayName": "حذف", "isSelected": false },
+          { "key": "defineSabafonSouthPackagesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      }
     ]
   },
   {
-    "pageKey": "networkCards",
-    "pageTitle": "كروت الشبكات",
-    "options": [
-      { "key": "selectNetworkCardsAll", "displayName": "تحديد الكل", "isSelected": true },
-      { "key": "viewNetworkCards", "displayName": "مشاهدة", "isSelected": true },
-      { "key": "addNetworkCards", "displayName": "اضافة", "isSelected": true },
-      { "key": "updateNetworkCards", "displayName": "تحديث", "isSelected": false },
-      { "key": "deleteNetworkCards", "displayName": "حذف", "isSelected": false },
-      { "key": "defineNetworkCardsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+    "category": "إدارة التسديدات والعمولات",
+    "pages": [
+      {
+        "pageKey": "paymentDistribution",
+        "pageTitle": "مبدأ توزيع التسديدات",
+        "options": [
+          { "key": "selectPaymentDistributionAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewPaymentDistribution", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addPaymentDistribution", "displayName": "اضافة", "isSelected": true },
+          { "key": "updatePaymentDistribution", "displayName": "تحديث", "isSelected": false },
+          { "key": "deletePaymentDistribution", "displayName": "حذف", "isSelected": false },
+          { "key": "definePaymentDistributionPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "paymentSuspensionRescue",
+        "pageTitle": "مبدأ انقاذ تعليق السداد",
+        "options": [
+          { "key": "selectPaymentSuspensionRescueAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewPaymentSuspensionRescue", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addPaymentSuspensionRescue", "displayName": "اضافة", "isSelected": true },
+          { "key": "updatePaymentSuspensionRescue", "displayName": "تحديث", "isSelected": false },
+          { "key": "deletePaymentSuspensionRescue", "displayName": "حذف", "isSelected": false },
+          { "key": "definePaymentSuspensionRescuePrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "proDistributionPrinciple",
+        "pageTitle": "مبدأ التوزيع برو",
+        "options": [
+          { "key": "selectProDistributionPrincipleAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewProDistributionPrinciple", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addProDistributionPrinciple", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateProDistributionPrinciple", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteProDistributionPrinciple", "displayName": "حذف", "isSelected": false },
+          { "key": "defineProDistributionPrinciplePrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "distributorCommissions",
+        "pageTitle": "عمولات الموزعين",
+        "options": [
+          { "key": "selectDistributorCommissionsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewDistributorCommissions", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addDistributorCommissions", "displayName": "اضافة", "isSelected": true },
+          { "key": "deleteDistributorCommissions", "displayName": "حذف", "isSelected": false },
+          { "key": "defineDistributorCommissionsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "additionalCommissions",
+        "pageTitle": "عمولات اضافية",
+        "options": [
+          { "key": "selectAdditionalCommissionsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewAdditionalCommissions", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addAdditionalCommissions", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateAdditionalCommissions", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteAdditionalCommissions", "displayName": "حذف", "isSelected": false },
+          { "key": "defineAdditionalCommissionsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "moneyTransferCommission",
+        "pageTitle": "عمولة الحوالات",
+        "options": [
+          { "key": "selectMoneyTransferCommissionAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewMoneyTransferCommission", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addMoneyTransferCommission", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateMoneyTransferCommission", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteMoneyTransferCommission", "displayName": "حذف", "isSelected": false },
+          { "key": "defineMoneyTransferCommissionPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      }
     ]
   },
   {
-    "pageKey": "sabafonPackages",
-    "pageTitle": "باقات سبافون",
-    "options": [
-      { "key": "selectSabafonPackagesAll", "displayName": "تحديد الكل", "isSelected": true },
-      { "key": "viewSabafonPackages", "displayName": "مشاهدة", "isSelected": true },
-      { "key": "addSabafonPackages", "displayName": "اضافة", "isSelected": true },
-      { "key": "updateSabafonPackages", "displayName": "تحديث", "isSelected": false },
-      { "key": "deleteSabafonPackages", "displayName": "حذف", "isSelected": false },
-      { "key": "importSabafonPackages", "displayName": "استيراد", "isSelected": false },
-      { "key": "defineSabafonPackagesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+    "category": "إدارة الاقسام والتصنيفات",
+    "pages": [
+      {
+        "pageKey": "storeCategories",
+        "pageTitle": "أصناف المتجر",
+        "options": [
+          { "key": "selectStoreCategoriesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewStoreCategories", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addStoreCategories", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateStoreCategories", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteStoreCategories", "displayName": "حذف", "isSelected": false },
+          { "key": "defineStoreCategoriesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "products",
+        "pageTitle": "المنتجات",
+        "options": [
+          { "key": "selectProductsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewProducts", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addProducts", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateProducts", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteProducts", "displayName": "حذف", "isSelected": false },
+          { "key": "defineProductsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      }
     ]
   },
   {
-    "pageKey": "yemenMobilePackages",
-    "pageTitle": "باقات يمن موبايل",
-    "options": [
-      { "key": "selectYemenMobilePackagesAll", "displayName": "تحديد الكل", "isSelected": true },
-      { "key": "viewYemenMobilePackages", "displayName": "مشاهدة", "isSelected": true },
-      { "key": "addYemenMobilePackages", "displayName": "اضافة", "isSelected": true },
-      { "key": "updateYemenMobilePackages", "displayName": "تحديث", "isSelected": false },
-      { "key": "deleteYemenMobilePackages", "displayName": "حذف", "isSelected": false },
-      { "key": "importYemenMobilePackages", "displayName": "استيراد", "isSelected": false },
-      { "key": "defineYemenMobilePackagesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+    "category": "إدارة المناطق والشركات",
+    "pages": [
+      {
+        "pageKey": "electricityAreas",
+        "pageTitle": "مناطق الكهرباء",
+        "options": [
+          { "key": "selectElectricityAreasAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewElectricityAreas", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addElectricityAreas", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateElectricityAreas", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteElectricityAreas", "displayName": "حذف", "isSelected": false },
+          { "key": "defineElectricityAreasPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "waterAreas",
+        "pageTitle": "مناطق الماء",
+        "options": [
+          { "key": "selectWaterAreasAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewWaterAreas", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addWaterAreas", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateWaterAreas", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteWaterAreas", "displayName": "حذف", "isSelected": false },
+          { "key": "defineWaterAreasPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "cities",
+        "pageTitle": "المدن",
+        "options": [
+          { "key": "selectCitiesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewCities", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addCities", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateCities", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteCities", "displayName": "حذف", "isSelected": false },
+          { "key": "defineCitiesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "transportationCompanies",
+        "pageTitle": "شركات النقل",
+        "options": [
+          { "key": "selectTransportationCompaniesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewTransportationCompanies", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addTransportationCompanies", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateTransportationCompanies", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteTransportationCompanies", "displayName": "حذف", "isSelected": false },
+          { "key": "defineTransportationCompaniesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "electricityCompaniesDirectory",
+        "pageTitle": "دليل شركات الكهرباء",
+        "options": [
+          { "key": "selectElectricityCompaniesDirectoryAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewElectricityCompaniesDirectory", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addElectricityCompaniesDirectory", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateElectricityCompaniesDirectory", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteElectricityCompaniesDirectory", "displayName": "حذف", "isSelected": false },
+          { "key": "defineElectricityCompaniesDirectoryPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      }
     ]
   },
   {
-    "pageKey": "internetCategories",
-    "pageTitle": "فئات الانترنت",
-    "options": [
-      { "key": "selectInternetCategoriesAll", "displayName": "تحديد الكل", "isSelected": true },
-      { "key": "viewInternetCategories", "displayName": "مشاهدة", "isSelected": true },
-      { "key": "addInternetCategories", "displayName": "اضافة", "isSelected": true },
-      { "key": "updateInternetCategories", "displayName": "تحديث", "isSelected": false },
-      { "key": "deleteInternetCategories", "displayName": "حذف", "isSelected": false },
-      { "key": "defineInternetCategoriesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+    "category": "إدارة التسويق والتطبيقات",
+    "pages": [
+      {
+        "pageKey": "whatsappMarketing",
+        "pageTitle": "واتساب تسويق",
+        "options": [
+          { "key": "selectWhatsappMarketingAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewWhatsappMarketing", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addWhatsappMarketing", "displayName": "اضافة", "isSelected": true },
+          { "key": "deleteWhatsappMarketing", "displayName": "حذف", "isSelected": false },
+          { "key": "defineWhatsappMarketingPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "whatsappMessageFormatting",
+        "pageTitle": "تنسيق رسائل الواتس",
+        "options": [
+          { "key": "selectWhatsappMessageFormattingAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewWhatsappMessageFormatting", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addWhatsappMessageFormatting", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateWhatsappMessageFormatting", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteWhatsappMessageFormatting", "displayName": "حذف", "isSelected": false },
+          { "key": "defineWhatsappMessageFormattingPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "intelligentWhatsappReplies",
+        "pageTitle": "ردود الواتس الذكية",
+        "options": [
+          { "key": "selectIntelligentWhatsappRepliesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewIntelligentWhatsappReplies", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addIntelligentWhatsappReplies", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateIntelligentWhatsappReplies", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteIntelligentWhatsappReplies", "displayName": "حذف", "isSelected": false },
+          { "key": "defineIntelligentWhatsappRepliesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "appInterfaceDesigns",
+        "pageTitle": "تصاميم واجهات التطبيق",
+        "options": [
+          { "key": "selectAppInterfaceDesignsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewAppInterfaceDesigns", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addAppInterfaceDesigns", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateAppInterfaceDesigns", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteAppInterfaceDesigns", "displayName": "حذف", "isSelected": false },
+          { "key": "defineAppInterfaceDesignsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "designYourOwnApp",
+        "pageTitle": "صمم تطبيقك بنفسك",
+        "options": [
+          { "key": "selectDesignYourOwnAppAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewDesignYourOwnApp", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addDesignYourOwnApp", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateDesignYourOwnApp", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteDesignYourOwnApp", "displayName": "حذف", "isSelected": false },
+          { "key": "defineDesignYourOwnAppPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      }
+    ]
+  },
+  {
+    "category": "إدارة المسابقات والاستبيانات",
+    "pages": [
+      {
+        "pageKey": "surveys",
+        "pageTitle": "الاستبيانات",
+        "options": [
+          { "key": "selectSurveysAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewSurveys", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addSurveys", "displayName": "اضافة", "isSelected": true },
+          { "key": "deleteSurveys", "displayName": "حذف", "isSelected": false },
+          { "key": "defineSurveysPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "surveyNotes",
+        "pageTitle": "ملاحظات الاستبيانات",
+        "options": [
+          { "key": "selectSurveyNotesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewSurveyNotes", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "deleteSurveyNotes", "displayName": "حذف", "isSelected": false },
+          { "key": "defineSurveyNotesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "competitions",
+        "pageTitle": "المسابقات",
+        "options": [
+          { "key": "selectCompetitionsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewCompetitions", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addCompetitions", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateCompetitions", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteCompetitions", "displayName": "حذف", "isSelected": false },
+          { "key": "defineCompetitionsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "participantSubmissions",
+        "pageTitle": "مشاركات المتسابقين",
+        "options": [
+          { "key": "selectParticipantSubmissionsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewParticipantSubmissions", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "deleteParticipantSubmissions", "displayName": "حذف", "isSelected": false },
+          { "key": "defineParticipantSubmissionsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      }
+    ]
+  },
+  {
+    "category": "إدارة التغذية والشبكات",
+    "pages": [
+      {
+        "pageKey": "networkFeeding",
+        "pageTitle": "التغذية عبر الشبكات",
+        "options": [
+          { "key": "selectNetworkFeedingAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewNetworkFeeding", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addNetworkFeeding", "displayName": "اضافة", "isSelected": true },
+          { "key": "deleteNetworkFeeding", "displayName": "حذف", "isSelected": false },
+          { "key": "addAmountToCustomerAccount", "displayName": "اضافة المبلغ لحساب العميل", "isSelected": false },
+          { "key": "resendToWhatsapp", "displayName": "اعادة ارسال للواتس", "isSelected": false },
+          { "key": "defineNetworkFeedingPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "banksAndFeedingNetworks",
+        "pageTitle": "بنوك وشبكات التغذية",
+        "options": [
+          { "key": "selectBanksAndFeedingNetworksAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewBanksAndFeedingNetworks", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addBanksAndFeedingNetworks", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateBanksAndFeedingNetworks", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteBanksAndFeedingNetworks", "displayName": "حذف", "isSelected": false },
+          { "key": "defineBanksAndFeedingNetworksPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "exchangeCompanyDevices",
+        "pageTitle": "أجهزة شركات الصرافة",
+        "options": [
+          { "key": "selectExchangeCompanyDevicesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewExchangeCompanyDevices", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addExchangeCompanyDevices", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateExchangeCompanyDevices", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteExchangeCompanyDevices", "displayName": "حذف", "isSelected": false },
+          { "key": "defineExchangeCompanyDevicesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "atmMachines",
+        "pageTitle": "أجهزة شركات الصرافة",
+        "options": [
+          { "key": "selectAtmMachinesAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewAtmMachines", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addAtmMachines", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateAtmMachines", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteAtmMachines", "displayName": "حذف", "isSelected": false },
+          { "key": "defineAtmMachinesPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      },
+      {
+        "pageKey": "telegramChannelsBots",
+        "pageTitle": "قنوات وبوت التليجرام",
+        "options": [
+          { "key": "selectTelegramChannelsBotsAll", "displayName": "تحديد الكل", "isSelected": true },
+          { "key": "viewTelegramChannelsBots", "displayName": "مشاهدة", "isSelected": true },
+          { "key": "addTelegramChannelsBots", "displayName": "اضافة", "isSelected": true },
+          { "key": "updateTelegramChannelsBots", "displayName": "تحديث", "isSelected": false },
+          { "key": "deleteTelegramChannelsBots", "displayName": "حذف", "isSelected": false },
+          { "key": "runTelegramChannelsBots", "displayName": "تشغيل", "isSelected": false },
+          { "key": "stopTelegramChannelsBots", "displayName": "ايقاف", "isSelected": false },
+          { "key": "defineTelegramChannelsBotsPrintFields", "displayName": "تحديد الحقول للطباعه", "isSelected": false }
+        ]
+      }
     ]
   }
 ]

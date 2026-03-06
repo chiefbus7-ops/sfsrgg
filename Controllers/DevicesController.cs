@@ -1,92 +1,120 @@
 using System;
-using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
-using Inspinia.Models;
+using Glory77.Data;
+using Glory77.Models;
 
 namespace Inspinia.Controllers
 {
     [Authorize]
     public class DevicesController : Controller
     {
+        private readonly ApplicationDbContext _db;
+
+        public DevicesController(ApplicationDbContext db)
+        {
+            _db = db;
+        }
+
         // GET: Devices
         public IActionResult Index()
         {
-            // Create sample data for demonstration
-            var viewModel = new DevicesIndexVm
-            {
-                Devices = new List<Device>
-                {
-                    new Device
-                    {
-                        Id = 1,
-                        DeviceName = "جهاز كمبيوتر محمول",
-                        MobileNumber = "777123456",
-                        DeviceNumber = "SN123456789",
-                        SerialNumber = "SN123456789",
-                        DeviceType = "كمبيوتر محمول",
-                        IsWorking = true,
-                        QueueNumber = 101,
-                        Balance = 1500.50m,
-                        Account = "حساب 1",
-                        IsBusy = false,
-                        Network = "شبكة 1",
-                        SimCode = "SIM001",
-                        MinAmount = 100.00m,
-                        Coverage = "تغطية كاملة",
-                        PurchaseDate = DateTime.Now.AddDays(-30),
-                        WarrantyExpiryDate = DateTime.Now.AddMonths(12),
-                        Status = 1,
-                        Notes = "جهاز جديد"
-                    },
-                    new Device
-                    {
-                        Id = 2,
-                        DeviceName = "جهاز كمبيوتر مكتبي",
-                        MobileNumber = "777987654",
-                        DeviceNumber = "SN987654321",
-                        SerialNumber = "SN987654321",
-                        DeviceType = "كمبيوتر مكتبي",
-                        IsWorking = true,
-                        QueueNumber = 102,
-                        Balance = 2500.75m,
-                        Account = "حساب 2",
-                        IsBusy = true,
-                        Network = "شبكة 2",
-                        SimCode = "SIM002",
-                        MinAmount = 200.00m,
-                        Coverage = "تغطية جزئية",
-                        PurchaseDate = DateTime.Now.AddDays(-60),
-                        WarrantyExpiryDate = DateTime.Now.AddMonths(6),
-                        Status = 1,
-                        Notes = "جهاز مستعمل"
-                    },
-                    new Device
-                    {
-                        Id = 3,
-                        DeviceName = "جهاز طباعة",
-                        MobileNumber = "777456789",
-                        DeviceNumber = "SN456789123",
-                        SerialNumber = "SN456789123",
-                        DeviceType = "طابعة",
-                        IsWorking = false,
-                        QueueNumber = 103,
-                        Balance = 500.00m,
-                        Account = "حساب 3",
-                        IsBusy = false,
-                        Network = "شبكة 3",
-                        SimCode = "SIM003",
-                        MinAmount = 50.00m,
-                        Coverage = "بدون تغطية",
-                        PurchaseDate = DateTime.Now.AddDays(-90),
-                        WarrantyExpiryDate = DateTime.Now.AddMonths(3),
-                        Status = 0,
-                        Notes = "جهاز معطل"
-                    }
-                }
-            };
+            return View();
+        }
 
-            return View(viewModel);
+        [HttpGet]
+        public IActionResult List(
+            int? id,
+            string? deviceName,
+            string? mobileNumber,
+            string? deviceNumber,
+            string? deviceType,
+            bool? isWorking,
+            decimal? balanceMin,
+            decimal? balanceMax,
+            int? status,
+            int page = 1,
+            int pageSize = 30)
+        {
+            var q = _db.Devices.AsQueryable();
+
+            if (id.HasValue) q = q.Where(d => d.Id == id.Value);
+            if (!string.IsNullOrWhiteSpace(deviceName)) q = q.Where(d => d.DeviceName.Contains(deviceName));
+            if (!string.IsNullOrWhiteSpace(mobileNumber)) q = q.Where(d => d.MobileNumber.Contains(mobileNumber));
+            if (!string.IsNullOrWhiteSpace(deviceNumber)) q = q.Where(d => d.DeviceNumber.Contains(deviceNumber));
+            if (!string.IsNullOrWhiteSpace(deviceType)) q = q.Where(d => d.DeviceType.Contains(deviceType));
+            if (isWorking.HasValue) q = q.Where(d => d.IsWorking == isWorking.Value);
+            if (balanceMin.HasValue) q = q.Where(d => (d.Balance ?? 0) >= balanceMin.Value);
+            if (balanceMax.HasValue) q = q.Where(d => (d.Balance ?? 0) <= balanceMax.Value);
+            if (status.HasValue) q = q.Where(d => d.Status == status.Value);
+
+            var totalCount = q.Count();
+            var items = q
+                .OrderBy(d => d.Id)
+                .Skip(Math.Max(0, (page - 1) * pageSize))
+                .Take(pageSize)
+                .ToList();
+
+            return Ok(new { items, totalCount });
+        }
+
+        [HttpGet]
+        public IActionResult Get(int id)
+        {
+            var item = _db.Devices.FirstOrDefault(d => d.Id == id);
+            if (item == null) return NotFound();
+            return Ok(item);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Create([FromForm] DeviceEntity model)
+        {
+            if (!ModelState.IsValid) return BadRequest(ModelState);
+            _db.Devices.Add(model);
+            await _db.SaveChangesAsync();
+            return Ok(new { success = true, id = model.Id });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Update(int id, [FromForm] DeviceEntity input)
+        {
+            var item = _db.Devices.FirstOrDefault(d => d.Id == id);
+            if (item == null) return NotFound();
+            item.DeviceName = input.DeviceName;
+            item.MobileNumber = input.MobileNumber;
+            item.DeviceNumber = input.DeviceNumber;
+            item.SerialNumber = input.SerialNumber;
+            item.DeviceType = input.DeviceType;
+            item.IsWorking = input.IsWorking;
+            item.IsBusy = input.IsBusy;
+            item.QueueNumber = input.QueueNumber;
+            item.Balance = input.Balance;
+            item.Account = input.Account;
+            item.Network = input.Network;
+            item.SimCode = input.SimCode;
+            item.MinAmount = input.MinAmount;
+            item.Coverage = input.Coverage;
+            item.PurchaseDate = input.PurchaseDate;
+            item.WarrantyExpiryDate = input.WarrantyExpiryDate;
+            item.Status = input.Status;
+            item.Notes = input.Notes;
+            await _db.SaveChangesAsync();
+            return Ok(new { success = true });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Delete(int id)
+        {
+            var item = _db.Devices.FirstOrDefault(d => d.Id == id);
+            if (item == null) return NotFound();
+            _db.Devices.Remove(item);
+            await _db.SaveChangesAsync();
+            return Ok(new { success = true });
         }
     }
 }

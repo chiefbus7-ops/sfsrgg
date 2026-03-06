@@ -1,0 +1,110 @@
+@model dynamic
+@{
+    // Layout = "~/Views/Shared/Modals/_ModalLayout.cshtml";
+}
+
+<form id="voucherForm">
+    <div class="v-section">
+        <div class="v-cap">(رصيد)</div>
+        <div class="row g-3">
+            <div class="col-md-12">
+                <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                    <strong>ملاحظة هامة:</strong> الارصدة الافتتاحية يجب ان تكون بشكل عام اجمالي المدين يساوي اجمالي الدائن لكل حسابات الارصدة الافتتاحية التي ستقوم باضافتها!
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            </div>
+            
+            <div class="row g-3 mb-2">
+                <div class="col-md-3">
+                    <label class="form-label mb-1">تاريخ الافتتاحية</label>
+                    <input type="text" id="ob-date" class="form-control form-control-sm" placeholder="يوم/شهر/سنة" autocomplete="off">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label mb-1">الفترة المالية</label>
+                    <input type="text" id="ob-fiscal" class="form-control form-control-sm" list="ob-fiscal-list" placeholder="مثال: 2026 أو اكتب يدوياً" autocomplete="off">
+                    <datalist id="ob-fiscal-list">
+                        <option value="2026"></option>
+                        <option value="2025"></option>
+                        <option value="2024"></option>
+                    </datalist>
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label mb-1">الفرع / المركز</label>
+                    <input type="text" id="ob-branch" class="form-control form-control-sm" placeholder="اختياري">
+                </div>
+                <div class="col-md-3">
+                    <label class="form-label mb-1">وصف القيد</label>
+                    <input type="text" id="ob-memo" class="form-control form-control-sm" value="أرصدة افتتاحية" placeholder="البيان">
+                </div>
+            </div>
+            
+            
+            <div class="col-md-12">
+                <div class="table-responsive">
+                    <table class="table table-bordered table-sm" id="voucherTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th style="width: 30%">الحساب</th>
+                                <th style="width: 20%">العملة</th>
+                                <th style="width: 18%">مدين</th>
+                                <th style="width: 18%">دائن</th>
+                                <th style="width: 14%">إجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <div class="accdd-container"></div>
+                                </td>
+                                <td>
+                                    <select class="form-select form-select-sm currency-select selectpicker" data-width="100%" data-container="body" disabled title="اختر العملة"></select>
+                                </td>
+                                <td><input type="number" class="form-control form-control-sm debit-field" placeholder="0.00" step="0.01" min="0"></td>
+                                <td><input type="number" class="form-control form-control-sm credit-field" placeholder="0.00" step="0.01" min="0"></td>
+                                <td><button type="button" class="btn btn-danger btn-sm remove-row"><i class="ti ti-trash"></i></button></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="col-md-12">
+                <button type="button" class="btn btn-success btn-sm" id="addRowBtn">
+                    <i class="ti ti-plus"></i> إضافة حساب
+                </button>
+            </div>
+
+            <div class="col-md-6">
+                <div class="d-flex justify-content-between fw-bold p-2 bg-light rounded">
+                    <span>إجمالي المدين:</span>
+                    <span id="total-debit">0.00</span>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="d-flex justify-content-between fw-bold p-2 bg-light rounded">
+                    <span>إجمالي الدائن:</span>
+                    <span id="total-credit">0.00</span>
+                </div>
+            </div>
+            
+            <div class="col-md-12">
+                <div class="d-flex justify-content-between fw-bold p-2 bg-info bg-opacity-10 rounded">
+                    <span>الفرق:</span>
+                    <span id="total-difference" class="text-danger">0.00</span>
+                </div>
+            </div>
+            
+            <div class="col-md-12">
+                <div id="ob-auto-balance-hint" class="text-muted mt-2" style="display:none">
+                    سيتم ترحيل الفرق تلقائيًا إلى حساب الأرصدة الافتتاحية.
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <div id="currency-summary" class="small text-muted"></div>
+            </div>
+
+        </div>
+    </div>
+</form>

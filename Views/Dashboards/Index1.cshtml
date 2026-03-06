@@ -54,16 +54,20 @@
                                     <h4 class="card-title">استهلاك الكهرباء عبر العدادات الذكية</h4>
                                     <a href="#!" class="link-reset text-decoration-underline fw-semibold link-offset-3">عرض التقارير <i class="ti ti-arrow-right"></i></a>
                                 </div>
+                                <div class="mb-2">
+                                    <span class="text-muted">فواتير الكهرباء اليوم:</span>
+                                    <span id="electricPaymentsToday" class="fw-semibold">0</span>
+                                </div>
 
                                 <div class="row text-center mb-3">
                                     <div class="col">
                                         <div class="bg-light bg-opacity-50 p-2">
-                                            <h5 class="m-0"><span class="text-muted">الاستهلاك الحالي:</span> <span data-target="45.2">0</span> ميجاواط</h5>
+                                            <h5 class="m-0"><span class="text-muted">الاستهلاك الحالي:</span> <span id="electricCurrentConsumption">0</span> ميجاواط</h5>
                                         </div>
                                     </div>
                                     <div class="col">
                                         <div class="bg-light bg-opacity-50 p-2">
-                                            <h5 class="m-0"><span class="text-muted">الطاقة المتاحة:</span> <span data-target="120.8">0</span> ميجاواط</h5>
+                                            <h5 class="m-0"><span class="text-muted">الطاقة المتاحة:</span> <span id="electricAvailableEnergy">0</span> ميجاواط</h5>
                                         </div>
                                     </div>
                                 </div>
@@ -229,8 +233,8 @@
                 </div>
                 <div class="card-body p-0">
                     <div class="table-responsive">
-                        <table class="table table-custom table-nowrap table-hover table-centered mb-0">
-                            <thead class="bg-light bg-opacity-25 thead-sm">
+                                <table class="table table-custom table-nowrap table-hover table-centered mb-0">
+                                    <thead class="bg-light bg-opacity-25 thead-sm">
                                 <tr class="text-uppercase fs-xxs">
                                     <th class="text-muted">المحافظة</th>
                                     <th class="text-muted">الاستهلاك</th>
@@ -239,7 +243,7 @@
                                     <th class="text-muted">•••</th>
                                 </tr>
                             </thead>
-                            <tbody>
+                            <tbody id="electric-consumption-tbody">
                                 <tr>
                                     <td>
                                         <h5 class="fs-sm mb-1 fw-normal">صنعاء</h5>
@@ -622,4 +626,62 @@
 
     <!-- Dashboard Page js -->
     <script src="~/js/pages/dashboard.js"></script>
+    <script>
+        (function(){
+            function fmt(n){ try{ return Number(n||0).toLocaleString('ar-EG'); }catch(e){ return n||0; } }
+            function toMw(amount){ try{ return (Number(amount||0) / 1000).toFixed(1); } catch(e){ return amount||0; } }
+
+            function refreshElectricSummary(){
+                fetch('/api/dashboard-metrics/summary')
+                    .then(function(r){return r.json()})
+                    .then(function(d){
+                        var totalElectric = 0;
+                        if (Array.isArray(d.totals)){
+                            d.totals.forEach(function(t){
+                                var s = (t.service||'').toLowerCase();
+                                if (s.includes('electric') || s.includes('كهرب')){
+                                    totalElectric += Number(t.total||0);
+                                }
+                            });
+                        }
+                        var curr = document.getElementById('electricCurrentConsumption');
+                        var avail = document.getElementById('electricAvailableEnergy');
+                        if (curr) curr.textContent = toMw(totalElectric);
+                        if (avail) avail.textContent = toMw(totalElectric * 2);
+                        var ep = document.getElementById('electricPaymentsToday');
+                        if (ep) ep.textContent = fmt(totalElectric);
+                    })
+                    .catch(function(){})
+            }
+
+            function refreshElectricTransactions(){
+                var tbody = document.getElementById('electric-consumption-tbody');
+                if (!tbody) return;
+                fetch('/api/dashboard-metrics/transactions?take=10&service=كهرب')
+                    .then(function(r){return r.json()})
+                    .then(function(list){
+                        if (!Array.isArray(list)) return;
+                        var html = '';
+                        list.forEach(function(x){
+                            html += '<tr>'+
+                                '<td><h5 class="fs-sm mb-1 fw-normal">'+ (x.service||'') +'</h5><span class="text-muted fs-xs">'+ (x.reference||'') +'</span></td>'+
+                                '<td>'+ fmt(x.amount) +' '+ (x.currency||'') +'</td>'+
+                                '<td>—</td>'+
+                                '<td><span class="badge badge-soft-success">حديث</span></td>'+
+                                '<td style="width: 60px;"><div dir="ltr"><div class="donut-chart" data-chart="donut" style="min-height: 30px;"></div></div></td>'+
+                                '</tr>';
+                        });
+                        tbody.innerHTML = html;
+                    })
+                    .catch(function(){})
+            }
+
+            document.addEventListener('DOMContentLoaded', function(){
+                refreshElectricSummary();
+                refreshElectricTransactions();
+                setInterval(refreshElectricSummary, 30000);
+                setInterval(refreshElectricTransactions, 30000);
+            });
+        })();
+    </script>
 }

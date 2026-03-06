@@ -1,10 +1,10 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!-- Topbar Start -->
+<!-- Topbar Start -->
 <header class="app-topbar">
     <div class="container-fluid topbar-menu">
         <!-- Reordered div - now contains all elements in correct RTL order -->
         <div class="d-flex align-items-center gap-2 justify-content-between w-100">
-            <!-- Left side elements (from right to left in RTL) - Menu button on the left -->
-            <div class="d-flex align-items-center gap-2">
+            <!-- Left group (will be pushed to the right with order-last) -->
+            <div class="d-flex align-items-center gap-2 order-last">
                 <!-- Sidebar Menu Toggle Button -->
                 <button class="sidenav-toggle-button btn btn-primary btn-icon">
                     <i class="ti ti-menu-4 fs-22"></i>
@@ -25,8 +25,8 @@
                 </div>
             </div>
 
-            <!-- Right side elements (from right to left in RTL) - User Profile at the rightmost position -->
-            <div class="d-flex align-items-center gap-2">
+            <!-- Icons group: moved to appear at far left using order-first -->
+            <div class="d-flex align-items-center gap-2 order-first">
                 <!-- Topbar Brand Logo (moved before user profile) -->
                 <div class="logo-topbar">
                     <!-- Logo light -->
@@ -68,35 +68,35 @@
                                 <div class="row g-0">
                                     <div class="col-12">
                                         <div class="p-3 text-center bg-light bg-opacity-50">
-                                            <h4 class="mb-0 fs-lg fw-semibold">Welcome to <span class="text-primary">INSPINIA+</span> Admin Theme.</h4>
+                                            <h4 class="mb-0 fs-lg fw-semibold">مرحباً بك في نظام <span class="text-primary">المجد ستار</span> لتقنية المعلومات والأنظمة الذكية</h4>
                                         </div>
                                     </div>
                                 </div>
                                 <div class="row g-0">
                                     <div class="col-md-4">
                                         <div class="p-3">
-                                            <h5 class="mb-2 fw-semibold fs-sm dropdown-header">Dashboard & Analytics</h5>
+                                            <h5 class="mb-2 fw-semibold fs-sm dropdown-header">لوحة التحكم والتحليلات</h5>
                                             <ul class="list-unstyled megamenu-list">
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">Sales Dashboard</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">لوحة تحكم المبيعات</a>
                                                 </li>
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">Marketing Dashboard</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">لوحة تحكم التسويق</a>
                                                 </li>
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">Finance Overview</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">نظرة عامة على المالية</a>
                                                 </li>
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">User Analytics</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">تحليلات المستخدمين</a>
                                                 </li>
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">Traffic Insights</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">رؤى حركة المرور</a>
                                                 </li>
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">Performance Metrics</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">مقاييس الأداء</a>
                                                 </li>
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">Conversion Tracking</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">تتبع التحويلات</a>
                                                 </li>
                                             </ul>
                                         </div>
@@ -104,28 +104,28 @@
 
                                     <div class="col-md-4">
                                         <div class="p-3">
-                                            <h5 class="mb-2 fw-semibold fs-sm dropdown-header">Project Management</h5>
+                                            <h5 class="mb-2 fw-semibold fs-sm dropdown-header">إدارة المشاريع</h5>
                                             <ul class="list-unstyled megamenu-list">
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">Task Overview</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">نظرة عامة على المهام</a>
                                                 </li>
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">Kanban Board</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">لوحة كانبان</a>
                                                 </li>
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">Gantt Chart</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">مخطط جانت</a>
                                                 </li>
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">Team Collaboration</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">تعاون الفريق</a>
                                                 </li>
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">Project Milestones</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">معالم المشروع</a>
                                                 </li>
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">Workflow Automation</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">أتمتة سير العمل</a>
                                                 </li>
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">Timesheets & Reports</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">جداول الوقت والتقارير</a>
                                                 </li>
                                             </ul>
                                         </div>
@@ -133,28 +133,28 @@
 
                                     <div class="col-md-4">
                                         <div class="p-3">
-                                            <h5 class="mb-2 fw-semibold fs-sm dropdown-header">User Management</h5>
+                                            <h5 class="mb-2 fw-semibold fs-sm dropdown-header">إدارة المستخدمين</h5>
                                             <ul class="list-unstyled megamenu-list">
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">User Profiles</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">ملفات المستخدمين</a>
                                                 </li>
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">Access Control</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">التحكم في الوصول</a>
                                                 </li>
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">Role Permissions</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">أذونات الأدوار</a>
                                                 </li>
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">Activity Logs</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">سجلات النشاط</a>
                                                 </li>
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">Security Settings</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">إعدادات الأمان</a>
                                                 </li>
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">User Groups</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">مجموعات المستخدمين</a>
                                                 </li>
                                                 <li>
-                                                    <a href="javascript:void(0);" class="dropdown-item">Authentication & Login</a>
+                                                    <a href="javascript:void(0);" class="dropdown-item">المصادقة وتسجيل الدخول</a>
                                                 </li>
                                             </ul>
                                         </div> <!-- end dropdown-->
@@ -623,69 +623,19 @@
                     </div>
                 </div>
 
-                <!-- User Dropdown (positioned at the extreme right) -->
-                <div class="topbar-item nav-user">
+                <!-- قفل الشاشة Lock Screen -->
+                <div class="topbar-item">
                     <div class="dropdown">
-                        <a class="topbar-link dropdown-toggle drop-arrow-none px-2" data-bs-toggle="dropdown" data-bs-offset="0,16" href="#!" aria-haspopup="false" aria-expanded="false">
-                            <img src="~/images/users/user-2.jpg" width="32" class="rounded-circle me-lg-2 d-flex" alt="user-image">
-                            <div class="d-lg-flex align-items-center gap-1 d-none">
-                                <h5 class="my-0">Damian D.</h5>
-                                <i class="ti ti-chevron-down align-middle"></i>
-                            </div>
-                        </a>
-                        <div class="dropdown-menu dropdown-menu-end">
-                            <!-- Header -->
-                            <div class="dropdown-header noti-title">
-                                <h6 class="text-overflow m-0">Welcome back!</h6>
-                            </div>
-
-                            <!-- My Profile -->
-                            <a href=@Url.Action("Profile", "Pages") class="dropdown-item">
-                                <i class="ti ti-user-circle me-2 fs-17 align-middle"></i>
-                                <span class="align-middle">Profile</span>
-                            </a>
-
-                            <!-- Notifications -->
-                            <a href="javascript:void(0);" class="dropdown-item">
-                                <i class="ti ti-bell-ringing me-2 fs-17 align-middle"></i>
-                                <span class="align-middle">Notifications</span>
-                            </a>
-
-                            <!-- Wallet -->
-                            <a href="javascript:void(0);" class="dropdown-item">
-                                <i class="ti ti-credit-card me-2 fs-17 align-middle"></i>
-                                <span class="align-middle">Balance: <span class="fw-semibold">$985.25</span></span>
-                            </a>
-
-                            <!-- Settings -->
-                            <a href="javascript:void(0);" class="dropdown-item">
-                                <i class="ti ti-settings-2 me-2 fs-17 align-middle"></i>
-                                <span class="align-middle">Account Settings</span>
-                            </a>
-
-                            <!-- Support -->
-                            <a href="javascript:void(0);" class="dropdown-item">
-                                <i class="ti ti-headset me-2 fs-17 align-middle"></i>
-                                <span class="align-middle">Support Center</span>
-                            </a>
-
-                            <!-- Divider -->
-                            <div class="dropdown-divider"></div>
-
-                            <!-- Lock -->
-                            <a href=@Url.Action("LockScreen", "Auth1") class="dropdown-item">
-                                <i class="ti ti-lock me-2 fs-17 align-middle"></i>
-                                <span class="align-middle">Lock Screen</span>
-                            </a>
-
-                            <!-- Logout -->
-                            <a href="javascript:void(0);" class="dropdown-item text-danger fw-semibold">
-                                <i class="ti ti-logout-2 me-2 fs-17 align-middle"></i>
-                                <span class="align-middle">Log Out</span>
-                            </a>
-                        </div>
+                        <button class="topbar-link dropdown-toggle drop-arrow-none js-lock-screen-trigger" type="button" data-bs-toggle="dropdown" data-bs-offset="0,8" aria-haspopup="true" aria-expanded="false" id="lockScreenDropdownBtn" data-action="lock-screen">
+                            <i data-lucide="lock" class="fs-xxl"></i>
+                            <span class="d-none d-sm-inline ms-1">قفل</span>
+                        </button>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="lockScreenDropdownBtn">
+                            <li><button type="button" class="dropdown-item w-100 text-end border-0 bg-transparent js-lock-screen-trigger" id="lockScreenTrigger" data-action="lock-screen"><i class="ti ti-lock me-2"></i>قفل الشاشة</button></li>
+                        </ul>
                     </div>
                 </div>
+
             </div>
         </div>
     </div>

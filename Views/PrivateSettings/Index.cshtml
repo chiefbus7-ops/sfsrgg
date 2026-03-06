@@ -1,0 +1,1114 @@
+@model Glory77.Models.PrivateSettingsIndexVm
+@{
+    Layout = "_VerticalLayout";
+    ViewData["Title"] = "الإعدادات الخاصة";
+    ViewData["Direction"] = "rtl";
+}
+
+@section styles {
+    <style>
+        body[dir="rtl"] * {
+            font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+        }
+
+        /* القائمة */
+        .settings-menu li {
+            padding: 10px 12px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-bottom: 4px;
+            color: #c8d6e5;
+            font-size: 15px;
+        }
+
+        .settings-menu li:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .settings-menu li.hover {
+            background: rgba(255,255,255,0.15);
+            cursor: pointer;
+        }
+
+        .settings-menu li.active {
+            background: #1ab394;
+            color: #fff !important;
+        }
+
+        .menu-title {
+            font-weight: bold;
+            color: #48dbfb;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+        
+        .menu-scroll-container {
+            /* Custom scrollbar styling */
+            scrollbar-width: thin;
+            scrollbar-color: #1ab394 #f1f1f1;
+            position: relative;
+        }
+        
+        .menu-scroll-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(to bottom, rgba(26, 179, 148, 0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 10;
+        }
+        
+        .menu-scroll-container.scrolled::before {
+            opacity: 1;
+        }
+        
+        .menu-scroll-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        .menu-scroll-container::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 4px;
+        }
+        
+        [data-bs-theme="dark"] .menu-scroll-container::-webkit-scrollbar-track {
+            background: #272832;
+        }
+        
+        .menu-scroll-container::-webkit-scrollbar-thumb {
+            background: #1ab394;
+            border-radius: 4px;
+        }
+        
+        .menu-scroll-container::-webkit-scrollbar-thumb:hover {
+            background: #17a285;
+        }
+
+        /* صفحات المحتوى */
+        .settings-page {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            border: 1px solid #e9ecef;
+            margin-top: 10px;
+            min-height: 400px;
+        }
+
+        [data-bs-theme="dark"] .settings-page {
+            background: #1e1f27;
+            border-color: #293036;
+            min-height: 400px;
+        }
+
+        .settings-page h3 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        [data-bs-theme="dark"] .settings-page h3 {
+            color: #aab8c5;
+        }
+
+        .settings-page p {
+            color: #6c757d;
+            font-size: 1rem;
+        }
+
+        [data-bs-theme="dark"] .settings-page p {
+            color: #8898aa;
+        }
+        
+        .page-header {
+            border-bottom: 1px solid #e9ecef;
+            padding-bottom: 15px;
+            margin-bottom: 20px;
+        }
+        
+        [data-bs-theme="dark"] .page-header {
+            border-color: #293036;
+        }
+        
+        .page-header h3 {
+            margin-bottom: 5px;
+        }
+        
+        .page-header p {
+            margin-bottom: 0;
+        }
+        
+        .settings-page form {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        
+        [data-bs-theme="dark"] .settings-page form {
+            background: #272832;
+            border-color: #293036;
+        }
+        
+        .settings-page .form-label {
+            font-weight: 500;
+            color: #495057;
+        }
+        
+        [data-bs-theme="dark"] .settings-page .form-label {
+            color: #aab8c5;
+        }
+        
+        .settings-page .form-check-label {
+            color: #6c757d;
+        }
+        
+        [data-bs-theme="dark"] .settings-page .form-check-label {
+            color: #8898aa;
+        }
+        
+        .settings-page button[type="submit"] {
+            margin-top: 20px;
+        }
+    </style>
+}
+
+<div class="container-fluid">
+    <div class="row">
+
+        <!-- ===================================================== -->
+        <!-- القائمة الجانبية ------------------------------------ -->
+        <!-- ===================================================== -->
+        <div class="col-xl-3 col-lg-4">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5 class="mb-0">قائمة العناصر المتاحة</h5>
+                </div>
+
+                <div class="card-body p-0">
+                    <div class="menu-scroll-container" style="max-height: calc(100vh - 200px); overflow-y: auto;">
+                        <ul class="settings-menu list-unstyled p-3">
+
+                            <li class="menu-title">إعدادات لوحات التحكم</li>
+                            <li data-page="page-dashboard-sdad">لوحة تحكم سداد</li>
+                            <li data-page="page-dashboard-electric">لوحة تحكم الكهرباء</li>
+                            <li data-page="page-dashboard-water">لوحة تحكم الماء</li>
+
+                            <li class="menu-title mt-3">إعدادات صفحة البيانات</li>
+                            <li data-page="page-data-main">صفحة البيانات</li>
+
+                            <li class="menu-title mt-3">إعدادات الحسابات</li>
+                            <li data-page="page-accounts-main">الحسابات</li>
+                            <li data-page="page-accounts-customers">العملاء والوكلاء</li>
+                            <li data-page="page-accounts-employees">الموظفين</li>
+                            <li data-page="page-accounts-tree">شجرة الحسابات</li>
+                            <li data-page="page-accounts-branches">فروع الشركة</li>
+                            <li data-page="page-accounts-verified">العملاء الموثقين</li>
+
+                            <li class="menu-title mt-3">إعدادات السندات المالية</li>
+                            <li data-page="page-finance-main">السندات المالية</li>
+                            <li data-page="page-finance-add">سند تغذية</li>
+                            <li data-page="page-finance-discount">سند خصم</li>
+                            <li data-page="page-finance-customers">يوميات العملاء</li>
+                            <li data-page="page-finance-transfer">التحويل بين الحسابات</li>
+                            <li data-page="page-finance-journal">القيود المحاسبية</li>
+                            <li data-page="page-finance-employees">يوميات الموظفين</li>
+                            <li data-page="page-finance-commissions">العمولات</li>
+                            <li data-page="page-finance-invoices">الفواتير</li>
+                            <li data-page="page-finance-opening">الأرصدة الافتتاحية</li>
+                            <li data-page="page-finance-distributor">عمولات الموزعين</li>
+                            <li data-page="page-finance-network">التغذية عبر الشبكات</li>
+                            <li data-page="page-finance-network-doc">سندات تغذية الشبكات</li>
+
+                            <li class="menu-title mt-3">إعدادات التسديدات</li>
+                            <li data-page="page-payments-main">التسديدات</li>
+                            <li data-page="page-payments-you-category">فئات YOU</li>
+                            <li data-page="page-payments-you-packages">باقات YOU</li>
+                            <li data-page="page-payments-you-wholesale">فئات YOU جملة</li>
+                            <li data-page="page-payments-yemna-category">فئات يمن موبايل</li>
+                            <li data-page="page-payments-yemna-packages">باقات يمن موبايل</li>
+                            <li data-page="page-payments-internet-packages">باقات الانترنت</li>
+                            <li data-page="page-payments-sabafon">سبأفون</li>
+                            <li data-page="page-payments-sabafon-packages">باقات سبأفون</li>
+                            <li data-page="page-payments-internet-category">فئات الانترنت</li>
+                            <li data-page="page-payments-riyal-internet">فئات النت (ريال)</li>
+                            <li data-page="page-payments-fixed">فئات الثابت</li>
+                            <li data-page="page-payments-wifi">فئات شبكة واي</li>
+                            <li data-page="page-payments-wholesale-rate">نسبة الجملة</li>
+                            <li data-page="page-payments-price-groups">مجموعات التسعيرة</li>
+                            <li data-page="page-payments-price-range">نسب التسعيرة حسب المبلغ</li>
+                            <li data-page="page-payments-network-cards">كروت الشبكات</li>
+                            <li data-page="page-payments-south-sabafon">سبافون جنوب</li>
+                            <li data-page="page-payments-south-sabafon-packages">باقات سبافون جنوب</li>
+                            <li data-page="page-payments-aden-net">عدن نت</li>
+                            <li data-page="page-payments-extra-commission">عمولات إضافية</li>
+                            <li data-page="page-payments-yemen4g">باقات يمن فورجي</li>
+                            <li data-page="page-payments-wifi-packages">باقات واي</li>
+
+                            <li class="menu-title mt-3">إعدادات دليل البيانات</li>
+                            <li data-page="page-directory-main">دليل البيانات</li>
+                            <li data-page="page-directory-services">الخدمات</li>
+                            <li data-page="page-directory-service-category">فئات الخدمات</li>
+                            <li data-page="page-directory-ads">الإعلانات</li>
+                            <li data-page="page-directory-gif">الصور المتحركة</li>
+                            <li data-page="page-directory-currency">دليل العملات</li>
+                            <li data-page="page-directory-transfer-company">دليل شركات الحوالات</li>
+                            <li data-page="page-directory-transport">دليل شركات النقل</li>
+                            <li data-page="page-directory-ticket-price">دليل أسعار التذاكر</li>
+                            <li data-page="page-directory-transfer-fees">عمولة الحوالات</li>
+                            <li data-page="page-directory-city">دليل المدن</li>
+                            <li data-page="page-directory-beinsport">باقات بي إن سبورت</li>
+                            <li data-page="page-directory-netflix">باقات نت فليكس</li>
+                            <li data-page="page-directory-electric-companies">دليل شركات الكهرباء</li>
+                            <li data-page="page-directory-card-currency">دليل عملات الكروت</li>
+                            <li data-page="page-directory-banks">بنوك وشبكات التغذية</li>
+                            <li data-page="page-directory-electric-zones">مناطق الكهرباء</li>
+                            <li data-page="page-directory-water-zones">مناطق الماء</li>
+
+                            <li class="menu-title mt-3">إعدادات أخرى</li>
+                            <li data-page="page-private">الإعدادات الخاصة</li>
+                            <li data-page="page-profile">الملف الشخصي</li>
+                            <li data-page="page-security">الإعدادات الأمنية</li>
+                            <li data-page="page-preferences">التفضيلات</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ===================================================== -->
+        <!-- منطقة الصفحات --------------------------------------- -->
+        <!-- ===================================================== -->
+        <div class="col-xl-9 col-lg-8">
+            
+            <!-- مثال صفحة -->
+
+
+            <div class="settings-page" id="page-dashboard-sdad" style="display:none;">
+                <div class="page-header">
+                    <h3>إعدادات: لوحة تحكم سداد</h3>
+                    <p class="text-muted">تخصيص مظهر وسلوك لوحة تحكم سداد</p>
+                </div>
+                <form id="dashboard-sdad-form">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">عرض لوحة سداد</label>
+                                <select class="form-select" name="sdadDashboardView">
+                                    <option value="summary">ملخص</option>
+                                    <option value="detailed">مفصل</option>
+                                    <option value="graphical">رسوم بيانية</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">تحديث البيانات تلقائياً</label>
+                                <select class="form-select" name="autoUpdate">
+                                    <option value="enabled">مفعل</option>
+                                    <option value="disabled">معطل</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">فترة التحديث (بالثواني)</label>
+                                <input type="number" class="form-control" name="updateInterval" value="30" min="10" max="300">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">عدد المعاملات المعروضة</label>
+                                <input type="number" class="form-control" name="transactionCount" value="20" min="5" max="100">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">أنواع المعاملات المعروضة</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="showPayments" name="showPayments" checked>
+                            <label class="form-check-label" for="showPayments">عرض عمليات الدفع</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="showRefunds" name="showRefunds" checked>
+                            <label class="form-check-label" for="showRefunds">عرض عمليات الاسترداد</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="showTransfers" name="showTransfers">
+                            <label class="form-check-label" for="showTransfers">عرض عمليات التحويل</label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="enableSdadNotifications" name="enableSdadNotifications" checked>
+                            <label class="form-check-label" for="enableSdadNotifications">تفعيل الإشعارات لعمليات سداد</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="enableSdadSoundAlerts" name="enableSdadSoundAlerts">
+                            <label class="form-check-label" for="enableSdadSoundAlerts">تفعيل التنبيهات الصوتية</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+                </form>
+            </div>
+
+            <!-- باقي الصفحات بنفس الشكل... (كما في كودك السابق) -->
+
+            <div class="settings-page" id="page-dashboard-electric" style="display:none;">
+                <div class="page-header">
+                    <h3>إعدادات: لوحة تحكم الكهرباء</h3>
+                    <p class="text-muted">تخصيص مظهر وسلوك لوحة تحكم الكهرباء</p>
+                </div>
+                <form id="dashboard-electric-form">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">عرض لوحة الكهرباء</label>
+                                <select class="form-select" name="electricDashboardView">
+                                    <option value="summary">ملخص</option>
+                                    <option value="detailed">مفصل</option>
+                                    <option value="graphical">رسوم بيانية</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">تحديث البيانات تلقائياً</label>
+                                <select class="form-select" name="autoUpdate">
+                                    <option value="enabled">مفعل</option>
+                                    <option value="disabled">معطل</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">فترة التحديث (بالثواني)</label>
+                                <input type="number" class="form-control" name="updateInterval" value="30" min="10" max="300">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">عدد الفواتير المعروضة</label>
+                                <input type="number" class="form-control" name="billCount" value="15" min="5" max="50">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">أنواع البيانات المعروضة</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="showElectricBills" name="showElectricBills" checked>
+                            <label class="form-check-label" for="showElectricBills">عرض فواتير الكهرباء</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="showElectricPayments" name="showElectricPayments" checked>
+                            <label class="form-check-label" for="showElectricPayments">عرض عمليات الدفع</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="showElectricCompanies" name="showElectricCompanies">
+                            <label class="form-check-label" for="showElectricCompanies">عرض شركات الكهرباء</label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="enableElectricNotifications" name="enableElectricNotifications" checked>
+                            <label class="form-check-label" for="enableElectricNotifications">تفعيل الإشعارات للكهرباء</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="enableElectricSoundAlerts" name="enableElectricSoundAlerts">
+                            <label class="form-check-label" for="enableElectricSoundAlerts">تفعيل التنبيهات الصوتية</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+                </form>
+            </div>
+
+            <div class="settings-page" id="page-dashboard-water" style="display:none;">
+                <h3>إعدادات: لوحة تحكم الماء</h3>
+                <p>ضع هنا إعدادات صفحة الماء.</p>
+            </div>
+
+            <div class="settings-page" id="page-data-main" style="display:none;">
+                <h3>إعدادات: صفحة البيانات</h3>
+                <p>ضع هنا إعدادات صفحة البيانات.</p>
+            </div>
+
+            <div class="settings-page" id="page-accounts-main" style="display:none;">
+                <h3>إعدادات: الحسابات</h3>
+                <p>ضع هنا إعدادات صفحة الحسابات.</p>
+            </div>
+
+            <div class="settings-page" id="page-accounts-customers" style="display:none;">
+                <div class="page-header">
+                    <h3>إعدادات: العملاء والوكلاء</h3>
+                    <p class="text-muted">إدارة عرض وتفضيلات العملاء والوكلاء</p>
+                </div>
+                <form id="accounts-customers-form">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">نوع العرض الافتراضي</label>
+                                <select class="form-select" name="defaultView">
+                                    <option value="list">قائمة</option>
+                                    <option value="grid">شبكة</option>
+                                    <option value="table">جدول</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">ترتيب العناصر حسب</label>
+                                <select class="form-select" name="sortBy">
+                                    <option value="name">الاسم</option>
+                                    <option value="date">التاريخ</option>
+                                    <option value="balance">الرصيد</option>
+                                    <option value="status">الحالة</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">الحد الأدنى للرصيد</label>
+                                <input type="number" class="form-control" name="minBalance" value="0" min="0">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">الحد الأقصى للرصيد</label>
+                                <input type="number" class="form-control" name="maxBalance" value="1000000" min="0">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">تصنيف العملاء</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="showVip" name="showVip" checked>
+                            <label class="form-check-label" for="showVip">عرض العملاء المهمين</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="showRegular" name="showRegular" checked>
+                            <label class="form-check-label" for="showRegular">عرض العملاء العاديين</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="showInactive" name="showInactive">
+                            <label class="form-check-label" for="showInactive">عرض العملاء غير النشطين</label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">العمليات المسموحة</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="allowTransfers" name="allowTransfers" checked>
+                            <label class="form-check-label" for="allowTransfers">السماح بالتحويلات</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="allowPayments" name="allowPayments" checked>
+                            <label class="form-check-label" for="allowPayments">السماح بالدفع</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+                </form>
+            </div>
+
+            <div class="settings-page" id="page-accounts-employees" style="display:none;">
+                <h3>إعدادات: الموظفين</h3>
+                <p>ضع هنا إعدادات صفحة الموظفين.</p>
+            </div>
+
+            <div class="settings-page" id="page-accounts-tree" style="display:none;">
+                <h3>إعدادات: شجرة الحسابات</h3>
+                <p>ضع هنا إعدادات صفحة شجرة الحسابات.</p>
+            </div>
+
+            <div class="settings-page" id="page-accounts-branches" style="display:none;">
+                <h3>إعدادات: فروع الشركة</h3>
+                <p>ضع هنا إعدادات صفحة فروع الشركة.</p>
+            </div>
+
+            <div class="settings-page" id="page-accounts-verified" style="display:none;">
+                <h3>إعدادات: العملاء الموثقين</h3>
+                <p>ضع هنا إعدادات صفحة العملاء الموثقين.</p>
+            </div>
+
+            <div class="settings-page" id="page-finance-main" style="display:none;">
+                <h3>إعدادات: السندات المالية</h3>
+                <p>ضع هنا إعدادات صفحة السندات المالية.</p>
+            </div>
+
+            <div class="settings-page" id="page-finance-add" style="display:none;">
+                <h3>إعدادات: سند تغذية</h3>
+                <p>ضع هنا إعدادات صفحة سند تغذية.</p>
+            </div>
+
+            <div class="settings-page" id="page-finance-discount" style="display:none;">
+                <h3>إعدادات: سند خصم</h3>
+                <p>ضع هنا إعدادات صفحة سند خصم.</p>
+            </div>
+
+            <div class="settings-page" id="page-finance-customers" style="display:none;">
+                <h3>إعدادات: يوميات العملاء</h3>
+                <p>ضع هنا إعدادات صفحة يوميات العملاء.</p>
+            </div>
+
+            <div class="settings-page" id="page-finance-transfer" style="display:none;">
+                <h3>إعدادات: التحويل بين الحسابات</h3>
+                <p>ضع هنا إعدادات صفحة التحويل بين الحسابات.</p>
+            </div>
+
+            <div class="settings-page" id="page-finance-journal" style="display:none;">
+                <h3>إعدادات: القيود المحاسبية</h3>
+                <p>ضع هنا إعدادات صفحة القيود المحاسبية.</p>
+            </div>
+
+            <div class="settings-page" id="page-finance-employees" style="display:none;">
+                <h3>إعدادات: يوميات الموظفين</h3>
+                <p>ضع هنا إعدادات صفحة يوميات الموظفين.</p>
+            </div>
+
+            <div class="settings-page" id="page-finance-commissions" style="display:none;">
+                <h3>إعدادات: العمولات</h3>
+                <p>ضع هنا إعدادات صفحة العمولات.</p>
+            </div>
+
+            <div class="settings-page" id="page-finance-invoices" style="display:none;">
+                <h3>إعدادات: الفواتير</h3>
+                <p>ضع هنا إعدادات صفحة الفواتير.</p>
+            </div>
+
+            <div class="settings-page" id="page-finance-opening" style="display:none;">
+                <h3>إعدادات: الأرصدة الافتتاحية</h3>
+                <p>ضع هنا إعدادات صفحة الأرصدة الافتتاحية.</p>
+            </div>
+
+            <div class="settings-page" id="page-finance-distributor" style="display:none;">
+                <h3>إعدادات: عمولات الموزعين</h3>
+                <p>ضع هنا إعدادات صفحة عمولات الموزعين.</p>
+            </div>
+
+            <div class="settings-page" id="page-finance-network" style="display:none;">
+                <h3>إعدادات: التغذية عبر الشبكات</h3>
+                <p>ضع هنا إعدادات صفحة التغذية عبر الشبكات.</p>
+            </div>
+
+            <div class="settings-page" id="page-finance-network-doc" style="display:none;">
+                <h3>إعدادات: سندات تغذية الشبكات</h3>
+                <p>ضع هنا إعدادات صفحة سندات تغذية الشبكات.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-main" style="display:none;">
+                <h3>إعدادات: التسديدات</h3>
+                <p>ضع هنا إعدادات صفحة التسديدات.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-you-category" style="display:none;">
+                <h3>إعدادات: فئات YOU</h3>
+                <p>ضع هنا إعدادات صفحة فئات YOU.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-you-packages" style="display:none;">
+                <div class="page-header">
+                    <h3>إعدادات: باقات YOU</h3>
+                    <p class="text-muted">تخصيص عرض وإدارة باقات YOU</p>
+                </div>
+                <form id="payments-you-packages-form">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">عرض الباقات حسب</label>
+                                <select class="form-select" name="packageSort">
+                                    <option value="price-low">الأقل سعراً</option>
+                                    <option value="price-high">الأعلى سعراً</option>
+                                    <option value="popular">الأكثر شعبية</option>
+                                    <option value="newest">الأحدث</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">نطاق الأسعار</label>
+                                <select class="form-select" name="priceRange">
+                                    <option value="all">جميع الأسعار</option>
+                                    <option value="0-5000">0 - 5000 ريال</option>
+                                    <option value="5000-10000">5000 - 10000 ريال</option>
+                                    <option value="10000+">أكثر من 10000 ريال</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">أنواع الباقات المعروضة</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="showInternet" name="showInternet" checked>
+                            <label class="form-check-label" for="showInternet">باقات الإنترنت</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="showCalls" name="showCalls" checked>
+                            <label class="form-check-label" for="showCalls">باقات المكالمات</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="showSocial" name="showSocial" checked>
+                            <label class="form-check-label" for="showSocial">باقات وسائل التواصل</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="showRoaming" name="showRoaming">
+                            <label class="form-check-label" for="showRoaming">باقات التجوال</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">عدد الأيام قبل انتهاء الصلاحية للتنبيه</label>
+                                <input type="number" class="form-control" name="expiryAlertDays" value="3" min="1" max="30">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">الحد الأدنى للرصيد للتجديد التلقائي</label>
+                                <input type="number" class="form-control" name="autoRenewBalance" value="1000" min="0">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="enableAutoRenew" name="enableAutoRenew">
+                            <label class="form-check-label" for="enableAutoRenew">تفعيل التجديد التلقائي</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="enableNotifications" name="enableNotifications" checked>
+                            <label class="form-check-label" for="enableNotifications">تفعيل الإشعارات</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+                </form>
+            </div>
+
+            <div class="settings-page" id="page-payments-you-wholesale" style="display:none;">
+                <h3>إعدادات: فئات YOU جملة</h3>
+                <p>ضع هنا إعدادات صفحة فئات YOU جملة.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-yemna-category" style="display:none;">
+                <h3>إعدادات: فئات يمن موبايل</h3>
+                <p>ضع هنا إعدادات صفحة فئات يمن موبايل.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-yemna-packages" style="display:none;">
+                <h3>إعدادات: باقات يمن موبايل</h3>
+                <p>ضع هنا إعدادات صفحة باقات يمن موبايل.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-internet-packages" style="display:none;">
+                <h3>إعدادات: باقات الانترنت</h3>
+                <p>ضع هنا إعدادات صفحة باقات الانترنت.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-sabafon" style="display:none;">
+                <h3>إعدادات: سبأفون</h3>
+                <p>ضع هنا إعدادات صفحة سبأفون.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-sabafon-packages" style="display:none;">
+                <h3>إعدادات: باقات سبأفون</h3>
+                <p>ضع هنا إعدادات صفحة باقات سبأفون.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-internet-category" style="display:none;">
+                <h3>إعدادات: فئات الانترنت</h3>
+                <p>ضع هنا إعدادات صفحة فئات الانترنت.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-riyal-internet" style="display:none;">
+                <h3>إعدادات: فئات النت (ريال)</h3>
+                <p>ضع هنا إعدادات صفحة فئات النت (ريال).</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-fixed" style="display:none;">
+                <h3>إعدادات: فئات الثابت</h3>
+                <p>ضع هنا إعدادات صفحة فئات الثابت.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-wifi" style="display:none;">
+                <h3>إعدادات: فئات شبكة واي</h3>
+                <p>ضع هنا إعدادات صفحة فئات شبكة واي.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-wholesale-rate" style="display:none;">
+                <h3>إعدادات: نسبة الجملة</h3>
+                <p>ضع هنا إعدادات صفحة نسبة الجملة.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-price-groups" style="display:none;">
+                <h3>إعدادات: مجموعات التسعيرة</h3>
+                <p>ضع هنا إعدادات صفحة مجموعات التسعيرة.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-price-range" style="display:none;">
+                <h3>إعدادات: نسب التسعيرة حسب المبلغ</h3>
+                <p>ضع هنا إعدادات صفحة نسب التسعيرة حسب المبلغ.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-network-cards" style="display:none;">
+                <h3>إعدادات: كروت الشبكات</h3>
+                <p>ضع هنا إعدادات صفحة كروت الشبكات.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-south-sabafon" style="display:none;">
+                <h3>إعدادات: سبافون جنوب</h3>
+                <p>ضع هنا إعدادات صفحة سبافون جنوب.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-south-sabafon-packages" style="display:none;">
+                <h3>إعدادات: باقات سبافون جنوب</h3>
+                <p>ضع هنا إعدادات صفحة باقات سبافون جنوب.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-aden-net" style="display:none;">
+                <h3>إعدادات: عدن نت</h3>
+                <p>ضع هنا إعدادات صفحة عدن نت.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-extra-commission" style="display:none;">
+                <h3>إعدادات: عمولات إضافية</h3>
+                <p>ضع هنا إعدادات صفحة عمولات إضافية.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-yemen4g" style="display:none;">
+                <h3>إعدادات: باقات يمن فورجي</h3>
+                <p>ضع هنا إعدادات صفحة باقات يمن فورجي.</p>
+            </div>
+
+            <div class="settings-page" id="page-payments-wifi-packages" style="display:none;">
+                <h3>إعدادات: باقات واي</h3>
+                <p>ضع هنا إعدادات صفحة باقات واي.</p>
+            </div>
+
+            <div class="settings-page" id="page-directory-main" style="display:none;">
+                <h3>إعدادات: دليل البيانات</h3>
+                <p>ضع هنا إعدادات صفحة دليل البيانات.</p>
+            </div>
+
+            <div class="settings-page" id="page-directory-services" style="display:none;">
+                <h3>إعدادات: الخدمات</h3>
+                <p>ضع هنا إعدادات صفحة الخدمات.</p>
+            </div>
+
+            <div class="settings-page" id="page-directory-service-category" style="display:none;">
+                <h3>إعدادات: فئات الخدمات</h3>
+                <p>ضع هنا إعدادات صفحة فئات الخدمات.</p>
+            </div>
+
+            <div class="settings-page" id="page-directory-ads" style="display:none;">
+                <h3>إعدادات: الإعلانات</h3>
+                <p>ضع هنا إعدادات صفحة الإعلانات.</p>
+            </div>
+
+            <div class="settings-page" id="page-directory-gif" style="display:none;">
+                <h3>إعدادات: الصور المتحركة</h3>
+                <p>ضع هنا إعدادات صفحة الصور المتحركة.</p>
+            </div>
+
+            <div class="settings-page" id="page-directory-currency" style="display:none;">
+                <h3>إعدادات: دليل العملات</h3>
+                <p>ضع هنا إعدادات صفحة دليل العملات.</p>
+            </div>
+
+            <div class="settings-page" id="page-directory-transfer-company" style="display:none;">
+                <h3>إعدادات: دليل شركات الحوالات</h3>
+                <p>ضع هنا إعدادات صفحة دليل شركات الحوالات.</p>
+            </div>
+
+            <div class="settings-page" id="page-directory-transport" style="display:none;">
+                <h3>إعدادات: دليل شركات النقل</h3>
+                <p>ضع هنا إعدادات صفحة دليل شركات النقل.</p>
+            </div>
+
+            <div class="settings-page" id="page-directory-ticket-price" style="display:none;">
+                <h3>إعدادات: دليل أسعار التذاكر</h3>
+                <p>ضع هنا إعدادات صفحة دليل أسعار التذاكر.</p>
+            </div>
+
+            <div class="settings-page" id="page-directory-transfer-fees" style="display:none;">
+                <h3>إعدادات: عمولة الحوالات</h3>
+                <p>ضع هنا إعدادات صفحة عمولة الحوالات.</p>
+            </div>
+
+            <div class="settings-page" id="page-directory-city" style="display:none;">
+                <h3>إعدادات: دليل المدن</h3>
+                <p>ضع هنا إعدادات صفحة دليل المدن.</p>
+            </div>
+
+            <div class="settings-page" id="page-directory-beinsport" style="display:none;">
+                <h3>إعدادات: باقات بي إن سبورت</h3>
+                <p>ضع هنا إعدادات صفحة باقات بي إن سبورت.</p>
+            </div>
+
+            <div class="settings-page" id="page-directory-netflix" style="display:none;">
+                <h3>إعدادات: باقات نت فليكس</h3>
+                <p>ضع هنا إعدادات صفحة باقات نت فليكس.</p>
+            </div>
+
+            <div class="settings-page" id="page-directory-electric-companies" style="display:none;">
+                <h3>إعدادات: دليل شركات الكهرباء</h3>
+                <p>ضع هنا إعدادات صفحة دليل شركات الكهرباء.</p>
+            </div>
+
+            <div class="settings-page" id="page-directory-card-currency" style="display:none;">
+                <h3>إعدادات: دليل عملات الكروت</h3>
+                <p>ضع هنا إعدادات صفحة دليل عملات الكروت.</p>
+            </div>
+
+            <div class="settings-page" id="page-directory-banks" style="display:none;">
+                <h3>إعدادات: بنوك وشبكات التغذية</h3>
+                <p>ضع هنا إعدادات صفحة بنوك وشبكات التغذية.</p>
+            </div>
+
+            <div class="settings-page" id="page-directory-electric-zones" style="display:none;">
+                <h3>إعدادات: مناطق الكهرباء</h3>
+                <p>ضع هنا إعدادات صفحة مناطق الكهرباء.</p>
+            </div>
+
+            <div class="settings-page" id="page-directory-water-zones" style="display:none;">
+                <h3>إعدادات: مناطق الماء</h3>
+                <p>ضع هنا إعدادات صفحة مناطق الماء.</p>
+            </div>
+
+            <div class="settings-page" id="page-private" style="display:none;">
+                <h3>إعدادات: الإعدادات الخاصة</h3>
+                <p>ضع هنا إعدادات صفحة الإعدادات الخاصة.</p>
+            </div>
+
+            <div class="settings-page" id="page-profile" style="display:none;">
+                <h3>إعدادات: الملف الشخصي</h3>
+                <p>ضع هنا إعدادات صفحة الملف الشخصي.</p>
+            </div>
+
+            <div class="settings-page" id="page-security" style="display:none;">
+                <div class="page-header">
+                    <h3>إعدادات: الإعدادات الأمنية</h3>
+                    <p class="text-muted">إدارة إعدادات الأمان والحماية</p>
+                </div>
+                <form id="security-form">
+                    <div class="mb-3">
+                        <label class="form-label">المصادقة الثنائية</label>
+                        <select class="form-select" name="twoFactorAuth">
+                            <option value="enabled">مفعل</option>
+                            <option value="disabled">معطل</option>
+                            <option value="sms">عبر الرسائل النصية</option>
+                            <option value="email">عبر البريد الإلكتروني</option>
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">عدد محاولات تسجيل الدخول الخاطئة قبل الحظر</label>
+                                <input type="number" class="form-control" name="maxLoginAttempts" value="5" min="1" max="20">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">مدة حظر الحساب (بالدقائق)</label>
+                                <input type="number" class="form-control" name="lockoutDuration" value="30" min="1" max="1440">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">تشفير البيانات</label>
+                        <select class="form-select" name="dataEncryption">
+                            <option value="aes-256">AES-256</option>
+                            <option value="aes-128">AES-128</option>
+                            <option value="rsa-2048">RSA-2048</option>
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">صلاحيات الوصول</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="ipWhitelist" name="ipWhitelist">
+                            <label class="form-check-label" for="ipWhitelist">تفعيل قائمة عناوين IP المسموحة</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="sessionTimeout" name="sessionTimeout" checked>
+                            <label class="form-check-label" for="sessionTimeout">تفعيل مهلة انتهاء الجلسة</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="deviceVerification" name="deviceVerification">
+                            <label class="form-check-label" for="deviceVerification">التحقق من الجهاز</label>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">مهلة انتهاء الجلسة (بالدقائق)</label>
+                                <input type="number" class="form-control" name="sessionTimeoutMinutes" value="30" min="5" max="120">
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">طول كلمة المرور المطلوب</label>
+                                <input type="number" class="form-control" name="passwordLength" value="8" min="6" max="50">
+                            </div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">حفظ الإعدادات</button>
+                </form>
+            </div>
+
+            <div class="settings-page" id="page-preferences" style="display:none;">
+                <div class="page-header">
+                    <h3>إعدادات: التفضيلات</h3>
+                    <p class="text-muted">تخصيص التفضيلات العامة للنظام</p>
+                </div>
+                <form id="preferences-form">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">اللغة الافتراضية</label>
+                                <select class="form-select" name="language">
+                                    <option value="ar">العربية</option>
+                                    <option value="en">الإنجليزية</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">المنطقة الزمنية</label>
+                                <select class="form-select" name="timezone">
+                                    <option value="Asia/Aden">آسيا/عدن</option>
+                                    <option value="UTC">التوقيت العالمي الموحّد</option>
+                                    <option value="Asia/Riyadh">آسيا/الرياض</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">تنسيق التاريخ</label>
+                        <select class="form-select" name="dateFormat">
+                            <option value="dd/MM/yyyy">dd/MM/yyyy</option>
+                            <option value="MM/dd/yyyy">MM/dd/yyyy</option>
+                            <option value="yyyy-MM-dd">yyyy-MM-dd</option>
+                        </select>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">السمة</label>
+                                <select class="form-select" name="theme">
+                                    <option value="light">فاتح</option>
+                                    <option value="dark">داكن</option>
+                                    <option value="auto">تلقائي</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="mb-3">
+                                <label class="form-label">عرض لوحة التحكم الافتراضي</label>
+                                <select class="form-select" name="defaultDashboardView">
+                                    <option value="summary">ملخص</option>
+                                    <option value="detailed">مفصل</option>
+                                    <option value="custom">مخصص</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">الإشعارات</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="emailNotifications" name="emailNotifications" checked>
+                            <label class="form-check-label" for="emailNotifications">إشعارات البريد الإلكتروني</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="smsNotifications" name="smsNotifications">
+                            <label class="form-check-label" for="smsNotifications">إشعارات الرسائل النصية</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="pushNotifications" name="pushNotifications" checked>
+                            <label class="form-check-label" for="pushNotifications">الإشعارات المنبثقة</label>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="autoSave" name="autoSave" checked>
+                            <label class="form-check-label" for="autoSave">حفظ التغييرات تلقائياً</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="showTips" name="showTips" checked>
+                            <label class="form-check-label" for="showTips">عرض نصائح الاستخدام</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary">حفظ التفضيلات</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+@section scripts {
+<script>
+    $(document).ready(function () {
+
+        $(".settings-menu li[data-page]").click(function () {
+
+            var pageId = $(this).attr("data-page");
+
+            $(".settings-page").hide();
+            $("#" + pageId).fadeIn(200);
+
+            $(".settings-menu li").removeClass("active");
+            $(this).addClass("active");
+        });
+
+        // Prevent hover from changing pages - only click should change pages
+        $(".settings-menu li[data-page]").hover(
+            function() {
+                // Hover in - don't change page, just add hover effect
+                $(this).addClass("hover");
+            },
+            function() {
+                // Hover out - remove hover effect
+                $(this).removeClass("hover");
+            }
+        );
+        
+        // Handle scroll indicator for menu
+        $('.menu-scroll-container').scroll(function() {
+            if ($(this).scrollTop() > 10) {
+                $(this).addClass('scrolled');
+            } else {
+                $(this).removeClass('scrolled');
+            }
+        });
+
+        // فتح أول صفحة تلقائياً
+        $(".settings-menu li[data-page]").first().click();
+
+        // Handle form submissions
+        $(".settings-page form").on("submit", function(e) {
+            e.preventDefault();
+            var formId = $(this).attr("id");
+            var formData = $(this).serialize();
+            
+            // Show saving message
+            var submitBtn = $(this).find("button[type='submit']");
+            var originalText = submitBtn.text();
+            submitBtn.text("جاري الحفظ...").prop("disabled", true);
+            
+            // Simulate saving (in a real app, this would be an AJAX call)
+            setTimeout(function() {
+                submitBtn.text("تم الحفظ");
+                setTimeout(function() {
+                    submitBtn.text(originalText).prop("disabled", false);
+                }, 2000);
+            }, 1000);
+        });
+    });
+</script>
+}

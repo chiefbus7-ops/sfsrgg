@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Glory77.Models;
 
 namespace Inspinia.Models
 {

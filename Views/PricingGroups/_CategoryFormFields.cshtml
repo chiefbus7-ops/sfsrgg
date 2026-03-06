@@ -10,29 +10,18 @@
 </div>
 
 <div class="row g-3">
-  <!-- Group Name -->
+  <!-- اسم المجموعة -->
   <div class="col-md-6">
     <label class="v-label">اسم المجموعة <span class="v-req">*</span></label>
     <input class="v-input form-control" id="@(ViewData["Prefix"])-group-name" placeholder="ادخل اسم المجموعة" type="text" required>
     <div class="invalid-feedback">الرجاء إدخال اسم المجموعة</div>
   </div>
   
-  <!-- Group Type -->
-  <div class="col-md-6">
-    <label class="v-label">نوع المجموعة <span class="v-req">*</span></label>
-    <select class="v-select form-control selectpicker" id="@(ViewData["Prefix"])-group-type" required>
-      <option value="">اختر نوع المجموعة</option>
-      <option value="شمال">شمال</option>
-      <option value="جنوب">جنوب</option>
-    </select>
-    <div class="invalid-feedback">الرجاء اختيار نوع المجموعة</div>
-  </div>
-  
   <!-- تحديد نسبة لكل الخدمات -->
-  <div class="col-md-12">
+  <div class="col-md-6">
     <label class="v-label">تحديد نسبة لكل الخدمات <span class="v-req">*</span></label>
     <div class="alert alert-warning mt-1 mb-2 p-2" style="font-size: 13px;">
-      ملاحظة: يتم استبدال جميع الحقول في النموذج بالنسبة التي تضعها هنا
+      ملاحظة: يتم استبدال جميع الحقول في النموذج بالنسبة التي تحطها هنا
     </div>
     <input class="v-input form-control" id="all-services-rate" type="number" step="0.01" placeholder="0">
     <div class="form-check mt-2">
@@ -41,6 +30,7 @@
         عدم استبدال الحقول الفارغة او التي محددة 0
       </label>
     </div>
+    <button type="button" class="btn btn-outline-primary btn-sm mt-2" id="@(ViewData["Prefix"])-apply-global-ratio"><i class="fa fa-calculator me-1"></i>تطبيق النسبة على كل الخدمات</button>
   </div>
   
   <!-- Send Notification -->
@@ -69,6 +59,9 @@
     </li>
     <li class="nav-item" role="presentation">
       <button class="nav-link" id="@(ViewData["Prefix"])-chat-tab" data-bs-toggle="tab" data-bs-target="#@(ViewData["Prefix"])-chat" type="button" role="tab">تطبيقات التواصل والشات</button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="@(ViewData["Prefix"])-other-tab" data-bs-toggle="tab" data-bs-target="#@(ViewData["Prefix"])-other" type="button" role="tab">نسب الخدمات الاخرى</button>
     </li>
   </ul>
   
@@ -204,7 +197,7 @@
       </div>
     </div>
     
-    <!-- Games Tab -->
+    <!-- Games Tab (تحديد النسبة العامة للألعاب موجود فقط في تبويب «نسب الخدمات الأخرى») -->
     <div class="tab-pane fade" id="@(ViewData["Prefix"])-games" role="tabpanel">
       <div class="row g-3 mt-2">
         <!-- PUBG Shards -->
@@ -359,7 +352,7 @@
       </div>
     </div>
     
-    <!-- Cards Tab -->
+    <!-- Cards Tab (تحديد النسبة العامة للبطائق موجود فقط في تبويب «نسب الخدمات الأخرى») -->
     <div class="tab-pane fade" id="@(ViewData["Prefix"])-cards" role="tabpanel">
       <div class="row g-3 mt-2">
         <!-- Google Play -->
@@ -616,3 +609,798 @@
         <!-- Nabd -->
         <div class="col-md-4">
           <label class="v-label" title="نسبة التسعير لخدمة نبض">نبض Nabd</label>
+          <input class="v-input form-control" id="@(ViewData["Prefix"])-nabd" placeholder="مثال: 1.02" type="number" step="0.01" min="0" max="2">
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab: نسب الخدمات الأخرى (opfield + نسبة ألعاب/بطاقات) -->
+    <div class="tab-pane fade" id="@(ViewData["Prefix"])-other" role="tabpanel">
+      <div class="row g-3 mt-2">
+        <!-- تحديد نسبة لكل خدمات الالعاب -->
+        <div class="col-md-6">
+          <label class="v-label">تحديد نسبة لكل خدمات الالعاب <span class="v-req">*</span></label>
+          <div class="alert alert-warning mt-1 mb-2 p-2" style="font-size:13px;">
+            ملاحظة: يتم استبدال جميع الحقول لخدمات الالعاب في النموذج بالنسبة التي تحطها هنا
+          </div>
+          <input class="v-input form-control" id="@(ViewData["Prefix"])-game-rate" type="number" step="0.01" placeholder="مثال: 1.02">
+          <div class="form-check mt-2">
+            <input class="form-check-input" type="checkbox" id="@(ViewData["Prefix"])-game-exclude-empty" checked>
+            <label class="form-check-label" for="@(ViewData["Prefix"])-game-exclude-empty">عدم استبدال الحقول الفارغة او التي محددة 0</label>
+          </div>
+          <button type="button" class="btn btn-outline-primary btn-sm mt-2" id="@(ViewData["Prefix"])-apply-game-ratio">تطبيق النسبة على خدمات الالعاب</button>
+        </div>
+
+        <!-- تحديد نسبة لكل خدمات البطائق -->
+        <div class="col-md-6">
+          <label class="v-label">تحديد نسبة لكل خدمات البطائق <span class="v-req">*</span></label>
+          <div class="alert alert-warning mt-1 mb-2 p-2" style="font-size:13px;">
+            ملاحظة: يتم استبدال جميع الحقول لخدمات البطائق في النموذج بالنسبة التي تحطها هنا
+          </div>
+          <input class="v-input form-control" id="@(ViewData["Prefix"])-card-rate" type="number" step="0.01" placeholder="مثال: 1.02">
+          <div class="form-check mt-2">
+            <input class="form-check-input" type="checkbox" id="@(ViewData["Prefix"])-card-exclude-empty" checked>
+            <label class="form-check-label" for="@(ViewData["Prefix"])-card-exclude-empty">عدم استبدال الحقول الفارغة او التي محددة 0</label>
+          </div>
+          <button type="button" class="btn btn-outline-primary btn-sm mt-2" id="@(ViewData["Prefix"])-apply-card-ratio">تطبيق النسبة على خدمات البطائق</button>
+        </div>
+
+        <div class="col-12"><hr></div>
+
+        <!-- opfield: خدمات أخرى (name + data-type للتمييز بين game/card/عادي) -->
+        <div class="col-md-3">
+          <label class="v-label">تسديد رصيد موبايل</label>
+          <input class="v-input form-control" data-type="" name="opfield101" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">رصيد وباقة ( سعر الرصيد+نوع الباقة )</label>
+          <input class="v-input form-control" data-type="" name="opfield102" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">تسديد الانترنت ADSL</label>
+          <input class="v-input form-control" data-type="" name="opfield103" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">تسديد الهاتف الثابت</label>
+          <input class="v-input form-control" data-type="" name="opfield104" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بدل فاقد يمن موبايل</label>
+          <input class="v-input form-control" data-type="" name="opfield105" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">شريحة جديد موبايل</label>
+          <input class="v-input form-control" data-type="" name="opfield106" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">شحن فوري للجميع</label>
+          <input class="v-input form-control" data-type="" name="opfield107" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">شريحة جديدة دفع مسبق/برمجه</label>
+          <input class="v-input form-control" data-type="" name="opfield108" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بدل فاقد(2)</label>
+          <input class="v-input form-control" data-type="" name="opfield109" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">تفعيل You جديده</label>
+          <input class="v-input form-control" data-type="" name="opfield110" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">تفعيل سبافون</label>
+          <input class="v-input form-control" data-type="" name="opfield111" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">باقات MTN</label>
+          <input class="v-input form-control" data-type="" name="opfield112" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">إرسال حواله</label>
+          <input class="v-input form-control" data-type="" name="opfield113" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">اضف شبكتك مجاناَ</label>
+          <input class="v-input form-control" data-type="" name="opfield114" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">استلام حواله</label>
+          <input class="v-input form-control" data-type="" name="opfield115" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">كروت شبكة sms</label>
+          <input class="v-input form-control" data-type="" name="opfield116" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">شحن فوري جمله</label>
+          <input class="v-input form-control" data-type="" name="opfield117" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ارسال اشعار التامين</label>
+          <input class="v-input form-control" data-type="" name="opfield118" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">تسديد النت يدوي</label>
+          <input class="v-input form-control" data-type="" name="opfield119" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">الخط الثابت يدوي</label>
+          <input class="v-input form-control" data-type="" name="opfield120" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">باقات سبأفون</label>
+          <input class="v-input form-control" data-type="" name="opfield121" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">كروت وايرلس اشعارات فقط</label>
+          <input class="v-input form-control" data-type="" name="opfield122" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">حول رصيد لتسديد فوري</label>
+          <input class="v-input form-control" data-type="" name="opfield123" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">باقات موبايل</label>
+          <input class="v-input form-control" data-type="" name="opfield124" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">وحدات حسب الطلب</label>
+          <input class="v-input form-control" data-type="" name="opfield125" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ريال موبايل جمله</label>
+          <input class="v-input form-control" data-type="" name="opfield126" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">فوترة سبافون يدوي</label>
+          <input class="v-input form-control" data-type="" name="opfield127" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">الخزنه للتحويل بين التطبيقات</label>
+          <input class="v-input form-control" data-type="" name="opfield128" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">شدات بوبجي</label>
+          <input class="v-input form-control" data-type="game" name="opfield286" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">عمولة ارسال حوالة اجنبية</label>
+          <input class="v-input form-control" data-type="" name="opfield129" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">تعديل الاسم الشخصي ليطابق نظام الكريمي</label>
+          <input class="v-input form-control" data-type="" name="opfield130" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ميزة تطبيقي</label>
+          <input class="v-input form-control" data-type="" name="opfield131" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">باقات سبافون جنوب</label>
+          <input class="v-input form-control" data-type="" name="opfield132" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">شحن فوري سبافون جنوب</label>
+          <input class="v-input form-control" data-type="" name="opfield133" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بطاقة ريزر عالمي</label>
+          <input class="v-input form-control" data-type="card" name="opfield297" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ايتونز امريكي</label>
+          <input class="v-input form-control" data-type="card" name="opfield298" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">فري فاير</label>
+          <input class="v-input form-control" data-type="game" name="opfield287" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">رمز استرداد ببجي</label>
+          <input class="v-input form-control" data-type="game" name="opfield288" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">فري فاير رمز استرداد</label>
+          <input class="v-input form-control" data-type="game" name="opfield289" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">مبيعات كروت الوايرلس</label>
+          <input class="v-input form-control" data-type="" name="opfield134" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بطاقة BeinSport-Connect بين سبورت</label>
+          <input class="v-input form-control" data-type="card" name="opfield299" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">PlayStation Network بلاستيشن امريكي</label>
+          <input class="v-input form-control" data-type="card" name="opfield300" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">PlayStation Network KSA (سعودي)</label>
+          <input class="v-input form-control" data-type="card" name="opfield301" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">CrossFire Card</label>
+          <input class="v-input form-control" data-type="card" name="opfield302" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">موبايل ليجند</label>
+          <input class="v-input form-control" data-type="game" name="opfield290" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بطاقة فيزا للمتجر فقط</label>
+          <input class="v-input form-control" data-type="card" name="opfield303" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">تفعيل باقات فوري جي ب 100 ريال</label>
+          <input class="v-input form-control" data-type="" name="opfield135" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">لايكي Likee</label>
+          <input class="v-input form-control" data-type="" name="opfield136" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">PUBG: NEW STATE</label>
+          <input class="v-input form-control" data-type="game" name="opfield291" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بطاقة جوجل بلاي امريكي</label>
+          <input class="v-input form-control" data-type="card" name="opfield304" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">كلاش اوف كلانس</label>
+          <input class="v-input form-control" data-type="game" name="opfield292" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">جواهر لوردس موبايل</label>
+          <input class="v-input form-control" data-type="game" name="opfield293" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">كلاش رويال</label>
+          <input class="v-input form-control" data-type="game" name="opfield294" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">براول ستارز</label>
+          <input class="v-input form-control" data-type="game" name="opfield295" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">هاي داي جواهر</label>
+          <input class="v-input form-control" data-type="game" name="opfield296" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">هاي داي عملة ذهبية</label>
+          <input class="v-input form-control" data-type="game" name="opfield367" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">كول او ديوتي</label>
+          <input class="v-input form-control" data-type="game" name="opfield351" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بيجو لايف</label>
+          <input class="v-input form-control" data-type="" name="opfield137" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بوم بيتش</label>
+          <input class="v-input form-control" data-type="game" name="opfield352" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بطائق مستر كارد دفع مسبق</label>
+          <input class="v-input form-control" data-type="card" name="opfield305" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">تسديد المخالفات المروروية</label>
+          <input class="v-input form-control" data-type="" name="opfield138" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">كهرباء تجدد</label>
+          <input class="v-input form-control" data-type="" name="opfield139" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">سداد فواتير الماء</label>
+          <input class="v-input form-control" data-type="" name="opfield140" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">مؤسسة الكهرباء</label>
+          <input class="v-input form-control" data-type="" name="opfield141" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">البريد اليمني وايفاي</label>
+          <input class="v-input form-control" data-type="" name="opfield142" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">كرستال جنشن امباكت</label>
+          <input class="v-input form-control" data-type="game" name="opfield353" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بطاقة تانجو لايف</label>
+          <input class="v-input form-control" data-type="card" name="opfield306" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">كونزات يويو</label>
+          <input class="v-input form-control" data-type="" name="opfield143" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بطاقة فورتنايت V-Bucks</label>
+          <input class="v-input form-control" data-type="card" name="opfield307" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">اشتراكات كرنشي رول</label>
+          <input class="v-input form-control" data-type="" name="opfield144" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">عملات تيكتوك</label>
+          <input class="v-input form-control" data-type="" name="opfield145" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ميكو لايف</label>
+          <input class="v-input form-control" data-type="" name="opfield146" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ايمو لايف</label>
+          <input class="v-input form-control" data-type="" name="opfield147" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">اكواد بوبجي</label>
+          <input class="v-input form-control" data-type="game" name="opfield368" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">تحدي الملوك حرب / حرب السلاطين</label>
+          <input class="v-input form-control" data-type="game" name="opfield355" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">يمن فورجي</label>
+          <input class="v-input form-control" data-type="" name="opfield148" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بدل فاقد يو</label>
+          <input class="v-input form-control" data-type="" name="opfield149" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">توب توب</label>
+          <input class="v-input form-control" data-type="" name="opfield150" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">برونزي موبايل 4500</label>
+          <input class="v-input form-control" data-type="" name="opfield151" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">انتقام السلاطين</label>
+          <input class="v-input form-control" data-type="game" name="opfield356" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">رصيد يو</label>
+          <input class="v-input form-control" data-type="" name="opfield152" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">توثيق الحساب</label>
+          <input class="v-input form-control" data-type="" name="opfield153" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">اهلا شات</label>
+          <input class="v-input form-control" data-type="" name="opfield154" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">يلا لودو</label>
+          <input class="v-input form-control" data-type="" name="opfield155" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">كوينزات يوهو</label>
+          <input class="v-input form-control" data-type="" name="opfield156" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">كوينزات تالك تالك</label>
+          <input class="v-input form-control" data-type="" name="opfield157" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">يلا لايف قطع ذهبية</label>
+          <input class="v-input form-control" data-type="" name="opfield158" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">سول شيل</label>
+          <input class="v-input form-control" data-type="" name="opfield159" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">نتفلكس</label>
+          <input class="v-input form-control" data-type="card" name="opfield308" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">تحويل الى حساب بايننس برنامج</label>
+          <input class="v-input form-control" data-type="" name="opfield160" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">سوا شات</label>
+          <input class="v-input form-control" data-type="" name="opfield161" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بوبو لايف</label>
+          <input class="v-input form-control" data-type="" name="opfield162" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بارتي ستار</label>
+          <input class="v-input form-control" data-type="" name="opfield163" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بيلا شات</label>
+          <input class="v-input form-control" data-type="" name="opfield164" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">هابي شات</label>
+          <input class="v-input form-control" data-type="" name="opfield165" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بينمو شات</label>
+          <input class="v-input form-control" data-type="" name="opfield166" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ازال لايف</label>
+          <input class="v-input form-control" data-type="" name="opfield167" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">فيفا موبايل</label>
+          <input class="v-input form-control" data-type="game" name="opfield369" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">لما شات</label>
+          <input class="v-input form-control" data-type="" name="opfield168" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">اوهلا شات</label>
+          <input class="v-input form-control" data-type="" name="opfield169" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">نوڤا</label>
+          <input class="v-input form-control" data-type="" name="opfield170" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">هيا HIYA</label>
+          <input class="v-input form-control" data-type="" name="opfield171" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">لما lama</label>
+          <input class="v-input form-control" data-type="" name="opfield172" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ارقام واتساب وهميه</label>
+          <input class="v-input form-control" data-type="" name="opfield173" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">يلا Yalla</label>
+          <input class="v-input form-control" data-type="" name="opfield174" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">لايف يو LivU</label>
+          <input class="v-input form-control" data-type="" name="opfield175" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">عملات رقميه USDT</label>
+          <input class="v-input form-control" data-type="" name="opfield176" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">8Ball Pool</label>
+          <input class="v-input form-control" data-type="game" name="opfield358" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">زنجا بوكر</label>
+          <input class="v-input form-control" data-type="game" name="opfield370" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">هوا HAWA</label>
+          <input class="v-input form-control" data-type="" name="opfield177" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">اوهلا OOHLA</label>
+          <input class="v-input form-control" data-type="" name="opfield178" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">لامي Lami</label>
+          <input class="v-input form-control" data-type="" name="opfield179" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بيس - eFootball</label>
+          <input class="v-input form-control" data-type="game" name="opfield360" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">تانجو لايف</label>
+          <input class="v-input form-control" data-type="" name="opfield180" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">كواي</label>
+          <input class="v-input form-control" data-type="" name="opfield181" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ميو MeYo</label>
+          <input class="v-input form-control" data-type="" name="opfield182" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">سوبر SuperLive</label>
+          <input class="v-input form-control" data-type="" name="opfield183" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ببو - Poppo</label>
+          <input class="v-input form-control" data-type="" name="opfield184" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">زينا لايف - Xena</label>
+          <input class="v-input form-control" data-type="" name="opfield185" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">فانسي - FANCY</label>
+          <input class="v-input form-control" data-type="" name="opfield186" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">سكاي - SKY</label>
+          <input class="v-input form-control" data-type="" name="opfield187" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">فور فن - 4Fun</label>
+          <input class="v-input form-control" data-type="" name="opfield188" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">اب لايف- Up live</label>
+          <input class="v-input form-control" data-type="" name="opfield189" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ميجو - MIGO</label>
+          <input class="v-input form-control" data-type="" name="opfield190" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">اولاميت - Olamet</label>
+          <input class="v-input form-control" data-type="" name="opfield191" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ديدو - DiDO</label>
+          <input class="v-input form-control" data-type="" name="opfield192" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ليجو - Ligo</label>
+          <input class="v-input form-control" data-type="" name="opfield193" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">توميل - Tumile</label>
+          <input class="v-input form-control" data-type="" name="opfield194" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بيرفكت موني</label>
+          <input class="v-input form-control" data-type="" name="opfield195" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">دعم فيسبوك</label>
+          <input class="v-input form-control" data-type="" name="opfield196" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">دعم انستقرام</label>
+          <input class="v-input form-control" data-type="" name="opfield197" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">دعم تيك توك</label>
+          <input class="v-input form-control" data-type="" name="opfield198" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">دعم يوتيوب</label>
+          <input class="v-input form-control" data-type="" name="opfield199" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">يوبي</label>
+          <input class="v-input form-control" data-type="" name="opfield200" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">الووشات</label>
+          <input class="v-input form-control" data-type="" name="opfield201" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">رصيد بايير</label>
+          <input class="v-input form-control" data-type="" name="opfield202" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">PUBG Lite</label>
+          <input class="v-input form-control" data-type="game" name="opfield371" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ايكو شات</label>
+          <input class="v-input form-control" data-type="" name="opfield203" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">سولف شات</label>
+          <input class="v-input form-control" data-type="" name="opfield204" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">مرحبا شات</label>
+          <input class="v-input form-control" data-type="" name="opfield205" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">CHAT CHILL شات شيل</label>
+          <input class="v-input form-control" data-type="" name="opfield206" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">لودو استار</label>
+          <input class="v-input form-control" data-type="" name="opfield207" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بطائق اتصالات السعودية</label>
+          <input class="v-input form-control" data-type="card" name="opfield309" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">شاهد VIP</label>
+          <input class="v-input form-control" data-type="card" name="opfield310" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">وي بلاي - WePlay</label>
+          <input class="v-input form-control" data-type="" name="opfield208" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ايوم - Ayome</label>
+          <input class="v-input form-control" data-type="" name="opfield209" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">لايت - Light</label>
+          <input class="v-input form-control" data-type="" name="opfield210" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">واهو شات waho</label>
+          <input class="v-input form-control" data-type="" name="opfield211" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">سول يو Soul U</label>
+          <input class="v-input form-control" data-type="" name="opfield212" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">كوكو cocco</label>
+          <input class="v-input form-control" data-type="" name="opfield213" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">يووي YooY Chat</label>
+          <input class="v-input form-control" data-type="" name="opfield214" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">هاكي</label>
+          <input class="v-input form-control" data-type="" name="opfield215" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">اصوات شات</label>
+          <input class="v-input form-control" data-type="" name="opfield216" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ليلى LAYLA</label>
+          <input class="v-input form-control" data-type="" name="opfield217" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">جيمي لايف Gimme</label>
+          <input class="v-input form-control" data-type="" name="opfield218" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">سويو SOYO</label>
+          <input class="v-input form-control" data-type="" name="opfield219" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">غلا Gala</label>
+          <input class="v-input form-control" data-type="" name="opfield220" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">وياك wyak</label>
+          <input class="v-input form-control" data-type="" name="opfield221" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ويجو شات WEGO</label>
+          <input class="v-input form-control" data-type="" name="opfield222" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">Maan- مان</label>
+          <input class="v-input form-control" data-type="" name="opfield223" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">كملنا</label>
+          <input class="v-input form-control" data-type="" name="opfield224" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بيكا Pika</label>
+          <input class="v-input form-control" data-type="" name="opfield225" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">سلام شات</label>
+          <input class="v-input form-control" data-type="" name="opfield226" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">الولو ALULU</label>
+          <input class="v-input form-control" data-type="" name="opfield227" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">فيكو Veco</label>
+          <input class="v-input form-control" data-type="" name="opfield228" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ياهلن YAAHLAN</label>
+          <input class="v-input form-control" data-type="" name="opfield229" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ستار ميكر</label>
+          <input class="v-input form-control" data-type="" name="opfield230" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">سوجو SUGO</label>
+          <input class="v-input form-control" data-type="" name="opfield231" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">هوني جار Honey jar</label>
+          <input class="v-input form-control" data-type="" name="opfield232" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">سبارتي</label>
+          <input class="v-input form-control" data-type="" name="opfield233" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">وناسة شات</label>
+          <input class="v-input form-control" data-type="" name="opfield234" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">هوبي HOBY</label>
+          <input class="v-input form-control" data-type="" name="opfield235" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">تامي Tami</label>
+          <input class="v-input form-control" data-type="" name="opfield236" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">هبي habi</label>
+          <input class="v-input form-control" data-type="" name="opfield237" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">جواكر</label>
+          <input class="v-input form-control" data-type="" name="opfield238" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">روبوتات الحرب</label>
+          <input class="v-input form-control" data-type="game" name="opfield362" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">فارلايت 84</label>
+          <input class="v-input form-control" data-type="game" name="opfield372" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">ديتو Ditto</label>
+          <input class="v-input form-control" data-type="" name="opfield239" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">نبض Nabd</label>
+          <input class="v-input form-control" data-type="" name="opfield240" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">اشا لايف Asha live</label>
+          <input class="v-input form-control" data-type="" name="opfield241" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">هاي بارتي</label>
+          <input class="v-input form-control" data-type="" name="opfield242" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بلود سترايك Blood Strike</label>
+          <input class="v-input form-control" data-type="game" name="opfield364" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">بارتي يو Party U</label>
+          <input class="v-input form-control" data-type="" name="opfield243" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">توب وار Top War</label>
+          <input class="v-input form-control" data-type="game" name="opfield365" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">هونر اوف كينج Honor of Kings</label>
+          <input class="v-input form-control" data-type="game" name="opfield366" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">سول ستار SoulSatar</label>
+          <input class="v-input form-control" data-type="" name="opfield244" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">يامي ستار YamiStar</label>
+          <input class="v-input form-control" data-type="" name="opfield245" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+        <div class="col-md-3">
+          <label class="v-label">كانفا Canva</label>
+          <input class="v-input form-control" data-type="" name="opfield246" type="number" step="0.01" placeholder="مثال: 1.02">
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

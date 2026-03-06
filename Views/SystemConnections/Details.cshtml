@@ -1,268 +1,280 @@
 @model Glory77.Models.SystemConnection
-
 @{
-    Layout = "_VerticalLayout";
-    ViewData["Title"] = "تفاصيل ربطية نظام";
-    ViewData["Direction"] = "rtl";
+    ViewBag.Title = "مشاهدة ربطية نظام";
+    Layout = null;
 }
-
-@section styles {
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600&display=swap" rel="stylesheet">
-    
-    <!-- UI Polish CSS -->
-    <link href="~/css/ui-polish.css" rel="stylesheet" type="text/css">
-    
-    <!-- Voucher Modal CSS -->
-    <link href="~/css/voucher-modal.css" rel="stylesheet" type="text/css">
-    
-    <!-- Font Awesome -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
-    
-    <style>
-        body[dir="rtl"] * {
-            font-family: "Cairo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-        }
-        
-        /* Form styling */
-        .v-section {
-            background: #f8f9fa;
-            border-radius: 8px;
-            padding: 15px;
-            margin-bottom: 20px;
-            border: 1px solid #e9ecef;
-        }
-        
-        [data-bs-theme="dark"] .v-section {
-            background: #1e1f27;
-            border-color: #293036;
-        }
-        
-        .v-cap {
-            font-weight: 600;
-            margin-bottom: 15px;
-            color: #495057;
-            font-size: 16px;
-            border-bottom: 1px solid #dee2e6;
-            padding-bottom: 8px;
-        }
-        
-        [data-bs-theme="dark"] .v-cap {
-            color: #aab8c5;
-            border-bottom: 1px solid #374151;
-        }
-        
-        .v-label {
-            font-weight: 600;
-            color: #111827;
-            margin-bottom: 5px;
-            display: block;
-        }
-        
-        [data-bs-theme="dark"] .v-label {
-            color: #e5e7eb;
-        }
-        
-        .view-field {
-            padding: 8px 12px;
-            background-color: #f8f9fa;
-            border-radius: 6px;
-            border: 1px solid #e9ecef;
-            min-height: 38px;
-            display: flex;
-            align-items: center;
-        }
-        
-        [data-bs-theme="dark"] .view-field {
-            background-color: #1f2937;
-            border-color: #374151;
-            color: #f3f4f6;
-        }
-        
-        /* Status indicator styling */
-        .status-connected {
-            background-color: #d4edda;
-            color: #155724;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-weight: 500;
-        }
-        
-        .status-disconnected {
-            background-color: #f8d7da;
-            color: #721c24;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-weight: 500;
-        }
-        
-        [data-bs-theme="dark"] .status-connected {
-            background-color: #145214;
-            color: #d4edda;
-        }
-        
-        [data-bs-theme="dark"] .status-disconnected {
-            background-color: #721c24;
-            color: #f8d7da;
-        }
-        
-        /* Button styling */
-        .btn {
-            border-radius: 6px;
-            font-weight: 600;
-        }
-    </style>
-}
-
-<div class="row">
-    <div class="col-md-12">
-        <div class="card">
-            <div class="card-header">
-                <div class="d-flex align-items-center">
-                    <h5 class="card-title mb-0 fw-bold">@ViewData["Title"]</h5>
-                </div>
-            </div>
-            <div class="card-body">
-                <div class="v-section">
-                    <div class="v-cap">معلومات الربطية</div>
-                    
-                    <div class="row g-3">
-                        <div class="col-md-6">
-                            <label class="v-label">المزود</label>
-                            <div class="view-field">
-                                @(Model.Provider != null ? Model.Provider.ProviderName : "غير محدد")
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-6">
-                            <label class="v-label">اسم النظام</label>
-                            <div class="view-field">
-                                @Model.SystemName
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-6">
-                            <label class="v-label">نوع المزود</label>
-                            <div class="view-field">
-                                @Model.ProviderType
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-6">
-                            <label class="v-label">الجهة (شمال/جنوب)</label>
-                            <div class="view-field">
-                                @Model.Direction
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-6">
-                            <label class="v-label">الشبكات المدعومة</label>
-                            <div class="view-field">
-                                @Model.SupportedNetworks
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-6">
-                            <label class="v-label">الموظفين</label>
-                            <div class="view-field">
-                                @Model.Employees
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-6">
-                            <label class="v-label">المصادر الحسابية</label>
-                            <div class="view-field">
-                                @Model.AccountSources
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-6">
-                            <label class="v-label">الرصيد</label>
-                            <div class="view-field">
-                                @Model.Balance
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-6">
-                            <label class="v-label">وقت الربط</label>
-                            <div class="view-field">
-                                @(Model.ConnectionTime.HasValue ? Model.ConnectionTime.Value.ToString("yyyy-MM-dd HH:mm") : "")
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-6">
-                            <label class="v-label">حالة الربط</label>
-                            <div class="view-field">
-                                @if (!string.IsNullOrEmpty(Model.ConnectionStatus))
-                                {
-                                    @if (Model.ConnectionStatus == "متصل")
-                                    {
-                                        <span class="status-connected">@Model.ConnectionStatus</span>
-                                    }
-                                    else if (Model.ConnectionStatus == "غير متصل")
-                                    {
-                                        <span class="status-disconnected">@Model.ConnectionStatus</span>
-                                    }
-                                    else
-                                    {
-                                        @Model.ConnectionStatus
-                                    }
-                                }
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-6">
-                            <label class="v-label">آخر فحص</label>
-                            <div class="view-field">
-                                @(Model.LastCheck.HasValue ? Model.LastCheck.Value.ToString("yyyy-MM-dd HH:mm") : "")
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-6">
-                            <label class="v-label">زمن الاستجابة (ملي ثانية)</label>
-                            <div class="view-field">
-                                @Model.ResponseTime
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-12">
-                            <label class="v-label">إعدادات التنبيه</label>
-                            <div class="view-field">
-                                @Model.AlertSettings
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-12">
-                            <label class="v-label">إعدادات التوقيف</label>
-                            <div class="view-field">
-                                @Model.SuspensionSettings
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-12">
-                            <label class="v-label">رسالة الخطأ</label>
-                            <div class="view-field">
-                                @Model.ErrorMessage
-                            </div>
-                        </div>
-                        
-                        <div class="col-md-6">
-                            <label class="v-label">تاريخ الإنشاء</label>
-                            <div class="view-field">
-                                @Model.CreatedAt.ToString("yyyy-MM-dd HH:mm")
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                
-                <div class="mt-3">
-                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">
-                        <i class="fa fa-pencil me-1"></i> تعديل
-                    </a>
-                    <a asp-action="Index" class="btn btn-secondary">
-                        <i class="fa fa-arrow-right me-1"></i> رجوع إلى القائمة
-                    </a>
-                </div>
-            </div>
+<style>
+  html, body { background: transparent !important; }
+  .voucher-modal { background: transparent !important; border-radius: 8px; }
+  .voucher-modal .v-fieldset { margin-bottom: 1rem; }
+</style>
+<link rel="stylesheet" href="~/css/system-connections-final.css" />
+<script>
+  // مزامنة الثيم وتمرير بيانات الصف من الجدول لعرضها بدون جلب جديد
+  (function(){
+    try {
+      var theme = (window.parent && window.parent.document && window.parent.document.documentElement.getAttribute('data-bs-theme')) || null;
+      if (theme) { document.documentElement.setAttribute('data-bs-theme', theme); }
+    } catch(_){}
+    // نسخة بيانات من السيرفر لضمان التعبئة
+    window.__scServer = {
+      apiNo: '@(Model.ApiNo ?? "").Replace("'", "\\'")',
+      username: '@(Model.Username ?? "").Replace("'", "\\'")',
+      accountingSource: '@(Model.AccountingSource ?? "").Replace("'", "\\'")'
+    };
+    try {
+      var raw = window.parent && window.parent.sessionStorage ? window.parent.sessionStorage.getItem('scCurrentRow') : null;
+      if (!raw && window.sessionStorage) raw = window.sessionStorage.getItem('scCurrentRow');
+      window.__scClientRow = raw ? JSON.parse(raw) : null;
+    } catch(_){ window.__scClientRow = null; }
+  })();
+</script>
+<div class="container py-3 pb-5 voucher-modal" dir="rtl">
+    <fieldset class="v-fieldset">
+        <legend>بيانات الربط الأساسية</legend>
+        <div class="v-grid-2">
+          <div class="v-group">
+            <label>اسم المزود</label>
+            <input id="view-SystemName" type="text" class="form-control" value="@(Model.SystemName ?? "")" disabled />
+          </div>
+          <div class="v-group">
+            <label>رقم الـ API</label>
+            <input id="view-ApiNo" type="text" class="form-control" value="@(Model.ApiNo ?? "")" disabled />
+          </div>
+          <div class="v-group">
+            <label>اسم المستخدم</label>
+            <input id="view-Username" type="text" class="form-control" value="@(Model.Username ?? "")" disabled />
+          </div>
+          <div class="v-group">
+            <label>التوكن</label>
+            <input id="view-Token" type="text" class="form-control" value="@(Model.Token ?? "")" disabled />
+          </div>
+          <div class="v-group">
+            <label>الرابط</label>
+            <input id="view-Url" type="text" class="form-control" value="@(Model.Url ?? "")" disabled />
+          </div>
+          <div class="v-group">
+            <label>رقم الحساب</label>
+            <input id="view-AccountNo" type="text" class="form-control" value="@(Model.AccountNo ?? "")" disabled />
+          </div>
+          <div class="v-group">
+            <label>كلمة المرور</label>
+            <input id="view-Password" type="password" class="form-control" value="@(Model.Password ?? "")" disabled />
+          </div>
+          <div class="v-group">
+            <label>الموظف</label>
+            <input id="view-Employee" type="text" class="form-control" value="@(Model.EmployeeId?.ToString() ?? "")" disabled />
+          </div>
+          <div class="v-group" style="grid-column:1/-1;">
+            <label>المصدر الحسابي</label>
+            <input id="view-AccountingSource" type="text" class="form-control" value="@(Model.AccountingSource ?? "")" disabled />
+          </div>
         </div>
-    </div>
+    </fieldset>
+    @{
+        var selectedNetworks = new System.Collections.Generic.HashSet<string>(System.StringComparer.OrdinalIgnoreCase);
+        if (Model?.Networks != null) { foreach (var n in Model.Networks) { if (!string.IsNullOrWhiteSpace(n?.Name)) selectedNetworks.Add(n.Name); } }
+        if (selectedNetworks.Count == 0 && !string.IsNullOrWhiteSpace(Model?.SupportedNetworks))
+        {
+            foreach (var x in (Model.SupportedNetworks ?? "").Split(',', System.StringSplitOptions.RemoveEmptyEntries)) selectedNetworks.Add(x.Trim());
+        }
+    }
+    <fieldset class="v-fieldset">
+        <legend>الشبكة (حدد الشبكة التي تريد تشغيلها مع المزود)</legend>
+        @{
+          var netCats = new[]{
+            new { Title = "يمن موبايل", Color = "#ef4444", Items = new[]{
+              "باقات يمن موبايل","رصيد يمن موبايل","شحن فوري يمن موبايل","فحص السلفة يمن موبايل","موبايل جملة","رصيد ريال موبايل الالكتروني"
+            }},
+            new { Title = "سبافون", Color = "#0ea5e9", Items = new[]{
+              "فوري سبافون شمال","فوري سبافون جنوب","باقات سبافون","وحدات سبافون","سبافون جملة","باقات سبأفون جنوب","سبأفون فوترة","استعلام سبأفون مباشر","شرائح جديد مباشر"
+            }},
+            new { Title = "YOU-يو", Color = "#facc15", Items = new[]{
+              "فوري يو","يو الشاحن الذكي","باقات يو","باقات يو الموحدة","يو جملة","يو فوترة","شرائح جديد مباشر","بدل فاقد مباشر",
+              "خصص باقات","مكس بلس","مكالمات 400 دقيقة","توفير اليومية","باقة رسايل 750 رسالة","مكالمات 600 دقيقة الأسبوعية","باقة 2 جيجاالأسبوعية",
+              "فوترة 500 ميجا","سوا250 دقيقة300 رسالة الشهرية",
+              "مكس (300دقيقة 400 رسالة 100 ميجا ) دفع مسبق","مكس (600 دقيقة - 700 رسالة - 300 ميجا ) دفع مسبق",
+              "واتساب بلاحدود","مكس الاسبوعية","سمارت 0.5 جيجا فورجي (24 ساعة )","سمارت  1 جيجا فورجي (48 ساعة)","سمارت 5 جيجا فورجي (14 يوم)","سمارت 8 جيجا فورجي( 30 يوم)",
+              "مكس 1.5 جيجا فورجي( 72 ساعة )","مكس 6 جيجا فورجي (30 يوم)","باقة السعر الموحد فورجي ماكس 12جيجا","باقة السعر الموحد فورجي ماكس 5جيجا",
+              "باقة السعر الموحد مكس 10000","باقة السعر الموحد مكس 5000","باقه السعر الموحد 4 جيجا فورجي","باقة هلال 1جيجا فورجي","باقة هلال 2جيجا فورجي","باقات هلال 3جيجا فورجي",
+              "باقة وفر بلس 10 جيجا السعر الموحد","باقة سوا 300 السعر الموحد","سمارت 3 جيجا فورجي","مكس 30 جيجا فورجي","وفر 9 جيجا فورجي",
+              "باقه السعر الموحد سمارت فورجي اليوميه","باقه السعر الموحد سمارت فورجي الاسبوعيه","فورجي سمارت15جيجا - السعر الموحد",
+              "باقه توجي سمارت نت1جيجا الشهرية دفع مسبق","بافة سمارت 20 جيجا 4G-فورجي","بافة وفر بلس 10 جيجا 4G-فورجي","بافة مكس الشهرية 10 جيجا فورجي",
+              "بافة سوا 73 - الاسبوعية","بافة سوا 250 بلس - شهرية"
+            }},
+            new { Title = "الثابت والنت + يمن فورجي", Color = "#1f2937", Items = new[]{
+              "الهاتف الثابت","الانترنت الارضي","الهاتف الثابت فئات","الانترنت الارضي فئات","يمن فورجي"
+            }},
+            new { Title = "اخرى", Color = "#d97706", Items = new[]{
+              "الشرائح |الخدمات اليدوي","ارسال حوالة","استلام حوالة","عدن نت","بنك الكروت والارقام","سداد الكهرباء","سداد الماء","يمن واي فاي","رسائل الواتس","مزامنة النظام المحاسبي"
+            }},
+            new { Title = "واي", Color = "#10b981", Items = new[]{
+              "شحن فوري واي","باقات واي","استعلام ارقام واي","فحص رقم واي","تفعيل شريحة واي"
+            }},
+            new { Title = "الالعاب", Color = "#3b82f6", Items = new[]{
+              "بوبجي PUBG Mobile","فري فاير Free Fire","Mobile Legends","لوردز موبايل","كلاش رويال","جنش امباكت","كلاش أوف كلانز","PUBG: NEW STATE",
+              "بطائق اتصالات الاماراتية","بطائق اتصالات فيرجن الامارات","بطائق اتصالات دو الاماراتية","بطائق اتصالات فودافون عمان","بطائق اتصالات اوريدو","بطائق سالك الاماراتية",
+              "نون السعودية","نون الامارات","بطائق ايباي أمريكي","قسائم سويتر السعودية","بطائق واشتراكات ننتيندو","سبوتيفاي سعودي","سبوتيفاي اماراتي","بطائق اوفر واتش",
+              "اشتراكات ستارز بلاي","BLU TVاشتراكات بلو","بليزارد","Sling TV - سلينج تيڤي","kigso بطائق لعبة كيقسو","اشتراكات واتش إت","بطائق امازون السعودية","بطائق امازون الاماراتية",
+              "سبيستون قو سعودي","سبيستون قو اماراتي","Microsoft - مايكروسفت","بلاي ستيشن سعودي plastationsar","بلاي ستيشن اماراتي","اكواد فري فاير","اكواد ببجي","بطائق روبلكس",
+              "بطائق كروس فاير","بطائق فورت نايت","باقات سوا الشهرية"
+            }},
+            new { Title = "برامج الفيديو والتواصل", Color = "#e11d48", Items = new[]{
+              "لايكي Likee","نيمو TV","نت فلكس","شاهد VIP","جواكر","توك توك","ايمو لايف","كونزات كفو","دعم تيك توك","دعم انستجرام","دعم يوتيوب","دعم فيسبوك"
+            }},
+            new { Title = "المحافظ والبنوك", Color = "#22c55e", Items = new[]{
+              "غذي حسابك بنفسك عبر شبكات الصرافة","غذي حسابك بنفسك عبر محفظة كاش","كروت رصيد ف","شحن كرت رصيد ف","غذي حسابك بنفسك عبر محفظة فلوسك",
+              "غذي حسابك بنفسك عبر محفظة جوالي","غذي حسابك بنفسك عبر بنك الكريمي حاسب","غذي حسابك بنفسك عبر بنك الكريمي حاسب جنوب","غذي حسابك بنفسك عبر بيس بنك الأمل",
+              "غذي حسابك بنفسك عبر بيس بنك الأمل جنوب","غذي حسابك بنفسك عبر محفظة شامل موني شمال","غذي حسابك بنفسك عبر محفظة شامل موني جنوب","غذي حسابك بنفسك عبر محفظة جيب",
+              "غذي حسابك بنفسك عبر محفظة سبأ كاش شمال","غذي حسابك بنفسك عبر محفظة سبأ كاش جنوب","غذي حسابك بنفسك عبر محفظة القطيبي جنوب","غذي حسابك بنفسك عبر محفظة القطيبي شمال"
+            }},
+            new { Title = "شبكات الصرافة", Color = "#a855f7", Items = new[]{
+              "شركة النجم /مباشر","شبكة الحزمي /مباشر","شبكه يمن اكس برس /مباشر","داديه/مباشر","الحوشبي/مباشر","سويد/مال اكسبرس/غير مباشر","المحيط/المريسي/غير مباشر",
+              "الياباني/غير مباشر","الجزيرة اخوان/غير مباشر","الهتار/ مباشر","التوكل/غير مباشر","عبدالقوي العامري/غير مباشر","احمد العامري/مباشر","المري/غير مباشر",
+              "المميز/مباشر","شركة البرق/مباشر","الصيفي/غير مباشر","الناصر/غير مباشر","البسيري/غير مباشر","الشركه العربيه/غير مباشر","الحداد/غير مباشر","الاكوع","الامتياز/مباشر",
+              "الشارقه/غير مباشر","الصومعي/غير مباشر","صنعاء الصلاحي(خاص باستلام حوالات الشمال)","صنعاء شركه العمقي(خاص باستلام حوالات الشمال)","النعمان(كويك)",
+              "شركه لمع النجوم","العالميه اكسبرس","البراق","شبكة (تراسل) صنعاء"
+            }}
+          };
+        }
+        <div class="net-wrap">
+          @foreach (var c in netCats)
+          {
+            <div class="net-box">
+              <div class="net-head" style="background:@c.Color;@(c.Title == "YOU-يو" ? "color:#111;" : "")">@c.Title</div>
+              <div class="net-body @(c.Items.Length > 10 ? "collapsed" : "")" data-long="@(c.Items.Length > 10 ? "1" : "0")">
+                @foreach (var it in c.Items)
+                {
+                  var isChecked = selectedNetworks.Contains(it);
+                  <label class="net-item">
+                    <input type="checkbox" value="@it" @(isChecked ? "checked" : "") disabled />
+                    <span class="net-text">@it</span>
+                  </label>
+                }
+              </div>
+              @if (c.Items.Length > 10)
+              {
+                <button type="button" class="net-toggle" disabled>إظهار المزيد</button>
+              }
+            </div>
+          }
+        </div>
+    </fieldset>
+    <fieldset class="v-fieldset">
+        <legend>إعدادات إضافية</legend>
+        <div class="v-grid-2">
+          <div class="v-group">
+            <label>الحالة</label>
+            <input id="view-Status" type="text" class="form-control" value="@(Model.Status == 1 ? "شغال" : "موقّف")" disabled />
+          </div>
+          <div class="v-group">
+            <label>النوع</label>
+            <input id="view-Type" type="text" class="form-control" value="@(Model.ProviderType ?? "")" disabled />
+          </div>
+          <div class="v-group">
+            <label>جهة الربط</label>
+            <input id="view-Direction" type="text" class="form-control" value="@(Model.Direction ?? "")" disabled />
+          </div>
+          <div class="v-group">
+            <label>أرقام حسابات عملاء للتنبيه</label>
+            <input id="view-AlertCustomerAccounts" type="text" class="form-control" value="@(Model.AlertCustomerAccounts ?? "")" disabled />
+          </div>
+          <div class="v-group">
+            <label>رقم الموبايل للتنبيه</label>
+            <input id="view-AlertMobile" type="text" class="form-control" value="@(Model.AlertMobile ?? "")" disabled />
+          </div>
+          <div class="v-group">
+            <label>أقل مبلغ تسديد (كل الشبكات)</label>
+            <input id="view-MinPayAllNetworks" type="text" class="form-control" value="@(Model.MinPayAllNetworks?.ToString() ?? "")" disabled />
+          </div>
+          <div class="v-group">
+            <label>أكبر مبلغ تسديد (كل الشبكات)</label>
+            <input id="view-MaxPayAllNetworks" type="text" class="form-control" value="@(Model.MaxPayAllNetworks?.ToString() ?? "")" disabled />
+          </div>
+          <div class="v-group">
+            <label>إيقاف</label>
+            <input id="view-StopIfOverBalance" type="text" class="form-control" value="@(Model.StopIfOverBalance)" disabled />
+          </div>
+          <div class="v-group">
+            <label>الرصيد</label>
+            <input id="view-Balance" type="text" class="form-control" value="@(Model.Balance.ToString())" disabled />
+          </div>
+          <div class="v-group">
+            <label>بادئات الهاتف/الإنترنت</label>
+            <input id="view-LandlinePrefixes" type="text" class="form-control" value="@(Model.LandlinePrefixes ?? "")" disabled />
+          </div>
+        </div>
+    </fieldset>
+    
 </div>
+<script>
+  (function(){
+    function isClientMode(){
+      try { return new URLSearchParams(window.location.search).get('client') === '1'; } catch(_) { return false; }
+    }
+    function ensureServerFill(){
+      var S = window.__scServer || {};
+      var setIfEmpty = function(id, val){
+        var el = document.getElementById(id);
+        if (el && (!el.value || el.value.trim()==='')) el.value = val ?? '';
+      };
+      setIfEmpty('view-ApiNo', S.apiNo);
+      setIfEmpty('view-Username', S.username);
+      setIfEmpty('view-AccountingSource', S.accountingSource);
+    }
+    function fillViewFromClientRow(){
+      var row = window.__scClientRow;
+      if (!row) return;
+      var q = function(idx){ return document.querySelectorAll('.v-fieldset .v-group input.form-control')[idx]; };
+      // ترتيب مطابق للحقول المعروضة أعلاه
+      var fields = [
+        row.providerName || row.name,  // اسم المزود
+        row.apiNo,                     // API
+        row.username,                  // اسم المستخدم
+        row.token,                     // التوكن
+        row.url,                       // الرابط
+        row.accountNo,                 // رقم الحساب
+        row.password,                  // كلمة المرور
+        row.employeeName || row.employeeId, // الموظف
+        row.accountingSource           // المصدر الحسابي
+      ];
+      var inputs = document.querySelectorAll('.v-grid-2 .v-group input.form-control, .v-grid-2 .v-group select.form-select');
+      for (var i=0; i<fields.length && i<inputs.length; i++){
+        if (inputs[i]) inputs[i].value = fields[i] ?? '';
+      }
+      // الشبكات
+      var nets = Array.isArray(row.networks) ? row.networks : [];
+      if (nets.length){
+        document.querySelectorAll('.net-item input[type="checkbox"]').forEach(function(cb){
+          cb.checked = nets.indexOf(cb.value) !== -1;
+        });
+      }
+      // إعدادات إضافية
+      var extraVals = [
+        row.isWorking ? 'شغال' : 'موقّف',
+        row.type ?? '',
+        row.direction ?? '',
+        row.alertCustomerAccounts ?? '',
+        row.alertMobile ?? '',
+        row.minPayAllNetworks ?? '',
+        row.maxPayAllNetworks ?? '',
+        row.stopIfOverBalance ?? '',
+        row.providerBalance ?? '',
+        row.landlinePrefixes ?? ''
+      ];
+      var extraInputs = document.querySelectorAll('fieldset:nth-of-type(3) .v-group input.form-control');
+      for (var j=0; j<extraVals.length && j<extraInputs.length; j++){
+        if (extraInputs[j]) extraInputs[j].value = extraVals[j] ?? '';
+      }
+    }
+    if (document.readyState === 'loading'){
+      document.addEventListener('DOMContentLoaded', function(){
+        ensureServerFill();
+        if (isClientMode()) fillViewFromClientRow();
+      });
+    } else {
+      ensureServerFill();
+      if (isClientMode()) fillViewFromClientRow();
+    }
+  })();
+</script>

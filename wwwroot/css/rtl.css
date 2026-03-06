@@ -1,5 +1,21 @@
 /* RTL Support CSS */
 
+/* Arabic Font Support - Noto Naskh Arabic (Traditional Arabic Typography) */
+[dir="rtl"] body,
+[dir="rtl"] * {
+    font-family: 'Noto Naskh Arabic', 'Amiri', 'Scheherazade New', serif, 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.1rem; /* تكبير الخط قليلاً للنصوص العربية */
+}
+
+/* تحسين حجم الخط للعناصر المختلفة */
+[dir="rtl"] .table,
+[dir="rtl"] .form-control,
+[dir="rtl"] .btn,
+[dir="rtl"] .card-body,
+[dir="rtl"] .nav-link {
+    font-size: 1.05rem !important;
+}
+
 /* General RTL fixes */
 [dir="rtl"] body {
     text-align: right;
@@ -107,8 +123,28 @@
     left: auto;
 }
 
+/* Content page adjustments for RTL - consolidated */
 [dir="rtl"] .content-page {
-    margin-right: 260px;
+    margin-right: var(--ins-sidenav-width);
+    margin-left: 0;
+    transition: margin-right 0.25s ease-in-out;
+}
+
+/* Condensed sidebar adjustments for RTL */
+[dir="rtl"] html[data-sidenav-size="condensed"] .content-page {
+    margin-right: var(--ins-sidenav-width-sm);
+    margin-left: 0;
+}
+
+/* Compact sidebar adjustments for RTL */
+[dir="rtl"] html[data-sidenav-size="compact"] .content-page {
+    margin-right: var(--ins-sidenav-width-md);
+    margin-left: 0;
+}
+
+/* On-hover sidebar adjustments for RTL */
+[dir="rtl"] html[data-sidenav-size="on-hover"] .content-page {
+    margin-right: var(--ins-sidenav-width-sm);
     margin-left: 0;
 }
 
@@ -134,4 +170,29 @@
 [dir="rtl"] .d-flex.align-items-center.justify-content-between .me-1 {
     margin-left: 0.25rem !important;
     margin-right: 0 !important;
+}
+
+
+
+/* Justify content adjustments for RTL */
+[dir="rtl"] .justify-content-between {
+    flex-direction: row-reverse;
+}
+
+/* Align items center with gap for RTL */
+[dir="rtl"] .d-flex.align-items-center.gap-2 {
+    flex-direction: row-reverse;
+}
+
+/* Breadcrumb RTL fixes: ensure divider appears between items on the right */
+[dir="rtl"] .breadcrumb-item + .breadcrumb-item {
+    padding-right: var(--ins-breadcrumb-item-padding-x);
+    padding-left: 0;
+}
+
+[dir="rtl"] .breadcrumb-item + .breadcrumb-item::before {
+    font-family: inherit !important;
+    float: none !important;
+    padding-left: var(--ins-breadcrumb-item-padding-x);
+    padding-right: 0;
 }

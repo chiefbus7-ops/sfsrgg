@@ -1,0 +1,114 @@
+@model string
+
+<!-- Package form fields partial view - باقات يمن موبايل -->
+<div class="v-section">
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label class="v-label">اسم الباقة بالانجليزي <span class="v-req">*</span></label>
+      <input class="v-input form-control" id="@(Model)-package-name-en" placeholder="اسم الباقة بالانجليزي" type="text" required>
+    </div>
+    
+    <div class="col-md-6">
+      <label class="v-label">اسم الباقة بالعربي <span class="v-req">*</span></label>
+      <input class="v-input form-control" id="@(Model)-package-name-ar" placeholder="اسم الباقة بالعربي" type="text" required>
+    </div>
+    
+    <div class="col-md-6">
+      <label class="v-label">نوع الخط <span class="v-req">*</span></label>
+      <select class="form-select v-input" id="@(Model)-line-type" required>
+        <option value="">اختر نوع الخط</option>
+        <option value="شريحة">شريحة</option>
+        <option value="برمجة">برمجة</option>
+        <option value="شريحة+برمجة">شريحة+برمجة</option>
+      </select>
+      <small class="text-muted">ملاحظة: نوع الخط (شريحة، برمجة، شريحة+برمجة)</small>
+    </div>
+    
+    <div class="col-md-6">
+      <label class="v-label">نوع الدفع <span class="v-req">*</span></label>
+      <select class="form-select v-input" id="@(Model)-payment-type" required>
+        <option value="">اختر نوع الدفع</option>
+        <option value="دفع مسبق">دفع مسبق</option>
+        <option value="فوترة">فوترة</option>
+      </select>
+      <small class="text-muted">ملاحظة: نوع الدفع (دفع مسبق، فوترة)</small>
+    </div>
+    
+    <div class="col-md-6">
+      <label class="v-label">السعر <span class="v-req">*</span></label>
+      <input class="v-input form-control" id="@(Model)-package-price" placeholder="السعر" type="number" step="0.01" required>
+    </div>
+    
+    <div class="col-md-6">
+      <label class="v-label">كود الباقة <span class="v-req">*</span></label>
+      <input class="v-input form-control" id="@(Model)-package-code" placeholder="كود الباقة" type="text" required>
+      <small class="text-muted">ملاحظة: كود الباقة الرقم المعرف للباقة، راجع الوكيل الخاص بك</small>
+    </div>
+    
+    <div class="col-md-6">
+      <label class="v-label">نوع الدفع للربط <span class="v-req">*</span></label>
+      <select class="form-select v-input" id="@(Model)-payment-type-binding" required>
+        <option value="">اختر</option>
+        <option value="0">0 - دفع مسبق</option>
+        <option value="1">1 - فوترة</option>
+      </select>
+      <small class="text-muted">ملاحظة: نوع الدفع للربط (0 اذا دفع مسبق، 1 اذا فوترة)</small>
+    </div>
+    
+    <div class="col-md-6">
+      <label class="v-label">رقم العرض <span class="v-req">*</span></label>
+      <select class="form-select v-input" id="@(Model)-display-number" required>
+        <option value="">اختر رقم العرض</option>
+        <option value="1">1 - فوترة برمجة 3جي</option>
+        <option value="2">2 - فوترة شريحة 1 اكس</option>
+        <option value="3">3 - فوترة شريحة 3 جي</option>
+        <option value="4">4 - دفع مسبق برمجة 3 جي</option>
+        <option value="5">5 - دفع مسبق شريحة 3 جي</option>
+        <option value="6">6 - دفع مسبق شريحة 1 اكس</option>
+        <option value="7">7 - باقات مودم الانترنت</option>
+      </select>
+      <small class="text-muted">ملاحظة: رقم العرض (1 فوترة برمجة 3جي, 2 فوترة شريحة 1 اكس, 3 فوترة شريحة 3 جي, 4 دفع مسبق برمجة 3 جي, 5 دفع مسبق شريحة 3 جي, 6 دفع مسبق شريحة 1 اكس, 7 - باقات مودم الانترنت)</small>
+    </div>
+    
+    <div class="col-md-6">
+      <label class="v-label">نوع الخط للربط <span class="v-req">*</span></label>
+      <select class="form-select v-input" id="@(Model)-line-type-binding" required>
+        <option value="">اختر</option>
+        <option value="0">0 - شريحة</option>
+        <option value="1">1 - برمجة</option>
+      </select>
+      <small class="text-muted">ملاحظة: نوع الخط للربط (0 اذا شريحة، 1 اذا برمجة)</small>
+    </div>
+    
+    <div class="col-md-6">
+      <label class="v-label">الكمية <span class="v-req">*</span></label>
+      <input class="v-input form-control" id="@(Model)-quantity" placeholder="الكمية" type="number" step="1" required>
+    </div>
+    
+    <div class="col-md-6">
+      <label class="v-label">سعر الوحدة <span class="v-req">*</span></label>
+      <input class="v-input form-control" id="@(Model)-unit-price" placeholder="سعر الوحدة" type="number" step="0.01" required>
+    </div>
+    
+    <div class="col-md-6">
+      <label class="v-label">رقم ربطf المزود</label>
+      <input class="v-input form-control" id="@(Model)-provider-binding-f" placeholder="رقم ربطf المزود" type="text">
+      <small class="text-muted">ملاحظة: يجب اخذ رقم الربط من المزود</small>
+    </div>
+    
+    <div class="col-md-4">
+      <label class="v-label">رسائل</label>
+      <input class="v-input form-control" id="@(Model)-sms" placeholder="رسائل" type="text">
+    </div>
+    
+    <div class="col-md-4">
+      <label class="v-label">اتصال</label>
+      <input class="v-input form-control" id="@(Model)-calls" placeholder="اتصال" type="text">
+    </div>
+    
+    <div class="col-md-4">
+      <label class="v-label">نت</label>
+      <input class="v-input form-control" id="@(Model)-internet" placeholder="نت" type="text">
+    </div>
+  </div>
+</div>

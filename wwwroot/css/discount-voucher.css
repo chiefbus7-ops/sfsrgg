@@ -1,0 +1,139 @@
+/* ==========================================
+   DISCOUNT VOUCHER PAGE STYLES
+   Custom styles for Discount Voucher page
+   ========================================== */
+
+/* Clean dropdown styling for ALL selectpickers in add modal - single border with search */
+#addVoucherModal .bootstrap-select .dropdown-toggle {
+    background-color: #2f4050;
+    border: 1px solid #4a5f7a;
+    border-radius: 5px;
+    color: #ffffff;
+    height: 38px;
+    padding: 8px 12px;
+    font-size: 14px;
+}
+
+#addVoucherModal .bootstrap-select .dropdown-toggle:focus {
+    border-color: #1ab394;
+    box-shadow: 0 0 0 0.2rem rgba(26, 179, 148, 0.25);
+    outline: none;
+}
+
+#addVoucherModal .bootstrap-select .dropdown-menu {
+    border-radius: 8px;
+    margin-top: 4px;
+    border: 1px solid #4a5f7a;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    background-color: #2f4050;
+}
+
+#addVoucherModal .bootstrap-select .bs-searchbox {
+    padding: 8px 12px;
+    margin: 0;
+}
+
+#addVoucherModal .bootstrap-select .bs-searchbox input {
+    height: 34px;
+    font-size: 0.8rem;
+    border-radius: 6px;
+    border: 1px solid #4a5f7a;
+    padding: 6px 12px;
+    background-color: #1a252f;
+    color: #ffffff;
+}
+
+#addVoucherModal .bootstrap-select .bs-searchbox input:focus {
+    border-color: #1ab394;
+    box-shadow: 0 0 0 0.2rem rgba(26, 179, 148, 0.25);
+}
+
+#addVoucherModal .bootstrap-select .dropdown-item {
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #ffffff;
+}
+
+#addVoucherModal .bootstrap-select .dropdown-item:hover,
+#addVoucherModal .bootstrap-select .dropdown-item:focus {
+    background-color: #1ab394;
+    color: white;
+}
+
+#addVoucherModal .bootstrap-select .dropdown-item.active {
+    background-color: #16987e;
+    color: white;
+}
+
+/* Remove double border - ensure single clean border for ALL dropdowns */
+#addVoucherModal .form-control,
+#addVoucherModal .form-select {
+    border: none;
+    box-shadow: none;
+}
+
+/* Ensure clean focus state for ALL dropdowns */
+#addVoucherModal .bootstrap-select .dropdown-toggle.btn-light {
+    background-color: #2f4050;
+    border-color: #4a5f7a;
+    color: #ffffff;
+}
+
+/* Hide the caret button to make it look like a regular input */
+#addVoucherModal .bootstrap-select .dropdown-toggle .filter-option-inner-inner {
+    padding-right: 0;
+}
+
+#addVoucherModal .bootstrap-select .dropdown-toggle .bs-caret {
+    display: none;
+}
+
+/* Additional styles for filter items if needed */
+.filter-item .bootstrap-select .dropdown-toggle {
+    background-color: #2f4050;
+    border: 1px solid #4a5f7a;
+    border-radius: 4px;
+    color: #ffffff;
+    font-size: 13px;
+    height: 34px;
+    padding: 6px 12px;
+}
+
+.filter-item .bootstrap-select .dropdown-toggle:focus {
+    border-color: #1ab394;
+    box-shadow: 0 0 0 0.2rem rgba(26, 179, 148, 0.25);
+    outline: none;
+}
+
+/* Make dropdown button text white for better visibility */
+.bootstrap-select .dropdown-toggle {
+    color: #ffffff !important;
+}
+
+.bootstrap-select .dropdown-toggle .filter-option-inner-inner {
+    color: #ffffff !important;
+}
+
+/* Ensure white text in all states */
+.bootstrap-select .dropdown-toggle:hover,
+.bootstrap-select .dropdown-toggle:focus,
+.bootstrap-select .dropdown-toggle:active,
+.bootstrap-select.show .dropdown-toggle {
+    color: #ffffff !important;
+}
+
+/* White text for placeholder when no selection */
+.bootstrap-select .filter-option-placeholder {
+    color: #ffffff !important;
+}
+
+/* Dark mode support for white text */
+@media (prefers-color-scheme: dark) {
+    .bootstrap-select .dropdown-toggle {
+        color: #ffffff !important;
+    }
+    
+    .bootstrap-select .dropdown-toggle .filter-option-inner-inner {
+        color: #ffffff !important;
+    }
+}

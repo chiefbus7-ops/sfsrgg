@@ -1,56 +1,13 @@
-﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿﻿<!-- Active Navigation Styles -->
+<!-- Active Navigation Styles -->
 <style>
-    /* Active menu item styling */
-    .side-nav-item.active > .side-nav-link {
-        background: #1ab394 !important;
-        color: white !important;
-    }
-
-    .side-nav-item.active > .side-nav-link .menu-icon i {
-        color: white !important;
-    }
-
-    .side-nav-item.active > .side-nav-link .menu-text {
-        color: white !important;
-        font-weight: 600;
-    }
-
-    .side-nav-item.active > .side-nav-link .menu-arrow {
-        color: white !important;
-    }
-
-    /* Active submenu item styling */
-    .sub-menu .side-nav-item.active > .side-nav-link {
-        background: #1ab394 !important;
-        color: white !important;
-    }
-
-    /* Dark mode adjustments */
-    [data-bs-theme="dark"] .side-nav-item.active > .side-nav-link {
-        background: #16987e !important;
-    }
-
-    [data-bs-theme="dark"] .sub-menu .side-nav-item.active > .side-nav-link {
-        background: #16987e !important;
-    }
-
-    /* Expanded menu indicator */
-    .side-nav-item.has-active-child > .side-nav-link {
-        background: rgba(26, 179, 148, 0.1) !important;
-    }
-
-    .side-nav-item.has-active-child > .side-nav-link .menu-text {
-        font-weight: 600;
-        color: #1ab394 !important;
-    }
-
-    [data-bs-theme="dark"] .side-nav-item.has-active-child > .side-nav-link {
-        background: rgba(22, 152, 126, 0.15) !important;
-    }
-
-    [data-bs-theme="dark"] .side-nav-item.has-active-child > .side-nav-link .menu-text {
-        color: #16987e !important;
-    }
+    .side-nav-item.active > .side-nav-link { background: rgba(255,255,255,.10) !important; color: white !important; }
+    .side-nav-item.active > .side-nav-link .menu-icon i,
+    .side-nav-item.active > .side-nav-link .menu-icon .fa { color: white !important; }
+    .side-nav-item.active > .side-nav-link .menu-text { color: white !important; font-weight: 600; }
+    .side-nav-item.active > .side-nav-link .menu-arrow { color: white !important; }
+    .sub-menu .side-nav-item.active > .side-nav-link { background: rgba(255,255,255,.08) !important; color: white !important; }
+    .side-nav-item.has-active-child > .side-nav-link { background: rgba(255,255,255,.06) !important; }
+    .side-nav-item.has-active-child > .side-nav-link .menu-text { font-weight: 600; color: #fff !important; }
 </style>
 
 <!-- Sidenav Menu Start -->
@@ -88,8 +45,8 @@
                 <div>
                     <a href=@Url.Action("Profile", "Pages") class="link-reset">
                         <img src="~/images/users/user-2.jpg" alt="user-image" class="rounded-circle mb-2 avatar-md">
-                        <span class="sidenav-user-name fw-bold">داميان د.</span>
-                        <span class="fs-12 fw-semibold" data-lang="user-role">مدير فني</span>
+                        <span class="sidenav-user-name fw-bold">مرحبا أ.</span>
+                        <span class="fs-12 fw-semibold" data-lang="user-role">مدير النظام</span>
                     </a>
                 </div>
                 <div>
@@ -100,7 +57,7 @@
                     <div class="dropdown-menu">
                         <!-- Header -->
                         <div class="dropdown-header noti-title">
-                            <h6 class="text-overflow m-0">مرحباً بك مرة أخرى!</h6>
+                            <h6 class="text-overflow m-0">مرحبا بك في لوحة التحكم!</h6>
                         </div>
 
                         <!-- My Profile -->
@@ -127,23 +84,29 @@
                             <span class="align-middle">إعدادات الحساب</span>
                         </a>
 
+                        <!-- Private Settings -->
+                        <a href=@Url.Action("Index", "PrivateSettings") class="dropdown-item">
+                            <i class="ti ti-user-shield me-2 fs-17 align-middle"></i>
+                            <span class="align-middle">الإعدادات الخاصة</span>
+                        </a>
+
                         <!-- Support -->
-                        <a href="javascript:void(0);" class="dropdown-item">
+                        <a href=@Url.Action("Index", "ImageUpload") class="dropdown-item">
                             <i class="ti ti-headset me-2 fs-17 align-middle"></i>
-                            <span class="align-middle">مركز الدعم</span>
+                            <span class="align-middle">رفع الصور</span>
                         </a>
 
                         <!-- Divider -->
                         <div class="dropdown-divider"></div>
 
                         <!-- Lock -->
-                        <a href=@Url.Action("LockScreen", "Auth1") class="dropdown-item">
+                        <a href=@Url.Action("LockScreen", "Auth2") class="dropdown-item">
                             <i class="ti ti-lock me-2 fs-17 align-middle"></i>
                             <span class="align-middle">قفل الشاشة</span>
                         </a>
 
                         <!-- Logout -->
-                        <a href=@Url.Action("Logout", "Auth3") class="dropdown-item text-danger fw-semibold">
+                        <a href=@Url.Action("Logout", "Auth2") class="dropdown-item text-danger fw-semibold">
                             <i class="ti ti-logout-2 me-2 fs-17 align-middle"></i>
                             <span class="align-middle">تسجيل الخروج</span>
                         </a>
@@ -154,69 +117,65 @@
 
         <!--- Sidenav Menu -->
         <ul class="side-nav">
-            <li class="side-nav-title" data-lang="menu-title">القائمة</li>
-
             <li class="side-nav-item">
-                <a data-bs-toggle="collapse" href="#sidebarDashboards" aria-expanded="false" aria-controls="sidebarDashboards" class="side-nav-link">
-                    <span class="menu-arrow"></span>
-                    <span class="menu-text" data-lang="dashboards">لوحات التحكم</span>
-                    <span class="menu-icon"><i class="ti ti-layout-dashboard"></i></span>
-                    <span class="badge bg-success">3</span>
+                <a href=@Url.Action("Index2", "Dashboards") class="side-nav-link">
+                    <span class="menu-icon"><i class="fa-solid fa-house"></i></span>
+                    <span class="menu-text">الرئيسية</span>
                 </a>
-                <div class="collapse" id="sidebarDashboards">
-                    <ul class="sub-menu">
-                        <li class="side-nav-item">
-                            <a href=@Url.Action("Index2", "Dashboards") class="side-nav-link">
-                                <span class="menu-text" data-lang="dashboard-two">لوحة تحكم سداد</span>
-                            </a>
-                        </li>
-                        <li class="side-nav-item">
-                            <a href=@Url.Action("Index1", "Dashboards") class="side-nav-link">
-                                <span class="menu-text" data-lang="dashboard-one">لوحة تحكم الكهرباء</span>
-                            </a>
-                        </li>
-                        <li class="side-nav-item">
-                            <a href=@Url.Action("Index3", "Dashboards") class="side-nav-link">
-                                <span class="menu-text" data-lang="dashboard-three">لوحة تحكم الماء</span>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
             </li>
 
-
-
+            <li class="side-nav-item">
+                <a href=@Url.Action("Chat", "Apps") class="side-nav-link">
+                    <span class="menu-icon"><i class="fa-solid fa-comments"></i></span>
+                    <span class="menu-text">الرسائل</span>
+                </a>
+            </li>
 
             <li class="side-nav-item">
+                <a href=@Url.Action("Index", "Data") class="side-nav-link">
+                    <span class="menu-icon"><i class="fa-solid fa-table"></i></span>
+                    <span class="menu-text">البيانات</span>
+                    <span class="menu-badge ms-1">0</span>
+                </a>
+            </li>
+
+            <!-- الحسابات -->
+            <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarAccounts" aria-expanded="false" aria-controls="sidebarAccounts" class="side-nav-link">
-                    <span class="menu-arrow"></span>
+                    <span class="menu-icon"><i class="fa-solid fa-id-card"></i></span>
                     <span class="menu-text">الحسابات</span>
-                    <span class="menu-icon"><i class="ti ti-users"></i></span>
+                    <span class="menu-badge ms-1">3</span>
+                    <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarAccounts">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "Customers") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-user-check"></i></span>
                                 <span class="menu-text">العملاء والوكلاء</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "Employees") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-briefcase"></i></span>
                                 <span class="menu-text">الموظفين</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "AccountTree") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-git-branch"></i></span>
                                 <span class="menu-text">شجرة الحسابات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "Branches") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-building"></i></span>
                                 <span class="menu-text">فروع الشركة</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "TrustedCustomers") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-shield-check"></i></span>
                                 <span class="menu-text">العملاء الموثقين</span>
                             </a>
                         </li>
@@ -224,68 +183,85 @@
                 </div>
             </li>
 
-            <!-- 5. السندات المالية -->
+            <!-- السندات المالية -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarFinancialPayments" aria-expanded="false" aria-controls="sidebarFinancialPayments" class="side-nav-link">
-                    <span class="menu-arrow"></span>
-                    <span class="menu-icon"><i class="ti ti-file-dollar"></i></span>
+                    <span class="menu-icon"><i class="fa-solid fa-dollar-sign"></i></span>
                     <span class="menu-text">السندات المالية</span>
-                    <span class="badge text-bg-warning">0</span>
+                    <span class="menu-badge ms-1">0</span>
+                    <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarFinancialPayments">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
+                            <a href=@Url.Action("Index", "InsuranceAmounts") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-shield"></i></span>
+                                <span class="menu-text">مبالغ التأمين</span>
+                            </a>
+                        </li>
+                        <li class="side-nav-item">
                             <a href=@Url.Action("Index", "BalanceRechargeVoucher") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-plus"></i></span>
                                 <span class="menu-text">سند تغذية</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "BalanceDeductionVoucher") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-minus"></i></span>
                                 <span class="menu-text">سند خصم</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "CustomerJournal") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-calendar"></i></span>
                                 <span class="menu-text">يوميات العملاء</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "AccountTransfers") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-arrows-exchange"></i></span>
                                 <span class="menu-text">التحويل بين الحسابات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href=@Url.Action("Index", "AccountingVouchers") class="side-nav-link">
+                            <a href=@Url.Action("Index", "AccountingEntries") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-file-text"></i></span>
                                 <span class="menu-text">القيود المحاسبية</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "EmployeeJournal") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-notebook"></i></span>
                                 <span class="menu-text">يوميات الموظفين</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "Commissions") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-percentage"></i></span>
                                 <span class="menu-text">العمولات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "Invoices") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-receipt"></i></span>
                                 <span class="menu-text">الفواتير</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "OpeningBalances") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-wallet"></i></span>
                                 <span class="menu-text">الأرصدة الافتتاحية</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "DistributorCommissions") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-users-group"></i></span>
                                 <span class="menu-text">عمولات الموزعين</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href=@Url.Action("Index", "FeedingVouchers") class="side-nav-link">
+                            <a href=@Url.Action("Index", "NetworkFeeding") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-wifi"></i></span>
                                 <span class="menu-text">التغذية عبر الشبكات</span>
                             </a>
                         </li>
@@ -293,122 +269,144 @@
                 </div>
             </li>
 
-            <!-- 6. التسديدات -->
+            <!-- التسديدات -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarPayments" aria-expanded="false" aria-controls="sidebarPayments" class="side-nav-link">
-                    <span class="menu-arrow"></span>
-                    <span class="menu-icon"><i class="ti ti-credit-card"></i></span>
+                    <span class="menu-icon"><i class="fa-solid fa-y"></i></span>
                     <span class="menu-text">التسديدات</span>
+                    <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarPayments">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
-                            <a href=@Url.Action("Index", "Categories") class="side-nav-link">
+                            <a href=@Url.Action("Index", "YouCategories") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-category"></i></span>
                                 <span class="menu-text">فئات يو-YOU</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href=@Url.Action("Index", "YouPackages") class="side-nav-link">
+                            <a href="@Url.Action("Index", "YouPackages")" class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-package"></i></span>
                                 <span class="menu-text">باقات YOU</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href=@Url.Action("Index", "Sentences") class="side-nav-link">
+                            <a href=@Url.Action("Index", "YouWholesaleCategories") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-building-store"></i></span>
                                 <span class="menu-text">فئات YOU جملة</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "YemenMobileCategories") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-device-mobile"></i></span>
                                 <span class="menu-text">فئات يمن موبايل</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "YemenMobilePackages") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-device-mobile-message"></i></span>
                                 <span class="menu-text">باقات يمن موبايل</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "InternetPackages") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-wifi"></i></span>
                                 <span class="menu-text">باقات الانترنت</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "SpafoneCategories") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-phone"></i></span>
                                 <span class="menu-text">سبأفون</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "SpafonePackages") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-phone-call"></i></span>
                                 <span class="menu-text">باقات سبأفون</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "InternetCategories") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-world"></i></span>
                                 <span class="menu-text">فئات الانترنت</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href=@Url.Action("Index", "DataCategories") class="side-nav-link">
+                            <a href=@Url.Action("Index", "NetRialCategories") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-currency-rial"></i></span>
                                 <span class="menu-text">فئات النت (ريال)</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "FixedCategories") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-home-2"></i></span>
                                 <span class="menu-text">فئات الثابت</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href=@Url.Action("Index", "ShyCategories") class="side-nav-link">
-                                <span class="menu-text">فئات   شبكة واي</span>
+                            <a href=@Url.Action("Index", "YNetworkCategories") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-network"></i></span>
+                                <span class="menu-text">فئات شبكة واي</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href=@Url.Action("Index", "SentencesRatio") class="side-nav-link">
+                            <a href=@Url.Action("Index", "WholesaleRatio") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-percentage"></i></span>
                                 <span class="menu-text">نسبة الجملة</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "PricingGroups") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-tags"></i></span>
                                 <span class="menu-text">مجموعات التسعيرة</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href=@Url.Action("Index", "PricingRatios") class="side-nav-link">
+                            <a href=@Url.Action("Index", "PricingRatiosByAmount") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-calculator"></i></span>
                                 <span class="menu-text">نسب التسعيرة حسب المبلغ</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "NetworkCards") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-credit-card-2"></i></span>
                                 <span class="menu-text">كروت الشبكات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href="@Url.Action("Index", "SouthSpafone")" class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-map-pin"></i></span>
                                 <span class="menu-text">سبافون جنوب</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href="@Url.Action("Index", "SouthSpafonePackages")" class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-package-import"></i></span>
                                 <span class="menu-text">باقات سبافون جنوب</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href="@Url.Action("Index", "AdenNet")" class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-router"></i></span>
                                 <span class="menu-text">عدن نت</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href="@Url.Action("Index", "AdditionalCommissions")" class="side-nav-link">
-                                <span class="menu-text">عمولات اضافية</span>
+                                <span class="menu-icon"><i class="ti ti-coins"></i></span>
+                                <span class="menu-text">عمولات إضافية</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href="@Url.Action("Index", "YemenForgePackages")" class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-box"></i></span>
                                 <span class="menu-text">باقات يمن فورجي</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="@Url.Action("Index", "WifiPackages")" class="side-nav-link">
+                            <a href="@Url.Action("Index", "BaqatWai")" class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-packages"></i></span>
                                 <span class="menu-text">باقات واي</span>
                             </a>
                         </li>
@@ -416,97 +414,114 @@
                 </div>
             </li>
 
-            <!-- Data Guide Dropdown Menu -->
+            <!-- دليل البيانات -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarDataGuide" aria-expanded="false" aria-controls="sidebarDataGuide" class="side-nav-link">
-                    <span class="menu-arrow"></span>
+                    <span class="menu-icon"><i class="fa-solid fa-list"></i></span>
                     <span class="menu-text">دليل البيانات</span>
-                    <span class="menu-icon"><i class="ti ti-database"></i></span>
+                    <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarDataGuide">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "Services") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-tools"></i></span>
                                 <span class="menu-text">الخدمات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "ServiceCategories") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-category-2"></i></span>
                                 <span class="menu-text">فئات الخدمات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "Advertisements") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-speakerphone"></i></span>
                                 <span class="menu-text">الإعلانات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "AnimatedImages") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-gif"></i></span>
                                 <span class="menu-text">الصور المتحركة</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "CurrencyGuide") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-currency-dollar"></i></span>
                                 <span class="menu-text">دليل العملات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "RemittanceCompanies") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-building-bank"></i></span>
                                 <span class="menu-text">دليل شركات الحوالات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "TransportCompanies") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-truck"></i></span>
                                 <span class="menu-text">دليل شركات النقل</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "TicketPrices") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-ticket"></i></span>
                                 <span class="menu-text">دليل أسعار التذاكر</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "RemittanceCommissions") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-cash"></i></span>
                                 <span class="menu-text">عمولة الحوالات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "Cities") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-map-2"></i></span>
                                 <span class="menu-text">دليل المدن</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href=@Url.Action("Index", "PINSportsPackages") class="side-nav-link">
+                            <a href=@Url.Action("Index", "BeinSportsPackages") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-ball-football"></i></span>
                                 <span class="menu-text">باقات بي إن سبورت</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "NetFlixPackages") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-movie"></i></span>
                                 <span class="menu-text">باقات نت فليكس</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "ElectricityCompanies") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-bolt"></i></span>
                                 <span class="menu-text">دليل شركات الكهرباء</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "CardCurrencies") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-credit-card"></i></span>
                                 <span class="menu-text">دليل عملات الكروت</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "BanksPaymentNetworks") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-building-bank"></i></span>
                                 <span class="menu-text">بنوك وشبكات التغذية</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "ElectricityAreas") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-map-pin"></i></span>
                                 <span class="menu-text">مناطق الكهرباء</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "WaterAreas") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-droplet"></i></span>
                                 <span class="menu-text">مناطق الماء</span>
                             </a>
                         </li>
@@ -514,96 +529,106 @@
                 </div>
             </li>
 
-            <!-- Slides Section Dropdown Menu -->
+            <!-- قسم الشرائح -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarSlides" aria-expanded="false" aria-controls="sidebarSlides" class="side-nav-link">
-                    <span class="menu-arrow"></span>
+                    <span class="menu-icon"><i class="fa-solid fa-credit-card"></i></span>
                     <span class="menu-text">قسم الشرائح</span>
-                    <span class="menu-icon"><i class="ti ti-presentation"></i></span>
+                    <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarSlides">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "SimPackages") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-package"></i></span>
                                 <span class="menu-text">باقات الشرائح</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "SimNumbers") class="side-nav-link">
-                                <span class="menu-text">ارقام الشرائح</span>
+                                <span class="menu-icon"><i class="ti ti-hash"></i></span>
+                                <span class="menu-text">أرقام الشرائح</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "SpecialNumbers") class="side-nav-link">
-                                <span class="menu-text">الارقام المميزة</span>
+                                <span class="menu-icon"><i class="ti ti-star"></i></span>
+                                <span class="menu-text">الأرقام المميزة</span>
                             </a>
                         </li>
                     </ul>
                 </div>
             </li>
 
-            <!-- Wireless Section Dropdown Menu -->
+            <!-- قسم الوايرلس -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarWireless" aria-expanded="false" aria-controls="sidebarWireless" class="side-nav-link">
-                    <span class="menu-arrow"></span>
+                    <span class="menu-icon"><i class="fa-solid fa-wifi"></i></span>
                     <span class="menu-text">قسم الوايرلس</span>
-                    <span class="menu-icon"><i class="ti ti-wifi"></i></span>
+                    <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarWireless">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "WifiNetworks") class="side-nav-link">
-                                <span class="menu-text">شبكات  Wi-Fi</span>
+                                <span class="menu-icon"><i class="ti ti-wifi"></i></span>
+                                <span class="menu-text">شبكات Wi-Fi</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "WifiCategories") class="side-nav-link">
-                                <span class="menu-text">فئات    Wi-Fi</span>
+                                <span class="menu-icon"><i class="ti ti-category"></i></span>
+                                <span class="menu-text">فئات Wi-Fi</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "WifiCards") class="side-nav-link">
-                                <span class="menu-text">كروت  Wi-Fi</span>
+                                <span class="menu-icon"><i class="ti ti-credit-card"></i></span>
+                                <span class="menu-text">كروت Wi-Fi</span>
                             </a>
                         </li>
                     </ul>
                 </div>
             </li>
 
-            <li class="side-nav-title" data-lang="apps-title">التطبيقات</li>
-
+            <!-- المتجر الإلكتروني -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarEcommerce" aria-expanded="false" aria-controls="sidebarEcommerce" class="side-nav-link">
+                    <span class="menu-icon"><i class="fa-solid fa-cart-shopping"></i></span>
+                    <span class="menu-text">المتجر الإلكتروني</span>
                     <span class="menu-arrow"></span>
-                    <span class="menu-text" data-lang="ecommerce">التجارة الإلكترونية</span>
-                    <span class="menu-icon"><i class="ti ti-basket"></i></span>
                 </a>
                 <div class="collapse" id="sidebarEcommerce">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
                             <a data-bs-toggle="collapse" href="#sidebarProducts" aria-expanded="false" aria-controls="sidebarProducts" class="side-nav-link">
-                                <span class="menu-arrow"></span>
+                                <span class="menu-icon"><i class="ti ti-package"></i></span>
                                 <span class="menu-text" data-lang="eco-products">المنتجات</span>
+                                <span class="menu-arrow"></span>
                             </a>
                             <div class="collapse" id="sidebarProducts">
                                 <ul class="sub-menu">
                                     <li class="side-nav-item">
                                         <a href=@Url.Action("Products", "Ecommerce") class="side-nav-link">
+                                            <span class="menu-icon"><i class="ti ti-list"></i></span>
                                             <span class="menu-text" data-lang="eco-pro-list">قائمة المنتجات</span>
                                         </a>
                                     </li>
                                     <li class="side-nav-item">
                                         <a href=@Url.Action("ProductsGrid", "Ecommerce") class="side-nav-link">
+                                            <span class="menu-icon"><i class="ti ti-grid-dots"></i></span>
                                             <span class="menu-text" data-lang="eco-pro-grid">شبكة المنتجات</span>
                                         </a>
                                     </li>
                                     <li class="side-nav-item">
                                         <a href=@Url.Action("ProductDetails", "Ecommerce") class="side-nav-link">
+                                            <span class="menu-icon"><i class="ti ti-info-circle"></i></span>
                                             <span class="menu-text" data-lang="eco-pro-details">تفاصيل المنتج</span>
                                         </a>
                                     </li>
                                     <li class="side-nav-item">
                                         <a href=@Url.Action("AddProduct", "Ecommerce") class="side-nav-link">
+                                            <span class="menu-icon"><i class="ti ti-plus"></i></span>
                                             <span class="menu-text" data-lang="eco-pro-add">إضافة منتج</span>
                                         </a>
                                     </li>
@@ -612,23 +637,27 @@
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Categories", "Ecommerce") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-category"></i></span>
                                 <span class="menu-text" data-lang="eco-categories">الفئات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a data-bs-toggle="collapse" href="#sidebarOrders" aria-expanded="false" aria-controls="sidebarOrders" class="side-nav-link">
-                                <span class="menu-arrow"></span>
+                                <span class="menu-icon"><i class="ti ti-shopping-cart"></i></span>
                                 <span class="menu-text" data-lang="eco-orders">الطلبات</span>
+                                <span class="menu-arrow"></span>
                             </a>
                             <div class="collapse" id="sidebarOrders">
                                 <ul class="sub-menu">
                                     <li class="side-nav-item">
                                         <a href=@Url.Action("Orders", "Ecommerce") class="side-nav-link">
+                                            <span class="menu-icon"><i class="ti ti-list-check"></i></span>
                                             <span class="menu-text" data-lang="eco-orders-list">قائمة الطلبات</span>
                                         </a>
                                     </li>
                                     <li class="side-nav-item">
                                         <a href=@Url.Action("OrderDetails", "Ecommerce") class="side-nav-link">
+                                            <span class="menu-icon"><i class="ti ti-file-text"></i></span>
                                             <span class="menu-text" data-lang="eco-order-details">تفاصيل الطلب</span>
                                         </a>
                                     </li>
@@ -637,24 +666,28 @@
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Customers", "Ecommerce") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-users"></i></span>
                                 <span class="menu-text" data-lang="eco-customers">العملاء</span>
                             </a>
                         </li>
 
                         <li class="side-nav-item">
                             <a data-bs-toggle="collapse" href="#sidebarSellers" aria-expanded="false" aria-controls="sidebarSellers" class="side-nav-link">
-                                <span class="menu-arrow"></span>
+                                <span class="menu-icon"><i class="ti ti-user-check"></i></span>
                                 <span class="menu-text" data-lang="eco-sellers">البائعون</span>
+                                <span class="menu-arrow"></span>
                             </a>
                             <div class="collapse" id="sidebarSellers">
                                 <ul class="sub-menu">
                                     <li class="side-nav-item">
                                         <a href=@Url.Action("Sellers", "Ecommerce") class="side-nav-link">
+                                            <span class="menu-icon"><i class="ti ti-list"></i></span>
                                             <span class="menu-text" data-lang="eco-sellers-list">قائمة البائعين</span>
                                         </a>
                                     </li>
                                     <li class="side-nav-item">
                                         <a href=@Url.Action("SellerDetails", "Ecommerce") class="side-nav-link">
+                                            <span class="menu-icon"><i class="ti ti-user-circle"></i></span>
                                             <span class="menu-text" data-lang="eco-sellers-details">تفاصيل البائعين</span>
                                         </a>
                                     </li>
@@ -664,24 +697,28 @@
 
                         <li class="side-nav-item">
                             <a href=@Url.Action("Reviews", "Ecommerce") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-star"></i></span>
                                 <span class="menu-text" data-lang="eco-reviews">المراجعات</span>
                             </a>
                         </li>
 
                         <li class="side-nav-item">
                             <a data-bs-toggle="collapse" href="#sidebarEcommerceReports" aria-expanded="false" aria-controls="sidebarEcommerceReports" class="side-nav-link">
-                                <span class="menu-arrow"></span>
+                                <span class="menu-icon"><i class="ti ti-chart-bar"></i></span>
                                 <span class="menu-text" data-lang="eco-reports">التقارير</span>
+                                <span class="menu-arrow"></span>
                             </a>
                             <div class="collapse" id="sidebarEcommerceReports">
                                 <ul class="sub-menu">
                                     <li class="side-nav-item">
                                         <a href=@Url.Action("ProductViews", "Ecommerce") class="side-nav-link">
+                                            <span class="menu-icon"><i class="ti ti-eye"></i></span>
                                             <span class="menu-text" data-lang="eco-pro-views">مشاهدات المنتج</span>
                                         </a>
                                     </li>
                                     <li class="side-nav-item">
                                         <a href=@Url.Action("Sales", "Ecommerce") class="side-nav-link">
+                                            <span class="menu-icon"><i class="ti ti-cash"></i></span>
                                             <span class="menu-text" data-lang="eco-pro-sales">المبيعات</span>
                                         </a>
                                     </li>
@@ -692,27 +729,30 @@
                 </div>
             </li>
 
+            <!-- البريد الإلكتروني -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarEmail" aria-expanded="false" aria-controls="sidebarEmail" class="side-nav-link">
+                    <span class="menu-icon"><i class="fa-solid fa-envelope"></i></span>
+                    <span class="menu-text">البريد الإلكتروني</span>
                     <span class="menu-arrow"></span>
-                    <span class="menu-text" data-lang="email">البريد الإلكتروني</span>
-                    <span class="menu-icon"><i class="ti ti-mail"></i></span>
-                    <span class="badge text-bg-danger">New</span>
                 </a>
                 <div class="collapse" id="sidebarEmail">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
                             <a href=@Url.Action("Email", "Apps") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-inbox"></i></span>
                                 <span class="menu-text" data-lang="email-inbox">صندوق الوارد</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("EmailDetails", "Apps") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-file-text"></i></span>
                                 <span class="menu-text" data-lang="email-details">التفاصيل</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("EmailCompose", "Apps") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-edit"></i></span>
                                 <span class="menu-text" data-lang="email-compose">إنشاء</span>
                             </a>
                         </li>
@@ -720,103 +760,121 @@
                 </div>
             </li>
 
-            <!-- Reports Dropdown Menu -->
+            <!-- التقارير -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarReports" aria-expanded="false" aria-controls="sidebarReports" class="side-nav-link">
-                    <span class="menu-arrow"></span>
+                    <span class="menu-icon"><i class="fa-solid fa-file-lines"></i></span>
                     <span class="menu-text">التقارير</span>
-                    <span class="menu-icon"><i class="ti ti-chart-bar"></i></span>
+                    <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarReports">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "CustomerReports") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-users"></i></span>
                                 <span class="menu-text">تقرير العملاء</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index", "EmployeeReports") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-user-check"></i></span>
                                 <span class="menu-text">تقرير الموظفين</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index", "DailyCustomerReports") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-calendar-event"></i></span>
                                 <span class="menu-text">تقرير العملاء اليومي</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
-                                <span class="menu-text">تقرير اجمالي</span>
+                            <a href=@Url.Action("Index", "TotalReports") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-sum"></i></span>
+                                <span class="menu-text">تقرير إجمالي</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index", "CommissionPaymentsReports") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-cash"></i></span>
                                 <span class="menu-text">تقرير تسديدات/عمولات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
-                                <span class="menu-text">تقرير اداري</span>
+                            <a href=@Url.Action("Index", "AdminReports") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-settings"></i></span>
+                                <span class="menu-text">تقرير إداري</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index", "CustomerStatement") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-file-invoice"></i></span>
                                 <span class="menu-text">كشف حساب العميل</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
-                                <span class="menu-text">الارصدة الحسابية</span>
+                            <a href=@Url.Action("Index", "AccountBalancesReports") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-wallet"></i></span>
+                                <span class="menu-text">الأرصدة الحسابية</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index", "SupplierPerformanceReports") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-building-store"></i></span>
                                 <span class="menu-text">تقييم أداء الموردين</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index", "CustomerPerformanceReports") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-user-star"></i></span>
                                 <span class="menu-text">تقييم أداء العملاء</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index", "SupplierNetworksCollectionsReports") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-network"></i></span>
                                 <span class="menu-text">تحصيل شبكات الموردين</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index", "SupplierNetworksCostsReports") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-calculator"></i></span>
                                 <span class="menu-text">تكلفة شبكات الموردين</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index", "SlidesReports") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-credit-card"></i></span>
                                 <span class="menu-text">تقرير الشرائح</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index", "TrialBalanceReports") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-scale"></i></span>
                                 <span class="menu-text">ميزان المراجعة</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index", "EmployeePerformanceReports") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-chart-line"></i></span>
                                 <span class="menu-text">تقرير أداء الموظفين</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index", "GatewaysReports") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-door"></i></span>
                                 <span class="menu-text">تقرير البوابات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index", "CustomersEmployeesActivitiesReports") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-activity"></i></span>
                                 <span class="menu-text">أنشطة العملاء والموظفين</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "MatchingReports") class="side-nav-link">
-                                <span class="menu-text">تقرير المطابقة</span>
+                                <span class="menu-icon"><i class="ti ti-check"></i></span>
+                                <span class="menu-text">مطابقة التقارير</span>
                             </a>
                         </li>
                     </ul>
@@ -825,77 +883,90 @@
 
 
 
-            <!-- Robotati Dropdown Menu -->
+            <!-- روبوتاتي -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarRobotrati" aria-expanded="false" aria-controls="sidebarRobotrati" class="side-nav-link">
-                    <span class="menu-arrow"></span>
+                    <span class="menu-icon"><i class="fa-solid fa-robot"></i></span>
                     <span class="menu-text">روبوتاتي</span>
-                    <span class="menu-icon"><i class="ti ti-robot"></i></span>
+                    <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarRobotrati">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "Devices") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-device-mobile"></i></span>
                                 <span class="menu-text">الأجهزة</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "Slides") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-credit-card"></i></span>
                                 <span class="menu-text">الشرائح</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index", "Responses") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-message-circle"></i></span>
                                 <span class="menu-text">الردود</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "RealSlides") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-currency-rial"></i></span>
                                 <span class="menu-text">شرائح الريال (مباشر)</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "FeedingSettings") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-settings-cog"></i></span>
                                 <span class="menu-text">إعدادات التغذية</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href="@Url.Action("Index", "SuppliesDiscounts")" class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-truck"></i></span>
                                 <span class="menu-text">توريدات | خصميات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "Blacklist") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-ban"></i></span>
                                 <span class="menu-text">القائمة السوداء</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "SmsMessages") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-message-2"></i></span>
                                 <span class="menu-text">الرسائل النصية</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "KareemMessages") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-brand-telegram"></i></span>
                                 <span class="menu-text">رسائل الكريمي</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "MessageWhatsAppDevices") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-devices"></i></span>
                                 <span class="menu-text">أجهزة الرسائل والواتس</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "WhatsAppMessageFormattings") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-message-dots"></i></span>
                                 <span class="menu-text">تنسيق رسائل الواتس</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "SmartWhatsAppResponses") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-robot"></i></span>
                                 <span class="menu-text">ردود الواتس الذكية</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "WhatsAppMarketing") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-brand-whatsapp"></i></span>
                                 <span class="menu-text">واتساب تسويق</span>
                             </a>
                         </li>
@@ -903,37 +974,42 @@
                 </div>
             </li>
 
-            <!-- Human Resources Dropdown Menu -->
+            <!-- الموارد البشرية -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarHR" aria-expanded="false" aria-controls="sidebarHR" class="side-nav-link">
-                    <span class="menu-arrow"></span>
+                    <span class="menu-icon"><i class="fa-solid fa-users"></i></span>
                     <span class="menu-text">الموارد البشرية</span>
-                    <span class="menu-icon"><i class="ti ti-users-group"></i></span>
+                    <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarHR">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
-                                <span class="menu-text">إعدادات</span>
+                            <a href="@Url.Action("Index", "HRSettings")" class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-settings"></i></span>
+                                <span class="menu-text">اعدادات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href="@Url.Action("Index","Training")" class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-list"></i></span>
                                 <span class="menu-text">فترات الدوام</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
-                                <span class="menu-text">الحضور والانصراف</span>
+                            <a href="@Url.Action("Index","Attendance")" class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-pencil"></i></span>
+                                <span class="menu-text">الحظور والانصراف</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href="@Url.Action("Index", "LeaveRequests")" class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-edit"></i></span>
                                 <span class="menu-text">تراخيص الغياب</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href="@Url.Action("Index","HRReports")" class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-file-text"></i></span>
                                 <span class="menu-text">تقرير</span>
                             </a>
                         </li>
@@ -941,27 +1017,30 @@
                 </div>
             </li>
 
-            <!-- Treasury Dropdown Menu -->
+            <!-- الخزنة -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarTreasury" aria-expanded="false" aria-controls="sidebarTreasury" class="side-nav-link">
-                    <span class="menu-arrow"></span>
-                    <span class="menu-icon"><i class="ti ti-safe"></i></span>
+                    <span class="menu-icon"><i class="fa-solid fa-box-archive"></i></span>
                     <span class="menu-text">الخزنة</span>
+                    <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarTreasury">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href="@Url.Action("Index","TreasuryApps")" class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-apps"></i></span>
                                 <span class="menu-text">تطبيقات الخزنة</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href="@Url.Action("Index","TreasurySettings")" class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-settings"></i></span>
                                 <span class="menu-text">إعدادات الخزنة</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href="@Url.Action("Index","TreasuryCommissions")" class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-percentage"></i></span>
                                 <span class="menu-text">عمولات الخزنة</span>
                             </a>
                         </li>
@@ -969,32 +1048,36 @@
                 </div>
             </li>
 
-            <!-- Cards and Games Bank Dropdown Menu -->
+            <!-- بنك البطاقات والألعاب -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarCardsGames" aria-expanded="false" aria-controls="sidebarCardsGames" class="side-nav-link">
-                    <span class="menu-arrow"></span>
+                    <span class="menu-icon"><i class="fa-solid fa-building-columns"></i></span>
                     <span class="menu-text">بنك البطاقات والألعاب</span>
-                    <span class="menu-icon"><i class="ti ti-cards"></i></span>
+                    <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarCardsGames">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
-                                <span class="menu-text">خدمات البطاقات الالكترونية</span>
+                            <a href=@Url.Action("Index","GameCards") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-device-gamepad"></i></span>
+                                <span class="menu-text">بطاقات الألعاب الإلكترونية</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
-                                <span class="menu-text">فئات البطاقات</span>
+                            <a href=@Url.Action("Index","GiftCards") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-gift"></i></span>
+                                <span class="menu-text">بطاقات الهدايا</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index","NumbersCards") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-hash"></i></span>
                                 <span class="menu-text">الأرقام والبطائق</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index","GameCategories") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-category"></i></span>
                                 <span class="menu-text">فئات الألعاب</span>
                             </a>
                         </li>
@@ -1002,32 +1085,36 @@
                 </div>
             </li>
 
-            <!-- Supplier Feeding Robot Dropdown Menu -->
+            <!-- روبوت تغذية المزودين -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarSupplierRobot" aria-expanded="false" aria-controls="sidebarSupplierRobot" class="side-nav-link">
-                    <span class="menu-arrow"></span>
+                    <span class="menu-icon"><i class="fa-solid fa-user-shield"></i></span>
                     <span class="menu-text">روبوت تغذية المزودين</span>
-                    <span class="menu-icon"><i class="ti ti-robot-face"></i></span>
+                    <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarSupplierRobot">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index","ProvidersFeedingSettings") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-settings-automation"></i></span>
                                 <span class="menu-text">إعدادات تغذية المزودين</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index","ProvidersFeedingMonitoring") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-eye-check"></i></span>
                                 <span class="menu-text">الطلبات الصادرة</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index","ProvidersIncomingOrders") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-file-import"></i></span>
                                 <span class="menu-text">الطلبات الواردة</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index","ProvidersIncomingSettings") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-settings"></i></span>
                                 <span class="menu-text">الإعدادات الواردة</span>
                             </a>
                         </li>
@@ -1035,103 +1122,117 @@
                 </div>
             </li>
 
-            <!-- Merchant Section Dropdown Menu -->
+            <!-- قسم التاجر -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarMerchant" aria-expanded="false" aria-controls="sidebarMerchant" class="side-nav-link">
-                    <span class="menu-arrow"></span>
+                    <span class="menu-icon"><i class="fa-solid fa-briefcase"></i></span>
                     <span class="menu-text">قسم التاجر</span>
-                    <span class="menu-icon"><i class="ti ti-building-store"></i></span>
+                    <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarMerchant">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index","Warehouses") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-building-warehouse"></i></span>
                                 <span class="menu-text">المخازن</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index","MerchantCategories") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-category"></i></span>
                                 <span class="menu-text">الأصناف</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href="#" class="side-nav-link">
-                                <span class="menu-text">فواتير المشتريات</span>
+                                <span class="menu-icon"><i class="ti ti-building-warehouse"></i></span>
+                                <span class="menu-text">إدارة المخزون</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href="#" class="side-nav-link">
-                                <span class="menu-text">فواتير المبيعات</span>
+                                <span class="menu-icon"><i class="ti ti-users"></i></span>
+                                <span class="menu-text">إدارة العملاء</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href="#" class="side-nav-link">
-                                <span class="menu-text">مرتجع مشتريات</span>
+                                <span class="menu-icon"><i class="ti ti-chart-bar"></i></span>
+                                <span class="menu-text">تقارير المبيعات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href="#" class="side-nav-link">
-                                <span class="menu-text">مرتجع مبيعات</span>
+                                <span class="menu-icon"><i class="ti ti-coin"></i></span>
+                                <span class="menu-text">تقارير الأرباح</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href="#" class="side-nav-link">
-                                <span class="menu-text">تقارير التاجر</span>
+                                <span class="menu-icon"><i class="ti ti-settings"></i></span>
+                                <span class="menu-text">إعدادات المتجر</span>
                             </a>
                         </li>
                     </ul>
                 </div>
             </li>
 
-            <!-- Automatic Commissions Dropdown Menu -->
+            <!-- العمولات الآلية -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarCommissions" aria-expanded="false" aria-controls="sidebarCommissions" class="side-nav-link">
-                    <span class="menu-arrow"></span>
+                    <span class="menu-icon"><i class="fa-solid fa-chart-line"></i></span>
                     <span class="menu-text">العمولات الآلية</span>
-                    <span class="menu-icon"><i class="ti ti-percentage"></i></span>
+                    <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarCommissions">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
                             <a href="#" class="side-nav-link">
-                                <span class="menu-text">مجموعات النسب</span>
+                                <span class="menu-icon"><i class="ti ti-list"></i></span>
+                                <span class="menu-text">أنواع العمولات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href="#" class="side-nav-link">
-                                <span class="menu-text">العمولات اليومية</span>
+                                <span class="menu-icon"><i class="ti ti-settings-cog"></i></span>
+                                <span class="menu-text">إعدادات العمولات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href="#" class="side-nav-link">
-                                <span class="menu-text">العمولات الشهرية</span>
+                                <span class="menu-icon"><i class="ti ti-chart-line"></i></span>
+                                <span class="menu-text">تقارير العمولات</span>
                             </a>
                         </li>
                     </ul>
                 </div>
             </li>
 
+            <!-- 18. المستخدمون -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarUsers" aria-expanded="false" aria-controls="sidebarUsers" class="side-nav-link">
-                    <span class="menu-arrow"></span>
-                    <span class="menu-text" data-lang="users">المستخدمون</span>
                     <span class="menu-icon"><i class="ti ti-users"></i></span>
+                    <span class="menu-text" data-lang="users">المستخدمون</span>
+                    <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarUsers">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
                             <a href=@Url.Action("Contacts", "Users") class="side-nav-link">
-                                <span class="menu-text" data-lang="contacts">جهات الاتصال</span>
+                                <span class="menu-icon"><i class="ti ti-address-book"></i></span>
+                                <span class="menu-text" data-lang="contacts">دليل الاتصالات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Roles", "Users") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-user-cog"></i></span>
                                 <span class="menu-text" data-lang="roles">الأدوار</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Permissions", "Users") class="side-nav-link">
-                                <span class="menu-text" data-lang="permissions">الأذونات</span>
+                                <span class="menu-icon"><i class="ti ti-shield-check"></i></span>
+                                <span class="menu-text" data-lang="permissions">الصلاحيات</span>
                             </a>
                         </li>
                     </ul>
@@ -1140,45 +1241,47 @@
 
 
 
+            <!-- 19. إدارة الملفات -->
             <li class="side-nav-item">
                 <a href=@Url.Action("FileManager", "Apps") class="side-nav-link">
-                    <span class="menu-arrow"></span>
-                    <span class="menu-text" data-lang="file-manager">مدير الملفات</span>
                     <span class="menu-icon"><i class="ti ti-folder"></i></span>
+                    <span class="menu-text" data-lang="file-manager">إدارة الملفات</span>
                 </a>
             </li>
 
+            <!-- 20. المحادثة -->
             <li class="side-nav-item">
                 <a href=@Url.Action("Chat", "Apps") class="side-nav-link">
-                    <span class="menu-arrow"></span>
-                    <span class="menu-text" data-lang="chat">الدردشة</span>
                     <span class="menu-icon"><i class="ti ti-message-dots"></i></span>
+                    <span class="menu-text" data-lang="chat">المحادثة</span>
                 </a>
             </li>
 
-
-
+            <!-- 21. الفواتير -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarInvoice" aria-expanded="false" aria-controls="sidebarInvoice" class="side-nav-link">
-                    <span class="menu-arrow"></span>
-                    <span class="menu-text" data-lang="invoice">الفاتورة</span>
                     <span class="menu-icon"><i class="ti ti-invoice"></i></span>
+                    <span class="menu-text" data-lang="invoice">الفواتير</span>
+                    <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarInvoice">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
                             <a href=@Url.Action("Invoice", "Apps") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-file-invoice"></i></span>
                                 <span class="menu-text" data-lang="invoices">الفواتير</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("InvoiceDetails", "Apps") class="side-nav-link">
-                                <span class="menu-text" data-lang="invoice-details">فاتورة واحدة</span>
+                                <span class="menu-icon"><i class="ti ti-file-text"></i></span>
+                                <span class="menu-text" data-lang="invoice-details">تفاصيل الفاتورة</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("InvoiceCreate", "Apps") class="side-nav-link">
-                                <span class="menu-text" data-lang="invoice-create">فاتورة جديدة</span>
+                                <span class="menu-icon"><i class="ti ti-file-plus"></i></span>
+                                <span class="menu-text" data-lang="invoice-create">إنشاء فاتورة</span>
                             </a>
                         </li>
                     </ul>
@@ -1189,51 +1292,60 @@
 
             <li class="side-nav-title mt-2" data-lang="pages-title">الصفحات</li>
 
+            <!-- 22. الصفحات -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarPages" aria-expanded="false" aria-controls="sidebarPages" class="side-nav-link">
-                    <span class="menu-arrow"></span>
-                    <span class="menu-text" data-lang="pages">الصفحات</span>
                     <span class="menu-icon"><i class="ti ti-files"></i></span>
+                    <span class="menu-text" data-lang="pages">الصفحات</span>
+                    <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarPages">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
                             <a href=@Url.Action("Profile", "Pages") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-user"></i></span>
                                 <span class="menu-text" data-lang="pages-profile">الملف الشخصي</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Faq", "Pages") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-help"></i></span>
                                 <span class="menu-text" data-lang="pages-faq">الأسئلة الشائعة</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Pricing", "Pages") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-currency-dollar"></i></span>
                                 <span class="menu-text" data-lang="pages-pricing">التسعير</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("EmptyPage", "Pages") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-file"></i></span>
                                 <span class="menu-text" data-lang="pages-empty">صفحة فارغة</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Timeline", "Pages") class="side-nav-link">
-                                <span class="menu-text" data-lang="pages-timeline">الجدول الزمني</span>
+                                <span class="menu-icon"><i class="ti ti-timeline"></i></span>
+                                <span class="menu-text" data-lang="pages-timeline">الخط الزمني</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("SearchResults", "Pages") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-search"></i></span>
                                 <span class="menu-text" data-lang="pages-search-results">نتائج البحث</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("ComingSoon", "Pages") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-clock"></i></span>
                                 <span class="menu-text" data-lang="pages-coming-soon">قريباً</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("TermsConditions", "Pages") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-file-text"></i></span>
                                 <span class="menu-text" data-lang="pages-terms-conditions">الشروط والأحكام</span>
                             </a>
                         </li>
@@ -1243,16 +1355,15 @@
 
 
 
+            <!-- 23. المصادقة -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarPagesAuth" aria-expanded="false" aria-controls="sidebarPagesAuth" class="side-nav-link">
-                    <span class="menu-arrow"></span>
-                    <span class="menu-text" data-lang="authentication">المصادقة</span>
                     <span class="menu-icon"><i class="ti ti-lock"></i></span>
+                    <span class="menu-text" data-lang="authentication">المصادقة</span>
+                    <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarPagesAuth">
                     <ul class="sub-menu">
-
-
                         <li class="side-nav-item">
                             <a data-bs-toggle="collapse" href="#sidebarThreeAuth" aria-expanded="false" aria-controls="sidebarThreeAuth" class="side-nav-link">
                                 <span class="menu-arrow"></span>
@@ -1261,47 +1372,56 @@
                             <div class="collapse" id="sidebarThreeAuth">
                                 <ul class="sub-menu">
                                     <li class="side-nav-item">
-                                        <a href=@Url.Action("SignIn", "Auth3") class="side-nav-link">
+                                        <a href=@Url.Action("SignIn", "Auth2") class="side-nav-link">
+                                            <span class="menu-icon"><i class="ti ti-login"></i></span>
                                             <span class="menu-text" data-lang="auth-3-sign-in">تسجيل الدخول</span>
                                         </a>
                                     </li>
                                     <li class="side-nav-item">
-                                        <a href=@Url.Action("SignUp", "Auth3") class="side-nav-link">
-                                            <span class="menu-text" data-lang="auth-3-sign-up">تسجيل جديد</span>
+                                        <a href=@Url.Action("SignUp", "Auth2") class="side-nav-link">
+                                            <span class="menu-icon"><i class="ti ti-user-plus"></i></span>
+                                            <span class="menu-text" data-lang="auth-3-sign-up">إنشاء حساب</span>
                                         </a>
                                     </li>
                                     <li class="side-nav-item">
-                                        <a href=@Url.Action("ResetPass", "Auth3") class="side-nav-link">
+                                        <a href=@Url.Action("ResetPass", "Auth2") class="side-nav-link">
+                                            <span class="menu-icon"><i class="ti ti-key"></i></span>
                                             <span class="menu-text" data-lang="auth-3-reset-pass">إعادة تعيين كلمة المرور</span>
                                         </a>
                                     </li>
                                     <li class="side-nav-item">
-                                        <a href=@Url.Action("NewPass", "Auth3") class="side-nav-link">
+                                        <a href=@Url.Action("NewPass", "Auth2") class="side-nav-link">
+                                            <span class="menu-icon"><i class="ti ti-password"></i></span>
                                             <span class="menu-text" data-lang="auth-3-new-pass">كلمة مرور جديدة</span>
                                         </a>
                                     </li>
                                     <li class="side-nav-item">
-                                        <a href=@Url.Action("TwoFactor", "Auth3") class="side-nav-link">
+                                        <a href=@Url.Action("TwoFactor", "Auth2") class="side-nav-link">
+                                            <span class="menu-icon"><i class="ti ti-shield-lock"></i></span>
                                             <span class="menu-text" data-lang="auth-3-two-factor">المصادقة الثنائية</span>
                                         </a>
                                     </li>
                                     <li class="side-nav-item">
-                                        <a href=@Url.Action("LockScreen", "Auth3") class="side-nav-link">
+                                        <a href=@Url.Action("LockScreen", "Auth2") class="side-nav-link">
+                                            <span class="menu-icon"><i class="ti ti-lock"></i></span>
                                             <span class="menu-text" data-lang="auth-3-lock-screen">قفل الشاشة</span>
                                         </a>
                                     </li>
                                     <li class="side-nav-item">
-                                        <a href=@Url.Action("SuccessMail", "Auth3") class="side-nav-link">
+                                        <a href=@Url.Action("SuccessMail", "Auth2") class="side-nav-link">
+                                            <span class="menu-icon"><i class="ti ti-mail-check"></i></span>
                                             <span class="menu-text" data-lang="auth-3-success-mail">بريد النجاح</span>
                                         </a>
                                     </li>
                                     <li class="side-nav-item">
-                                        <a href=@Url.Action("LoginPin", "Auth3") class="side-nav-link">
-                                            <span class="menu-text" data-lang="auth-3-login-pin">تسجيل الدخول برمز PIN</span>
+                                        <a href=@Url.Action("LoginPin", "Auth2") class="side-nav-link">
+                                            <span class="menu-icon"><i class="ti ti-pin"></i></span>
+                                            <span class="menu-text" data-lang="auth-3-login-pin">تسجيل الدخول برقم PIN</span>
                                         </a>
                                     </li>
                                     <li class="side-nav-item">
-                                        <a href=@Url.Action("DeleteAccount", "Auth3") class="side-nav-link">
+                                        <a href=@Url.Action("DeleteAccount", "Auth2") class="side-nav-link">
+                                            <span class="menu-icon"><i class="ti ti-user-x"></i></span>
                                             <span class="menu-text" data-lang="auth-3-delete-account">حذف الحساب</span>
                                         </a>
                                     </li>
@@ -1312,107 +1432,132 @@
                 </div>
             </li>
 
-            <!-- Settings Dropdown Menu -->
+            <!-- الإعدادات -->
             <li class="side-nav-item">
                 <a data-bs-toggle="collapse" href="#sidebarSettings" aria-expanded="false" aria-controls="sidebarSettings" class="side-nav-link">
-                    <span class="menu-arrow"></span>
+                    <span class="menu-icon"><i class="fa-solid fa-gear"></i></span>
                     <span class="menu-text">الإعدادات</span>
-                    <span class="menu-icon"><i class="ti ti-settings"></i></span>
+                    <span class="menu-arrow"></span>
                 </a>
                 <div class="collapse" id="sidebarSettings">
                     <ul class="sub-menu">
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "SystemConnections") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-plug"></i></span>
                                 <span class="menu-text">ربطيات الأنظمة</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "Settings") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-settings-cog"></i></span>
                                 <span class="menu-text">الإعدادات الأساسية</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "PaymentDistribution") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-coins"></i></span>
                                 <span class="menu-text">توزيع التسديدات</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "EmployeeDevices") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-device-laptop"></i></span>
                                 <span class="menu-text">أجهزة الموظفين</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "CustomerAndWebDevices") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-devices"></i></span>
                                 <span class="menu-text">أجهزة العملاء وويب</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "ServicePermissions") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-shield-plus"></i></span>
                                 <span class="menu-text">صلاحيات الخدمات بلس</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href=@Url.Action("Index", "PaymentDistributionPrinciple") class="side-nav-link">
+                            <a href=@Url.Action("Index", "PaymentFailureRescuePrinciples") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-alert-triangle"></i></span>
                                 <span class="menu-text">مبدأ إنقاذ فشل السداد</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "CustomerServiceCeilings") class="side-nav-link">
-                                <span class="menu-text">ية خدمات العملاء</span>
+                                <span class="menu-icon"><i class="ti ti-headset"></i></span>
+                                <span class="menu-text">سقوف الخدمات للعملاء</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "MessageFormattings") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-message-2"></i></span>
                                 <span class="menu-text">تنسيق الرسائل النصية</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
+                            <a href=@Url.Action("Index", "PrivateSettings") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-user-shield"></i></span>
+                                <span class="menu-text">الإعدادات الخاصة</span>
+                            </a>
+                        </li>
+                        <li class="side-nav-item">
                             <a href=@Url.Action("Index", "CommissionRatioGroups") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-percentage"></i></span>
                                 <span class="menu-text">مجموعات نسب العمولة</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "PaymentSuspensionRescuePrinciples") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-alert-circle"></i></span>
                                 <span class="menu-text">مبدأ إنقاذ تعليق السداد</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "ProDistributionPrinciples") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-share"></i></span>
                                 <span class="menu-text">مبدأ التوزيع برو</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "AutomatedPricingSystems") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-robot"></i></span>
                                 <span class="menu-text">نظام التسعيرة الآلية</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href=@Url.Action("Index", "EmployeeServiceCeilings") class="side-nav-link">
-                                <span class="menu-text">ية خدمات الموظفين</span>
+                            <a href=@Url.Action("Index", "EmployeeServices") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-briefcase"></i></span>
+                                <span class="menu-text">سقوف الموظفين</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "MonthlyTransfers") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-calendar-month"></i></span>
                                 <span class="menu-text">الترحيل الشهري</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href=@Url.Action("Index", "Archives") class="side-nav-link">
+                            <a href=@Url.Action("Index", "ArchiveUsage") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-archive"></i></span>
                                 <span class="menu-text">استخدام الأرشيف</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("Index", "Backups") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-database-export"></i></span>
                                 <span class="menu-text">النسخ الاحتياطي</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
                             <a href=@Url.Action("ApiKeys", "OtherApps") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-key"></i></span>
                                 <span class="menu-text">مفاتيح</span>
                             </a>
                         </li>
                         <li class="side-nav-item">
-                            <a href="#" class="side-nav-link">
+                            <a href=@Url.Action("Index", "ImageUpload") class="side-nav-link">
+                                <span class="menu-icon"><i class="ti ti-photo-up"></i></span>
                                 <span class="menu-text">تحميل الصور</span>
                             </a>
                         </li>
@@ -1420,9 +1565,12 @@
                 </div>
             </li>
 
-            <li class="side-nav-title mt-2">إدارة النظام</li>
-
-
+            <li class="side-nav-item">
+                <a href=@Url.Action("Logout", "Auth2") class="side-nav-link">
+                    <span class="menu-icon"><i class="fa-solid fa-right-from-bracket"></i></span>
+                    <span class="menu-text">الخروج</span>
+                </a>
+            </li>
 
 
 
@@ -1530,7 +1678,10 @@ document.addEventListener('DOMContentLoaded', function() {
         if (!activeFound && currentController) {
             // Define specific controller to href mappings for exact matching
             const controllerMappings = {
-                'DataCategories': '/DataCategories',
+                'Data': '/Data',
+                'Apps': '/Apps',
+                'GameCards': '/GameCards',
+                'NetRialCategories': '/NetRialCategories',
                 'SpafoneCategories': '/SpafoneCategories',
                 'SpafonePackages': '/SpafonePackages',
                 'Dashboards': '/Dashboards',
@@ -1549,7 +1700,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 'Invoices': '/Invoices',
                 'OpeningBalances': '/OpeningBalances',
                 'DistributorCommissions': '/DistributorCommissions',
-                'FeedingVouchers': '/FeedingVouchers',
+                
                 'Categories': '/Categories',
                 'YouPackages': '/YouPackages',
                 'Sentences': '/Sentences',
@@ -1559,7 +1710,13 @@ document.addEventListener('DOMContentLoaded', function() {
                 'InternetCategories': '/InternetCategories',
                 'PricingGroups': '/PricingGroups',
                 'ElectricityAreas': '/ElectricityAreas',
-                'WaterAreas': '/WaterAreas'
+                'WaterAreas': '/WaterAreas',
+                'InsuranceAmounts': '/InsuranceAmounts',
+                'YouWholesaleCategories': '/YouWholesaleCategories',
+                'ProvidersFeedingMonitoring': '/ProvidersFeedingMonitoring',
+                'ProvidersIncomingOrders': '/ProvidersIncomingOrders',
+                'ProvidersIncomingSettings': '/ProvidersIncomingSettings',
+                'MerchantCategories': '/MerchantCategories'
             };
 
             // Try to find by exact href match using mappings

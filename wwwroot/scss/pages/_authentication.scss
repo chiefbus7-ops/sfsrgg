@@ -2,6 +2,16 @@
 // _authentication.scss
 //
 
+// متغيرات الألوان الموحدة لصفحات المصادقة
+:root {
+    --auth-primary-color: #4a89dc;
+    --auth-secondary-color: #5d9cec;
+    --auth-bg-color: #e8f0fe;
+    --auth-card-bg: #ffffff;
+    --auth-text-color: #212529;
+    --auth-border-color: #e0e6ed;
+}
+
 // Authentication
 .auth-box {
     @extend .position-relative;
@@ -28,14 +38,14 @@
 
 // Auth Page Side Image
 .card-side-img {
-    background-image: url("../images/auth.jpg");
+    background-image: url("../images/auth.gif");
     background-position: center;
     background-repeat: no-repeat;
     background-size: cover;
 }
 
 .auth-overlay {
-    background: linear-gradient(to top, #313a46, rgba(49,58,70, 0.8), rgba(49,58,70, 0.5));
+    background: linear-gradient(to top, #4a89dc, rgba(74, 137, 220, 0.8), rgba(74, 137, 220, 0.5));
 }
 
 // Dark mode

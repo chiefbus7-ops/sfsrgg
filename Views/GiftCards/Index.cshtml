@@ -1,0 +1,1225 @@
+@{
+    ViewBag.Title = "  فئات البطائق ";
+    ViewBag.SubTitle = "";
+}
+
+@section styles
+{
+    <!-- Inline styles for YouWholesaleCategories -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/css/bootstrap-select.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <style>
+        :root {
+            --bg-page: #f4f6f9;
+            --bg-card: #ffffff;
+            --border-normal: #d0d5dd;
+            --border-focus: #2563eb;
+            --border-required: #dc2626;
+            --text-label: #374151;
+            --text-muted: #6b7280;
+            --text-input: #111827;
+            --bg-input: #ffffff;
+            --bg-input-disabled: #f3f4f6;
+        }
+        [data-bs-theme="dark"] {
+            --bg-page: #1e293b;
+            --bg-card: #2d3748;
+            --border-normal: #4a5568;
+            --border-focus: #60a5fa;
+            --border-required: #ef4444;
+            --text-label: #aab8c5;
+            --text-muted: #93a1b6;
+            --text-input: #e2e8f0;
+            --bg-input: #2d3748;
+            --bg-input-disabled: #1f2937;
+        }
+        /* Custom styles for YouWholesaleCategories page */
+        #filterSection {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        }
+        
+        [data-bs-theme="dark"] #filterSection {
+            background-color: #1e293b;
+        }
+        
+        #filterSection .form-label {
+            font-weight: 500;
+            margin-bottom: 0.3rem;
+        }
+        
+        #filterSection .form-control-sm,
+        #filterSection .selectpicker {
+            font-size: 0.8rem !important;
+            padding: 0.25rem 0.5rem !important;
+            height: 30px !important;
+            line-height: 1.2 !important;
+        }
+        
+        #filterSection .input-group-sm .form-control,
+        #filterSection .input-group-sm .input-group-text {
+            height: 30px !important;
+            line-height: 1.2 !important;
+        }
+        
+        #filterSection .btn-sm {
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.6rem !important;
+        }
+        
+        #filterSection .input-group-sm .form-control,
+        #filterSection .input-group-sm .input-group-text {
+            font-size: 0.75rem !important;
+            padding: 0.25rem 0.4rem !important;
+            height: 30px !important;
+        }
+        
+        #filterSection .btn-sm {
+            font-size: 0.7rem !important;
+            padding: 0.15rem 0.5rem !important;
+            height: 26px !important;
+        }
+        
+        /* أزرار الفلترة - أصفر ونص أسود بنفس تنسيق InternetPackages */
+        #filterSection .filter-action-btns .btn {
+            background-color: #ffc107 !important;
+            border-color: #ffc107 !important;
+            color: #000000 !important;
+            font-size: 0.95rem !important;
+            font-weight: 600 !important;
+            padding: 0.5rem 1.25rem !important;
+            min-height: 38px !important;
+        }
+        #filterSection .filter-action-btns .btn:hover {
+            background-color: #e6ac00 !important;
+            border-color: #e6ac00 !important;
+            color: #000000 !important;
+        }
+        #filterSection .filter-action-btns .btn i {
+            font-size: 1rem !important;
+        }
+        [data-bs-theme="dark"] #filterSection .filter-action-btns .btn {
+            background-color: #ffc107 !important;
+            border-color: #ffc107 !important;
+            color: #000000 !important;
+        }
+        [data-bs-theme="dark"] #filterSection .filter-action-btns .btn:hover {
+            background-color: #e6ac00 !important;
+            border-color: #e6ac00 !important;
+            color: #000000 !important;
+        }
+        
+        #filterSection .d-flex.justify-content-end.gap-2.mt-3 {
+            justify-content: flex-start !important;
+            margin-top: 0.25rem !important;
+            gap: 0.3rem !important;
+        }
+        
+        /* ترتيب الأزرار والفلاتر بشكل مضغوط */
+        #filterSection .btn i {
+            margin-inline-end: 0.2rem !important;
+        }
+        
+        /* تنسيق الخلفية للتماشي مع الثيم الداكن */
+        #filterSection {
+            border-radius: 6px;
+        }
+        
+        /* Filter account tree dropdown - match form control size */
+        #filterSection .filter-account-tree .tree-dropdown .btn {
+            font-size: 0.875rem !important;
+            padding: 0.25rem 0.5rem !important;
+            min-height: 31px !important;
+        }
+        #filterSection .filter-account-tree .dropdown-menu {
+            max-height: 320px !important;
+        }
+        
+        /* Dark mode filter section */
+        [data-bs-theme="dark"] #filterSection {
+            background-color: #1e293b !important;
+            color: #fff !important;
+        }
+        
+        /* Light mode filter section */
+        [data-bs-theme="light"] #filterSection {
+            background-color: #f8f9fa !important;
+            color: #333 !important;
+        }
+        
+        /* Form controls in dark mode */
+        [data-bs-theme="dark"] #filterSection .form-control,
+        [data-bs-theme="dark"] #filterSection .selectpicker,
+        [data-bs-theme="dark"] #filterSection .input-group-text {
+            background-color: #2d3748 !important;
+            color: #e2e8f0 !important;
+            border-color: #4a5568 !important;
+        }
+        
+        /* Form controls in light mode */
+        [data-bs-theme="light"] #filterSection .form-control,
+        [data-bs-theme="light"] #filterSection .selectpicker,
+        [data-bs-theme="light"] #filterSection .input-group-text {
+            background-color: #fff !important;
+            color: #333 !important;
+            border-color: #d1d5db !important;
+        }
+        
+        /* Icon toolbar */
+        .icon-toolbar {
+            padding: 0.5rem;
+            background-color: #f8f9fa;
+            border-radius: 0.375rem;
+            margin-bottom: 1rem;
+        }
+        
+        [data-bs-theme="dark"] .icon-toolbar {
+            background-color: #1e293b;
+        }
+        
+        /* Table header styling to match Data page */
+        .table thead.thead-sm th {
+            background-color: #f8f9fa;
+            color: #495057;
+            font-weight: 600;
+            padding: 0.5rem 0.75rem;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        [data-bs-theme="dark"] .table thead.thead-sm th {
+            background-color: #1e293b;
+            color: #e9ecef;
+            border-bottom: 2px solid #293036;
+        }
+        
+        /* طباعة: إخفاء أدوات التحكم والفلاتر */
+        @@media print {
+            .icon-toolbar,
+            #filterSection { display: none !important; }
+        }
+
+        /* تنسيق رسالة "لا توجد بيانات" */
+        .empty-state-message {
+            padding: 3rem 1rem;
+            text-align: center;
+        }
+        .empty-state-message .empty-icon {
+            font-size: 3rem;
+            opacity: 0.3;
+            margin-bottom: 1rem;
+        }
+        .empty-state-message h5 {
+            color: #6c757d;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+        .empty-state-message p {
+            color: #adb5bd;
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+        [data-bs-theme="dark"] .empty-state-message h5 {
+            color: #9ca3af;
+        }
+        [data-bs-theme="dark"] .empty-state-message p {
+            color: #6b7280;
+        }
+
+        .v-fieldset {
+            border: 1.5px dashed #4dabf7;
+            border-radius: 8px;
+            padding: 16px;
+            margin-bottom: 16px;
+            position: relative;
+        }
+        .v-fieldset legend {
+            background-color: transparent;
+            width: auto;
+            padding: 0 10px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #1c7ed6;
+            border: 1px dashed #4dabf7;
+            border-radius: 6px;
+            float: right;
+        }
+        [data-bs-theme="dark"] .v-fieldset {
+            border-color: #293036;
+        }
+        [data-bs-theme="dark"] .v-fieldset legend {
+            color: #aab8c5;
+            border-color: #293036;
+        }
+
+        .v-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px 16px;
+        }
+
+        .v-group label {
+            font-size: 0.75rem;
+            margin-bottom: 4px;
+            display: block;
+            color: var(--text-label);
+            font-weight: 600;
+        }
+        .v-group { position: relative; }
+        [data-bs-theme="dark"] .v-group label {
+            color: #aab8c5;
+        }
+
+        .v-group label span { color: var(--border-required); font-weight: 700; margin-inline-start: 2px; }
+        .v-inline { display: flex; gap: 6px; }
+
+        .v-footer {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: #495057;
+            margin-top: 10px;
+        }
+
+        /* nz-select mock styles */
+        .nz-select-mock { display: flex; align-items: center; justify-content: space-between; padding-inline: 12px; cursor: pointer; }
+
+        .nz-select-mock:hover {
+            border-color: #4096ff;
+        }
+
+        .nz-select-mock .nz-placeholder { color: var(--text-muted); }
+        .nz-select-mock.selected .nz-placeholder { color: var(--text-input); font-weight: 500; }
+
+        .nz-select-mock i {
+            font-size: 0.7rem;
+        }
+
+        [data-bs-theme="dark"] .nz-select-mock { background-color: #2d3748; border-color: #4a5568; color: #aab8c5; }
+        .voucher-modal .form-control:focus,
+        .voucher-modal .form-select:focus,
+        .nz-select-mock:focus,
+        .nz-select-mock.selected { border-color: var(--border-focus); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15); }
+        .voucher-modal .form-control:disabled,
+        .voucher-modal .form-select:disabled { background-color: var(--bg-input-disabled); color: var(--text-muted); border-color: #e5e7eb; cursor: not-allowed; }
+        .v-fieldset { border: 1.5px solid #c7d2fe; background-color: #f8fafc; }
+        .v-fieldset legend { background-color: #eef2ff; color: #1e40af; font-weight: 600; }
+
+        .nz-dropdown {
+            position: absolute;
+            width: 100%;
+            max-height: 260px;
+            background: #fff;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            margin-top: 4px;
+            z-index: 1055;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        .nz-search {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #eee;
+            padding: 8px 10px;
+            font-size: 13px;
+            outline: none;
+        }
+        .nz-options {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+        .nz-options li {
+            padding: 8px 12px;
+            cursor: pointer;
+            font-size: 13px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .nz-options li:hover {
+            background: #e6f4ff;
+        }
+        .nz-options li.active {
+            background: #bae0ff;
+        }
+        .nz-empty {
+            padding: 16px;
+            text-align: center;
+            font-size: 13px;
+            color: #999;
+        }
+        .voucher-modal .nz-dropdown {
+            width: 100% !important;
+            min-width: 100% !important;
+            max-width: 100% !important;
+            left: 0;
+            right: 0;
+            box-sizing: border-box;
+        }
+        .voucher-modal .v-group label {
+            font-size: 0.85rem !important;
+            font-weight: 700 !important;
+            color: #111827 !important;
+            margin-bottom: 6px;
+        }
+        [data-bs-theme="dark"] .voucher-modal .v-group label {
+            color: #f1f5f9 !important;
+        }
+        [data-bs-theme="dark"] .nz-dropdown {
+            background-color: var(--bg-card);
+            border-color: var(--border-normal);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+        }
+        [data-bs-theme="dark"] .nz-search {
+            background-color: var(--bg-input);
+            color: var(--text-input);
+            border-bottom-color: var(--border-normal);
+        }
+        [data-bs-theme="dark"] .nz-options li:hover {
+            background: #334155;
+        }
+        [data-bs-theme="dark"] .nz-empty {
+            color: var(--text-muted);
+        }
+        [data-bs-theme="dark"] .v-fieldset {
+            background-color: #1f2937;
+            border-color: var(--border-normal);
+        }
+        [data-bs-theme="dark"] .v-fieldset legend {
+            background-color: #0f172a;
+            color: var(--text-label);
+        }
+        
+        /* ===============================
+           Fix bootstrap-select dark mode
+           =============================== */
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle {
+            background-color: #2d3748 !important;   /* نفس خلفية input */
+            color: #e5e7eb !important;              /* لون النص */
+            border: 1.5px solid #4a5568 !important; /* نفس حدود input */
+            border-radius: 8px;
+        }
+        
+        /* النص placeholder */
+        [data-bs-theme="dark"] 
+        .bootstrap-select .filter-option-placeholder {
+            color: #9ca3af !important;
+        }
+        
+        /* عند التركيز */
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle:focus,
+        [data-bs-theme="dark"] .bootstrap-select > .dropdown-toggle.show {
+            border-color: #60a5fa !important;
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.25);
+        }
+        
+        /* القائمة المنسدلة */
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu {
+            background-color: #1f2937;
+            color: #e5e7eb;
+            border: 1px solid #374151;
+        }
+        
+        /* عناصر القائمة */
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li a {
+            color: #e5e7eb;
+        }
+        
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li a:hover,
+        [data-bs-theme="dark"] .bootstrap-select .dropdown-menu li.active a {
+            background-color: #334155;
+            color: #ffffff;
+        }
+        
+        /* Pagination styling */
+        .pagination-compact .pagination {
+            gap: 4px;
+        }
+
+        .pagination-compact .page-link {
+            border-radius: 6px !important;
+            padding: 4px 10px;
+            font-size: 0.75rem;
+            color: #0d6efd;
+            background-color: transparent;
+            border: 1px solid #dee2e6;
+        }
+
+        .pagination-compact .page-item.active .page-link {
+            background-color: #0d6efd;
+            border-color: #0d6efd;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .pagination-compact .page-item.disabled .page-link {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .pagination-compact .page-link:hover {
+            background-color: rgba(13,110,253,.1);
+        }
+
+        /* Dark mode */
+        [data-bs-theme="dark"] .pagination-compact .page-link {
+            color: #9ec5fe;
+            border-color: #334155;
+        }
+
+        [data-bs-theme="dark"] .pagination-compact .page-item.active .page-link {
+            background-color: #2563eb;
+            border-color: #2563eb;
+            color: #fff;
+        }
+
+        [data-bs-theme="dark"] .pagination-compact .page-link:hover {
+            background-color: rgba(37,99,235,.2);
+        }
+
+        /* أبعاد نافذة شركات النقل مطابقة لشركات الحوالات */
+        #addCompanyModal .modal-dialog {
+            max-width: 95%;
+            width: 1200px;
+            min-height: 580px;
+        }
+        #addCompanyModal .modal-content {
+            min-height: 580px;
+        }
+        #addCompanyModal .modal-body {
+            padding: 1.5rem 2rem;
+            min-height: 420px;
+        }
+        #addCompanyModal .modal-header {
+            padding: 1rem 1.5rem;
+            background-color: #1ab394;
+            color: #fff;
+            border-bottom: 1px solid #16987e;
+        }
+        #addCompanyModal .modal-header .modal-title {
+            color: #fff;
+        }
+        #addCompanyModal .modal-header .btn-close {
+            filter: invert(1) grayscale(100%) brightness(200%);
+        }
+        [data-bs-theme="dark"] #addCompanyModal .modal-header {
+            border-bottom-color: rgba(255,255,255,.08);
+        }
+        #addCompanyModal .modal-footer {
+            padding: 1rem 1.5rem;
+        }
+  </style>
+}
+ 
+
+<div class="container-fluid">
+
+    @await Html.PartialAsync("~/Views/Shared/Partials/_PageTitle.cshtml")
+
+    <div class="row justify-content-center">
+        <div class="col-xxl-12">
+            <div class="card">
+                <div class="card-header justify-content-between">
+                    <h4 class="card-title"></h4>
+                </div>
+
+                <!-- Filter toggle button -->
+                <div class="mb-2">
+                    <button id="toggleFilters" type="button" class="btn btn-primary">
+                        <i class="ti ti-filter-off me-1"></i><span id="toggleFiltersText">إظهار الفلترة</span>
+                    </button>
+                </div>
+
+                <!-- قسم الفلاتر -->
+                <div class="card shadow-sm mb-3" id="filterSection" style="display: none;">
+                  <div class="card-body p-4">
+                    <form id="filtersForm" class="row g-3 align-items-center">
+                      @Html.AntiForgeryToken()
+                      <div class="col-md-2">
+                        <label for="filter-id" class="form-label mb-1">الرقم</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-id" placeholder="الرقم">
+                      </div>
+                      <div class="col-md-3">
+                        <label for="filter-categoryName" class="form-label mb-1">اسم الفئة</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-categoryName" placeholder="اسم الفئة">
+                      </div>
+                      <div class="col-md-2">
+                        <label for="filter-categoryPrice" class="form-label mb-1">سعر الفئة</label>
+                        <input type="number" step="0.01" class="form-control form-control-sm" id="filter-categoryPrice" placeholder="0.00">
+                      </div>
+                      <div class="col-md-3">
+                        <label for="filter-service" class="form-label mb-1">الخدمة</label>
+                        <select class="selectpicker form-control form-control-sm" id="filter-service" data-live-search="true" title="الكل">
+                            <option value="">الكل</option>
+                            <option value="razer">بطاقة ريزر عالمي</option>
+                            <option value="itunes_us">ايتونز امريكي</option>
+                            <option value="beinsport">بطاقة BeinSport-Connect بين سبورت</option>
+                            <option value="psn_us">PlayStation Network بلاي استيشن امريكي</option>
+                            <option value="psn_ksa">PlayStation Network KSA (سعودي)</option>
+                            <option value="crossfire">CrossFire Card</option>
+                            <option value="visa_store">بطاقة فيزا للمتجر</option>
+                            <option value="googleplay_us">بطاقة جوجل بلاي امريكي</option>
+                            <option value="mastercard_prepaid">بطاقة مستر كارد دفع مسبق</option>
+                            <option value="roblox">بطاقات روبلوکس</option>
+                            <option value="tango">بطاقة تانجو لايف</option>
+                            <option value="fortnite">بطاقة فورتنايت</option>
+                            <option value="crunchyroll">اشتراكات كرنشي رول</option>
+                            <option value="shahid_vip">شاهد VIP</option>
+                            <option value="imo">ايمو لايف</option>
+                            <option value="pubg">اكواد بوبجي</option>
+                            <option value="freefire">اكواد فري فاير</option>
+                            <option value="kings_challenge">تحدي الملوك / حرب السلاطين</option>
+                            <option value="nova_iptv">نوڤا IP TV</option>
+                            <option value="roblox_nova">بطاقات روبلوکس نوڤا</option>
+                            <option value="mobily_ksa">بطائق اتصالات السعودية</option>
+                        </select>
+                      </div>
+                      <div class="col-md-2">
+                        <label for="filter-priceUSD" class="form-label mb-1">السعر بالدولار</label>
+                        <input type="number" step="0.01" class="form-control form-control-sm" id="filter-priceUSD" placeholder="0.00">
+                      </div>
+                      <div class="col-md-2">
+                        <label for="filter-unifiedLinkNumber" class="form-label mb-1">رقم الربط الموحد</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-unifiedLinkNumber" placeholder="رقم الربط الموحد">
+                      </div>
+                      <div class="col-md-2">
+                        <label for="filter-linkNumber" class="form-label mb-1">رقم الربط</label>
+                        <input type="text" class="form-control form-control-sm" id="filter-linkNumber" placeholder="رقم الربط">
+                      </div>
+                      <div class="col-md-2">
+                        <label for="filter-records" class="form-label mb-1">عدد السجلات</label>
+                        <select class="selectpicker form-control form-control-sm" id="filter-records" title="اختر السجلات">
+                            <option value="10">10</option>
+                            <option value="20">20</option>
+                            <option value="30" selected>30</option>
+                            <option value="50">50</option>
+                            <option value="100">100</option>
+                        </select>
+                      </div>
+                      <div class="col-12 mt-3 pt-3 border-top border-secondary">
+                        <div class="d-flex flex-wrap justify-content-end align-items-center gap-2 filter-action-btns">
+                          <button type="button" class="btn px-4 py-2" id="applyFilters"><i class="fa fa-search me-1"></i>بحث</button>
+                          <button type="button" class="btn px-4 py-2" id="printResults"><i class="fa fa-print me-1"></i>طباعة</button>
+                          <button type="button" class="btn px-4 py-2" id="exportExcel"><i class="fa fa-file-excel me-1"></i>تصدير إكسل</button>
+                          <button type="reset" class="btn px-4 py-2" id="resetFilters"><i class="fa fa-rotate-left me-1"></i>إعادة تعيين</button>
+                        </div>
+                      </div>
+                    </form>
+                  </div>
+                </div>
+
+                <!-- شريط الأيقونات -->
+                <div class="icon-toolbar d-flex flex-wrap gap-2 p-2 border rounded bg-light shadow-sm">
+
+                  <button class="btn btn-secondary btn-sm" title="تحديد الكل"><i class="fa fa-square-check"></i></button>
+
+                  <button class="btn btn-danger btn-sm" title="حذف"><i class="fa fa-trash"></i></button>
+
+                  <button class="btn btn-success btn-sm" title="إضافة"><i class="fa fa-circle-plus"></i></button>
+
+                  <button class="btn btn-primary btn-sm" title="مشاهدة"><i class="fa fa-eye"></i></button>
+
+                  <button class="btn btn-warning btn-sm" title="تحديث"><i class="fa fa-pencil"></i></button>
+
+                </div>
+
+                <div class="card-body">
+                    <div class="table-wrapper">
+                    <table id="giftCardsTable" class="table table-striped align-middle mb-0 table-condensed" style="width:100%" dir="rtl">
+                        <thead class="thead-sm text-uppercase fs-xxs">
+                            <tr>
+                                <th>الرقم</th>
+                                <th>اسم الفئة</th>
+                                <th>سعر الفئة</th>
+                                <th>الخدمة</th>
+                                <th>السعر بالدولار</th>
+                                <th>رقم الربط الموحد</th>
+                                <th>رقم الربط</th>
+                                <th style="width: 120px; text-align: center;">المزيد</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                    </div>
+                    <div class="row align-items-center mt-2 w-100 mx-0">
+                        <div class="col-md-12 text-center">
+                            <nav id="pagination" class="pagination-compact" dir="ltr"></nav>
+                        </div>
+                    </div>
+                </div> <!-- end card-body-->
+            </div> <!-- end card-->
+        </div>
+    </div>
+
+</div>
+
+
+
+<!-- Add Company Modal -->
+<div class="modal fade app-modal" id="addCompanyModal" tabindex="-1" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content" dir="rtl">
+      <div class="modal-header d-flex align-items-center" dir="rtl">
+        <div class="flex-grow-1 text-start">
+          <button type="button" class="btn-close custom-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="flex-grow-1 text-end">
+          <h5 class="modal-title mb-0">بنك البطائق والالعاب &gt; فئات البطائق</h5>
+        </div>
+      </div>
+      <form id="addCompanyForm">
+        @Html.AntiForgeryToken()
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-12 mb-3">
+              <label for="categoryName" class="form-label fw-bold">
+                اسم الفئة
+                <span class="text-danger">*</span>
+              </label>
+              <input type="text" id="categoryName" name="categoryName" class="form-control" placeholder="اكتب اسم الفئة" required>
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="categoryPrice" class="form-label fw-bold">
+                سعر الفئة
+                <span class="text-danger">*</span>
+              </label>
+              <input type="number" step="0.01" id="categoryPrice" name="categoryPrice" class="form-control" placeholder="0.00" required>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+              <label for="categoryPriceUSD" class="form-label fw-bold">
+                سعر الفئة بالدولار (يعمل النظام على التحويل اعتماداً على سعر التحويلة)
+                <span class="text-danger">*</span>
+              </label>
+              <input type="number" step="0.01" id="categoryPriceUSD" name="categoryPriceUSD" class="form-control" placeholder="0.00" required>
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-12 mb-3">
+              <label for="service" class="form-label fw-bold">
+                الخدمة
+                <span class="text-danger">*</span>
+              </label>
+              <select id="service" name="service" class="form-select" required>
+                <option value="" selected disabled>اختر الخدمة</option>
+                <option value="razer">بطاقة ريزر عالمي</option>
+                <option value="itunes_us">ايتونز امريكي</option>
+                <option value="beinsport">بطاقة BeinSport-Connect بين سبورت</option>
+                <option value="psn_us">PlayStation Network بلاي استيشن امريكي</option>
+                <option value="psn_ksa">PlayStation Network KSA (سعودي)</option>
+                <option value="crossfire">CrossFire Card</option>
+                <option value="visa_store">بطاقة فيزا للمتجر</option>
+                <option value="googleplay_us">بطاقة جوجل بلاي امريكي</option>
+                <option value="mastercard_prepaid">بطاقة مستر كارد دفع مسبق</option>
+                <option value="roblox">بطاقات روبلوکس</option>
+                <option value="tango">بطاقة تانجو لايف</option>
+                <option value="fortnite">بطاقة فورتنايت</option>
+                <option value="crunchyroll">اشتراكات كرنشي رول</option>
+                <option value="shahid_vip">شاهد VIP</option>
+                <option value="imo">ايمو لايف</option>
+                <option value="pubg">اكواد بوبجي</option>
+                <option value="freefire">اكواد فري فاير</option>
+                <option value="kings_challenge">تحدي الملوك / حرب السلاطين</option>
+                <option value="nova_iptv">نوڤا IP TV</option>
+                <option value="roblox_nova">بطاقات روبلوکس نوڤا</option>
+                <option value="mobily_ksa">بطائق اتصالات السعودية</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-12 mb-3">
+              <label for="unifiedLinkNumber" class="form-label fw-bold">
+                رقم الربط الموحد (هو الكمية للعبة او البطاقة)
+              </label>
+              <input type="text" id="unifiedLinkNumber" name="unifiedLinkNumber" class="form-control" placeholder="رقم الربط الموحد">
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="linkNumber" class="form-label fw-bold">
+                رقم الربط
+                <span class="text-danger">*</span>
+              </label>
+              <input type="text" id="linkNumber" name="linkNumber" class="form-control" placeholder="رقم الربط" required>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+              <label for="linkAmount" class="form-label fw-bold">
+                مبلغ الربط
+              </label>
+              <input type="number" step="0.01" id="linkAmount" name="linkAmount" class="form-control" placeholder="0.00">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">حفظ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- View Modal -->
+<div class="modal fade app-modal" id="viewModal" tabindex="-1" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content" dir="rtl">
+      <div class="modal-header d-flex align-items-center" dir="rtl">
+        <div class="flex-grow-1 text-start">
+          <button type="button" class="btn-close custom-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="flex-grow-1 text-end">
+          <h5 class="modal-title mb-0">بنك البطائق والالعاب &gt; فئات البطائق - مشاهدة</h5>
+        </div>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-12 mb-3">
+            <label class="form-label fw-bold">اسم الفئة</label>
+            <input type="text" id="v-categoryName" class="form-control" readonly>
+          </div>
+        </div>
+        
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">سعر الفئة</label>
+            <input type="text" id="v-categoryPrice" class="form-control" readonly>
+          </div>
+          
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">سعر الفئة بالدولار</label>
+            <input type="text" id="v-categoryPriceUSD" class="form-control" readonly>
+          </div>
+        </div>
+        
+        <div class="row">
+          <div class="col-12 mb-3">
+            <label class="form-label fw-bold">الخدمة</label>
+            <input type="text" id="v-service" class="form-control" readonly>
+          </div>
+        </div>
+        
+        <div class="row">
+          <div class="col-12 mb-3">
+            <label class="form-label fw-bold">رقم الربط الموحد</label>
+            <input type="text" id="v-unifiedLinkNumber" class="form-control" readonly>
+          </div>
+        </div>
+        
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">رقم الربط</label>
+            <input type="text" id="v-linkNumber" class="form-control" readonly>
+          </div>
+          
+          <div class="col-md-6 mb-3">
+            <label class="form-label fw-bold">مبلغ الربط</label>
+            <input type="text" id="v-linkAmount" class="form-control" readonly>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">إغلاق</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Edit Modal -->
+<div class="modal fade app-modal" id="editModal" tabindex="-1" dir="rtl" data-bs-backdrop="static" data-bs-keyboard="false" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg">
+    <div class="modal-content" dir="rtl">
+      <div class="modal-header d-flex align-items-center" dir="rtl">
+        <div class="flex-grow-1 text-start">
+          <button type="button" class="btn-close custom-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="flex-grow-1 text-end">
+          <h5 class="modal-title mb-0">بنك البطائق والالعاب &gt; فئات البطائق - تحديث</h5>
+        </div>
+      </div>
+      <form id="editForm">
+        @Html.AntiForgeryToken()
+        <input type="hidden" id="e-id" name="id">
+        <div class="modal-body">
+          <div class="row">
+            <div class="col-12 mb-3">
+              <label for="e-categoryName" class="form-label fw-bold">
+                اسم الفئة
+                <span class="text-danger">*</span>
+              </label>
+              <input type="text" id="e-categoryName" name="categoryName" class="form-control" placeholder="اكتب اسم الفئة" required>
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="e-categoryPrice" class="form-label fw-bold">
+                سعر الفئة
+                <span class="text-danger">*</span>
+              </label>
+              <input type="number" step="0.01" id="e-categoryPrice" name="categoryPrice" class="form-control" placeholder="0.00" required>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+              <label for="e-categoryPriceUSD" class="form-label fw-bold">
+                سعر الفئة بالدولار
+                <span class="text-danger">*</span>
+              </label>
+              <input type="number" step="0.01" id="e-categoryPriceUSD" name="categoryPriceUSD" class="form-control" placeholder="0.00" required>
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-12 mb-3">
+              <label for="e-service" class="form-label fw-bold">
+                الخدمة
+                <span class="text-danger">*</span>
+              </label>
+              <select id="e-service" name="service" class="form-select" required>
+                <option value="" disabled>اختر الخدمة</option>
+                <option value="razer">بطاقة ريزر عالمي</option>
+                <option value="itunes_us">ايتونز امريكي</option>
+                <option value="beinsport">بطاقة BeinSport-Connect بين سبورت</option>
+                <option value="psn_us">PlayStation Network بلاي استيشن امريكي</option>
+                <option value="psn_ksa">PlayStation Network KSA (سعودي)</option>
+                <option value="crossfire">CrossFire Card</option>
+                <option value="visa_store">بطاقة فيزا للمتجر</option>
+                <option value="googleplay_us">بطاقة جوجل بلاي امريكي</option>
+                <option value="mastercard_prepaid">بطاقة مستر كارد دفع مسبق</option>
+                <option value="roblox">بطاقات روبلوکس</option>
+                <option value="tango">بطاقة تانجو لايف</option>
+                <option value="fortnite">بطاقة فورتنايت</option>
+                <option value="crunchyroll">اشتراكات كرنشي رول</option>
+                <option value="shahid_vip">شاهد VIP</option>
+                <option value="imo">ايمو لايف</option>
+                <option value="pubg">اكواد بوبجي</option>
+                <option value="freefire">اكواد فري فاير</option>
+                <option value="kings_challenge">تحدي الملوك / حرب السلاطين</option>
+                <option value="nova_iptv">نوڤا IP TV</option>
+                <option value="roblox_nova">بطاقات روبلوکس نوڤا</option>
+                <option value="mobily_ksa">بطائق اتصالات السعودية</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-12 mb-3">
+              <label for="e-unifiedLinkNumber" class="form-label fw-bold">
+                رقم الربط الموحد (هو الكمية للعبة او البطاقة)
+              </label>
+              <input type="text" id="e-unifiedLinkNumber" name="unifiedLinkNumber" class="form-control" placeholder="رقم الربط الموحد">
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="e-linkNumber" class="form-label fw-bold">
+                رقم الربط
+                <span class="text-danger">*</span>
+              </label>
+              <input type="text" id="e-linkNumber" name="linkNumber" class="form-control" placeholder="رقم الربط" required>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+              <label for="e-linkAmount" class="form-label fw-bold">
+                مبلغ الربط
+              </label>
+              <input type="number" step="0.01" id="e-linkAmount" name="linkAmount" class="form-control" placeholder="0.00">
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-success">حفظ التعديلات</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+@section scripts
+{
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
+    <script>
+    // Ensure bootstrap namespace is available
+    if (typeof bootstrap === 'undefined') {
+        console.error('Bootstrap JavaScript library is required but not loaded');
+    }
+    
+    $(function(){
+        $('.selectpicker').selectpicker();
+        window.lastFilters = null;
+        window.currentPage = 1;
+        window.pageSize = 30;
+
+        function esc(v){ return v == null ? '' : $('<div>').text(v).html(); }
+        
+        function renderFooter(totalCount, pageSize, page) {
+            var totalPages = Math.max(1, Math.ceil((totalCount || 0) / (pageSize || 30)));
+            var html = '<ul class="pagination pagination-sm justify-content-center mb-0">';
+            html += '<li class="page-item ' + (page <= 1 ? 'disabled' : '') + '"><a class="page-link page-prev" href="#"><span aria-hidden="true">&laquo;</span><span class="d-none d-sm-inline ms-1">السابق</span></a></li>';
+            var start = Math.max(1, page - 2);
+            var end = Math.min(totalPages, page + 2);
+            for (var i = start; i <= end; i++) {
+                html += '<li class="page-item ' + (i === page ? 'active' : '') + '"><a class="page-link page-number" href="#" data-page="' + i + '">' + i + '</a></li>';
+            }
+            html += '<li class="page-item ' + (page >= totalPages ? 'disabled' : '') + '"><a class="page-link page-next" href="#"><span class="d-none d-sm-inline me-1">التالي</span><span aria-hidden="true">&raquo;</span></a></li>';
+            html += '</ul>';
+            $('#pagination').html(html);
+        }
+        
+        function loadGiftCardsTable(filters){
+            window.lastFilters = filters || {};
+            var page = window.currentPage || 1;
+            var pageSize = window.pageSize || 30;
+            var params = $.extend({}, filters || {}, { page: page, pageSize: pageSize });
+            
+            console.log('Loading GiftCards with params:', params);
+            $.getJSON('/GiftCardsApi/List', params).done(function(resp){
+                console.log('GiftCards API Response:', resp);
+                var data = (resp && resp.items) ? resp.items : [];
+                var totalCount = (resp && resp.totalCount) || 0;
+                window.lastTotalCount = totalCount;
+                
+                var rows = '';
+                for(var i=0;i<data.length;i++){
+                    var d = data[i] || {};
+                    rows += '<tr>'
+                        + '<td>' + esc(d.Id) + '</td>'
+                        + '<td>' + esc(d.CategoryName) + '</td>'
+                        + '<td>' + esc(d.CategoryPrice) + '</td>'
+                        + '<td>' + esc(d.Service) + '</td>'
+                        + '<td>' + esc(d.CategoryPriceUSD) + '</td>'
+                        + '<td>' + esc(d.UnifiedLinkNumber) + '</td>'
+                        + '<td>' + esc(d.LinkNumber) + '</td>'
+                        + '<td class="text-center"><div class="dropdown"><button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown">المزيد</button><ul class="dropdown-menu"><li><a class="dropdown-item row-action-view" href="#" data-id="'+ esc(d.Id) +'">مشاهدة</a></li><li><a class="dropdown-item row-action-edit" href="#" data-id="'+ esc(d.Id) +'">تحديث</a></li><li><a class="dropdown-item text-danger row-action-delete" href="#" data-id="'+ esc(d.Id) +'">حذف</a></li></ul></div></td>'
+                        + '</tr>';
+                }
+                if(rows === '') {
+                    rows = '<tr><td colspan="8" class="text-center text-muted py-5">'
+                        + '<div style="font-size: 3rem; opacity: 0.3; margin-bottom: 1rem;">📋</div>'
+                        + '<h5 style="color: #6c757d; font-weight: 500;">لا توجد بيانات</h5>'
+                        + '<p style="color: #adb5bd; font-size: 0.9rem;">لم يتم العثور على أي سجلات</p>'
+                        + '</td></tr>';
+                }
+                
+                $('#giftCardsTable tbody').html(rows);
+                document.querySelectorAll('#giftCardsTable .dropdown .dropdown-toggle').forEach(function(toggle) {
+                    if (bootstrap.Dropdown.getInstance(toggle)) bootstrap.Dropdown.getInstance(toggle).dispose();
+                    new bootstrap.Dropdown(toggle);
+                });
+                renderFooter(totalCount, pageSize, page);
+            }).fail(function(xhr, status, error){
+                console.error('GiftCards API Error:', status, error);
+                $('#giftCardsTable tbody').html('<tr><td colspan="8" class="text-center text-danger py-3">حدث خطأ في تحميل البيانات</td></tr>');
+            });
+        }
+        window.loadGiftCardsTable = loadGiftCardsTable;
+        loadGiftCardsTable();
+        
+        // زر الإضافة
+        $('.icon-toolbar .btn-success[title="إضافة"]').on('click', function(e) {
+            e.preventDefault();
+            $('#addCompanyForm')[0].reset();
+            var addModalEl = document.getElementById('addCompanyModal');
+            if (!addModalEl) return;
+            if (window.bootstrap && typeof bootstrap.Modal === 'function') {
+                bootstrap.Modal.getOrCreateInstance(addModalEl, { backdrop: 'static', keyboard: false }).show();
+            }
+        });
+        
+        // حفظ بيانات الإضافة
+        $('#addCompanyForm').on('submit', function(e) {
+            e.preventDefault();
+            var formData = {
+                categoryName: $('#categoryName').val(),
+                categoryPrice: $('#categoryPrice').val(),
+                categoryPriceUSD: $('#categoryPriceUSD').val(),
+                service: $('#service').val(),
+                unifiedLinkNumber: $('#unifiedLinkNumber').val(),
+                linkNumber: $('#linkNumber').val(),
+                linkAmount: $('#linkAmount').val()
+            };
+            
+            $.ajax({
+                url: '/GiftCardsApi/Create',
+                method: 'POST',
+                data: formData
+            }).done(function(){
+                Swal.fire({ icon: 'success', title: 'تم الحفظ بنجاح' });
+                bootstrap.Modal.getInstance(document.getElementById('addCompanyModal')).hide();
+                loadGiftCardsTable(window.lastFilters);
+            }).fail(function(){
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'حدث خطأ أثناء الحفظ' });
+            });
+        });
+        
+        // زر المشاهدة من القائمة المنسدلة
+        $(document).on('click', '.row-action-view', function(e) {
+            e.preventDefault();
+            var id = $(this).data('id');
+            $.getJSON('/GiftCardsApi/' + id).done(function(d){
+                $('#v-categoryName').val(d.CategoryName || '');
+                $('#v-categoryPrice').val(d.CategoryPrice || '');
+                $('#v-categoryPriceUSD').val(d.CategoryPriceUSD || '');
+                $('#v-service').val(d.Service || '');
+                $('#v-unifiedLinkNumber').val(d.UnifiedLinkNumber || '');
+                $('#v-linkNumber').val(d.LinkNumber || '');
+                $('#v-linkAmount').val(d.LinkAmount || '');
+                
+                var viewModalEl = document.getElementById('viewModal');
+                if (viewModalEl && window.bootstrap) {
+                    bootstrap.Modal.getOrCreateInstance(viewModalEl, { backdrop: 'static', keyboard: false }).show();
+                }
+            }).fail(function(){
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'حدث خطأ في تحميل البيانات' });
+            });
+        });
+        
+        // زر التحديث من القائمة المنسدلة
+        $(document).on('click', '.row-action-edit', function(e) {
+            e.preventDefault();
+            var id = $(this).data('id');
+            $.getJSON('/GiftCardsApi/' + id).done(function(d){
+                $('#e-id').val(d.Id);
+                $('#e-categoryName').val(d.CategoryName || '');
+                $('#e-categoryPrice').val(d.CategoryPrice || '');
+                $('#e-categoryPriceUSD').val(d.CategoryPriceUSD || '');
+                $('#e-service').val(d.Service || '');
+                $('#e-unifiedLinkNumber').val(d.UnifiedLinkNumber || '');
+                $('#e-linkNumber').val(d.LinkNumber || '');
+                $('#e-linkAmount').val(d.LinkAmount || '');
+                
+                var editModalEl = document.getElementById('editModal');
+                if (editModalEl && window.bootstrap) {
+                    bootstrap.Modal.getOrCreateInstance(editModalEl, { backdrop: 'static', keyboard: false }).show();
+                }
+            }).fail(function(){
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'حدث خطأ في تحميل البيانات' });
+            });
+        });
+        
+        // حفظ التعديلات
+        $('#editForm').on('submit', function(e) {
+            e.preventDefault();
+            var id = $('#e-id').val();
+            var formData = {
+                categoryName: $('#e-categoryName').val(),
+                categoryPrice: $('#e-categoryPrice').val(),
+                categoryPriceUSD: $('#e-categoryPriceUSD').val(),
+                service: $('#e-service').val(),
+                unifiedLinkNumber: $('#e-unifiedLinkNumber').val(),
+                linkNumber: $('#e-linkNumber').val(),
+                linkAmount: $('#e-linkAmount').val()
+            };
+            
+            $.ajax({
+                url: '/GiftCardsApi/Update/' + id,
+                method: 'POST',
+                data: formData
+            }).done(function(){
+                Swal.fire({ icon: 'success', title: 'تم التحديث بنجاح' });
+                bootstrap.Modal.getInstance(document.getElementById('editModal')).hide();
+                loadGiftCardsTable(window.lastFilters);
+            }).fail(function(){
+                Swal.fire({ icon: 'error', title: 'خطأ', text: 'حدث خطأ أثناء التحديث' });
+            });
+        });
+        
+        // زر الحذف من القائمة المنسدلة
+        $(document).on('click', '.row-action-delete', function(e) {
+            e.preventDefault();
+            var id = $(this).data('id');
+            Swal.fire({
+                icon: 'warning',
+                title: 'تأكيد الحذف',
+                text: 'هل أنت متأكد من حذف هذه الفئة؟',
+                showCancelButton: true,
+                confirmButtonText: 'حذف',
+                cancelButtonText: 'إلغاء'
+            }).then(function(result){
+                if(result && result.isConfirmed){
+                    $.ajax({
+                        url: '/GiftCardsApi/' + id,
+                        method: 'DELETE'
+                    }).done(function(){
+                        Swal.fire({ icon: 'success', title: 'تم الحذف بنجاح' });
+                        loadGiftCardsTable(window.lastFilters);
+                    }).fail(function(){
+                        Swal.fire({ icon: 'error', title: 'خطأ', text: 'حدث خطأ أثناء الحذف' });
+                    });
+                }
+            });
+        });
+        
+        // زر البحث
+        $('#applyFilters').on('click', function() {
+            var filters = {
+                id: $('#filter-id').val(),
+                categoryName: $('#filter-categoryName').val(),
+                categoryPrice: $('#filter-categoryPrice').val(),
+                service: $('#filter-service').val(),
+                priceUSD: $('#filter-priceUSD').val(),
+                unifiedLinkNumber: $('#filter-unifiedLinkNumber').val(),
+                linkNumber: $('#filter-linkNumber').val()
+            };
+            window.pageSize = parseInt($('#filter-records').val()) || 30;
+            window.currentPage = 1;
+            loadGiftCardsTable(filters);
+        });
+        
+        // زر إعادة تعيين
+        $('#resetFilters').on('click', function() {
+            $('#filtersForm')[0].reset();
+            $('.selectpicker').selectpicker('refresh');
+            window.currentPage = 1;
+            window.pageSize = 30;
+            loadGiftCardsTable();
+        });
+        
+        // زر إظهار/إخفاء الفلاتر
+        $('#toggleFilters').on('click', function() {
+            $('#filterSection').slideToggle();
+            var text = $('#filterSection').is(':visible') ? 'إخفاء الفلترة' : 'إظهار الفلترة';
+            $('#toggleFiltersText').text(text);
+        });
+        
+        // التنقل بين الصفحات
+        $(document).on('click', '.page-number', function(e) {
+            e.preventDefault();
+            window.currentPage = parseInt($(this).data('page')) || 1;
+            loadGiftCardsTable(window.lastFilters);
+        });
+        
+        $(document).on('click', '.page-prev', function(e) {
+            e.preventDefault();
+            if (window.currentPage > 1) {
+                window.currentPage--;
+                loadGiftCardsTable(window.lastFilters);
+            }
+        });
+        
+        $(document).on('click', '.page-next', function(e) {
+            e.preventDefault();
+            var totalPages = Math.ceil((window.lastTotalCount || 0) / (window.pageSize || 30));
+            if (window.currentPage < totalPages) {
+                window.currentPage++;
+                loadGiftCardsTable(window.lastFilters);
+            }
+        });
+    });
+    // end document ready
+    </script>
+}

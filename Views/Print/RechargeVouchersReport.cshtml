@@ -1,0 +1,165 @@
+@model IEnumerable<Glory77.Models.RechargeVoucherPrintRow>
+@{ Layout = null; }
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<title>تقرير سندات تغذية الأرصدة</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+@@page {
+    size: A4;
+    margin: 15mm;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', Tahoma, Arial, sans-serif;
+    background: #fff;
+    color: #000;
+    font-size: 12px;
+}
+
+.report {
+    max-width: 100%;
+}
+
+/* Header */
+.report-header {
+    text-align: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #000;
+    margin-bottom: 15px;
+}
+
+.report-header .logo {
+    margin-bottom: 8px;
+}
+
+.report-header .logo img {
+    max-height: 60px;
+}
+
+.report-header .company-name {
+    font-size: 18px;
+    font-weight: 800;
+    margin-bottom: 4px;
+}
+
+.report-header .company-name-en {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 10px;
+}
+
+.report-header .print-time {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Table */
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+
+.report-table th {
+    background: #e0f2f7;
+    color: #0d47a1;
+    padding: 8px 6px;
+    text-align: right;
+    font-weight: 700;
+    border: 1px solid #90caf9;
+}
+
+.report-table td {
+    padding: 6px;
+    border: 1px solid #b0bec5;
+    text-align: right;
+}
+
+.report-table tbody tr:nth-child(even) {
+    background: #f5f5f5;
+}
+
+.report-table .amount {
+    font-weight: 600;
+}
+
+/* Print */
+@@media print {
+    body { margin: 0; padding: 0; }
+    .report-table th { background: #e0f2f7 !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+</style>
+</head>
+<body>
+<div class="report">
+    <div class="report-header">
+        <div class="logo">
+            <img src="@Url.Content("~/images/logo.png")" alt="Logo">
+        </div>
+        <div class="company-name">الجالـــدي للصرافة والتحويلات</div>
+        <div class="company-name-en">ALJALEDI FOR EXCHANGE & TRANSFERS</div>
+        <div class="print-time">الوقت: @(ViewData["PrintTime"] ?? DateTime.Now.ToString("dd/MM/yyyy ,HH:mm:ss"))</div>
+    </div>
+
+    <table class="report-table">
+        <thead>
+            <tr>
+                <th>الرقم</th>
+                <th>المبلغ</th>
+                <th>العملة</th>
+                <th>من حساب</th>
+                <th>إلى حساب</th>
+                <th>البيان</th>
+                <th>التاريخ</th>
+                <th>تاريخ الاضافة</th>
+                <th>رقم الموظف</th>
+                <th>المزيد</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                foreach (var row in Model)
+                {
+                    <tr>
+                        <td>@row.VoucherNumber</td>
+                        <td class="amount">@row.Amount.ToString("N0")</td>
+                        <td>@row.Currency</td>
+                        <td>@row.FromAccount</td>
+                        <td>@row.ToAccount</td>
+                        <td>@row.Statement</td>
+                        <td>@row.VoucherDate.ToString("yyyy-MM-dd")</td>
+                        <td>@row.CreatedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>@row.CreatedBy</td>
+                        <td>—</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="10" class="text-center" style="text-align: center; padding: 20px;">لا توجد بيانات</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+window.onload = function() {
+    setTimeout(function() {
+        window.print();
+    }, 500);
+};
+</script>
+</body>
+</html>

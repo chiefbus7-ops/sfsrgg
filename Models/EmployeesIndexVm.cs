@@ -6,8 +6,8 @@ namespace ASP.Net_Core_MVC.Full.Models
 {
     public class EmployeesIndexVm
     {
-        public List<EmployeeModel> Employees { get; set; }
-        public List<PermissionVm> Permissions { get; set; }
-        public List<PagePermissionVm> Pages { get; set; }
+        public List<EmployeeModel> Employees { get; set; } = new List<EmployeeModel>();
+        public List<PermissionVm> Permissions { get; set; } = new List<PermissionVm>();
+        public List<PermissionCategoryVm> PermissionCategories { get; set; } = new List<PermissionCategoryVm>();
     }
 }
